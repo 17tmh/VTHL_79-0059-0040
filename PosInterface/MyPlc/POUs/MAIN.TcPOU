@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="MAIN" Id="{10fa7155-a232-44d5-bf79-d25f14945b11}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM MAIN
+VAR
+	output AT %Q*: BOOL;
+	blinker : FB_Blinker;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[blinker(bEnable := TRUE, bOut => output);]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

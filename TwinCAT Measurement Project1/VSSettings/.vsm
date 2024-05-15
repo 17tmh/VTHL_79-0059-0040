@@ -25,11 +25,17 @@
               <FileName></FileName>
               <Children />
             </Node>
+            <Node>
+              <Title>ScaledEncoder</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
           </Children>
         </Node>
         <Node>
           <Title>YT Chart</Title>
-          <Expanded>False</Expanded>
+          <Expanded>True</Expanded>
           <FileName></FileName>
           <Children>
             <Node>
@@ -39,6 +45,12 @@
               <Children>
                 <Node>
                   <Title>MDP5001_704_POS_Status_Actual_position</Title>
+                  <Expanded>False</Expanded>
+                  <FileName></FileName>
+                  <Children />
+                </Node>
+                <Node>
+                  <Title>ScaledEncoder</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />

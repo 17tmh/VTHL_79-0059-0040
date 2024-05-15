@@ -10,6 +10,7 @@ VAR
 	
 	stepper : StepperPosInterface;
 	
+	encoder: MDP5001_511_38233583;
 	
 	
 END_VAR

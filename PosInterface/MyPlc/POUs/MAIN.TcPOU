@@ -5,6 +5,9 @@
 VAR
 	output AT %Q*: BOOL;
 	blinker : FB_Blinker;
+	
+	stepper : StepperPosInterface;
+	
 END_VAR
 ]]></Declaration>
     <Implementation>

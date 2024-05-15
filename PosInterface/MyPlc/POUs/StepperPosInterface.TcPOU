@@ -18,19 +18,29 @@ VAR
 	pos2 : UDINT :=  CalibrationValue + 0;
 	
 	encoder: MDP5001_511_38233583;
+	
+	ScaledEncoder : UDINT;
 END_VAR
 
 VAR CONSTANT
-	CalibrationValue : UDINT := 400;
-END_VAR
-]]></Declaration>
+	CalibrationValue : UDINT := 1000;
+	StepsPerRotation : UDINT := 12800;
+	
+	EncoderResetValue: UINT := 1000;
+	EncoderStepsPerRotation: UDINT := 4000;
+	
+	m : REAL := UDINT_TO_REAL(StepsPerRotation) / UDINT_TO_REAL(EncoderStepsPerRotation);
+    b : REAL := UDINT_TO_REAL(CalibrationValue) - m * UINT_TO_REAL(EncoderResetValue);
+END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Velocity := 10000;
 
 StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter_value := CalibrationValue;
-encoder.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Set_counter_value := 1000;
+encoder.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Set_counter_value := EncoderResetValue;
 
 moveon_fanke(CLK := moveon);
+
+ScaledEncoder := GetScaledEncoder();
 
 CASE State OF
 	ONE:
@@ -101,5 +111,13 @@ CASE State OF
  
 END_CASE]]></ST>
     </Implementation>
+    <Method Name="GetScaledEncoder" Id="{85e67b3d-ace2-033f-0cfd-ebdc2d1d86db}">
+      <Declaration><![CDATA[METHOD GetScaledEncoder : UDINT
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[
+GetScaledEncoder := REAL_TO_UDINT(b + m * encoder.MDP5001_511_Input.MDP5001_511_ENC_Status_compact_Counter_value); ]]></ST>
+      </Implementation>
+    </Method>
   </POU>
 </TcPlcObject>

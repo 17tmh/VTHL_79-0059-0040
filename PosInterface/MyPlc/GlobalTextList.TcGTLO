@@ -20,6 +20,11 @@
               <v n="TextDefault">"moveon"</v>
               <l n="LanguageTexts" t="ArrayList" />
             </o>
+            <o>
+              <v n="TextID">"374"</v>
+              <v n="TextDefault">"Scaled Enc %d"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
           </l>
           <l n="Languages" t="ArrayList" />
           <v n="GuidInit">{bdd47eb8-cbc1-410f-b8f7-455a74804771}</v>

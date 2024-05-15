@@ -519,7 +519,7 @@
 		</DataType>
 	</DataTypes>
 	<Project GUID="{BFCF4CC2-E790-405A-8405-8B4B46865037}" Name="MyPlc" PrjFilePath="..\..\MyPlc\MyPlc.plcproj" TmcFilePath="..\..\MyPlc\MyPlc.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" SymbolicMapping="true">
-		<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="MyPlc\MyPlc.tmc" TmcHash="{7A7E15CA-3C3A-52CC-2620-F620F1ACC112}">
+		<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="MyPlc\MyPlc.tmc" TmcHash="{F02274C9-F8C8-C6EE-AA19-8B6FDA814AF6}">
 			<Name>MyPlc Instance</Name>
 			<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
 			<Vars VarGrpType="1">
@@ -529,7 +529,7 @@
 					<Type GUID="{6E8C3C90-4791-A456-E3C5-53FB0F1628AD}">MDP5001_300_511_703_704_I_9CA1A8F2</Type>
 				</Var>
 				<Var>
-					<Name>MAIN.encoder.MDP5001_511_Input</Name>
+					<Name>MAIN.stepper.encoder.MDP5001_511_Input</Name>
 					<Type GUID="{C850E593-E2F6-2786-DB8F-E5CE3CBD1019}">MDP5001_511_I_38233583</Type>
 				</Var>
 			</Vars>
@@ -548,7 +548,7 @@
 					<Type GUID="{6E8C3C91-4791-A456-E3C5-53FB0F1628AD}">MDP5001_300_511_703_704_O_9CA1A8F2</Type>
 				</Var>
 				<Var>
-					<Name>MAIN.encoder.MDP5001_511_Output</Name>
+					<Name>MAIN.stepper.encoder.MDP5001_511_Output</Name>
 					<Type GUID="{C850E594-E2F6-2786-DB8F-E5CE3CBD1019}">MDP5001_511_O_38233583</Type>
 				</Var>
 			</Vars>
@@ -585,11 +585,11 @@
 				<Link VarA="PlcTask Outputs^MAIN.output" VarB="Channel 1^Output" Size="1"/>
 			</OwnerB>
 			<OwnerB Name="TIID^Device 1 (EtherCAT)^Term 1 (EK1200)^Term 5 (EL5101)">
-				<Link VarA="PlcTask Inputs^MAIN.encoder.MDP5001_511_Input^MDP5001_511_ENC_Status_compact_Counter_value" VarB="ENC Status compact^Counter value"/>
-				<Link VarA="PlcTask Inputs^MAIN.encoder.MDP5001_511_Input^MDP5001_511_ENC_Status_compact_Latch_value" VarB="ENC Status compact^Latch value"/>
-				<Link VarA="PlcTask Inputs^MAIN.encoder.MDP5001_511_Input^MDP5001_511_ENC_Status_compact_Status" VarB="ENC Status compact^Status"/>
-				<Link VarA="PlcTask Outputs^MAIN.encoder.MDP5001_511_Output^MDP5001_511_ENC_Control_compact_Control" VarB="ENC Control compact^Control"/>
-				<Link VarA="PlcTask Outputs^MAIN.encoder.MDP5001_511_Output^MDP5001_511_ENC_Control_compact_Set_counter_value" VarB="ENC Control compact^Set counter value"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.encoder.MDP5001_511_Input^MDP5001_511_ENC_Status_compact_Counter_value" VarB="ENC Status compact^Counter value"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.encoder.MDP5001_511_Input^MDP5001_511_ENC_Status_compact_Latch_value" VarB="ENC Status compact^Latch value"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.encoder.MDP5001_511_Input^MDP5001_511_ENC_Status_compact_Status" VarB="ENC Status compact^Status"/>
+				<Link VarA="PlcTask Outputs^MAIN.stepper.encoder.MDP5001_511_Output^MDP5001_511_ENC_Control_compact_Control" VarB="ENC Control compact^Control"/>
+				<Link VarA="PlcTask Outputs^MAIN.stepper.encoder.MDP5001_511_Output^MDP5001_511_ENC_Control_compact_Set_counter_value" VarB="ENC Control compact^Set counter value"/>
 			</OwnerB>
 			<OwnerB Name="TIID^Device 1 (EtherCAT)^Term 1 (EK1200)^Term 6 (EL7031-0030)">
 				<Link VarA="PlcTask Inputs^MAIN.stepper.StepperKlemme.MDP5001_300_511_703_704_Input^MDP5001_300_AI_Standard_Channel_1_Limit_1" VarB="AI Standard Channel 1^Limit 1"/>

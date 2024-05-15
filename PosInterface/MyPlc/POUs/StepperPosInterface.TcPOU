@@ -6,7 +6,7 @@
 VAR
 	StepperKlemme : MDP5001_300_511_703_704_9CA1A8F2;
 	
-	State : (IDLE, WAITREADY, POSITIONING) := IDLE;
+	State : (ONE, TWO, THREE, FOUR, IDLE, WAITREADY, POSITIONING) := ONE;
 	
 	State_POSITIONING: (FIRST, SECOND) := FIRST;
 	
@@ -14,32 +14,73 @@ VAR
 	
 	moveon_fanke : R_TRIG; 
 	
+	pos1 : UDINT :=  CalibrationValue + 12800;
+	pos2 : UDINT :=  CalibrationValue + 0;
+	
+	encoder: MDP5001_511_38233583;
+END_VAR
+
+VAR CONSTANT
+	CalibrationValue : UDINT := 400;
 END_VAR
 ]]></Declaration>
     <Implementation>
       <ST><![CDATA[StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Velocity := 10000;
 
+StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter_value := CalibrationValue;
+encoder.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Set_counter_value := 1000;
+
 moveon_fanke(CLK := moveon);
 
 CASE State OF
+	ONE:
+		StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_703_STM_Control_Enable := TRUE;
+		StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Start_type := 16#6E00; // SET_CALIBRATION
+
+		StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := FALSE;
+		encoder.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := FALSE;
+		
+		IF moveon_fanke.Q THEN
+			State := TWO;
+		END_IF
+
+	TWO:
+		StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := TRUE;
+		IF moveon_fanke.Q AND StepperKlemme.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Calibrated THEN
+			StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;
+			State := THREE;
+		END_IF
+	THREE:
+		StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := TRUE;
+		encoder.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := TRUE;
+		
+		IF moveon_fanke.Q THEN
+			State := FOUR;
+		END_IF
+	FOUR: 	
+		StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := FALSE;
+		encoder.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := FALSE;
+		
+		IF moveon_fanke.Q THEN
+			State := IDLE;
+		END_IF
 	IDLE:
-	StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_703_STM_Control_Enable := FALSE;
-	IF moveon_fanke.Q THEN
-		    	StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_703_STM_Control_Enable := TRUE;
-				StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Start_type := 1;
-		        State := WAITREADY;
-	END_IF
+		StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Start_type := 1; // ABSOLUTE
 	
+		IF moveon_fanke.Q THEN
+			State := WAITREADY;
+		END_IF
 
 	WAITREADY:
 		IF StepperKlemme.MDP5001_300_511_703_704_Input.MDP5001_703_STM_Status_Ready AND 
            StepperKlemme.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Ready_to_execute THEN
 			State := POSITIONING;
 		END_IF
+
  	POSITIONING:
 		CASE State_POSITIONING OF
 			FIRST:
-				StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Target_position := 12800; // REAL_TO_UDINT((10.0/360.0) * 12800.0);
+				StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Target_position := pos1; // REAL_TO_UDINT((10.0/360.0) * 12800.0);
 				StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := TRUE;
 				
 				IF moveon_fanke.Q AND StepperKlemme.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_In_Target THEN
@@ -48,7 +89,7 @@ CASE State OF
 				END_IF
 				
 			SECOND:
-				StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Target_position := 0;
+				StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Target_position := pos2;
 				StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := TRUE;
 				
 				IF moveon_fanke.Q AND StepperKlemme.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_In_Target THEN

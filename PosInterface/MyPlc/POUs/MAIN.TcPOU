@@ -15,7 +15,9 @@ VAR
 END_VAR
 ]]></Declaration>
     <Implementation>
-      <ST><![CDATA[blinker(bEnable := TRUE, bOut => output);]]></ST>
+      <ST><![CDATA[blinker(bEnable := TRUE, bOut => output);
+
+stepper();]]></ST>
     </Implementation>
   </POU>
 </TcPlcObject>

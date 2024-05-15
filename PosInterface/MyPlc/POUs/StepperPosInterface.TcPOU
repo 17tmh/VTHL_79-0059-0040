@@ -3,13 +3,61 @@
   <POU Name="StepperPosInterface" Id="{c92b8c13-ba69-0b14-0bb2-1a34f2726f80}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK StepperPosInterface
 
-
 VAR
 	StepperKlemme : MDP5001_300_511_703_704_9CA1A8F2;
+	
+	State : (IDLE, WAITREADY, POSITIONING) := IDLE;
+	
+	State_POSITIONING: (FIRST, SECOND) := FIRST;
+	
+	moveon : BOOL;
+	
+	moveon_fanke : R_TRIG; 
+	
 END_VAR
 ]]></Declaration>
     <Implementation>
-      <ST><![CDATA[]]></ST>
+      <ST><![CDATA[StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Velocity := 1000;
+
+moveon_fanke(CLK := moveon);
+
+CASE State OF
+	IDLE:
+	StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_703_STM_Control_Enable := FALSE;
+	IF moveon_fanke.Q THEN
+		    	StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_703_STM_Control_Enable := TRUE;
+		        State := WAITREADY;
+	END_IF
+	
+
+	WAITREADY:
+		IF StepperKlemme.MDP5001_300_511_703_704_Input.MDP5001_703_STM_Status_Ready AND 
+           StepperKlemme.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Ready_to_execute THEN
+			State := POSITIONING;
+		END_IF
+ 	POSITIONING:
+		CASE State_POSITIONING OF
+			FIRST:
+				StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Target_position := 1000;
+				StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := TRUE;
+				
+				IF moveon_fanke.Q AND StepperKlemme.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_In_Target THEN
+					StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;
+					State_POSITIONING := SECOND;
+				END_IF
+				
+			SECOND:
+				StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Target_position := 0;
+				StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := TRUE;
+				
+				IF moveon_fanke.Q AND StepperKlemme.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_In_Target THEN
+					StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;
+					State_POSITIONING := FIRST;
+				END_IF
+		END_CASE
+
+ 
+END_CASE]]></ST>
     </Implementation>
   </POU>
 </TcPlcObject>

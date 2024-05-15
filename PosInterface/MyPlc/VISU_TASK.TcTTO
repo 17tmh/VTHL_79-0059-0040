@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <Task Name="VISU_TASK" Id="{abfab284-8794-0aff-23c9-34a0f68247e3}">
+    <!--CycleTime in micro seconds.-->
+    <CycleTime>200000</CycleTime>
+    <Priority>30</Priority>
+    <PouCall>
+      <Name>VisuElems.Visu_Prg</Name>
+    </PouCall>
+    <TaskFBGuid>{940e6e4e-8781-4997-9d52-e8af12285828}</TaskFBGuid>
+    <Fb_init>{c9c408a3-bdc2-4e5f-9e12-4558022c1ab6}</Fb_init>
+    <Fb_exit>{9b54f690-a8ed-405d-8333-0e6c964eb477}</Fb_exit>
+    <CycleUpdate>{cb044175-2238-4c12-b513-61beba0217a9}</CycleUpdate>
+    <PostCycleUpdate>{6eee55f9-58a4-4fe9-a106-49ae85b1bbe2}</PostCycleUpdate>
+  </Task>
+</TcPlcObject>

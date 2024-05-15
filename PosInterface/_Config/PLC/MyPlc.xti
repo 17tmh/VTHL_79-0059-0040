@@ -353,7 +353,7 @@
 		</DataType>
 	</DataTypes>
 	<Project GUID="{BFCF4CC2-E790-405A-8405-8B4B46865037}" Name="MyPlc" PrjFilePath="..\..\MyPlc\MyPlc.plcproj" TmcFilePath="..\..\MyPlc\MyPlc.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" SymbolicMapping="true">
-		<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcHash="{EBBA2CD8-97CA-37D4-388E-42F7D09CEF5E}">
+		<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcHash="{DAFD5B63-B2BA-AF96-2D58-AAE9F8BA5E0D}">
 			<Name>MyPlc Instance</Name>
 			<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
 			<Vars VarGrpType="1">
@@ -366,11 +366,11 @@
 			<Vars VarGrpType="2" AreaNo="1">
 				<Name>PlcTask Outputs</Name>
 				<Var>
-					<Name>MAIN.output</Name>
+					<Name>MAIN.bremse</Name>
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
-					<Name>MAIN.bremse</Name>
+					<Name>MAIN.output</Name>
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
@@ -388,9 +388,19 @@
 					<Priority>20</Priority>
 					<CycleTime>10000000</CycleTime>
 				</Context>
+				<Context>
+					<Id>1</Id>
+					<Name>VISU_TASK</Name>
+					<ManualConfig>
+						<OTCID>#x02010040</OTCID>
+					</ManualConfig>
+					<Priority>30</Priority>
+					<CycleTime>200000000</CycleTime>
+				</Context>
 			</Contexts>
 			<TaskPouOids>
 				<TaskPouOid Prio="20" OTCID="#x08502001"/>
+				<TaskPouOid Prio="30" OTCID="#x08502002"/>
 			</TaskPouOids>
 		</Instance>
 	</Project>

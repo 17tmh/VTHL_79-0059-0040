@@ -28,7 +28,7 @@
   <KeepPreviousImageExports>true</KeepPreviousImageExports>
   <Layout>&lt;?xml version="1.0" encoding="utf-16"?&gt;
 &lt;Layout&gt;
-  &lt;Window Guid="bdd7de0f-87d6-4eec-9c97-a186c4056376" LastFocused="133602593177053279" DockedSize="200" PopupSize="0" FloatingLocation="-1, -1" FloatingSize="550, 400" LastOpenDockSituation="Document" LastFixedDockSituation="Document" LastFixedDockLocation="Right" LastFloatingWindowGuid="00000000-0000-0000-0000-000000000000" LastDockContainerCount="0" LastDockContainerIndex="0" DockedWorkingSize="250, 400" DockedWindowGroupGuid="00000000-0000-0000-0000-000000000000" DockedIndexInWindowGroup="0" DockedSplitPath="0" DocumentWorkingSize="250, 400" DocumentWindowGroupGuid="e3d27352-f70b-48d0-8d70-4527a9403e14" DocumentIndexInWindowGroup="0" DocumentSplitPath="0" FloatingWorkingSize="250, 400" FloatingWindowGroupGuid="00000000-0000-0000-0000-000000000000" FloatingIndexInWindowGroup="0" FloatingSplitPath="0" /&gt;
+  &lt;Window Guid="bdd7de0f-87d6-4eec-9c97-a186c4056376" LastFocused="133602606133266781" DockedSize="200" PopupSize="0" FloatingLocation="-1, -1" FloatingSize="550, 400" LastOpenDockSituation="Document" LastFixedDockSituation="Document" LastFixedDockLocation="Right" LastFloatingWindowGuid="00000000-0000-0000-0000-000000000000" LastDockContainerCount="0" LastDockContainerIndex="0" DockedWorkingSize="250, 400" DockedWindowGroupGuid="00000000-0000-0000-0000-000000000000" DockedIndexInWindowGroup="0" DockedSplitPath="0" DocumentWorkingSize="250, 400" DocumentWindowGroupGuid="e3d27352-f70b-48d0-8d70-4527a9403e14" DocumentIndexInWindowGroup="0" DocumentSplitPath="0" FloatingWorkingSize="250, 400" FloatingWindowGroupGuid="00000000-0000-0000-0000-000000000000" FloatingIndexInWindowGroup="0" FloatingSplitPath="0" /&gt;
   &lt;DocumentContainer Dock="5"&gt;
     &lt;SplitLayoutSystem WorkingSize="250, 400" SplitMode="0"&gt;
       &lt;ControlLayoutSystem WorkingSize="250, 400" Guid="e3d27352-f70b-48d0-8d70-4527a9403e14" Collapsed="0" SelectedControl="bdd7de0f-87d6-4eec-9c97-a186c4056376"&gt;
@@ -79,7 +79,7 @@
           <DataType>UINT32</DataType>
           <DisplayColor>Black</DisplayColor>
           <Enabled>true</Enabled>
-          <FileHandle>1</FileHandle>
+          <FileHandle>0</FileHandle>
           <ForceOversampling>false</ForceOversampling>
           <Guid>58505db9-d899-4611-81b9-10cac9b84aaa</Guid>
           <IndexGroup>16448</IndexGroup>
@@ -161,7 +161,7 @@
           <DataType>INT16</DataType>
           <DisplayColor>Black</DisplayColor>
           <Enabled>true</Enabled>
-          <FileHandle>2</FileHandle>
+          <FileHandle>0</FileHandle>
           <ForceOversampling>false</ForceOversampling>
           <Guid>7d30077a-98c8-48ca-a6c4-fdde730b690d</Guid>
           <IndexGroup>16448</IndexGroup>
@@ -243,7 +243,7 @@
           <DataType>UINT32</DataType>
           <DisplayColor>Black</DisplayColor>
           <Enabled>true</Enabled>
-          <FileHandle>3</FileHandle>
+          <FileHandle>0</FileHandle>
           <ForceOversampling>false</ForceOversampling>
           <Guid>c6498075-c8f8-4b68-b9f7-6f1d79581966</Guid>
           <IndexGroup>16448</IndexGroup>
@@ -706,13 +706,13 @@
               <MarkerType>Circle</MarkerType>
               <Name>Time Marker</Name>
               <Orientation>Vertical</Orientation>
-              <Position>37.879696488380432</Position>
+              <Position>22.41692990064621</Position>
               <ShowFullArray>true</ShowFullArray>
               <ShowPosition>false</ShowPosition>
               <ShowTitle>true</ShowTitle>
               <SortPriority>100</SortPriority>
               <SubMember />
-              <TimePosition>133602574653004865</TimePosition>
+              <TimePosition>22416929</TimePosition>
               <Title>Time Marker</Title>
               <ValuePrecision>4</ValuePrecision>
               <Visible>true</Visible>
@@ -730,13 +730,13 @@
               <MarkerType>Circle</MarkerType>
               <Name>Time Marker (1)</Name>
               <Orientation>Vertical</Orientation>
-              <Position>86.527091264724731</Position>
+              <Position>75.5789577960968</Position>
               <ShowFullArray>true</ShowFullArray>
               <ShowPosition>false</ShowPosition>
               <ShowTitle>true</ShowTitle>
               <SortPriority>100</SortPriority>
               <SubMember />
-              <TimePosition>133602574657869605</TimePosition>
+              <TimePosition>75578957</TimePosition>
               <Title>Time Marker (1)</Title>
               <ValuePrecision>4</ValuePrecision>
               <Visible>true</Visible>

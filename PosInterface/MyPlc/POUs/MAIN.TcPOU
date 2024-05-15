@@ -3,10 +3,14 @@
   <POU Name="MAIN" Id="{10fa7155-a232-44d5-bf79-d25f14945b11}" SpecialFunc="None">
     <Declaration><![CDATA[PROGRAM MAIN
 VAR
+	bremse AT %Q*: BOOL := True; 	
+
 	output AT %Q*: BOOL;
 	blinker : FB_Blinker;
 	
 	stepper : StepperPosInterface;
+	
+	
 	
 END_VAR
 ]]></Declaration>

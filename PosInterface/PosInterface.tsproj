@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <TcSmProject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.beckhoff.com/schemas/2012/07/TcSmProject" TcSmVersion="1.0" TcVersion="3.1.4024.55">
-	<Project ProjectGUID="{84027F9C-BB89-4D42-94B0-77E9EC9CDC9C}" TargetNetId="5.88.77.194.1.1" Target64Bit="true" ShowHideConfigurations="#x6">
+	<Project ProjectGUID="{84027F9C-BB89-4D42-94B0-77E9EC9CDC9C}" TargetNetId="5.88.77.194.1.1" Target64Bit="true" ShowHideConfigurations="#x3c7">
 		<System>
 			<Settings MaxCpus="2" NonWinCpus="1">
 				<Cpu CpuId="1"/>

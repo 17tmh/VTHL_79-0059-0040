@@ -17,7 +17,7 @@ VAR
 END_VAR
 ]]></Declaration>
     <Implementation>
-      <ST><![CDATA[StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Velocity := 1000;
+      <ST><![CDATA[StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Velocity := 8000;
 
 moveon_fanke(CLK := moveon);
 
@@ -38,7 +38,7 @@ CASE State OF
  	POSITIONING:
 		CASE State_POSITIONING OF
 			FIRST:
-				StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Target_position := 1000;
+				StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Target_position := 12800;
 				StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := TRUE;
 				
 				IF moveon_fanke.Q AND StepperKlemme.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_In_Target THEN

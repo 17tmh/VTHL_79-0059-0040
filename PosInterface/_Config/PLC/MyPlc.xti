@@ -2,8 +2,8 @@
 <TcSmItem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.beckhoff.com/schemas/2012/07/TcSmProject" TcSmVersion="1.0" TcVersion="3.1.4024.55" ClassName="CNestedPlcProjDef">
 	<DataTypes>
 		<DataType>
-			<Name GUID="{6E8C3C90-4791-A456-E3C5-53FB0F1628AD}" AutoDeleteType="true" ForceIecDecl="true">MDP5001_300_511_703_704_I_9CA1A8F2</Name>
-			<BitSize>288</BitSize>
+			<Name GUID="{6E26D5A9-7DA3-9C8F-9DEE-C460B4FDBE98}" AutoDeleteType="true" ForceIecDecl="true">MDP5001_300_511_703_704_I_0AD3BB22</Name>
+			<BitSize>320</BitSize>
 			<SubItem>
 				<Name>MDP5001_511_ENC_Status_Latch_extern_valid</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
@@ -125,142 +125,154 @@
 				<BitOffs>106</BitOffs>
 			</SubItem>
 			<SubItem>
+				<Name>MDP5001_703_STM_Synchron_info_data_Info_data_1</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000005}">UINT</Type>
+				<BitSize>16</BitSize>
+				<BitOffs>112</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>MDP5001_703_STM_Synchron_info_data_Info_data_2</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000005}">UINT</Type>
+				<BitSize>16</BitSize>
+				<BitOffs>128</BitOffs>
+			</SubItem>
+			<SubItem>
 				<Name>MDP5001_704_POS_Status_Busy</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
 				<BitSize>1</BitSize>
-				<BitOffs>107</BitOffs>
+				<BitOffs>144</BitOffs>
 			</SubItem>
 			<SubItem>
 				<Name>MDP5001_704_POS_Status_In_Target</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
 				<BitSize>1</BitSize>
-				<BitOffs>108</BitOffs>
+				<BitOffs>145</BitOffs>
 			</SubItem>
 			<SubItem>
 				<Name>MDP5001_704_POS_Status_Warning</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
 				<BitSize>1</BitSize>
-				<BitOffs>109</BitOffs>
+				<BitOffs>146</BitOffs>
 			</SubItem>
 			<SubItem>
 				<Name>MDP5001_704_POS_Status_Error</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
 				<BitSize>1</BitSize>
-				<BitOffs>110</BitOffs>
+				<BitOffs>147</BitOffs>
 			</SubItem>
 			<SubItem>
 				<Name>MDP5001_704_POS_Status_Calibrated</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
 				<BitSize>1</BitSize>
-				<BitOffs>111</BitOffs>
+				<BitOffs>148</BitOffs>
 			</SubItem>
 			<SubItem>
 				<Name>MDP5001_704_POS_Status_Accelerate</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
 				<BitSize>1</BitSize>
-				<BitOffs>112</BitOffs>
+				<BitOffs>149</BitOffs>
 			</SubItem>
 			<SubItem>
 				<Name>MDP5001_704_POS_Status_Decelerate</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
 				<BitSize>1</BitSize>
-				<BitOffs>113</BitOffs>
+				<BitOffs>150</BitOffs>
 			</SubItem>
 			<SubItem>
 				<Name>MDP5001_704_POS_Status_Ready_to_execute</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
 				<BitSize>1</BitSize>
-				<BitOffs>114</BitOffs>
+				<BitOffs>151</BitOffs>
 			</SubItem>
 			<SubItem>
 				<Name>MDP5001_704_POS_Status_Actual_position</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000008}">UDINT</Type>
 				<BitSize>32</BitSize>
-				<BitOffs>128</BitOffs>
+				<BitOffs>160</BitOffs>
 			</SubItem>
 			<SubItem>
 				<Name>MDP5001_704_POS_Status_Actual_velocity</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000006}">INT</Type>
 				<BitSize>16</BitSize>
-				<BitOffs>160</BitOffs>
+				<BitOffs>192</BitOffs>
 			</SubItem>
 			<SubItem>
 				<Name>MDP5001_704_POS_Status_Actual_drive_time</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000008}">UDINT</Type>
 				<BitSize>32</BitSize>
-				<BitOffs>192</BitOffs>
+				<BitOffs>224</BitOffs>
 			</SubItem>
 			<SubItem>
 				<Name>MDP5001_300_AI_Standard_Channel_1_Underrange</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
 				<BitSize>1</BitSize>
-				<BitOffs>224</BitOffs>
+				<BitOffs>256</BitOffs>
 			</SubItem>
 			<SubItem>
 				<Name>MDP5001_300_AI_Standard_Channel_1_Overrange</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
 				<BitSize>1</BitSize>
-				<BitOffs>225</BitOffs>
+				<BitOffs>257</BitOffs>
 			</SubItem>
 			<SubItem>
 				<Name>MDP5001_300_AI_Standard_Channel_1_Limit_1</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000011}">BIT2</Type>
 				<BitSize>2</BitSize>
-				<BitOffs>226</BitOffs>
+				<BitOffs>258</BitOffs>
 			</SubItem>
 			<SubItem>
 				<Name>MDP5001_300_AI_Standard_Channel_1_Limit_2</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000011}">BIT2</Type>
 				<BitSize>2</BitSize>
-				<BitOffs>228</BitOffs>
+				<BitOffs>260</BitOffs>
 			</SubItem>
 			<SubItem>
 				<Name>MDP5001_300_AI_Standard_Channel_1_TxPDO_Toggle</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
 				<BitSize>1</BitSize>
-				<BitOffs>230</BitOffs>
+				<BitOffs>262</BitOffs>
 			</SubItem>
 			<SubItem>
 				<Name>MDP5001_300_AI_Standard_Channel_1_Value</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000006}">INT</Type>
 				<BitSize>16</BitSize>
-				<BitOffs>240</BitOffs>
+				<BitOffs>272</BitOffs>
 			</SubItem>
 			<SubItem>
 				<Name>MDP5001_300_AI_Standard_Channel_2_Underrange</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
 				<BitSize>1</BitSize>
-				<BitOffs>256</BitOffs>
+				<BitOffs>288</BitOffs>
 			</SubItem>
 			<SubItem>
 				<Name>MDP5001_300_AI_Standard_Channel_2_Overrange</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
 				<BitSize>1</BitSize>
-				<BitOffs>257</BitOffs>
+				<BitOffs>289</BitOffs>
 			</SubItem>
 			<SubItem>
 				<Name>MDP5001_300_AI_Standard_Channel_2_Limit_1</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000011}">BIT2</Type>
 				<BitSize>2</BitSize>
-				<BitOffs>258</BitOffs>
+				<BitOffs>290</BitOffs>
 			</SubItem>
 			<SubItem>
 				<Name>MDP5001_300_AI_Standard_Channel_2_Limit_2</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000011}">BIT2</Type>
 				<BitSize>2</BitSize>
-				<BitOffs>260</BitOffs>
+				<BitOffs>292</BitOffs>
 			</SubItem>
 			<SubItem>
 				<Name>MDP5001_300_AI_Standard_Channel_2_TxPDO_Toggle</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
 				<BitSize>1</BitSize>
-				<BitOffs>262</BitOffs>
+				<BitOffs>294</BitOffs>
 			</SubItem>
 			<SubItem>
 				<Name>MDP5001_300_AI_Standard_Channel_2_Value</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000006}">INT</Type>
 				<BitSize>16</BitSize>
-				<BitOffs>272</BitOffs>
+				<BitOffs>304</BitOffs>
 			</SubItem>
 		</DataType>
 		<DataType>
@@ -386,7 +398,7 @@
 			</SubItem>
 		</DataType>
 		<DataType>
-			<Name GUID="{6E8C3C91-4791-A456-E3C5-53FB0F1628AD}" AutoDeleteType="true" ForceIecDecl="true">MDP5001_300_511_703_704_O_9CA1A8F2</Name>
+			<Name GUID="{6E26D5AA-7DA3-9C8F-9DEE-C460B4FDBE98}" AutoDeleteType="true" ForceIecDecl="true">MDP5001_300_511_703_704_O_0AD3BB22</Name>
 			<BitSize>192</BitSize>
 			<SubItem>
 				<Name>MDP5001_511_ENC_Control_Enable_latch_extern_on_positive_edge</Name>
@@ -519,14 +531,14 @@
 		</DataType>
 	</DataTypes>
 	<Project GUID="{BFCF4CC2-E790-405A-8405-8B4B46865037}" Name="MyPlc" PrjFilePath="..\..\MyPlc\MyPlc.plcproj" TmcFilePath="..\..\MyPlc\MyPlc.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" SymbolicMapping="true">
-		<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="MyPlc\MyPlc.tmc" TmcHash="{39723FAD-E304-8BE3-9981-4D6C14195618}">
+		<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="MyPlc\MyPlc.tmc" TmcHash="{0D5BF987-2F89-ED4A-C9E0-AFFA35811CB9}">
 			<Name>MyPlc Instance</Name>
 			<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
 			<Vars VarGrpType="1">
 				<Name>PlcTask Inputs</Name>
 				<Var>
 					<Name>MAIN.stepper.StepperKlemme.MDP5001_300_511_703_704_Input</Name>
-					<Type GUID="{6E8C3C90-4791-A456-E3C5-53FB0F1628AD}">MDP5001_300_511_703_704_I_9CA1A8F2</Type>
+					<Type GUID="{6E26D5A9-7DA3-9C8F-9DEE-C460B4FDBE98}">MDP5001_300_511_703_704_I_0AD3BB22</Type>
 				</Var>
 				<Var>
 					<Name>MAIN.stepper.encoder.MDP5001_511_Input</Name>
@@ -545,7 +557,7 @@
 				</Var>
 				<Var>
 					<Name>MAIN.stepper.StepperKlemme.MDP5001_300_511_703_704_Output</Name>
-					<Type GUID="{6E8C3C91-4791-A456-E3C5-53FB0F1628AD}">MDP5001_300_511_703_704_O_9CA1A8F2</Type>
+					<Type GUID="{6E26D5AA-7DA3-9C8F-9DEE-C460B4FDBE98}">MDP5001_300_511_703_704_O_0AD3BB22</Type>
 				</Var>
 				<Var>
 					<Name>MAIN.stepper.encoder.MDP5001_511_Output</Name>

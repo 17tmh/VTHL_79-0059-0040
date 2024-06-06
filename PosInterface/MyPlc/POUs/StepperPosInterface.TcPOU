@@ -34,10 +34,7 @@ VAR CONSTANT
     b : REAL := UDINT_TO_REAL(CalibrationValue) - m * UINT_TO_REAL(EncoderResetValue);
 END_VAR]]></Declaration>
     <Implementation>
-      <ST><![CDATA[//StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Velocity := 10000;
-terminal.Velocity := 10000;
-
-//StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter_value := CalibrationValue;
+      <ST><![CDATA[terminal.Velocity := 10000;
 terminal.SetCounterValue := CalibrationValue;
 
 encoder.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Set_counter_value := EncoderResetValue;
@@ -50,17 +47,11 @@ terminal();
 
 CASE State OF
 	ONE:
-
-
-//		StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_703_STM_Control_Enable := TRUE;
-//		StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Start_type := 16#6E00; // SET_CALIBRATION
-
 		terminal.Enable();
 		terminal.SetStartType(E_StepperTerminalStartType.SET_CALIBRATION);
-		
-//		StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := FALSE;
+	
 		terminal.DisableControlSetCounter();
-		
+
 		encoder.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := FALSE;
 		
 		IF moveon_fanke.Q THEN
@@ -68,17 +59,13 @@ CASE State OF
 		END_IF
 
 	TWO:
-//		StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := TRUE;
 		terminal.EnableExecute();
 		
-//		IF moveon_fanke.Q AND StepperKlemme.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Calibrated THEN
 		IF moveon_fanke.Q AND terminal.IsCalibrated() THEN
-//			StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;
 			terminal.DisableExecute();
 			State := THREE;
 		END_IF
 	THREE:
-//		StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := TRUE;
 		terminal.EnableControlSetCounter();
 		
 		encoder.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := TRUE;
@@ -87,7 +74,6 @@ CASE State OF
 			State := FOUR;
 		END_IF
 	FOUR: 	
-//		StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := FALSE;
 		terminal.DisableControlSetCounter();
 		
 		encoder.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := FALSE;
@@ -96,7 +82,6 @@ CASE State OF
 			State := IDLE;
 		END_IF
 	IDLE:
-//		StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Start_type := 1; // ABSOLUTE
 		terminal.SetStartType(E_StepperTerminalStartType.ABSOLUTE);
 		
 	
@@ -105,8 +90,6 @@ CASE State OF
 		END_IF
 
 	WAITREADY:
-//		IF StepperKlemme.MDP5001_300_511_703_704_Input.MDP5001_703_STM_Status_Ready AND 
-//           StepperKlemme.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Ready_to_execute THEN
 		IF terminal.IsReady() AND terminal.IsReadyToExecute() THEN   
 			State := POSITIONING;
 		END_IF
@@ -114,26 +97,19 @@ CASE State OF
  	POSITIONING:
 		CASE State_POSITIONING OF
 			FIRST:
-//				StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Target_position := pos1; // REAL_TO_UDINT((10.0/360.0) * 12800.0);
-//				StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := TRUE;
 				terminal.TargetPosition := pos1;
 				terminal.EnableExecute();
 				
-//				IF moveon_fanke.Q AND StepperKlemme.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_In_Target THEN
 				IF moveon_fanke.Q AND terminal.IsInTarget() THEN
-//					StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;
 					terminal.DisableExecute();
 					State_POSITIONING := SECOND;
 				END_IF
 				
 			SECOND:
-//				StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Target_position := pos2;
-//				StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := TRUE;
 				terminal.TargetPosition := pos2;
 				terminal.EnableExecute();
 				
 				IF moveon_fanke.Q AND terminal.IsInTarget() THEN
-//					StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;
 					terminal.DisableExecute();
 					State_POSITIONING := FIRST;
 				END_IF

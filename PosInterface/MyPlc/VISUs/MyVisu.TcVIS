@@ -490,7 +490,7 @@
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"MAIN.stepper.StepperKlemme.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Actual_position"</v>
+                      <v n="Value">"MAIN.stepper.terminal.ActualPos"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -646,16 +646,16 @@
                       <v n="Value">"Scaled Enc %d"</v>
                     </o>
                     <o>
-                      <v n="Id">823443203L</v>
-                      <v n="Value">"374"</v>
-                    </o>
-                    <o>
                       <v n="Id">2477733581L</v>
                       <v n="Value">"MAIN.stepper.ScaledEncoder"</v>
                     </o>
                     <o>
                       <v n="Id">2597686782L</v>
                       <v n="Value">false</v>
+                    </o>
+                    <o>
+                      <v n="Id">823443203L</v>
+                      <v n="Value">"374"</v>
                     </o>
                   </l>
                 </o>

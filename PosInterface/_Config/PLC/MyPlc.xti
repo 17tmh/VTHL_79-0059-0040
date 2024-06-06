@@ -531,7 +531,7 @@
 		</DataType>
 	</DataTypes>
 	<Project GUID="{BFCF4CC2-E790-405A-8405-8B4B46865037}" Name="MyPlc" PrjFilePath="..\..\MyPlc\MyPlc.plcproj" TmcFilePath="..\..\MyPlc\MyPlc.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" SymbolicMapping="true">
-		<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="MyPlc\MyPlc.tmc" TmcHash="{AC5DE87F-80C9-40A4-5E8D-980A3C19FA69}">
+		<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="MyPlc\MyPlc.tmc" TmcHash="{34D8443B-383C-D682-58C7-FB1BE051B3A5}">
 			<Name>MyPlc Instance</Name>
 			<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
 			<Vars VarGrpType="1">
@@ -541,12 +541,12 @@
 					<Type GUID="{6E26D5A9-7DA3-9C8F-9DEE-C460B4FDBE98}">MDP5001_300_511_703_704_I_0AD3BB22</Type>
 				</Var>
 				<Var>
-					<Name>MAIN.stepper.encoder.MDP5001_511_Input</Name>
-					<Type GUID="{C850E593-E2F6-2786-DB8F-E5CE3CBD1019}">MDP5001_511_I_38233583</Type>
+					<Name>MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input</Name>
+					<Type GUID="{6E26D5A9-7DA3-9C8F-9DEE-C460B4FDBE98}">MDP5001_300_511_703_704_I_0AD3BB22</Type>
 				</Var>
 				<Var>
-					<Name>MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input</Name>
-					<Type GUID="{6E26D5A9-7DA3-9C8F-9DEE-C460B4FDBE98}">MDP5001_300_511_703_704_I_0AD3BB22</Type>
+					<Name>MAIN.stepper.encoder.MDP5001_511_Input</Name>
+					<Type GUID="{C850E593-E2F6-2786-DB8F-E5CE3CBD1019}">MDP5001_511_I_38233583</Type>
 				</Var>
 			</Vars>
 			<Vars VarGrpType="2" AreaNo="1">
@@ -564,12 +564,12 @@
 					<Type GUID="{6E26D5AA-7DA3-9C8F-9DEE-C460B4FDBE98}">MDP5001_300_511_703_704_O_0AD3BB22</Type>
 				</Var>
 				<Var>
-					<Name>MAIN.stepper.encoder.MDP5001_511_Output</Name>
-					<Type GUID="{C850E594-E2F6-2786-DB8F-E5CE3CBD1019}">MDP5001_511_O_38233583</Type>
+					<Name>MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Output</Name>
+					<Type GUID="{6E26D5AA-7DA3-9C8F-9DEE-C460B4FDBE98}">MDP5001_300_511_703_704_O_0AD3BB22</Type>
 				</Var>
 				<Var>
-					<Name>MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Output</Name>
-					<Type GUID="{6E26D5AA-7DA3-9C8F-9DEE-C460B4FDBE98}">MDP5001_300_511_703_704_O_0AD3BB22</Type>
+					<Name>MAIN.stepper.encoder.MDP5001_511_Output</Name>
+					<Type GUID="{C850E594-E2F6-2786-DB8F-E5CE3CBD1019}">MDP5001_511_O_38233583</Type>
 				</Var>
 			</Vars>
 			<Contexts>
@@ -612,65 +612,65 @@
 				<Link VarA="PlcTask Outputs^MAIN.stepper.encoder.MDP5001_511_Output^MDP5001_511_ENC_Control_compact_Set_counter_value" VarB="ENC Control compact^Set counter value"/>
 			</OwnerB>
 			<OwnerB Name="TIID^Device 1 (EtherCAT)^Term 1 (EK1200)^Term 6 (EL7031-0030)">
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_300_AI_Standard_Channel_1_Limit_1" VarB="AI Standard Channel 1^Limit 1"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_300_AI_Standard_Channel_1_Limit_2" VarB="AI Standard Channel 1^Limit 2"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_300_AI_Standard_Channel_1_Overrange" VarB="AI Standard Channel 1^Overrange"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_300_AI_Standard_Channel_1_TxPDO_Toggle" VarB="AI Standard Channel 1^TxPDO Toggle"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_300_AI_Standard_Channel_1_Underrange" VarB="AI Standard Channel 1^Underrange"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_300_AI_Standard_Channel_1_Value" VarB="AI Standard Channel 1^Value"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_300_AI_Standard_Channel_2_Limit_1" VarB="AI Standard Channel 2^Limit 1"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_300_AI_Standard_Channel_2_Limit_2" VarB="AI Standard Channel 2^Limit 2"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_300_AI_Standard_Channel_2_Overrange" VarB="AI Standard Channel 2^Overrange"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_300_AI_Standard_Channel_2_TxPDO_Toggle" VarB="AI Standard Channel 2^TxPDO Toggle"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_300_AI_Standard_Channel_2_Underrange" VarB="AI Standard Channel 2^Underrange"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_300_AI_Standard_Channel_2_Value" VarB="AI Standard Channel 2^Value"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_511_ENC_Status_Counter_overflow" VarB="ENC Status^Counter overflow"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_511_ENC_Status_Counter_underflow" VarB="ENC Status^Counter underflow"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_511_ENC_Status_Counter_value" VarB="ENC Status^Counter value"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_511_ENC_Status_Latch_extern_valid" VarB="ENC Status^Latch extern valid"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_511_ENC_Status_Latch_value" VarB="ENC Status^Latch value"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_511_ENC_Status_Set_counter_done" VarB="ENC Status^Set counter done"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_511_ENC_Status_Status_of_extern_latch" VarB="ENC Status^Status of extern latch"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_511_ENC_Status_Sync_error" VarB="ENC Status^Sync error"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_511_ENC_Status_TxPDO_Toggle" VarB="ENC Status^TxPDO Toggle"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_703_STM_Status_Digital_input_1" VarB="STM Status^Digital input 1"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_703_STM_Status_Digital_input_2" VarB="STM Status^Digital input 2"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_703_STM_Status_Error" VarB="STM Status^Error"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_703_STM_Status_Moving_negative" VarB="STM Status^Moving negative"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_703_STM_Status_Moving_positive" VarB="STM Status^Moving positive"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_703_STM_Status_Ready" VarB="STM Status^Ready"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_703_STM_Status_Ready_to_enable" VarB="STM Status^Ready to enable"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_703_STM_Status_Sync_error" VarB="STM Status^Sync error"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_703_STM_Status_Torque_reduced" VarB="STM Status^Torque reduced"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_703_STM_Status_TxPDO_Toggle" VarB="STM Status^TxPDO Toggle"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_703_STM_Status_Warning" VarB="STM Status^Warning"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_703_STM_Synchron_info_data_Info_data_1" VarB="STM Synchron info data^Info data 1"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_703_STM_Synchron_info_data_Info_data_2" VarB="STM Synchron info data^Info data 2"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_704_POS_Status_Accelerate" VarB="POS Status^Accelerate"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_704_POS_Status_Actual_drive_time" VarB="POS Status^Actual drive time"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_704_POS_Status_Actual_position" VarB="POS Status^Actual position"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_704_POS_Status_Actual_velocity" VarB="POS Status^Actual velocity"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_704_POS_Status_Busy" VarB="POS Status^Busy"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_704_POS_Status_Calibrated" VarB="POS Status^Calibrated"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_704_POS_Status_Decelerate" VarB="POS Status^Decelerate"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_704_POS_Status_Error" VarB="POS Status^Error"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_704_POS_Status_In_Target" VarB="POS Status^In-Target"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_704_POS_Status_Ready_to_execute" VarB="POS Status^Ready to execute"/>
-				<Link VarA="PlcTask Inputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Input^MDP5001_704_POS_Status_Warning" VarB="POS Status^Warning"/>
-				<Link VarA="PlcTask Outputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Output^MDP5001_511_ENC_Control_Enable_latch_extern_on_negative_edge" VarB="ENC Control^Enable latch extern on negative edge"/>
-				<Link VarA="PlcTask Outputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Output^MDP5001_511_ENC_Control_Enable_latch_extern_on_positive_edge" VarB="ENC Control^Enable latch extern on positive edge"/>
-				<Link VarA="PlcTask Outputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Output^MDP5001_511_ENC_Control_Set_counter" VarB="ENC Control^Set counter"/>
-				<Link VarA="PlcTask Outputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Output^MDP5001_511_ENC_Control_Set_counter_value" VarB="ENC Control^Set counter value"/>
-				<Link VarA="PlcTask Outputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Output^MDP5001_703_STM_Control_Enable" VarB="STM Control^Enable"/>
-				<Link VarA="PlcTask Outputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Output^MDP5001_703_STM_Control_Reduce_torque" VarB="STM Control^Reduce torque"/>
-				<Link VarA="PlcTask Outputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Output^MDP5001_703_STM_Control_Reset" VarB="STM Control^Reset"/>
-				<Link VarA="PlcTask Outputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Output^MDP5001_704_POS_Control_Acceleration" VarB="POS Control^Acceleration"/>
-				<Link VarA="PlcTask Outputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Output^MDP5001_704_POS_Control_Deceleration" VarB="POS Control^Deceleration"/>
-				<Link VarA="PlcTask Outputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Output^MDP5001_704_POS_Control_Emergency_stop" VarB="POS Control^Emergency stop"/>
-				<Link VarA="PlcTask Outputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Output^MDP5001_704_POS_Control_Execute" VarB="POS Control^Execute"/>
-				<Link VarA="PlcTask Outputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Output^MDP5001_704_POS_Control_Start_type" VarB="POS Control^Start type"/>
-				<Link VarA="PlcTask Outputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Output^MDP5001_704_POS_Control_Target_position" VarB="POS Control^Target position"/>
-				<Link VarA="PlcTask Outputs^MAIN.nextstepper.Terminal.MDP5001_300_511_703_704_Output^MDP5001_704_POS_Control_Velocity" VarB="POS Control^Velocity"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_300_AI_Standard_Channel_1_Limit_1" VarB="AI Standard Channel 1^Limit 1"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_300_AI_Standard_Channel_1_Limit_2" VarB="AI Standard Channel 1^Limit 2"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_300_AI_Standard_Channel_1_Overrange" VarB="AI Standard Channel 1^Overrange"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_300_AI_Standard_Channel_1_TxPDO_Toggle" VarB="AI Standard Channel 1^TxPDO Toggle"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_300_AI_Standard_Channel_1_Underrange" VarB="AI Standard Channel 1^Underrange"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_300_AI_Standard_Channel_1_Value" VarB="AI Standard Channel 1^Value"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_300_AI_Standard_Channel_2_Limit_1" VarB="AI Standard Channel 2^Limit 1"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_300_AI_Standard_Channel_2_Limit_2" VarB="AI Standard Channel 2^Limit 2"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_300_AI_Standard_Channel_2_Overrange" VarB="AI Standard Channel 2^Overrange"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_300_AI_Standard_Channel_2_TxPDO_Toggle" VarB="AI Standard Channel 2^TxPDO Toggle"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_300_AI_Standard_Channel_2_Underrange" VarB="AI Standard Channel 2^Underrange"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_300_AI_Standard_Channel_2_Value" VarB="AI Standard Channel 2^Value"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_511_ENC_Status_Counter_overflow" VarB="ENC Status^Counter overflow"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_511_ENC_Status_Counter_underflow" VarB="ENC Status^Counter underflow"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_511_ENC_Status_Counter_value" VarB="ENC Status^Counter value"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_511_ENC_Status_Latch_extern_valid" VarB="ENC Status^Latch extern valid"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_511_ENC_Status_Latch_value" VarB="ENC Status^Latch value"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_511_ENC_Status_Set_counter_done" VarB="ENC Status^Set counter done"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_511_ENC_Status_Status_of_extern_latch" VarB="ENC Status^Status of extern latch"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_511_ENC_Status_Sync_error" VarB="ENC Status^Sync error"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_511_ENC_Status_TxPDO_Toggle" VarB="ENC Status^TxPDO Toggle"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_703_STM_Status_Digital_input_1" VarB="STM Status^Digital input 1"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_703_STM_Status_Digital_input_2" VarB="STM Status^Digital input 2"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_703_STM_Status_Error" VarB="STM Status^Error"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_703_STM_Status_Moving_negative" VarB="STM Status^Moving negative"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_703_STM_Status_Moving_positive" VarB="STM Status^Moving positive"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_703_STM_Status_Ready" VarB="STM Status^Ready"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_703_STM_Status_Ready_to_enable" VarB="STM Status^Ready to enable"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_703_STM_Status_Sync_error" VarB="STM Status^Sync error"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_703_STM_Status_Torque_reduced" VarB="STM Status^Torque reduced"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_703_STM_Status_TxPDO_Toggle" VarB="STM Status^TxPDO Toggle"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_703_STM_Status_Warning" VarB="STM Status^Warning"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_703_STM_Synchron_info_data_Info_data_1" VarB="STM Synchron info data^Info data 1"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_703_STM_Synchron_info_data_Info_data_2" VarB="STM Synchron info data^Info data 2"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_704_POS_Status_Accelerate" VarB="POS Status^Accelerate"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_704_POS_Status_Actual_drive_time" VarB="POS Status^Actual drive time"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_704_POS_Status_Actual_position" VarB="POS Status^Actual position"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_704_POS_Status_Actual_velocity" VarB="POS Status^Actual velocity"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_704_POS_Status_Busy" VarB="POS Status^Busy"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_704_POS_Status_Calibrated" VarB="POS Status^Calibrated"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_704_POS_Status_Decelerate" VarB="POS Status^Decelerate"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_704_POS_Status_Error" VarB="POS Status^Error"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_704_POS_Status_In_Target" VarB="POS Status^In-Target"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_704_POS_Status_Ready_to_execute" VarB="POS Status^Ready to execute"/>
+				<Link VarA="PlcTask Inputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input^MDP5001_704_POS_Status_Warning" VarB="POS Status^Warning"/>
+				<Link VarA="PlcTask Outputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Output^MDP5001_511_ENC_Control_Enable_latch_extern_on_negative_edge" VarB="ENC Control^Enable latch extern on negative edge"/>
+				<Link VarA="PlcTask Outputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Output^MDP5001_511_ENC_Control_Enable_latch_extern_on_positive_edge" VarB="ENC Control^Enable latch extern on positive edge"/>
+				<Link VarA="PlcTask Outputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Output^MDP5001_511_ENC_Control_Set_counter" VarB="ENC Control^Set counter"/>
+				<Link VarA="PlcTask Outputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Output^MDP5001_511_ENC_Control_Set_counter_value" VarB="ENC Control^Set counter value"/>
+				<Link VarA="PlcTask Outputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Output^MDP5001_703_STM_Control_Enable" VarB="STM Control^Enable"/>
+				<Link VarA="PlcTask Outputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Output^MDP5001_703_STM_Control_Reduce_torque" VarB="STM Control^Reduce torque"/>
+				<Link VarA="PlcTask Outputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Output^MDP5001_703_STM_Control_Reset" VarB="STM Control^Reset"/>
+				<Link VarA="PlcTask Outputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Output^MDP5001_704_POS_Control_Acceleration" VarB="POS Control^Acceleration"/>
+				<Link VarA="PlcTask Outputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Output^MDP5001_704_POS_Control_Deceleration" VarB="POS Control^Deceleration"/>
+				<Link VarA="PlcTask Outputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Output^MDP5001_704_POS_Control_Emergency_stop" VarB="POS Control^Emergency stop"/>
+				<Link VarA="PlcTask Outputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Output^MDP5001_704_POS_Control_Execute" VarB="POS Control^Execute"/>
+				<Link VarA="PlcTask Outputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Output^MDP5001_704_POS_Control_Start_type" VarB="POS Control^Start type"/>
+				<Link VarA="PlcTask Outputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Output^MDP5001_704_POS_Control_Target_position" VarB="POS Control^Target position"/>
+				<Link VarA="PlcTask Outputs^MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Output^MDP5001_704_POS_Control_Velocity" VarB="POS Control^Velocity"/>
 			</OwnerB>
 		</OwnerA>
 	</Mappings>

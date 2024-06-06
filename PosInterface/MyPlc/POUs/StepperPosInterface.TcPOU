@@ -5,6 +5,7 @@
 
 VAR
 	StepperKlemme : MDP5001_300_511_703_704_0AD3BB22;
+	terminal : FB_StepperPosInterface;
 	
 	State : (ONE, TWO, THREE, FOUR, IDLE, WAITREADY, POSITIONING) := ONE;
 	
@@ -44,10 +45,17 @@ ScaledEncoder := GetScaledEncoder();
 
 CASE State OF
 	ONE:
-		StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_703_STM_Control_Enable := TRUE;
-		StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Start_type := 16#6E00; // SET_CALIBRATION
 
-		StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := FALSE;
+
+//		StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_703_STM_Control_Enable := TRUE;
+//		StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Start_type := 16#6E00; // SET_CALIBRATION
+
+		terminal.Enable();
+		terminal.SetStartType(E_StepperTerminalStartType.SET_CALIBRATION);
+		
+//		StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := FALSE;
+		terminal.DisableControlSetCounter();
+		
 		encoder.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := FALSE;
 		
 		IF moveon_fanke.Q THEN
@@ -55,9 +63,13 @@ CASE State OF
 		END_IF
 
 	TWO:
-		StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := TRUE;
-		IF moveon_fanke.Q AND StepperKlemme.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Calibrated THEN
-			StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;
+//		StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := TRUE;
+		terminal.EnableExecute();
+		
+//		IF moveon_fanke.Q AND StepperKlemme.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Calibrated THEN
+		IF moveon_fanke.Q AND terminal.IsCalibrated() THEN
+//			StepperKlemme.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;
+			terminal.DisableExecute();
 			State := THREE;
 		END_IF
 	THREE:

@@ -6,24 +6,23 @@ VAR_INPUT
 	Switch : BOOL;
 END_VAR
 VAR_OUTPUT
-	asdf: INT := 17;
+	State : E_OffOnState := E_OffOnState.OFF;
 END_VAR
-VAR
-	state : E_OffOnState;
-END_VAR
+
 ]]></Declaration>
     <Implementation>
-      <ST><![CDATA[CASE state OF
+      <ST><![CDATA[CASE State OF
+	
 	E_OffOnState.OFF:
-		IF switch THEN
-			state := E_OffOnState.ON;
+		IF Switch THEN
+			State := E_OffOnState.ON;
 		END_IF
 	
 	E_OffOnState.ON:
-		IF switch THEN
-			state := E_OffOnState.OFF;
+		IF Switch THEN
+			State := E_OffOnState.OFF;
 		END_IF
-	
+		
 END_CASE]]></ST>
     </Implementation>
   </POU>

@@ -5,8 +5,8 @@
 {attribute 'strict'}
 TYPE E_OffOnState :
 (
-	OFF := 0,
-	ON := 1
+	OFF,
+	ON
 );
 END_TYPE
 ]]></Declaration>

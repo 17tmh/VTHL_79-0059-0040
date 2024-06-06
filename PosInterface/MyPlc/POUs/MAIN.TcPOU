@@ -10,12 +10,10 @@ VAR
 	
 	stepper : StepperPosInterface;
 	
-	m : FB_OffOnStateMachine;
 	
+	m : FB_OffOnStateMachine;
 	button : BOOL;
 	button_flanke : R_TRIG;
-//	bla : int;
-
 	out : BOOL;
 	
 END_VAR
@@ -28,11 +26,12 @@ stepper();
 
 button_flanke(CLK := button);
 m(Switch := button_flanke.Q);
+IF m.State = E_OffOnState.OFF THEN
+	out := FALSE;
+ELSIF m.State = E_OffOnState.ON THEN
+	out := TRUE;
+END_IF
 
-
-//bla := m.asdf;
-
-//m.asdf := 18;
 ]]></ST>
     </Implementation>
   </POU>

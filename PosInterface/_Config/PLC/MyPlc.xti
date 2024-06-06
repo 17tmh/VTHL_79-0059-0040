@@ -531,7 +531,7 @@
 		</DataType>
 	</DataTypes>
 	<Project GUID="{BFCF4CC2-E790-405A-8405-8B4B46865037}" Name="MyPlc" PrjFilePath="..\..\MyPlc\MyPlc.plcproj" TmcFilePath="..\..\MyPlc\MyPlc.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" SymbolicMapping="true">
-		<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="MyPlc\MyPlc.tmc" TmcHash="{0D5BF987-2F89-ED4A-C9E0-AFFA35811CB9}">
+		<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="MyPlc\MyPlc.tmc" TmcHash="{D40A3595-1577-7FA1-18FA-84EAE98E67C5}">
 			<Name>MyPlc Instance</Name>
 			<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
 			<Vars VarGrpType="1">

@@ -9,12 +9,31 @@ VAR
 	blinker : FB_Blinker;
 	
 	stepper : StepperPosInterface;
+	
+	m : FB_OffOnStateMachine;
+	
+	button : BOOL;
+	button_flanke : R_TRIG;
+//	bla : int;
+
+	out : BOOL;
+	
 END_VAR
 ]]></Declaration>
     <Implementation>
       <ST><![CDATA[blinker(bEnable := TRUE, bOut => output);
 
-stepper();]]></ST>
+stepper();
+
+
+button_flanke(CLK := button);
+m(Switch := button_flanke.Q);
+
+
+//bla := m.asdf;
+
+//m.asdf := 18;
+]]></ST>
     </Implementation>
   </POU>
 </TcPlcObject>

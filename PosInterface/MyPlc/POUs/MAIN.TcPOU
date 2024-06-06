@@ -10,6 +10,8 @@ VAR
 	
 	stepper : StepperPosInterface;
 	
+	nextstepper : FB_StepperPosInterface;
+	
 	
 	m : FB_OffOnStateMachine;
 	button : BOOL;
@@ -21,7 +23,7 @@ END_VAR
     <Implementation>
       <ST><![CDATA[blinker(bEnable := TRUE, bOut => output);
 
-stepper();
+//stepper();
 
 
 button_flanke(CLK := button);

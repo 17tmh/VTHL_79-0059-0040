@@ -22,8 +22,11 @@
 		<Box File="Klemme 6 (EL7031-0030).xti" Id="6">
 			<EtherCAT PortABoxInfo="#x01000005"/>
 		</Box>
-		<Box File="Klemme 7 (EL9011).xti" Id="7">
+		<Box File="Klemme 14 (EL7041).xti" Id="14">
 			<EtherCAT PortABoxInfo="#x01000006"/>
+		</Box>
+		<Box File="Klemme 7 (EL9011).xti" Id="7">
+			<EtherCAT PortABoxInfo="#x0100000e"/>
 		</Box>
 	</Box>
 </TcSmItem>

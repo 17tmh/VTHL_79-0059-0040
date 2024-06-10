@@ -325,7 +325,7 @@
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"MAIN.stepper.encoder.MDP5001_511_Input.MDP5001_511_ENC_Status_compact_Counter_value"</v>
+                      <v n="Value">"MAIN.stepper.enc.CounterValue"</v>
                     </o>
                     <o>
                       <v n="Id">2597686782L</v>

@@ -4,10 +4,10 @@
     <Declaration><![CDATA[FUNCTION_BLOCK StepperPosInterface
 
 VAR
-	encoder: MDP5001_511_38233583;	
-
+	enc: EL5101_Standard16Bit;
 	terminal : EL7031_0030_PositioningInterfaceWithInfoData;
-	State : (ONE, TWO, THREE, FOUR, IDLE, WAITREADY, POSITIONING) := ONE;
+	
+    State : (ONE, TWO, THREE, FOUR, IDLE, WAITREADY, POSITIONING) := ONE;
 	State_POSITIONING: (FIRST, SECOND) := FIRST;
 	
 	moveon : BOOL;
@@ -15,8 +15,6 @@ VAR
 	
 	pos1 : UDINT :=  CalibrationValue + 12800;
 	pos2 : UDINT :=  CalibrationValue + 0;
-	
-	ScaledEncoder : UDINT;
 END_VAR
 
 VAR CONSTANT
@@ -33,11 +31,9 @@ END_VAR]]></Declaration>
       <ST><![CDATA[terminal.Velocity := 10000;
 terminal.SetCounterValue := CalibrationValue;
 
-encoder.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Set_counter_value := EncoderResetValue;
+enc.SetCounterValue := EncoderResetValue;
 
 moveon_flanke(CLK := moveon);
-
-ScaledEncoder := GetScaledEncoder();
 
 CASE State OF
 	ONE:
@@ -46,7 +42,7 @@ CASE State OF
 	
 		terminal.SetCounter := FALSE;
 
-		encoder.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := FALSE;
+		enc.SetCounter := FALSE;
 		
 		IF moveon_flanke.Q THEN
 			State := TWO;
@@ -62,7 +58,7 @@ CASE State OF
 	THREE:
 		terminal.SetCounter := TRUE;
 		
-		encoder.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := TRUE;
+		enc.SetCounter := TRUE;
 		
 		IF moveon_flanke.Q THEN
 			State := FOUR;
@@ -70,7 +66,7 @@ CASE State OF
 	FOUR: 	
 		terminal.SetCounter := FALSE;
 		
-		encoder.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := FALSE;
+		enc.SetCounter := FALSE;
 		
 		IF moveon_flanke.Q THEN
 			State := IDLE;
@@ -112,13 +108,14 @@ CASE State OF
  
 END_CASE]]></ST>
     </Implementation>
-    <Method Name="GetScaledEncoder" Id="{85e67b3d-ace2-033f-0cfd-ebdc2d1d86db}">
-      <Declaration><![CDATA[METHOD GetScaledEncoder : UDINT
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[
-GetScaledEncoder := REAL_TO_UDINT(b + m * encoder.MDP5001_511_Input.MDP5001_511_ENC_Status_compact_Counter_value); ]]></ST>
-      </Implementation>
-    </Method>
+    <Property Name="ScaledEncoder" Id="{82ed1bc7-f764-0191-1b3a-16cd2762b06c}">
+      <Declaration><![CDATA[PROPERTY PUBLIC ScaledEncoder : UDINT]]></Declaration>
+      <Get Name="Get" Id="{d3a889ec-095b-07cb-1231-e7941419c911}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[ScaledEncoder := REAL_TO_UDINT(b + m * enc.CounterValue); ]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
   </POU>
 </TcPlcObject>

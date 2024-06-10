@@ -10,5 +10,44 @@ END_VAR
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
+    <Property Name="CounterValue" Id="{3da2406d-88ac-03e8-2166-746d1db04cfe}">
+      <Declaration><![CDATA[PROPERTY PUBLIC CounterValue : UINT]]></Declaration>
+      <Get Name="Get" Id="{a159913f-70de-0ffa-112f-3dbc89c3c92c}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CounterValue := Data.MDP5001_511_Input.MDP5001_511_ENC_Status_compact_Counter_value;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="SetCounter" Id="{381c9f43-5b55-022a-297c-cb5f383a918b}">
+      <Declaration><![CDATA[PROPERTY PUBLIC SetCounter : BOOL]]></Declaration>
+      <Get Name="Get" Id="{f0451d4d-ce15-0bc8-22a9-80541c63c3e5}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[SetCounter := Data.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{18217b86-ec8b-044f-0e81-98ce5a004404}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Data.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := SetCounter;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="SetCounterValue" Id="{02c81aef-46e5-05a5-1237-d48453d02231}">
+      <Declaration><![CDATA[PROPERTY PUBLIC SetCounterValue : UINT]]></Declaration>
+      <Get Name="Get" Id="{54a39632-d35a-0b73-0bc7-7d7c02fd7b23}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[SetCounterValue := Data.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Set_counter_value;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{65f1f387-5fe3-0072-3641-cdc5094ef657}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Data.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Set_counter_value := SetCounterValue;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
   </POU>
 </TcPlcObject>

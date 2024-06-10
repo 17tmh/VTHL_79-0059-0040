@@ -6,7 +6,7 @@
 VAR
 	encoder: MDP5001_511_38233583;	
 
-	terminal : FB_StepperPosInterface;
+	terminal : EL7031_0030_PositioningInterfaceWithInfoData;
 	State : (ONE, TWO, THREE, FOUR, IDLE, WAITREADY, POSITIONING) := ONE;
 	State_POSITIONING: (FIRST, SECOND) := FIRST;
 	

@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="EL5101_Standard16Bit" Id="{aa5aa379-9ca8-00e3-2a2c-65aea07ab5e7}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK EL5101_Standard16Bit
+
+VAR
+	Data: MDP5001_511_38233583;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

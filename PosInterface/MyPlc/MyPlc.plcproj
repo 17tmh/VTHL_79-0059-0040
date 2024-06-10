@@ -39,13 +39,16 @@
     <Compile Include="POUs\FB_OffOnStateMachine.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="POUs\FB_StepperPosInterface.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="POUs\MAIN.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="POUs\StepperPosInterface.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Terminals\EL5101_Standard16Bit.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Terminals\EL7031_0030_PositioningInterfaceWithInfoData.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Visualisierungsmanager.TcVMO">
@@ -62,6 +65,7 @@
   <ItemGroup>
     <Folder Include="DUTs" />
     <Folder Include="GVLs" />
+    <Folder Include="Terminals" />
     <Folder Include="VISUs" />
     <Folder Include="POUs" />
   </ItemGroup>

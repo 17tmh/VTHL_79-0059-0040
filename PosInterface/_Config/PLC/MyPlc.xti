@@ -2,6 +2,128 @@
 <TcSmItem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.beckhoff.com/schemas/2012/07/TcSmProject" TcSmVersion="1.0" TcVersion="3.1.4024.55" ClassName="CNestedPlcProjDef">
 	<DataTypes>
 		<DataType>
+			<Name GUID="{F82CEB5E-62C1-23AA-5CF8-0AE84E19B770}" AutoDeleteType="true" ForceIecDecl="true">Status_433B688E_Plc</Name>
+			<BitSize>16</BitSize>
+			<SubItem>
+				<Name>Latch_C_valid</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>0</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>Latch_extern_valid</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>1</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>Set_counter_done</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>2</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>Counter_underflow</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>3</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>Counter_overflow</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>4</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>Status_of_input_status</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>5</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>Open_circuit</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>6</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>Extrapolation_stall</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>7</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>Status_of_input_A</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>8</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>Status_of_input_B</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>9</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>Status_of_input_C</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>10</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>Status_of_input_gate</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>11</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>Status_of_extern_latch</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>12</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>Sync_error</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>13</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>TxPDO_State</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>14</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>TxPDO_Toggle</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>15</BitOffs>
+			</SubItem>
+		</DataType>
+		<DataType>
+			<Name GUID="{C850E593-E2F6-2786-DB8F-E5CE3CBD1019}" AutoDeleteType="true" ForceIecDecl="true">MDP5001_511_I_38233583</Name>
+			<BitSize>48</BitSize>
+			<SubItem>
+				<Name>MDP5001_511_ENC_Status_compact_Status</Name>
+				<Type GUID="{F82CEB5E-62C1-23AA-5CF8-0AE84E19B770}">Status_433B688E_Plc</Type>
+				<BitSize>16</BitSize>
+				<BitOffs>0</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>MDP5001_511_ENC_Status_compact_Counter_value</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000005}">UINT</Type>
+				<BitSize>16</BitSize>
+				<BitOffs>16</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>MDP5001_511_ENC_Status_compact_Latch_value</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000005}">UINT</Type>
+				<BitSize>16</BitSize>
+				<BitOffs>32</BitOffs>
+			</SubItem>
+		</DataType>
+		<DataType>
 			<Name GUID="{6E26D5A9-7DA3-9C8F-9DEE-C460B4FDBE98}" AutoDeleteType="true" ForceIecDecl="true">MDP5001_300_511_703_704_I_0AD3BB22</Name>
 			<BitSize>320</BitSize>
 			<SubItem>
@@ -276,125 +398,47 @@
 			</SubItem>
 		</DataType>
 		<DataType>
-			<Name GUID="{F82CEB5E-62C1-23AA-5CF8-0AE84E19B770}" AutoDeleteType="true" ForceIecDecl="true">Status_433B688E_Plc</Name>
+			<Name GUID="{71C26753-DDEB-5B2F-C777-DDDBEEDEC7F1}" AutoDeleteType="true" ForceIecDecl="true">Control_00F71390_Plc</Name>
 			<BitSize>16</BitSize>
 			<SubItem>
-				<Name>Latch_C_valid</Name>
+				<Name>Enable_latch_C</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
 				<BitSize>1</BitSize>
 				<BitOffs>0</BitOffs>
 			</SubItem>
 			<SubItem>
-				<Name>Latch_extern_valid</Name>
+				<Name>Enable_latch_extern_on_positive_edge</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
 				<BitSize>1</BitSize>
 				<BitOffs>1</BitOffs>
 			</SubItem>
 			<SubItem>
-				<Name>Set_counter_done</Name>
+				<Name>Set_counter</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
 				<BitSize>1</BitSize>
 				<BitOffs>2</BitOffs>
 			</SubItem>
 			<SubItem>
-				<Name>Counter_underflow</Name>
+				<Name>Enable_latch_extern_on_negative_edge</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
 				<BitSize>1</BitSize>
 				<BitOffs>3</BitOffs>
 			</SubItem>
-			<SubItem>
-				<Name>Counter_overflow</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<BitSize>1</BitSize>
-				<BitOffs>4</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>Status_of_input_status</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<BitSize>1</BitSize>
-				<BitOffs>5</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>Open_circuit</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<BitSize>1</BitSize>
-				<BitOffs>6</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>Extrapolation_stall</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<BitSize>1</BitSize>
-				<BitOffs>7</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>Status_of_input_A</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<BitSize>1</BitSize>
-				<BitOffs>8</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>Status_of_input_B</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<BitSize>1</BitSize>
-				<BitOffs>9</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>Status_of_input_C</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<BitSize>1</BitSize>
-				<BitOffs>10</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>Status_of_input_gate</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<BitSize>1</BitSize>
-				<BitOffs>11</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>Status_of_extern_latch</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<BitSize>1</BitSize>
-				<BitOffs>12</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>Sync_error</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<BitSize>1</BitSize>
-				<BitOffs>13</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>TxPDO_State</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<BitSize>1</BitSize>
-				<BitOffs>14</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>TxPDO_Toggle</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<BitSize>1</BitSize>
-				<BitOffs>15</BitOffs>
-			</SubItem>
 		</DataType>
 		<DataType>
-			<Name GUID="{C850E593-E2F6-2786-DB8F-E5CE3CBD1019}" AutoDeleteType="true" ForceIecDecl="true">MDP5001_511_I_38233583</Name>
-			<BitSize>48</BitSize>
+			<Name GUID="{C850E594-E2F6-2786-DB8F-E5CE3CBD1019}" AutoDeleteType="true" ForceIecDecl="true">MDP5001_511_O_38233583</Name>
+			<BitSize>32</BitSize>
 			<SubItem>
-				<Name>MDP5001_511_ENC_Status_compact_Status</Name>
-				<Type GUID="{F82CEB5E-62C1-23AA-5CF8-0AE84E19B770}">Status_433B688E_Plc</Type>
+				<Name>MDP5001_511_ENC_Control_compact_Control</Name>
+				<Type GUID="{71C26753-DDEB-5B2F-C777-DDDBEEDEC7F1}">Control_00F71390_Plc</Type>
 				<BitSize>16</BitSize>
 				<BitOffs>0</BitOffs>
 			</SubItem>
 			<SubItem>
-				<Name>MDP5001_511_ENC_Status_compact_Counter_value</Name>
+				<Name>MDP5001_511_ENC_Control_compact_Set_counter_value</Name>
 				<Type GUID="{18071995-0000-0000-0000-000000000005}">UINT</Type>
 				<BitSize>16</BitSize>
 				<BitOffs>16</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>MDP5001_511_ENC_Status_compact_Latch_value</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000005}">UINT</Type>
-				<BitSize>16</BitSize>
-				<BitOffs>32</BitOffs>
 			</SubItem>
 		</DataType>
 		<DataType>
@@ -485,68 +529,20 @@
 				<BitOffs>176</BitOffs>
 			</SubItem>
 		</DataType>
-		<DataType>
-			<Name GUID="{71C26753-DDEB-5B2F-C777-DDDBEEDEC7F1}" AutoDeleteType="true" ForceIecDecl="true">Control_00F71390_Plc</Name>
-			<BitSize>16</BitSize>
-			<SubItem>
-				<Name>Enable_latch_C</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<BitSize>1</BitSize>
-				<BitOffs>0</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>Enable_latch_extern_on_positive_edge</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<BitSize>1</BitSize>
-				<BitOffs>1</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>Set_counter</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<BitSize>1</BitSize>
-				<BitOffs>2</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>Enable_latch_extern_on_negative_edge</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<BitSize>1</BitSize>
-				<BitOffs>3</BitOffs>
-			</SubItem>
-		</DataType>
-		<DataType>
-			<Name GUID="{C850E594-E2F6-2786-DB8F-E5CE3CBD1019}" AutoDeleteType="true" ForceIecDecl="true">MDP5001_511_O_38233583</Name>
-			<BitSize>32</BitSize>
-			<SubItem>
-				<Name>MDP5001_511_ENC_Control_compact_Control</Name>
-				<Type GUID="{71C26753-DDEB-5B2F-C777-DDDBEEDEC7F1}">Control_00F71390_Plc</Type>
-				<BitSize>16</BitSize>
-				<BitOffs>0</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>MDP5001_511_ENC_Control_compact_Set_counter_value</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000005}">UINT</Type>
-				<BitSize>16</BitSize>
-				<BitOffs>16</BitOffs>
-			</SubItem>
-		</DataType>
 	</DataTypes>
 	<Project GUID="{BFCF4CC2-E790-405A-8405-8B4B46865037}" Name="MyPlc" PrjFilePath="..\..\MyPlc\MyPlc.plcproj" TmcFilePath="..\..\MyPlc\MyPlc.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" SymbolicMapping="true">
-		<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="MyPlc\MyPlc.tmc" TmcHash="{4E95C7FF-391C-E414-E476-D22B40E585EE}">
+		<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="MyPlc\MyPlc.tmc" TmcHash="{6A7982F5-F667-E317-D138-0A5B32DE89FC}">
 			<Name>MyPlc Instance</Name>
 			<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
 			<Vars VarGrpType="1">
 				<Name>PlcTask Inputs</Name>
 				<Var>
-					<Name>MAIN.stepper.StepperKlemme.MDP5001_300_511_703_704_Input</Name>
-					<Type GUID="{6E26D5A9-7DA3-9C8F-9DEE-C460B4FDBE98}">MDP5001_300_511_703_704_I_0AD3BB22</Type>
+					<Name>MAIN.stepper.encoder.MDP5001_511_Input</Name>
+					<Type GUID="{C850E593-E2F6-2786-DB8F-E5CE3CBD1019}">MDP5001_511_I_38233583</Type>
 				</Var>
 				<Var>
 					<Name>MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Input</Name>
 					<Type GUID="{6E26D5A9-7DA3-9C8F-9DEE-C460B4FDBE98}">MDP5001_300_511_703_704_I_0AD3BB22</Type>
-				</Var>
-				<Var>
-					<Name>MAIN.stepper.encoder.MDP5001_511_Input</Name>
-					<Type GUID="{C850E593-E2F6-2786-DB8F-E5CE3CBD1019}">MDP5001_511_I_38233583</Type>
 				</Var>
 			</Vars>
 			<Vars VarGrpType="2" AreaNo="1">
@@ -560,16 +556,12 @@
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
-					<Name>MAIN.stepper.StepperKlemme.MDP5001_300_511_703_704_Output</Name>
-					<Type GUID="{6E26D5AA-7DA3-9C8F-9DEE-C460B4FDBE98}">MDP5001_300_511_703_704_O_0AD3BB22</Type>
+					<Name>MAIN.stepper.encoder.MDP5001_511_Output</Name>
+					<Type GUID="{C850E594-E2F6-2786-DB8F-E5CE3CBD1019}">MDP5001_511_O_38233583</Type>
 				</Var>
 				<Var>
 					<Name>MAIN.stepper.terminal.Terminal.MDP5001_300_511_703_704_Output</Name>
 					<Type GUID="{6E26D5AA-7DA3-9C8F-9DEE-C460B4FDBE98}">MDP5001_300_511_703_704_O_0AD3BB22</Type>
-				</Var>
-				<Var>
-					<Name>MAIN.stepper.encoder.MDP5001_511_Output</Name>
-					<Type GUID="{C850E594-E2F6-2786-DB8F-E5CE3CBD1019}">MDP5001_511_O_38233583</Type>
 				</Var>
 			</Vars>
 			<Contexts>

@@ -4,21 +4,17 @@
     <Declaration><![CDATA[FUNCTION_BLOCK StepperPosInterface
 
 VAR
-	StepperKlemme : MDP5001_300_511_703_704_0AD3BB22;
+	encoder: MDP5001_511_38233583;	
+
 	terminal : FB_StepperPosInterface;
-	
 	State : (ONE, TWO, THREE, FOUR, IDLE, WAITREADY, POSITIONING) := ONE;
-	
 	State_POSITIONING: (FIRST, SECOND) := FIRST;
 	
 	moveon : BOOL;
-	
-	moveon_fanke : R_TRIG; 
+	moveon_flanke : R_TRIG; 
 	
 	pos1 : UDINT :=  CalibrationValue + 12800;
 	pos2 : UDINT :=  CalibrationValue + 0;
-	
-	encoder: MDP5001_511_38233583;
 	
 	ScaledEncoder : UDINT;
 END_VAR
@@ -39,11 +35,11 @@ terminal.SetCounterValue := CalibrationValue;
 
 encoder.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Set_counter_value := EncoderResetValue;
 
-moveon_fanke(CLK := moveon);
+moveon_flanke(CLK := moveon);
 
 ScaledEncoder := GetScaledEncoder();
 
-terminal();
+//terminal();
 
 CASE State OF
 	ONE:
@@ -54,14 +50,14 @@ CASE State OF
 
 		encoder.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := FALSE;
 		
-		IF moveon_fanke.Q THEN
+		IF moveon_flanke.Q THEN
 			State := TWO;
 		END_IF
 
 	TWO:
 		terminal.EnableExecute();
 		
-		IF moveon_fanke.Q AND terminal.IsCalibrated() THEN
+		IF moveon_flanke.Q AND terminal.IsCalibrated() THEN
 			terminal.DisableExecute();
 			State := THREE;
 		END_IF
@@ -70,7 +66,7 @@ CASE State OF
 		
 		encoder.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := TRUE;
 		
-		IF moveon_fanke.Q THEN
+		IF moveon_flanke.Q THEN
 			State := FOUR;
 		END_IF
 	FOUR: 	
@@ -78,14 +74,14 @@ CASE State OF
 		
 		encoder.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := FALSE;
 		
-		IF moveon_fanke.Q THEN
+		IF moveon_flanke.Q THEN
 			State := IDLE;
 		END_IF
 	IDLE:
 		terminal.SetStartType(E_StepperTerminalStartType.ABSOLUTE);
 		
 	
-		IF moveon_fanke.Q THEN
+		IF moveon_flanke.Q THEN
 			State := WAITREADY;
 		END_IF
 
@@ -100,7 +96,7 @@ CASE State OF
 				terminal.TargetPosition := pos1;
 				terminal.EnableExecute();
 				
-				IF moveon_fanke.Q AND terminal.IsInTarget() THEN
+				IF moveon_flanke.Q AND terminal.IsInTarget() THEN
 					terminal.DisableExecute();
 					State_POSITIONING := SECOND;
 				END_IF
@@ -109,7 +105,7 @@ CASE State OF
 				terminal.TargetPosition := pos2;
 				terminal.EnableExecute();
 				
-				IF moveon_fanke.Q AND terminal.IsInTarget() THEN
+				IF moveon_flanke.Q AND terminal.IsInTarget() THEN
 					terminal.DisableExecute();
 					State_POSITIONING := FIRST;
 				END_IF

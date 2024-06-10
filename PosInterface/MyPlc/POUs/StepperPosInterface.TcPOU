@@ -41,10 +41,10 @@ ScaledEncoder := GetScaledEncoder();
 
 CASE State OF
 	ONE:
-		terminal.Enable();
+		terminal.Enable := TRUE;
 		terminal.StartType := E_StepperTerminalStartType.SET_CALIBRATION;
 	
-		terminal.DisableControlSetCounter();
+		terminal.SetCounter := FALSE;
 
 		encoder.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := FALSE;
 		
@@ -53,14 +53,14 @@ CASE State OF
 		END_IF
 
 	TWO:
-		terminal.EnableExecute();
+		terminal.Execute := TRUE;
 		
-		IF moveon_flanke.Q AND terminal.IsCalibrated() THEN
-			terminal.DisableExecute();
+		IF moveon_flanke.Q AND terminal.IsCalibrated=TRUE THEN
+			terminal.Execute := FALSE;
 			State := THREE;
 		END_IF
 	THREE:
-		terminal.EnableControlSetCounter();
+		terminal.SetCounter := TRUE;
 		
 		encoder.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := TRUE;
 		
@@ -68,7 +68,7 @@ CASE State OF
 			State := FOUR;
 		END_IF
 	FOUR: 	
-		terminal.DisableControlSetCounter();
+		terminal.SetCounter := FALSE;
 		
 		encoder.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := FALSE;
 		
@@ -84,7 +84,7 @@ CASE State OF
 		END_IF
 
 	WAITREADY:
-		IF terminal.IsReady() AND terminal.IsReadyToExecute() THEN   
+		IF terminal.IsReady=TRUE AND terminal.IsReadyToExecute=TRUE THEN   
 			State := POSITIONING;
 		END_IF
 
@@ -92,19 +92,19 @@ CASE State OF
 		CASE State_POSITIONING OF
 			FIRST:
 				terminal.TargetPosition := pos1;
-				terminal.EnableExecute();
+				terminal.Execute := TRUE;
 				
-				IF moveon_flanke.Q AND terminal.IsInTarget() THEN
-					terminal.DisableExecute();
+				IF moveon_flanke.Q AND terminal.IsInTarget=TRUE THEN
+					terminal.Execute := FALSE;
 					State_POSITIONING := SECOND;
 				END_IF
 				
 			SECOND:
 				terminal.TargetPosition := pos2;
-				terminal.EnableExecute();
+				terminal.Execute := TRUE;
 				
-				IF moveon_flanke.Q AND terminal.IsInTarget() THEN
-					terminal.DisableExecute();
+				IF moveon_flanke.Q AND terminal.IsInTarget=TRUE THEN
+					terminal.Execute := FALSE;
 					State_POSITIONING := FIRST;
 				END_IF
 		END_CASE

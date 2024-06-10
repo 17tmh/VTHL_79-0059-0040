@@ -49,79 +49,96 @@ END_VAR
         </Implementation>
       </Set>
     </Property>
-    <Method Name="Disable" Id="{49d6072b-71d0-0df9-3fcb-6cd11cfbfd8b}">
-      <Declaration><![CDATA[METHOD PUBLIC Disable]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[Data.MDP5001_300_511_703_704_Output.MDP5001_703_STM_Control_Enable := FALSE;]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="DisableControlSetCounter" Id="{b3ca7228-e484-0edb-094b-b5869bddfa82}">
-      <Declaration><![CDATA[METHOD PUBLIC DisableControlSetCounter 
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := FALSE;]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="DisableExecute" Id="{24a9dae4-88fb-0d48-3a2f-fb56fb35b281}">
-      <Declaration><![CDATA[METHOD PUBLIC DisableExecute 
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="Enable" Id="{5b9379c3-2668-03be-37bb-6ec96a7b8c61}">
-      <Declaration><![CDATA[METHOD PUBLIC Enable
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[Data.MDP5001_300_511_703_704_Output.MDP5001_703_STM_Control_Enable := TRUE;]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="EnableControlSetCounter" Id="{8b7cde4e-2f5c-0804-23c1-4aefcdd4f610}">
-      <Declaration><![CDATA[METHOD PUBLIC EnableControlSetCounter 
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := TRUE;]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="EnableExecute" Id="{750970a0-fc6c-0013-2c26-15354b5c8f90}">
-      <Declaration><![CDATA[METHOD PUBLIC EnableExecute 
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := TRUE;]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="IsCalibrated" Id="{dc316ff2-4d44-0182-2242-fd2c3bab4934}">
-      <Declaration><![CDATA[METHOD PUBLIC IsCalibrated : BOOL]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[IsCalibrated := Data.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Calibrated;]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="IsInTarget" Id="{e3952d2a-8698-0a3b-0d41-8e23c65d4fe9}">
-      <Declaration><![CDATA[METHOD PUBLIC IsInTarget : BOOL]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[IsInTarget := Data.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_In_Target;]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="IsReady" Id="{ce930e68-8e33-0589-0495-7bb6df902c21}">
-      <Declaration><![CDATA[METHOD PUBLIC IsReady : BOOL]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[IsReady := Data.MDP5001_300_511_703_704_Input.MDP5001_703_STM_Status_Ready;]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="IsReadyToEnable" Id="{efbb92a0-aee5-0154-1a28-5f849e7f07db}">
-      <Declaration><![CDATA[METHOD PUBLIC IsReadyToEnable : BOOL
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[IsReadyToEnable := Data.MDP5001_300_511_703_704_Input.MDP5001_703_STM_Status_Ready_to_enable;]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="IsReadyToExecute" Id="{e3da6ad8-b0af-0978-3044-e5f2d0a7383a}">
-      <Declaration><![CDATA[METHOD PUBLIC IsReadyToExecute : BOOL
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[IsReadyToExecute := Data.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Ready_to_execute;]]></ST>
-      </Implementation>
-    </Method>
+    <Property Name="Enable" Id="{7802d033-ca51-07dc-3ddf-f23dcf2ec852}">
+      <Declaration><![CDATA[PROPERTY PUBLIC Enable : BOOL]]></Declaration>
+      <Get Name="Get" Id="{be76b99e-b4a4-0a75-2258-e13b1420b03d}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Enable := Data.MDP5001_300_511_703_704_Output.MDP5001_703_STM_Control_Enable;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{a6bc10cf-767c-0533-3db1-753327326608}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Data.MDP5001_300_511_703_704_Output.MDP5001_703_STM_Control_Enable := Enable;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="Execute" Id="{18762d35-20c8-0ee6-2777-f70df70a763b}">
+      <Declaration><![CDATA[PROPERTY PUBLIC Execute : BOOL]]></Declaration>
+      <Get Name="Get" Id="{2c5808d6-a9d7-081a-2672-bdc631efa77e}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Execute := Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{11386ccd-ce11-0fc7-0a6b-6b7655fbd2fe}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := Execute;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="IsCalibrated" Id="{2fd5720c-c04f-06e3-3e2f-4916217b5c29}">
+      <Declaration><![CDATA[PROPERTY PUBLIC IsCalibrated : BOOL]]></Declaration>
+      <Get Name="Get" Id="{aa744215-c221-0e04-17e5-1259851e8252}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[IsCalibrated := Data.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Calibrated;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="IsInTarget" Id="{4faeee89-053a-051b-3b68-c98bfa1e729a}">
+      <Declaration><![CDATA[PROPERTY PUBLIC IsInTarget : BOOL]]></Declaration>
+      <Get Name="Get" Id="{f3e1b757-28d5-0d94-276d-a2a328db2e0b}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[IsInTarget := Data.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_In_Target;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="IsReady" Id="{16cdd8ae-c52d-06aa-1ad7-853640a900c2}">
+      <Declaration><![CDATA[PROPERTY PUBLIC IsReady : BOOL]]></Declaration>
+      <Get Name="Get" Id="{a9d2fb8a-d0ac-0e31-204a-faf09b5dec11}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[IsReady := Data.MDP5001_300_511_703_704_Input.MDP5001_703_STM_Status_Ready;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="IsReadyToEnable" Id="{3f21e988-ed21-0255-3eba-1d37156fb208}">
+      <Declaration><![CDATA[PROPERTY PUBLIC IsReadyToEnable : BOOL]]></Declaration>
+      <Get Name="Get" Id="{4e86bf55-140d-0021-1920-9b36bfabb14b}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[IsReadyToEnable := Data.MDP5001_300_511_703_704_Input.MDP5001_703_STM_Status_Ready_to_enable;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="IsReadyToExecute" Id="{238c3710-edc2-00e0-3dff-aaf570e41476}">
+      <Declaration><![CDATA[PROPERTY PUBLIC IsReadyToExecute : BOOL]]></Declaration>
+      <Get Name="Get" Id="{65222bed-157f-0570-3579-a854fe206e6f}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[IsReadyToExecute := Data.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Ready_to_execute;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="SetCounter" Id="{cbe12f11-debe-0494-3fad-c1093b72b10d}">
+      <Declaration><![CDATA[PROPERTY PUBLIC SetCounter : BOOL]]></Declaration>
+      <Get Name="Get" Id="{04bc597d-7bf5-0294-2a01-18ddbb1272db}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[SetCounter := Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{f9778713-f25e-0b6d-0f91-278f3e23cf10}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := SetCounter;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
     <Property Name="SetCounterValue" Id="{d863eb9d-893b-097d-162b-c82b65661aea}">
       <Declaration><![CDATA[PROPERTY PUBLIC SetCounterValue : UDINT]]></Declaration>
       <Get Name="Get" Id="{7023cc40-6548-059e-1ab1-d3b479eca6f5}">

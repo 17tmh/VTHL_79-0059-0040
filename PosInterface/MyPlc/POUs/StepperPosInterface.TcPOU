@@ -39,12 +39,10 @@ moveon_flanke(CLK := moveon);
 
 ScaledEncoder := GetScaledEncoder();
 
-//terminal();
-
 CASE State OF
 	ONE:
 		terminal.Enable();
-		terminal.SetStartType(E_StepperTerminalStartType.SET_CALIBRATION);
+		terminal.StartType := E_StepperTerminalStartType.SET_CALIBRATION;
 	
 		terminal.DisableControlSetCounter();
 
@@ -78,7 +76,7 @@ CASE State OF
 			State := IDLE;
 		END_IF
 	IDLE:
-		terminal.SetStartType(E_StepperTerminalStartType.ABSOLUTE);
+		terminal.StartType := E_StepperTerminalStartType.ABSOLUTE;
 		
 	
 		IF moveon_flanke.Q THEN

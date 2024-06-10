@@ -4,103 +4,115 @@
     <Declaration><![CDATA[FUNCTION_BLOCK StepperPosInterface
 
 VAR
-	enc: EL5101_Standard16Bit;
-	terminal : EL7031_0030_PositioningInterfaceWithInfoData;
+	Encoder: EL5101_Standard16Bit;
+	Driver : EL7031_0030_PositioningInterfaceWithInfoData;
 	
     State : (ONE, TWO, THREE, FOUR, IDLE, WAITREADY, POSITIONING) := ONE;
 	State_POSITIONING: (FIRST, SECOND) := FIRST;
 	
-	moveon : BOOL;
-	moveon_flanke : R_TRIG; 
+	MoveOn : BOOL;
+	MoveOnTrigger : R_TRIG; 
 	
-	pos1 : UDINT :=  CalibrationValue + 12800;
-	pos2 : UDINT :=  CalibrationValue + 0;
+	Position1 : UDINT :=  DriverCalibrationValue + 12800;
+	Position2 : UDINT :=  DriverCalibrationValue + 0;
+	
+	ScaledEncoderHelper : LinearEquation := (x1:= UINT_TO_REAL(EncoderCalibrationValue),
+						    y1:= UDINT_TO_REAL(DriverCalibrationValue),
+                            x2:= UDINT_TO_REAL(EncoderCalibrationValue + EncoderStepsPerRotation),
+                            y2:= UDINT_TO_REAL(DriverCalibrationValue + DriverStepsPerRotation));
+	Init : BOOL := TRUE;
+							
 END_VAR
 
 VAR CONSTANT
-	CalibrationValue : UDINT := 1000;
-	StepsPerRotation : UDINT := 12800;
+	DriverCalibrationValue : UDINT := 1000;
+	EncoderCalibrationValue: UINT := 1000;
 	
-	EncoderResetValue: UINT := 1000;
+	DriverStepsPerRotation : UDINT := 12800;
 	EncoderStepsPerRotation: UDINT := 4000;
 	
-	m : REAL := UDINT_TO_REAL(StepsPerRotation) / UDINT_TO_REAL(EncoderStepsPerRotation);
-    b : REAL := UDINT_TO_REAL(CalibrationValue) - m * UINT_TO_REAL(EncoderResetValue);
+	m : REAL := UDINT_TO_REAL(DriverStepsPerRotation) / UDINT_TO_REAL(EncoderStepsPerRotation);
+    b : REAL := UDINT_TO_REAL(DriverCalibrationValue) - m * UINT_TO_REAL(EncoderCalibrationValue);
 END_VAR]]></Declaration>
     <Implementation>
-      <ST><![CDATA[terminal.Velocity := 10000;
-terminal.SetCounterValue := CalibrationValue;
+      <ST><![CDATA[IF Init THEN
+	ScaledEncoderHelper.Init();
+	Init := FALSE;
+END_IF
 
-enc.SetCounterValue := EncoderResetValue;
+Driver.Velocity := 10000;
+Driver.SetCounterValue := DriverCalibrationValue;
 
-moveon_flanke(CLK := moveon);
+Encoder.SetCounterValue := EncoderCalibrationValue;
+
+MoveOnTrigger(CLK := MoveOn);
 
 CASE State OF
 	ONE:
-		terminal.Enable := TRUE;
-		terminal.StartType := E_StepperTerminalStartType.SET_CALIBRATION;
+		Driver.Enable := TRUE;
+		Driver.StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.SET_CALIBRATION;
 	
-		terminal.SetCounter := FALSE;
+		Driver.SetCounter := FALSE;
 
-		enc.SetCounter := FALSE;
+		Encoder.SetCounter := FALSE;
 		
-		IF moveon_flanke.Q THEN
+		IF MoveOnTrigger.Q THEN
 			State := TWO;
 		END_IF
 
 	TWO:
-		terminal.Execute := TRUE;
+		Driver.Execute := TRUE;
 		
-		IF moveon_flanke.Q AND terminal.IsCalibrated=TRUE THEN
-			terminal.Execute := FALSE;
+		IF MoveOnTrigger.Q AND Driver.IsCalibrated=TRUE THEN
+			Driver.Execute := FALSE;
 			State := THREE;
 		END_IF
 	THREE:
-		terminal.SetCounter := TRUE;
+		Driver.SetCounter := TRUE;
 		
-		enc.SetCounter := TRUE;
+		Encoder.SetCounter := TRUE;
 		
-		IF moveon_flanke.Q THEN
+		IF MoveOnTrigger.Q THEN
 			State := FOUR;
 		END_IF
 	FOUR: 	
-		terminal.SetCounter := FALSE;
+		Driver.SetCounter := FALSE;
 		
-		enc.SetCounter := FALSE;
+		Encoder.SetCounter := FALSE;
 		
-		IF moveon_flanke.Q THEN
+		IF MoveOnTrigger.Q THEN
 			State := IDLE;
 		END_IF
 	IDLE:
-		terminal.StartType := E_StepperTerminalStartType.ABSOLUTE;
+		Driver.StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.ABSOLUTE;
 		
 	
-		IF moveon_flanke.Q THEN
+		IF MoveOnTrigger.Q THEN
 			State := WAITREADY;
 		END_IF
 
 	WAITREADY:
-		IF terminal.IsReady=TRUE AND terminal.IsReadyToExecute=TRUE THEN   
+		IF Driver.IsReady=TRUE AND Driver.IsReadyToExecute=TRUE THEN   
 			State := POSITIONING;
 		END_IF
 
  	POSITIONING:
 		CASE State_POSITIONING OF
 			FIRST:
-				terminal.TargetPosition := pos1;
-				terminal.Execute := TRUE;
+				Driver.TargetPosition := Position1;
+				Driver.Execute := TRUE;
 				
-				IF moveon_flanke.Q AND terminal.IsInTarget=TRUE THEN
-					terminal.Execute := FALSE;
+				IF MoveOnTrigger.Q AND Driver.IsInTarget=TRUE THEN
+					Driver.Execute := FALSE;
 					State_POSITIONING := SECOND;
 				END_IF
 				
 			SECOND:
-				terminal.TargetPosition := pos2;
-				terminal.Execute := TRUE;
+				Driver.TargetPosition := Position2;
+				Driver.Execute := TRUE;
 				
-				IF moveon_flanke.Q AND terminal.IsInTarget=TRUE THEN
-					terminal.Execute := FALSE;
+				IF MoveOnTrigger.Q AND Driver.IsInTarget=TRUE THEN
+					Driver.Execute := FALSE;
 					State_POSITIONING := FIRST;
 				END_IF
 		END_CASE
@@ -108,12 +120,12 @@ CASE State OF
  
 END_CASE]]></ST>
     </Implementation>
-    <Property Name="ScaledEncoder" Id="{82ed1bc7-f764-0191-1b3a-16cd2762b06c}">
+    <Property Name="ScaledEncoder" Id="{99cd50c7-b8bd-016b-1033-c4b2788a6aa2}">
       <Declaration><![CDATA[PROPERTY PUBLIC ScaledEncoder : UDINT]]></Declaration>
-      <Get Name="Get" Id="{d3a889ec-095b-07cb-1231-e7941419c911}">
+      <Get Name="Get" Id="{bad83ab4-29dd-09ea-27e0-7fa72a6e891d}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[ScaledEncoder := REAL_TO_UDINT(b + m * enc.CounterValue); ]]></ST>
+          <ST><![CDATA[ScaledEncoder := REAL_TO_UDINT(ScaledEncoderHelper.y(Encoder.CounterValue));]]></ST>
         </Implementation>
       </Get>
     </Property>

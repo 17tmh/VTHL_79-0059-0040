@@ -21,22 +21,22 @@
     <CompilerDefines>VISU_USEPROPERTYINFO</CompilerDefines>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="DUTs\E_OffOnState.TcDUT">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="DUTs\E_StepperTerminalStartType.TcDUT">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="GlobalTextList.TcGTLO">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Math\LinearEquation.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Misc\E_OffOnState.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Misc\FB_Blinker.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Misc\FB_OffOnStateMachine.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="PlcTask.TcTTO">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="POUs\FB_Blinker.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="POUs\FB_OffOnStateMachine.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="POUs\MAIN.TcPOU">
@@ -49,6 +49,9 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Terminals\EL7031_0030_PositioningInterfaceWithInfoData.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Terminals\EL7031_0030_PositioningInterfaceWithInfoData_StartType.TcDUT">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Visualisierungsmanager.TcVMO">
@@ -65,6 +68,8 @@
   <ItemGroup>
     <Folder Include="DUTs" />
     <Folder Include="GVLs" />
+    <Folder Include="Math" />
+    <Folder Include="Misc" />
     <Folder Include="Terminals" />
     <Folder Include="VISUs" />
     <Folder Include="POUs" />

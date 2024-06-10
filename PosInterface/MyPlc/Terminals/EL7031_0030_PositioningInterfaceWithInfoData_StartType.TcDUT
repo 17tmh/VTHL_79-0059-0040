@@ -1,9 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <DUT Name="E_StepperTerminalStartType" Id="{73981c3f-5b8a-0358-2fc8-c3473659ef14}">
+  <DUT Name="EL7031_0030_PositioningInterfaceWithInfoData_StartType" Id="{73981c3f-5b8a-0358-2fc8-c3473659ef14}">
     <Declaration><![CDATA[{attribute 'qualified_only'}
 {attribute 'strict'}
-TYPE E_StepperTerminalStartType :
+TYPE EL7031_0030_PositioningInterfaceWithInfoData_StartType :
 (
 	UNDEFINED := 16#0000,
 	ABSOLUTE := 16#0001,

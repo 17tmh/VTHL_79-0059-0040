@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="LinearEquation" Id="{97fa9f48-1317-033b-0ec9-271ce8b1cdb8}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK LinearEquation
+
+VAR
+    x1 : REAL;  // First point x-coordinate
+    y1 : REAL;  // First point y-coordinate
+    x2 : REAL;  // Second point x-coordinate
+    y2 : REAL;  // Second point y-coordinate
+	
+    m : REAL;   // Slope of the line
+    b : REAL;   // Y-intercept of the line
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="Init" Id="{d83a4db2-aa95-0983-0de5-f57b026823e0}">
+      <Declaration><![CDATA[METHOD PUBLIC Init
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[m := (y2 - y1) / (x2 - x1);
+b := y1 - (m * x1);
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="y" Id="{077e126a-6e95-0083-3a4e-b58c07bd0c3a}">
+      <Declaration><![CDATA[METHOD y : REAL
+VAR_INPUT
+	x : REAL;   // Input x
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[y := m*x+b; // Output y]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

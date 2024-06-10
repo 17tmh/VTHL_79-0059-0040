@@ -16,7 +16,7 @@
                       <l n="VisualElemMemberList" t="VisualElemMemberCollection" cet="VisualElemMember">
                         <o>
                           <v n="Id">1186196937L</v>
-                          <v n="Value">"MAIN.stepper.moveon"</v>
+                          <v n="Value">"MAIN.stepper.MoveOn"</v>
                         </o>
                       </l>
                     </o>
@@ -325,7 +325,7 @@
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"MAIN.stepper.enc.CounterValue"</v>
+                      <v n="Value">"MAIN.stepper.Encoder.CounterValue"</v>
                     </o>
                     <o>
                       <v n="Id">2597686782L</v>
@@ -490,7 +490,7 @@
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"MAIN.stepper.terminal.ActualPosition"</v>
+                      <v n="Value">"MAIN.stepper.Driver.ActualPosition"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -822,7 +822,7 @@
             </o>
             <v n="DialogDut">{b8f68211-289f-4106-9106-f7fc348b4c43}</v>
           </o>
-          <v n="LastUsedIdForIdentifier">4</v>
+          <v n="LastUsedIdForIdentifier">8</v>
           <o n="TextDocument" t="TextDocument">
             <a n="TextLines" cet="TextLine">
               <o>

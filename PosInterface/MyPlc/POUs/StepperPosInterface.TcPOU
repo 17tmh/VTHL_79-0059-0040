@@ -4,6 +4,10 @@
     <Declaration><![CDATA[FUNCTION_BLOCK StepperPosInterface
 
 VAR
+	
+	SetCounter : BOOL := FALSE;
+	CounterValue: UINT := 0;	
+
 	Encoder: EL5101_Standard16Bit;
 	Driver : EL7031_0030_PositioningInterfaceWithInfoData;
 	
@@ -35,90 +39,98 @@ VAR CONSTANT
     b : REAL := UDINT_TO_REAL(DriverCalibrationValue) - m * UINT_TO_REAL(EncoderCalibrationValue);
 END_VAR]]></Declaration>
     <Implementation>
-      <ST><![CDATA[IF Init THEN
-	ScaledEncoderHelper.Init();
-	Init := FALSE;
+      <ST><![CDATA[//IF Init THEN
+//	ScaledEncoderHelper.Init();
+//	Init := FALSE;
+//END_IF
+
+//Driver.Velocity := 10000;
+//Driver.SetCounterValue := DriverCalibrationValue;
+
+//Encoder.SetCounterValue := EncoderCalibrationValue;
+
+//MoveOnTrigger(CLK := MoveOn);
+
+
+IF SetCounter THEN
+	IF Encoder.SetCounter(CounterValue) THEN
+		SetCounter := FALSE;
+	END_IF
 END_IF
 
-Driver.Velocity := 10000;
-Driver.SetCounterValue := DriverCalibrationValue;
 
-Encoder.SetCounterValue := EncoderCalibrationValue;
-
-MoveOnTrigger(CLK := MoveOn);
-
-CASE State OF
-	ONE:
-		Driver.Enable := TRUE;
-		Driver.StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.SET_CALIBRATION;
+//CASE State OF
+//	ONE:
+//		Driver.Enable := TRUE;
+//		Driver.StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.SET_CALIBRATION;
 	
-		Driver.SetCounter := FALSE;
+//		Driver.SetCounter := FALSE;
 
-		Encoder.SetCounter := FALSE;
+//		Encoder.SetCounter := FALSE;
 		
-		IF MoveOnTrigger.Q THEN
-			State := TWO;
-		END_IF
+//		IF MoveOnTrigger.Q THEN
+//			State := TWO;
+//		END_IF
 
-	TWO:
-		Driver.Execute := TRUE;
+//	TWO:
+//		Driver.Execute := TRUE;
 		
-		IF MoveOnTrigger.Q AND Driver.IsCalibrated=TRUE THEN
-			Driver.Execute := FALSE;
-			State := THREE;
-		END_IF
-	THREE:
-		Driver.SetCounter := TRUE;
+//		IF MoveOnTrigger.Q AND Driver.IsCalibrated=TRUE THEN
+//			Driver.Execute := FALSE;
+//			State := THREE;
+//		END_IF
+//	THREE:
+//		Driver.SetCounter := TRUE;
 		
-		Encoder.SetCounter := TRUE;
+//		Encoder.SetCounter := TRUE;
 		
-		IF MoveOnTrigger.Q THEN
-			State := FOUR;
-		END_IF
-	FOUR: 	
-		Driver.SetCounter := FALSE;
+//		IF MoveOnTrigger.Q THEN
+//			State := FOUR;
+//		END_IF
+//	FOUR: 	
+//		Driver.SetCounter := FALSE;
 		
-		Encoder.SetCounter := FALSE;
+//		Encoder.SetCounter := FALSE;
 		
-		IF MoveOnTrigger.Q THEN
-			State := IDLE;
-		END_IF
-	IDLE:
-		Driver.StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.ABSOLUTE;
+//		IF MoveOnTrigger.Q THEN
+//			State := IDLE;
+//		END_IF
+//	IDLE:
+//		Driver.StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.ABSOLUTE;
 		
 	
-		IF MoveOnTrigger.Q THEN
-			State := WAITREADY;
-		END_IF
+//		IF MoveOnTrigger.Q THEN
+//			State := WAITREADY;
+//		END_IF
 
-	WAITREADY:
-		IF Driver.IsReady=TRUE AND Driver.IsReadyToExecute=TRUE THEN   
-			State := POSITIONING;
-		END_IF
+//	WAITREADY:
+//		IF Driver.IsReady=TRUE AND Driver.IsReadyToExecute=TRUE THEN   
+//			State := POSITIONING;
+//		END_IF
 
- 	POSITIONING:
-		CASE State_POSITIONING OF
-			FIRST:
-				Driver.TargetPosition := Position1;
-				Driver.Execute := TRUE;
+// 	POSITIONING:
+//		CASE State_POSITIONING OF
+//			FIRST:
+//				Driver.TargetPosition := Position1;
+//				Driver.Execute := TRUE;
 				
-				IF MoveOnTrigger.Q AND Driver.IsInTarget=TRUE THEN
-					Driver.Execute := FALSE;
-					State_POSITIONING := SECOND;
-				END_IF
+//				IF MoveOnTrigger.Q AND Driver.IsInTarget=TRUE THEN
+//					Driver.Execute := FALSE;
+//					State_POSITIONING := SECOND;
+//				END_IF
 				
-			SECOND:
-				Driver.TargetPosition := Position2;
-				Driver.Execute := TRUE;
+//			SECOND:
+//				Driver.TargetPosition := Position2;
+//				Driver.Execute := TRUE;
 				
-				IF MoveOnTrigger.Q AND Driver.IsInTarget=TRUE THEN
-					Driver.Execute := FALSE;
-					State_POSITIONING := FIRST;
-				END_IF
-		END_CASE
+//				IF MoveOnTrigger.Q AND Driver.IsInTarget=TRUE THEN
+//					Driver.Execute := FALSE;
+//					State_POSITIONING := FIRST;
+//				END_IF
+//		END_CASE
 
  
-END_CASE]]></ST>
+//END_CASE]]></ST>
     </Implementation>
     <Property Name="ScaledEncoder" Id="{99cd50c7-b8bd-016b-1033-c4b2788a6aa2}">
       <Declaration><![CDATA[PROPERTY PUBLIC ScaledEncoder : UDINT]]></Declaration>

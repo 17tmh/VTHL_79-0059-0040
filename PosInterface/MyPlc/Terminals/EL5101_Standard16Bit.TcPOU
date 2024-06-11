@@ -19,35 +19,34 @@ END_VAR
         </Implementation>
       </Get>
     </Property>
-    <Property Name="SetCounter" Id="{381c9f43-5b55-022a-297c-cb5f383a918b}">
-      <Declaration><![CDATA[PROPERTY PUBLIC SetCounter : BOOL]]></Declaration>
-      <Get Name="Get" Id="{f0451d4d-ce15-0bc8-22a9-80541c63c3e5}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[SetCounter := Data.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter;]]></ST>
-        </Implementation>
-      </Get>
-      <Set Name="Set" Id="{18217b86-ec8b-044f-0e81-98ce5a004404}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[Data.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := SetCounter;]]></ST>
-        </Implementation>
-      </Set>
-    </Property>
-    <Property Name="SetCounterValue" Id="{02c81aef-46e5-05a5-1237-d48453d02231}">
-      <Declaration><![CDATA[PROPERTY PUBLIC SetCounterValue : UINT]]></Declaration>
-      <Get Name="Get" Id="{54a39632-d35a-0b73-0bc7-7d7c02fd7b23}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[SetCounterValue := Data.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Set_counter_value;]]></ST>
-        </Implementation>
-      </Get>
-      <Set Name="Set" Id="{65f1f387-5fe3-0072-3641-cdc5094ef657}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[Data.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Set_counter_value := SetCounterValue;]]></ST>
-        </Implementation>
-      </Set>
-    </Property>
+    <Method Name="SetCounter" Id="{5c3a453b-ea41-0be1-3f24-416e769ac327}">
+      <Declaration><![CDATA[METHOD PUBLIC SetCounter : BOOL
+VAR_INPUT
+	CounterValue : UINT;
+END_VAR
+
+VAR_INST
+	State: INT := 0;
+END_VAR
+
+
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE State OF
+	0:
+		Data.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Set_counter_value := CounterValue;
+		Data.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := FALSE;
+		State := 1;
+		SetCounter := FALSE;
+	1:
+		Data.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := TRUE;
+		State := 2;
+		SetCounter := FALSE;
+	2:
+		State := 0;
+		SetCounter := TRUE;
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
   </POU>
 </TcPlcObject>

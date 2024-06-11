@@ -3,106 +3,90 @@
   <POU Name="StepperPosInterface" Id="{c92b8c13-ba69-0b14-0bb2-1a34f2726f80}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK StepperPosInterface
 
-VAR
-	Encoder: EL5101_Standard16Bit;
-	Driver : EL7031_0030_PositioningInterfaceWithInfoData;
-	
-	State2 : (FIRSTRUN, INIT_ENCODER, NEXT) := FIRSTRUN;
-	
-    State : (ONE, TWO, THREE, FOUR, IDLE, WAITREADY, POSITIONING) := ONE;
-	State_POSITIONING: (FIRST, SECOND) := FIRST;
-	
-	MoveOn : BOOL;
-	MoveOnTrigger : R_TRIG; 
-	
-	Position1 : UDINT :=  DriverCalibrationValue + 12800;
-	Position2 : UDINT :=  DriverCalibrationValue + 0;
-	
-	ScaledEncoderHelper : LinearEquation := (x1:= UINT_TO_REAL(EncoderCalibrationValue),
-						    y1:= UDINT_TO_REAL(DriverCalibrationValue),
-                            x2:= UDINT_TO_REAL(EncoderCalibrationValue + EncoderStepsPerRotation),
-                            y2:= UDINT_TO_REAL(DriverCalibrationValue + DriverStepsPerRotation));
-	Init : BOOL := TRUE;
-							
-END_VAR
-
-VAR CONSTANT
-	DriverCalibrationValue : UDINT := 1000;
+VAR // CONSTANT
+	DriverCalibrationValue : UDINT := 0;
 	EncoderCalibrationValue: UINT := 1000;
 	
 	DriverStepsPerRotation : UDINT := 12800;
 	EncoderStepsPerRotation: UDINT := 4000;
+END_VAR
+
+VAR
+	doit: bool := false;	
+
+	Encoder: EL5101_Standard16Bit;
+	Stepper : EL7031_0030_PositioningInterfaceWithInfoData;
 	
-	m : REAL := UDINT_TO_REAL(DriverStepsPerRotation) / UDINT_TO_REAL(EncoderStepsPerRotation);
-    b : REAL := UDINT_TO_REAL(DriverCalibrationValue) - m * UINT_TO_REAL(EncoderCalibrationValue);
+	State : (FIRSTRUN, INIT_ENCODER, ENABLE_STEPPER, CALIBRATE_STEPPER,
+				CHECK1, MOVE1, CHECK2, MOVE2 , LAST) := FIRSTRUN;
+
+	Go : BOOL;
+	GoTrigger : R_TRIG; 
+	
+	Position1 : UDINT :=  DriverCalibrationValue + 12800;
+	Position2 : UDINT :=  DriverCalibrationValue + 0;
+
+	ScaledEncoderHelper : LinearEquation := (x1:= UINT_TO_REAL(EncoderCalibrationValue),
+						    y1:= UDINT_TO_REAL(DriverCalibrationValue),
+                            x2:= UDINT_TO_REAL(EncoderCalibrationValue + EncoderStepsPerRotation),
+                            y2:= UDINT_TO_REAL(DriverCalibrationValue + DriverStepsPerRotation));			
 END_VAR]]></Declaration>
     <Implementation>
-      <ST><![CDATA[CASE State2 OF
+      <ST><![CDATA[CASE State OF
 	
 	FIRSTRUN:
 		ScaledEncoderHelper.Init();
-		State2 := INIT_ENCODER;
+		State := INIT_ENCODER;
 		
 	INIT_ENCODER:
 		IF Encoder.SetCounter(EncoderCalibrationValue) THEN
-			State2 := NEXT;
+			State := ENABLE_STEPPER;
 		END_IF
 		
-	NEXT:
+	ENABLE_STEPPER:
+		IF Stepper.Enable() THEN
+			State := CALIBRATE_STEPPER;
+		END_IF
+		
+	CALIBRATE_STEPPER:
+			IF Stepper.Calibrate(DriverCalibrationValue) THEN
+				State := CHECK1;
+			END_IF
+		
+	CHECK1 :
+		IF Go THEN
+			State := MOVE1;
+		END_IF
+	MOVE1:
+		IF stepper.MoveAbsolute(Position1) THEN
+			State := CHECK2;
+		END_IF
+	
+	CHECK2:
+		IF Go THEN
+			State := MOVE2;
+		END_IF
+	
+	MOVE2:
+		IF stepper.MoveAbsolute(Position2) THEN
+			State := CHECK1;
+		END_IF
+
+	LAST:
 		;
 		
 END_CASE
 
 
-//IF Init THEN
-//	ScaledEncoderHelper.Init();
-//	Init := FALSE;
-//END_IF
 
-//Driver.Velocity := 10000;
-//Driver.SetCounterValue := DriverCalibrationValue;
 
-//Encoder.SetCounterValue := EncoderCalibrationValue;
-
-//MoveOnTrigger(CLK := MoveOn);
 
 
 //CASE State OF
-//	ONE:
-//		Driver.Enable := TRUE;
-//		Driver.StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.SET_CALIBRATION;
-	
-//		Driver.SetCounter := FALSE;
 
-//		Encoder.SetCounter := FALSE;
-		
-//		IF MoveOnTrigger.Q THEN
-//			State := TWO;
-//		END_IF
 
-//	TWO:
-//		Driver.Execute := TRUE;
-		
-//		IF MoveOnTrigger.Q AND Driver.IsCalibrated=TRUE THEN
-//			Driver.Execute := FALSE;
-//			State := THREE;
-//		END_IF
-//	THREE:
-//		Driver.SetCounter := TRUE;
-		
-//		Encoder.SetCounter := TRUE;
-		
-//		IF MoveOnTrigger.Q THEN
-//			State := FOUR;
-//		END_IF
-//	FOUR: 	
-//		Driver.SetCounter := FALSE;
-		
-//		Encoder.SetCounter := FALSE;
-		
-//		IF MoveOnTrigger.Q THEN
-//			State := IDLE;
-//		END_IF
+
+
 //	IDLE:
 //		Driver.StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.ABSOLUTE;
 		

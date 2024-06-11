@@ -36,14 +36,14 @@ END_VAR
 	0:
 		Data.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Set_counter_value := CounterValue;
 		Data.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := FALSE;
-		State := 1;
+		Next(State);
 		SetCounter := FALSE;
 	1:
 		Data.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := TRUE;
-		State := 2;
+		Next(State);
 		SetCounter := FALSE;
 	2:
-		State := 0;
+		First(State);
 		SetCounter := TRUE;
 END_CASE]]></ST>
       </Implementation>

@@ -16,7 +16,7 @@
                       <l n="VisualElemMemberList" t="VisualElemMemberCollection" cet="VisualElemMember">
                         <o>
                           <v n="Id">1186196937L</v>
-                          <v n="Value">"MAIN.stepper.MoveOn"</v>
+                          <v n="Value">"MAIN.stepper.Go"</v>
                         </o>
                       </l>
                     </o>
@@ -490,7 +490,7 @@
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"MAIN.stepper.Driver.ActualPosition"</v>
+                      <v n="Value">"MAIN.stepper.Stepper.ActualPosition"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>

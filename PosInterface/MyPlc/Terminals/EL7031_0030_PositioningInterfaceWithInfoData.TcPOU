@@ -34,6 +34,49 @@ END_VAR
         </Implementation>
       </Get>
     </Property>
+    <Method Name="Calibrate" Id="{bc5da147-71f9-0afa-22f2-4d9b36dfb8bd}">
+      <Declaration><![CDATA[METHOD PUBLIC Calibrate : BOOL
+
+VAR_INPUT
+	CounterValue : UDINT;
+END_VAR
+
+VAR_INST
+	State: INT := 0;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[Calibrate := FALSE;
+
+CASE State OF
+	0:
+		Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;
+		Next(State);
+	1:
+		StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.SET_CALIBRATION;
+		Next(State);
+	2:
+		IF IsReadyToExecute THEN
+			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := TRUE;
+			Next(State);
+		END_IF
+	3:
+		IF IsCalibrated THEN // Counter will now be at value of 8020:08 = Calibration position
+			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;
+			Next(State);
+		END_IF
+	4:
+		Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := FALSE;
+		Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter_value := CounterValue;
+		Next(State);
+	5:
+		Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := TRUE;
+		Next(State);
+	6:
+		First(State);
+		Calibrate := TRUE;
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
     <Property Name="Deacceleration" Id="{4b24f911-e628-0c9d-3182-4dcd37e5b2cf}">
       <Declaration><![CDATA[PROPERTY Deacceleration : UINT]]></Declaration>
       <Get Name="Get" Id="{55d75269-6573-0407-21b8-04c30371a239}">
@@ -49,21 +92,31 @@ END_VAR
         </Implementation>
       </Set>
     </Property>
-    <Property Name="Enable" Id="{7802d033-ca51-07dc-3ddf-f23dcf2ec852}">
-      <Declaration><![CDATA[PROPERTY PUBLIC Enable : BOOL]]></Declaration>
-      <Get Name="Get" Id="{be76b99e-b4a4-0a75-2258-e13b1420b03d}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[Enable := Data.MDP5001_300_511_703_704_Output.MDP5001_703_STM_Control_Enable;]]></ST>
-        </Implementation>
-      </Get>
-      <Set Name="Set" Id="{a6bc10cf-767c-0533-3db1-753327326608}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[Data.MDP5001_300_511_703_704_Output.MDP5001_703_STM_Control_Enable := Enable;]]></ST>
-        </Implementation>
-      </Set>
-    </Property>
+    <Method Name="Enable" Id="{c35cbcdc-9275-0488-3765-99cc1936405e}">
+      <Declaration><![CDATA[METHOD PUBLIC Enable : BOOL
+
+VAR_INST
+	State: INT := 0;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[Enable := FALSE;
+
+CASE State OF
+	0:
+		IF Data.MDP5001_300_511_703_704_Input.MDP5001_703_STM_Status_Ready_to_enable THEN
+			Data.MDP5001_300_511_703_704_Output.MDP5001_703_STM_Control_Enable := TRUE;			
+			Next(State);
+		END_IF
+	1:
+		IF Data.MDP5001_300_511_703_704_Input.MDP5001_703_STM_Status_Ready THEN
+			Next(State);
+		END_IF
+	2:
+		First(State);
+		Enable := TRUE;
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
     <Property Name="Execute" Id="{18762d35-20c8-0ee6-2777-f70df70a763b}">
       <Declaration><![CDATA[PROPERTY PUBLIC Execute : BOOL]]></Declaration>
       <Get Name="Get" Id="{2c5808d6-a9d7-081a-2672-bdc631efa77e}">
@@ -80,7 +133,7 @@ END_VAR
       </Set>
     </Property>
     <Property Name="IsCalibrated" Id="{2fd5720c-c04f-06e3-3e2f-4916217b5c29}">
-      <Declaration><![CDATA[PROPERTY PUBLIC IsCalibrated : BOOL]]></Declaration>
+      <Declaration><![CDATA[PROPERTY PRIVATE IsCalibrated : BOOL]]></Declaration>
       <Get Name="Get" Id="{aa744215-c221-0e04-17e5-1259851e8252}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
@@ -97,26 +150,8 @@ END_VAR
         </Implementation>
       </Get>
     </Property>
-    <Property Name="IsReady" Id="{16cdd8ae-c52d-06aa-1ad7-853640a900c2}">
-      <Declaration><![CDATA[PROPERTY PUBLIC IsReady : BOOL]]></Declaration>
-      <Get Name="Get" Id="{a9d2fb8a-d0ac-0e31-204a-faf09b5dec11}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[IsReady := Data.MDP5001_300_511_703_704_Input.MDP5001_703_STM_Status_Ready;]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
-    <Property Name="IsReadyToEnable" Id="{3f21e988-ed21-0255-3eba-1d37156fb208}">
-      <Declaration><![CDATA[PROPERTY PUBLIC IsReadyToEnable : BOOL]]></Declaration>
-      <Get Name="Get" Id="{4e86bf55-140d-0021-1920-9b36bfabb14b}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[IsReadyToEnable := Data.MDP5001_300_511_703_704_Input.MDP5001_703_STM_Status_Ready_to_enable;]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
     <Property Name="IsReadyToExecute" Id="{238c3710-edc2-00e0-3dff-aaf570e41476}">
-      <Declaration><![CDATA[PROPERTY PUBLIC IsReadyToExecute : BOOL]]></Declaration>
+      <Declaration><![CDATA[PROPERTY PRIVATE IsReadyToExecute : BOOL]]></Declaration>
       <Get Name="Get" Id="{65222bed-157f-0570-3579-a854fe206e6f}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
@@ -124,40 +159,45 @@ END_VAR
         </Implementation>
       </Get>
     </Property>
-    <Property Name="SetCounter" Id="{cbe12f11-debe-0494-3fad-c1093b72b10d}">
-      <Declaration><![CDATA[PROPERTY PUBLIC SetCounter : BOOL]]></Declaration>
-      <Get Name="Get" Id="{04bc597d-7bf5-0294-2a01-18ddbb1272db}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[SetCounter := Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter;]]></ST>
-        </Implementation>
-      </Get>
-      <Set Name="Set" Id="{f9778713-f25e-0b6d-0f91-278f3e23cf10}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := SetCounter;]]></ST>
-        </Implementation>
-      </Set>
-    </Property>
-    <Property Name="SetCounterValue" Id="{d863eb9d-893b-097d-162b-c82b65661aea}">
-      <Declaration><![CDATA[PROPERTY PUBLIC SetCounterValue : UDINT]]></Declaration>
-      <Get Name="Get" Id="{7023cc40-6548-059e-1ab1-d3b479eca6f5}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[SetCounterValue := Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter_value;]]></ST>
-        </Implementation>
-      </Get>
-      <Set Name="Set" Id="{0df221e2-3cb9-04cb-2947-6e6a422a167a}">
-        <Declaration><![CDATA[VAR
+    <Method Name="MoveAbsolute" Id="{87668fee-071b-0a0b-0afd-cfb67c582a16}">
+      <Declaration><![CDATA[METHOD PUBLIC MoveAbsolute : BOOL
+
+VAR_INPUT
+	Position : UDINT;
 END_VAR
-]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter_value := SetCounterValue;]]></ST>
-        </Implementation>
-      </Set>
-    </Property>
+
+VAR_INST
+	State: INT := 0;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[MoveAbsolute := FALSE;
+
+CASE State OF
+	0:
+		Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;
+		Next(State);		
+	1:
+		StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.ABSOLUTE;
+		Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Target_position := Position;
+		Next(State);
+	2:
+		IF IsReadyToExecute THEN
+			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := TRUE;
+			Next(State);
+		END_IF
+	3:
+		IF IsInTarget THEN
+			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;
+			Next(State);
+		END_IF
+	4:
+		First(State);
+		MoveAbsolute := TRUE;
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
     <Property Name="StartType" Id="{86415c74-2045-06e3-249d-15c4f1a35bc2}">
-      <Declaration><![CDATA[PROPERTY StartType : EL7031_0030_PositioningInterfaceWithInfoData_StartType]]></Declaration>
+      <Declaration><![CDATA[PROPERTY PRIVATE StartType : EL7031_0030_PositioningInterfaceWithInfoData_StartType]]></Declaration>
       <Set Name="Set" Id="{0b46a15f-4bd5-078c-25b3-0285def870ae}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>

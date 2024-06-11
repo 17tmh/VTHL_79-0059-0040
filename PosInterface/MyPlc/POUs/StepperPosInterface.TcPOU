@@ -4,12 +4,10 @@
     <Declaration><![CDATA[FUNCTION_BLOCK StepperPosInterface
 
 VAR
-	
-	SetCounter : BOOL := FALSE;
-	CounterValue: UINT := 0;	
-
 	Encoder: EL5101_Standard16Bit;
 	Driver : EL7031_0030_PositioningInterfaceWithInfoData;
+	
+	State2 : (FIRSTRUN, INIT_ENCODER, NEXT) := FIRSTRUN;
 	
     State : (ONE, TWO, THREE, FOUR, IDLE, WAITREADY, POSITIONING) := ONE;
 	State_POSITIONING: (FIRST, SECOND) := FIRST;
@@ -39,7 +37,24 @@ VAR CONSTANT
     b : REAL := UDINT_TO_REAL(DriverCalibrationValue) - m * UINT_TO_REAL(EncoderCalibrationValue);
 END_VAR]]></Declaration>
     <Implementation>
-      <ST><![CDATA[//IF Init THEN
+      <ST><![CDATA[CASE State2 OF
+	
+	FIRSTRUN:
+		ScaledEncoderHelper.Init();
+		State2 := INIT_ENCODER;
+		
+	INIT_ENCODER:
+		IF Encoder.SetCounter(EncoderCalibrationValue) THEN
+			State2 := NEXT;
+		END_IF
+		
+	NEXT:
+		;
+		
+END_CASE
+
+
+//IF Init THEN
 //	ScaledEncoderHelper.Init();
 //	Init := FALSE;
 //END_IF
@@ -50,13 +65,6 @@ END_VAR]]></Declaration>
 //Encoder.SetCounterValue := EncoderCalibrationValue;
 
 //MoveOnTrigger(CLK := MoveOn);
-
-
-IF SetCounter THEN
-	IF Encoder.SetCounter(CounterValue) THEN
-		SetCounter := FALSE;
-	END_IF
-END_IF
 
 
 //CASE State OF

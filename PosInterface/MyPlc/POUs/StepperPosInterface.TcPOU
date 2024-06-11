@@ -29,10 +29,17 @@ VAR
 	ScaledEncoderHelper : LinearEquation := (x1:= UINT_TO_REAL(EncoderCalibrationValue),
 						    y1:= UDINT_TO_REAL(DriverCalibrationValue),
                             x2:= UDINT_TO_REAL(EncoderCalibrationValue + EncoderStepsPerRotation),
-                            y2:= UDINT_TO_REAL(DriverCalibrationValue + DriverStepsPerRotation));			
+                            y2:= UDINT_TO_REAL(DriverCalibrationValue + DriverStepsPerRotation));
+	
+	Wait1: TON := (PT := T#2S);
+	Wait2: TON := (PT := T#2S);
+			
 END_VAR]]></Declaration>
     <Implementation>
-      <ST><![CDATA[CASE State OF
+      <ST><![CDATA[Wait1(IN := State = CHECK1);
+Wait2(IN := State = CHECK2);
+
+CASE State OF
 	
 	FIRSTRUN:
 		ScaledEncoderHelper.Init();
@@ -54,7 +61,7 @@ END_VAR]]></Declaration>
 			END_IF
 		
 	CHECK1 :
-		IF Go THEN
+		IF Go and Wait1.Q then
 			State := MOVE1;
 		END_IF
 	MOVE1:
@@ -63,7 +70,7 @@ END_VAR]]></Declaration>
 		END_IF
 	
 	CHECK2:
-		IF Go THEN
+		IF Go and Wait2.Q THEN
 			State := MOVE2;
 		END_IF
 	
@@ -76,53 +83,7 @@ END_VAR]]></Declaration>
 		;
 		
 END_CASE
-
-
-
-
-
-
-//CASE State OF
-
-
-
-
-//	IDLE:
-//		Driver.StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.ABSOLUTE;
-		
-	
-//		IF MoveOnTrigger.Q THEN
-//			State := WAITREADY;
-//		END_IF
-
-//	WAITREADY:
-//		IF Driver.IsReady=TRUE AND Driver.IsReadyToExecute=TRUE THEN   
-//			State := POSITIONING;
-//		END_IF
-
-// 	POSITIONING:
-//		CASE State_POSITIONING OF
-//			FIRST:
-//				Driver.TargetPosition := Position1;
-//				Driver.Execute := TRUE;
-				
-//				IF MoveOnTrigger.Q AND Driver.IsInTarget=TRUE THEN
-//					Driver.Execute := FALSE;
-//					State_POSITIONING := SECOND;
-//				END_IF
-				
-//			SECOND:
-//				Driver.TargetPosition := Position2;
-//				Driver.Execute := TRUE;
-				
-//				IF MoveOnTrigger.Q AND Driver.IsInTarget=TRUE THEN
-//					Driver.Execute := FALSE;
-//					State_POSITIONING := FIRST;
-//				END_IF
-//		END_CASE
-
- 
-//END_CASE]]></ST>
+]]></ST>
     </Implementation>
     <Property Name="ScaledEncoder" Id="{99cd50c7-b8bd-016b-1033-c4b2788a6aa2}">
       <Declaration><![CDATA[PROPERTY PUBLIC ScaledEncoder : UDINT]]></Declaration>

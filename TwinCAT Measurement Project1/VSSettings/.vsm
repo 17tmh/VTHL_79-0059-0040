@@ -4,15 +4,40 @@
   <FileName></FileName>
   <Children>
     <Node>
-      <Title>YT Scope Project</Title>
+      <Title>Scope Project1</Title>
       <Expanded>True</Expanded>
-      <FileName>C:\Users\haschkt\home_local\projects\RIMU\tc\PosInterface\TwinCAT Measurement Project1\YT Scope Project.tcscopex</FileName>
+      <FileName>C:\Users\haschkt\home_local\projects\RIMU\tc\PosInterface\TwinCAT Measurement Project1\Scope Project1.tcscopex</FileName>
       <Children>
         <Node>
           <Title>DataPool</Title>
-          <Expanded>False</Expanded>
+          <Expanded>True</Expanded>
           <FileName></FileName>
-          <Children />
+          <Children>
+            <Node>
+              <Title>CurrentPosition</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+            <Node>
+              <Title>MDP5001_704_POS_Status_Actual_position</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+            <Node>
+              <Title>MDP5001_704_POS_Status_Actual_velocity</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+            <Node>
+              <Title>MDP5001_704_POS_Status_In_Target</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+          </Children>
         </Node>
         <Node>
           <Title>YT Chart</Title>
@@ -21,27 +46,48 @@
           <Children>
             <Node>
               <Title>Axis Group</Title>
-              <Expanded>False</Expanded>
+              <Expanded>True</Expanded>
               <FileName></FileName>
-              <Children />
+              <Children>
+                <Node>
+                  <Title>MDP5001_704_POS_Status_Actual_position</Title>
+                  <Expanded>False</Expanded>
+                  <FileName></FileName>
+                  <Children />
+                </Node>
+                <Node>
+                  <Title>CurrentPosition</Title>
+                  <Expanded>False</Expanded>
+                  <FileName></FileName>
+                  <Children />
+                </Node>
+              </Children>
             </Node>
             <Node>
               <Title>Axis Group (1)</Title>
-              <Expanded>False</Expanded>
+              <Expanded>True</Expanded>
               <FileName></FileName>
-              <Children />
+              <Children>
+                <Node>
+                  <Title>MDP5001_704_POS_Status_Actual_velocity</Title>
+                  <Expanded>False</Expanded>
+                  <FileName></FileName>
+                  <Children />
+                </Node>
+              </Children>
             </Node>
             <Node>
-              <Title>Time Marker</Title>
-              <Expanded>False</Expanded>
+              <Title>Axis Group (2)</Title>
+              <Expanded>True</Expanded>
               <FileName></FileName>
-              <Children />
-            </Node>
-            <Node>
-              <Title>Time Marker (1)</Title>
-              <Expanded>False</Expanded>
-              <FileName></FileName>
-              <Children />
+              <Children>
+                <Node>
+                  <Title>MDP5001_704_POS_Status_In_Target</Title>
+                  <Expanded>False</Expanded>
+                  <FileName></FileName>
+                  <Children />
+                </Node>
+              </Children>
             </Node>
           </Children>
         </Node>

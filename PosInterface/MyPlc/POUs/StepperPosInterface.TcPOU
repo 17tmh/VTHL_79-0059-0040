@@ -64,6 +64,7 @@ CASE State OF
 		IF Go and Wait1.Q then
 			State := MOVE1;
 		END_IF
+		
 	MOVE1:
 		IF stepper.MoveAbsolute(Position1) THEN
 			State := CHECK2;

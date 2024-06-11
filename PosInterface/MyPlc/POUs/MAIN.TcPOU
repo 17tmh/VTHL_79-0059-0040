@@ -10,7 +10,7 @@ VAR
 	
 	stepper : StepperPosInterface;
 	
-	
+	CurrentPosition : UDINT;
 	
 	
 	m : FB_OffOnStateMachine;
@@ -24,6 +24,7 @@ END_VAR
       <ST><![CDATA[blinker(bEnable := TRUE, bOut => output);
 
 stepper();
+CurrentPosition := stepper.ScaledEncoder;
 
 
 button_flanke(CLK := button);

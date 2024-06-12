@@ -23,13 +23,13 @@ VAR
 	Go : BOOL;
 	GoTrigger : R_TRIG; 
 	
-	Position1 : UDINT :=  DriverCalibrationValue + 12800;
-	Position2 : UDINT :=  DriverCalibrationValue + 0;
+	Position1 : UDINT :=  12800;
+	Position2 : UDINT :=  0;
 
-	ScaledEncoderHelper : LinearEquation := (x1:= UINT_TO_REAL(EncoderCalibrationValue),
-						    y1:= UDINT_TO_REAL(DriverCalibrationValue),
-                            x2:= UDINT_TO_REAL(EncoderCalibrationValue + EncoderStepsPerRotation),
-                            y2:= UDINT_TO_REAL(DriverCalibrationValue + DriverStepsPerRotation));
+	ScaledEncoderHelper : LinearEquation := (x1:= UINT_TO_LREAL(EncoderCalibrationValue),
+						    y1:= UDINT_TO_LREAL(DriverCalibrationValue),
+                            x2:= UDINT_TO_LREAL(EncoderCalibrationValue + EncoderStepsPerRotation),
+                            y2:= UDINT_TO_LREAL(DriverCalibrationValue + DriverStepsPerRotation));
 	
 	Wait1: TON := (PT := T#2S);
 	Wait2: TON := (PT := T#2S);
@@ -87,11 +87,11 @@ END_CASE
 ]]></ST>
     </Implementation>
     <Property Name="ScaledEncoder" Id="{99cd50c7-b8bd-016b-1033-c4b2788a6aa2}">
-      <Declaration><![CDATA[PROPERTY PUBLIC ScaledEncoder : UDINT]]></Declaration>
+      <Declaration><![CDATA[PROPERTY PUBLIC ScaledEncoder : DINT]]></Declaration>
       <Get Name="Get" Id="{bad83ab4-29dd-09ea-27e0-7fa72a6e891d}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[ScaledEncoder := REAL_TO_UDINT(ScaledEncoderHelper.y(Encoder.CounterValue));]]></ST>
+          <ST><![CDATA[ScaledEncoder := LREAL_TO_DINT(ScaledEncoderHelper.y(Encoder.CounterValue));]]></ST>
         </Implementation>
       </Get>
     </Property>

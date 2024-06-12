@@ -65,15 +65,18 @@ CASE State OF
 			Next(State);
 		END_IF
 	4:
-		Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := FALSE;
 		Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter_value := CounterValue;
+		Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := FALSE;
 		Next(State);
 	5:
 		Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := TRUE;
 		Next(State);
 	6:
-		First(State);
+		Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := FALSE;
+		Next(State);
+	7:
 		Calibrate := TRUE;
+		First(State);	
 END_CASE]]></ST>
       </Implementation>
     </Method>

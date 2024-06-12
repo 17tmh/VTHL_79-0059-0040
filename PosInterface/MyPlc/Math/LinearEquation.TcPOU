@@ -4,13 +4,13 @@
     <Declaration><![CDATA[FUNCTION_BLOCK LinearEquation
 
 VAR
-    x1 : REAL;  // First point x-coordinate
-    y1 : REAL;  // First point y-coordinate
-    x2 : REAL;  // Second point x-coordinate
-    y2 : REAL;  // Second point y-coordinate
+    x1 : LREAL;  // First point x-coordinate
+    y1 : LREAL;  // First point y-coordinate
+    x2 : LREAL;  // Second point x-coordinate
+    y2 : LREAL;  // Second point y-coordinate
 	
-    m : REAL;   // Slope of the line
-    b : REAL;   // Y-intercept of the line
+    m : LREAL;   // Slope of the line
+    b : LREAL;   // Y-intercept of the line
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -27,9 +27,9 @@ b := y1 - (m * x1);
       </Implementation>
     </Method>
     <Method Name="y" Id="{077e126a-6e95-0083-3a4e-b58c07bd0c3a}">
-      <Declaration><![CDATA[METHOD y : REAL
+      <Declaration><![CDATA[METHOD y : LREAL
 VAR_INPUT
-	x : REAL;   // Input x
+	x : LREAL;   // Input x
 END_VAR
 ]]></Declaration>
       <Implementation>

@@ -10,7 +10,7 @@ VAR
 	
 	stepper : StepperPosInterface;
 	
-	CurrentPosition : UDINT;
+	CurrentPosition : DINT;
 	
 	
 	m : FB_OffOnStateMachine;

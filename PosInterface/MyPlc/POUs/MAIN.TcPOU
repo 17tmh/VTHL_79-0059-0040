@@ -17,7 +17,7 @@ VAR
 	button : BOOL;
 	button_flanke : R_TRIG;
 	out : BOOL;
-	
+
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -25,7 +25,6 @@ END_VAR
 
 stepper();
 CurrentPosition := stepper.ScaledEncoder;
-
 
 button_flanke(CLK := button);
 m(Switch := button_flanke.Q);

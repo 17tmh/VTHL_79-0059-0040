@@ -12,6 +12,9 @@ VAR // CONSTANT
 END_VAR
 
 VAR
+	velo : INT := 8000;
+	acc : UINT := 3;
+
 	doit: bool := false;	
 
 	Encoder: EL5101_Standard16Bit;
@@ -38,6 +41,10 @@ END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[Wait1(IN := State = CHECK1);
 Wait2(IN := State = CHECK2);
+
+stepper.Velocity := velo;
+stepper.Acceleration := acc;
+stepper.Deacceleration := acc;
 
 CASE State OF
 	

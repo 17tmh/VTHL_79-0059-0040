@@ -62,6 +62,7 @@ CASE State OF
 	3:
 		IF IsCalibrated THEN // Counter will now be at value of 8020:08 = Calibration position
 			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;
+			StartType:= EL7031_0030_PositioningInterfaceWithInfoData_StartType.IDLE;
 			Next(State);
 		END_IF
 	4:
@@ -191,6 +192,7 @@ CASE State OF
 	3:
 		IF IsInTarget THEN
 			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;
+			StartType:= EL7031_0030_PositioningInterfaceWithInfoData_StartType.IDLE;
 			Next(State);
 		END_IF
 	4:

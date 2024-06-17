@@ -5,11 +5,12 @@
 {attribute 'strict'}
 TYPE EL7031_0030_PositioningInterfaceWithInfoData_StartType :
 (
-	UNDEFINED := 16#0000,
+	IDLE := 16#0000,
 	ABSOLUTE := 16#0001,
-	RELATIVE := 16#0002,
+//	RELATIVE := 16#0002,
+	ABSOLUTE_CHANGE := 16#1001,
 	SET_CALIBRATION := 16#6E00
-)UINT := UNDEFINED
+)UINT := IDLE
 ;
 END_TYPE
 ]]></Declaration>

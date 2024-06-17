@@ -49,33 +49,23 @@ END_VAR]]></Declaration>
 
 CASE State OF
 	0:
-		Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;
-		Next(State);
-	1:
-		StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.SET_CALIBRATION;
-		Next(State);
-	2:
 		IF IsReadyToExecute THEN
+			StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.SET_CALIBRATION;
 			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := TRUE;
 			Next(State);
 		END_IF
-	3:
+	1:
 		IF IsCalibrated THEN // Counter will now be at value of 8020:08 = Calibration position
-			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;
 			StartType:= EL7031_0030_PositioningInterfaceWithInfoData_StartType.IDLE;
+			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;
 			Next(State);
 		END_IF
-	4:
+	2:
 		Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter_value := CounterValue;
-		Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := FALSE;
-		Next(State);
-	5:
 		Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := TRUE;
 		Next(State);
-	6:
+	3:
 		Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := FALSE;
-		Next(State);
-	7:
 		Calibrate := TRUE;
 		First(State);	
 END_CASE]]></ST>
@@ -178,26 +168,19 @@ END_VAR]]></Declaration>
 
 CASE State OF
 	0:
-		Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;
-		Next(State);		
-	1:
-		StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.ABSOLUTE;
-		Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Target_position := Position;
-		Next(State);
-	2:
 		IF IsReadyToExecute THEN
+			StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.ABSOLUTE;
+			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Target_position := Position;
 			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := TRUE;
 			Next(State);
 		END_IF
-	3:
+	1:
 		IF IsInTarget THEN
-			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;
 			StartType:= EL7031_0030_PositioningInterfaceWithInfoData_StartType.IDLE;
-			Next(State);
+			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;
+			First(State);
+		    MoveAbsolute := TRUE;
 		END_IF
-	4:
-		First(State);
-		MoveAbsolute := TRUE;
 END_CASE]]></ST>
       </Implementation>
     </Method>

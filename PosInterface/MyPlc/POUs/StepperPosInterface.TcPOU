@@ -20,14 +20,15 @@ VAR
 	Encoder: EL5101_Standard16Bit;
 	Stepper : EL7031_0030_PositioningInterfaceWithInfoData;
 	
-	State : (FIRSTRUN, INIT_ENCODER, ENABLE_STEPPER, CALIBRATE_STEPPER,
-				CHECK1, MOVE1, CHECK2, MOVE2 , LAST) := FIRSTRUN;
+	State : (FIRSTRUN, INIT_ENCODER, ENABLE_STEPPER, CALIBRATE_STEPPER, GETNEXTPOS,
+				CHECK, MOVEABS, LAST) := FIRSTRUN;
 
 	Go : BOOL;
 	GoTrigger : R_TRIG; 
 	
-	Position1 : UDINT :=  12800;
-	Position2 : UDINT :=  0;
+	Pos1 : UDINT :=  0;
+	Pos0 : UDINT :=  12800;;
+	NextPos : UDINT;
 
 	ScaledEncoderHelper : LinearEquation := (x1:= UINT_TO_LREAL(EncoderCalibrationValue),
 						    y1:= UDINT_TO_LREAL(DriverCalibrationValue),
@@ -35,12 +36,10 @@ VAR
                             y2:= UDINT_TO_LREAL(DriverCalibrationValue + DriverStepsPerRotation));
 	
 	Wait1: TON := (PT := T#2S);
-	Wait2: TON := (PT := T#2S);
 			
 END_VAR]]></Declaration>
     <Implementation>
-      <ST><![CDATA[Wait1(IN := State = CHECK1);
-Wait2(IN := State = CHECK2);
+      <ST><![CDATA[Wait1(IN := State = CHECK);
 
 stepper.Velocity := velo;
 stepper.Acceleration := acc;
@@ -64,29 +63,27 @@ CASE State OF
 		
 	CALIBRATE_STEPPER:
 			IF Stepper.Calibrate(DriverCalibrationValue) THEN
-				State := CHECK1;
+				State := GETNEXTPOS;
 			END_IF
-		
-	CHECK1 :
-		IF Go and Wait1.Q then
-			State := MOVE1;
-		END_IF
-		
-	MOVE1:
-		IF stepper.MoveAbsolute(Position1) THEN
-			State := CHECK2;
-		END_IF
 	
-	CHECK2:
-		IF Go and Wait2.Q THEN
-			State := MOVE2;
+	GETNEXTPOS:
+		IF NextPos = Pos1 THEN
+			NextPos := Pos0;
+		ELSIF NextPos = Pos0 THEN
+			NextPos := Pos1;
 		END_IF
-	
-	MOVE2:
-		IF stepper.MoveAbsolute(Position2) THEN
-			State := CHECK1;
+		State := CHECK;
+			
+	CHECK:
+		IF Go AND Wait1.Q THEN
+			State := MOVEABS;
 		END_IF
-
+		
+	MOVEABS:
+		IF stepper.MoveAbsolute(NextPos) THEN
+			State := GETNEXTPOS;
+		END_IF
+		
 	LAST:
 		;
 		

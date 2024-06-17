@@ -10,11 +10,17 @@
       <Children>
         <Node>
           <Title>DataPool</Title>
-          <Expanded>False</Expanded>
+          <Expanded>True</Expanded>
           <FileName></FileName>
           <Children>
             <Node>
               <Title>CurrentPosition</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+            <Node>
+              <Title>MDP5001_511_ENC_Status_Counter_value</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
               <Children />
@@ -62,6 +68,12 @@
                   <Children />
                 </Node>
                 <Node>
+                  <Title>MDP5001_511_ENC_Status_Counter_value</Title>
+                  <Expanded>False</Expanded>
+                  <FileName></FileName>
+                  <Children />
+                </Node>
+                <Node>
                   <Title>Time Marker</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
@@ -82,6 +94,25 @@
               <Children>
                 <Node>
                   <Title>MDP5001_704_POS_Status_Actual_velocity</Title>
+                  <Expanded>False</Expanded>
+                  <FileName></FileName>
+                  <Children />
+                </Node>
+              </Children>
+            </Node>
+            <Node>
+              <Title>Axis Group (2)</Title>
+              <Expanded>True</Expanded>
+              <FileName></FileName>
+              <Children>
+                <Node>
+                  <Title>MDP5001_704_POS_Status_In_Target</Title>
+                  <Expanded>False</Expanded>
+                  <FileName></FileName>
+                  <Children />
+                </Node>
+                <Node>
+                  <Title>Time Marker (2)</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />

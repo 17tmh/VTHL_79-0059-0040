@@ -26,6 +26,12 @@
               <Children />
             </Node>
             <Node>
+              <Title>MDP5001_704_POS_Control_Target_position</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+            <Node>
               <Title>MDP5001_704_POS_Status_Actual_position</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
@@ -75,6 +81,12 @@
                 </Node>
                 <Node>
                   <Title>MDP5001_511_ENC_Status_Counter_value</Title>
+                  <Expanded>False</Expanded>
+                  <FileName></FileName>
+                  <Children />
+                </Node>
+                <Node>
+                  <Title>MDP5001_704_POS_Control_Target_position</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />

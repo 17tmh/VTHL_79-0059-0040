@@ -26,9 +26,16 @@ VAR
 	Go : BOOL;
 	GoTrigger : R_TRIG; 
 	
-	Pos1 : UDINT :=  0;
-	Pos0 : UDINT :=  12800;;
-	NextPos : UDINT;
+	PosIndex : INT := 0;
+	MaxIndex : INT := 1;
+	Pos : ARRAY[0..1] OF UDINT:= [0, 12800];
+	
+//	Pos0 : UDINT :=  0;
+//	Pos1 : UDINT :=  12800;
+
+	GoToPos : UDINT := 0;
+	
+	ChangeDirection : BOOL;
 
 	ScaledEncoderHelper : LinearEquation := (x1:= UINT_TO_LREAL(EncoderCalibrationValue),
 						    y1:= UDINT_TO_LREAL(DriverCalibrationValue),
@@ -72,11 +79,13 @@ CASE State OF
 			END_IF
 			
 	GETNEXTPOS:
-		IF NextPos = Pos1 THEN
-			NextPos := Pos0;
-		ELSIF NextPos = Pos0 THEN
-			NextPos := Pos1;
+		PosIndex := PosIndex +1;
+		IF PosIndex > MaxIndex THEN
+			PosIndex := 0;
 		END_IF
+		
+		GoToPos := Pos[PosIndex];
+
 		State := CHECK;
 			
 	CHECK:
@@ -85,12 +94,22 @@ CASE State OF
 		END_IF
 		
 	MOVEABS:
-		IF stepper.StartMoveAbsolute(NextPos) THEN
+		IF stepper.StartMoveAbsolute(GoToPos) THEN
 			State := CONTROLABS;
 		END_IF
 		
 	CONTROLABS:
-		IF stepper.ControlMovement() THEN
+		IF ChangeDirection THEN
+			IF PosIndex = 1 THEN
+				IF stepper.ActualPosition > GoToPos/2 THEN
+					PosIndex := 0;
+					GoToPos := Pos[PosIndex];
+					ChangeDirection := FALSE;
+				END_IF
+			END_IF
+		END_IF
+	
+		IF stepper.ControlMovement(GoToPos) THEN
 			State := GETNEXTPOS;
 		END_IF
 		

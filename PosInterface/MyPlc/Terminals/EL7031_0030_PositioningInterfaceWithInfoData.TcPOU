@@ -63,20 +63,34 @@ END_CASE
     <Method Name="ControlMovement" Id="{cb58322c-f5ae-0938-313d-51110745da57}">
       <Declaration><![CDATA[METHOD PUBLIC ControlMovement : BOOL
 
+VAR_INPUT
+	Position : UDINT;
+END_VAR
+
 VAR_INST
 	State: INT := 0;
+	TargetChanged : BOOL;
 END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[ControlMovement := FALSE;
 
+TargetChanged := (Position <> TargetPosition);
+
 CASE State OF
 	0:
 		IF NOT Data.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Busy THEN
-			Next(State);
+			State := 2;
+		ELSIF TargetChanged THEN
+			StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.ABSOLUTE_CHANGE;
+			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Target_position := Position;
+			State := 1;
 		END_IF
-
+		
 	1:
+		StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.ABSOLUTE;
+		First(State);
+	2:
 		IF IsInTarget THEN
 			StartType:= EL7031_0030_PositioningInterfaceWithInfoData_StartType.IDLE;
 			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;

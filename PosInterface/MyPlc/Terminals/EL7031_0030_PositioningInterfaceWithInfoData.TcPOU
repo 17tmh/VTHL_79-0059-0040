@@ -34,6 +34,60 @@ END_VAR
         </Implementation>
       </Get>
     </Property>
+    <Method Name="ChangeMovement" Id="{50481de7-e7cf-0b98-0dbf-87b8fedc98f6}">
+      <Declaration><![CDATA[METHOD PUBLIC ChangeMovement : BOOL
+
+VAR_INPUT
+	Position : UDINT;
+END_VAR
+
+VAR_INST
+	State: INT := 0;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ChangeMovement := FALSE;
+
+CASE State OF
+	0:
+		StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.ABSOLUTE_CHANGE;
+		Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Target_position := Position;
+		Next(State);
+	1:
+		StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.ABSOLUTE;
+		ChangeMovement := TRUE;
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ControlMovement" Id="{cb58322c-f5ae-0938-313d-51110745da57}">
+      <Declaration><![CDATA[METHOD PUBLIC ControlMovement : BOOL
+
+VAR_INST
+	State: INT := 0;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ControlMovement := FALSE;
+
+CASE State OF
+	0:
+		IF NOT Data.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Busy THEN
+			Next(State);
+		END_IF
+
+	1:
+		IF IsInTarget THEN
+			StartType:= EL7031_0030_PositioningInterfaceWithInfoData_StartType.IDLE;
+			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;
+			First(State);
+			ControlMovement := TRUE;
+		END_IF
+
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
     <Property Name="Deacceleration" Id="{4b24f911-e628-0c9d-3182-4dcd37e5b2cf}">
       <Declaration><![CDATA[PROPERTY Deacceleration : UINT]]></Declaration>
       <Get Name="Get" Id="{55d75269-6573-0407-21b8-04c30371a239}">
@@ -116,37 +170,6 @@ END_CASE]]></ST>
         </Implementation>
       </Get>
     </Property>
-    <Method Name="MoveAbsolute" Id="{87668fee-071b-0a0b-0afd-cfb67c582a16}">
-      <Declaration><![CDATA[METHOD PUBLIC MoveAbsolute : BOOL
-
-VAR_INPUT
-	Position : UDINT;
-END_VAR
-
-VAR_INST
-	State: INT := 0;
-END_VAR]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[MoveAbsolute := FALSE;
-
-CASE State OF
-	0:
-		IF IsReadyToExecute THEN
-			StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.ABSOLUTE;
-			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Target_position := Position;
-			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := TRUE;
-			Next(State);
-		END_IF
-	1:
-		IF IsInTarget THEN
-			StartType:= EL7031_0030_PositioningInterfaceWithInfoData_StartType.IDLE;
-			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;
-			First(State);
-		    MoveAbsolute := TRUE;
-		END_IF
-END_CASE]]></ST>
-      </Implementation>
-    </Method>
     <Method Name="SetCalibrated" Id="{bc5da147-71f9-0afa-22f2-4d9b36dfb8bd}">
       <Declaration><![CDATA[METHOD PUBLIC SetCalibrated : BOOL
 
@@ -186,7 +209,9 @@ VAR_INST
 	State: INT := 0;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE state OF
+        <ST><![CDATA[SetCounter := FALSE;
+
+CASE state OF
 	0:
 		Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter_value := CounterValue;
 		Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := TRUE;
@@ -195,6 +220,35 @@ END_VAR]]></Declaration>
 		Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := FALSE;
 		SetCounter := TRUE;
 		First(State);	
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="StartMoveAbsolute" Id="{87668fee-071b-0a0b-0afd-cfb67c582a16}">
+      <Declaration><![CDATA[METHOD PUBLIC StartMoveAbsolute : BOOL
+
+VAR_INPUT
+	Position : UDINT;
+END_VAR
+
+VAR_INST
+	State: INT := 0;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[StartMoveAbsolute := FALSE;
+
+CASE State OF
+	0:
+		IF IsReadyToExecute THEN
+			StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.ABSOLUTE;
+			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Target_position := Position;
+			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := TRUE;
+			Next(State);
+		END_IF
+	1: 
+		IF 	Data.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Busy THEN
+			First(State);
+			StartMoveAbsolute := TRUE;
+		END_IF
 END_CASE]]></ST>
       </Implementation>
     </Method>

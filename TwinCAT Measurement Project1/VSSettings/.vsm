@@ -38,6 +38,12 @@
               <Children />
             </Node>
             <Node>
+              <Title>MDP5001_704_POS_Status_Busy</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+            <Node>
               <Title>MDP5001_704_POS_Status_In_Target</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
@@ -107,6 +113,12 @@
               <Children>
                 <Node>
                   <Title>MDP5001_704_POS_Status_In_Target</Title>
+                  <Expanded>False</Expanded>
+                  <FileName></FileName>
+                  <Children />
+                </Node>
+                <Node>
+                  <Title>MDP5001_704_POS_Status_Busy</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />

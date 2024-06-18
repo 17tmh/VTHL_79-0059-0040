@@ -21,7 +21,7 @@ VAR
 	Stepper : EL7031_0030_PositioningInterfaceWithInfoData;
 	
 	State : (FIRSTRUN, INIT_ENCODER, ENABLE_STEPPER, CALIBRATE_STEPPER, SETCOUNTER_STEPPER, GETNEXTPOS,
-				CHECK, MOVEABS, LAST) := FIRSTRUN;
+				CHECK, MOVEABS, CONTROLABS, LAST) := FIRSTRUN;
 
 	Go : BOOL;
 	GoTrigger : R_TRIG; 
@@ -85,7 +85,12 @@ CASE State OF
 		END_IF
 		
 	MOVEABS:
-		IF stepper.MoveAbsolute(NextPos) THEN
+		IF stepper.StartMoveAbsolute(NextPos) THEN
+			State := CONTROLABS;
+		END_IF
+		
+	CONTROLABS:
+		IF stepper.ControlMovement() THEN
 			State := GETNEXTPOS;
 		END_IF
 		

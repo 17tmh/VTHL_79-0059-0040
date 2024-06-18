@@ -35,7 +35,8 @@ VAR
 
 	GoToPos : UDINT := 0;
 	
-	ChangeDirection : BOOL;
+	ChangeDirectionOnce : BOOL;
+	ChangeDirectionAlways : BOOL;
 
 	ScaledEncoderHelper : LinearEquation := (x1:= UINT_TO_LREAL(EncoderCalibrationValue),
 						    y1:= UDINT_TO_LREAL(DriverCalibrationValue),
@@ -86,6 +87,10 @@ CASE State OF
 		
 		GoToPos := Pos[PosIndex];
 
+		IF ChangeDirectionAlways THEN
+			ChangeDirectionOnce := TRUE;
+		END_IF
+		
 		State := CHECK;
 			
 	CHECK:
@@ -99,12 +104,12 @@ CASE State OF
 		END_IF
 		
 	CONTROLABS:
-		IF ChangeDirection THEN
+		IF ChangeDirectionOnce THEN
 			IF PosIndex = 1 THEN
 				IF stepper.ActualPosition > GoToPos/2 THEN
 					PosIndex := 0;
 					GoToPos := Pos[PosIndex];
-					ChangeDirection := FALSE;
+					ChangeDirectionOnce := FALSE;
 				END_IF
 			END_IF
 		END_IF

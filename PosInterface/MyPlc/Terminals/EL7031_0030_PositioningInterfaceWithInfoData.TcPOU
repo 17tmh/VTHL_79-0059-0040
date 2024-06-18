@@ -34,43 +34,6 @@ END_VAR
         </Implementation>
       </Get>
     </Property>
-    <Method Name="Calibrate" Id="{bc5da147-71f9-0afa-22f2-4d9b36dfb8bd}">
-      <Declaration><![CDATA[METHOD PUBLIC Calibrate : BOOL
-
-VAR_INPUT
-	CounterValue : UDINT;
-END_VAR
-
-VAR_INST
-	State: INT := 0;
-END_VAR]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[Calibrate := FALSE;
-
-CASE State OF
-	0:
-		IF IsReadyToExecute THEN
-			StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.SET_CALIBRATION;
-			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := TRUE;
-			Next(State);
-		END_IF
-	1:
-		IF IsCalibrated THEN // Counter will now be at value of 8020:08 = Calibration position
-			StartType:= EL7031_0030_PositioningInterfaceWithInfoData_StartType.IDLE;
-			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;
-			Next(State);
-		END_IF
-	2:
-		Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter_value := CounterValue;
-		Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := TRUE;
-		Next(State);
-	3:
-		Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := FALSE;
-		Calibrate := TRUE;
-		First(State);	
-END_CASE]]></ST>
-      </Implementation>
-    </Method>
     <Property Name="Deacceleration" Id="{4b24f911-e628-0c9d-3182-4dcd37e5b2cf}">
       <Declaration><![CDATA[PROPERTY Deacceleration : UINT]]></Declaration>
       <Get Name="Get" Id="{55d75269-6573-0407-21b8-04c30371a239}">
@@ -181,6 +144,57 @@ CASE State OF
 			First(State);
 		    MoveAbsolute := TRUE;
 		END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetCalibrated" Id="{bc5da147-71f9-0afa-22f2-4d9b36dfb8bd}">
+      <Declaration><![CDATA[METHOD PUBLIC SetCalibrated : BOOL
+
+VAR_INST
+	State: INT := 0;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[SetCalibrated := FALSE;
+
+CASE State OF
+	0:
+		IF IsReadyToExecute THEN
+			StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.SET_CALIBRATION;
+			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := TRUE;
+			Next(State);
+		END_IF
+	1:
+		IF IsCalibrated THEN 
+			// Counter will now be at value of 8020:08 = Calibration position
+			StartType:= EL7031_0030_PositioningInterfaceWithInfoData_StartType.IDLE;
+			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;
+			SetCalibrated := TRUE;
+			First(State);
+		END_IF
+
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetCounter" Id="{67cced76-47d6-064d-24dd-b83fdb81fda0}">
+      <Declaration><![CDATA[METHOD PUBLIC SetCounter : BOOL
+
+VAR_INPUT
+	CounterValue : UDINT;
+END_VAR
+
+VAR_INST
+	State: INT := 0;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE state OF
+	0:
+		Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter_value := CounterValue;
+		Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := TRUE;
+		Next(State);
+	1:
+		Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := FALSE;
+		SetCounter := TRUE;
+		First(State);	
 END_CASE]]></ST>
       </Implementation>
     </Method>

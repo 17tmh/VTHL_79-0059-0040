@@ -20,7 +20,7 @@ VAR
 	Encoder: EL5101_Standard16Bit;
 	Stepper : EL7031_0030_PositioningInterfaceWithInfoData;
 	
-	State : (FIRSTRUN, INIT_ENCODER, ENABLE_STEPPER, CALIBRATE_STEPPER, GETNEXTPOS,
+	State : (FIRSTRUN, INIT_ENCODER, ENABLE_STEPPER, CALIBRATE_STEPPER, SETCOUNTER_STEPPER, GETNEXTPOS,
 				CHECK, MOVEABS, LAST) := FIRSTRUN;
 
 	Go : BOOL;
@@ -62,10 +62,15 @@ CASE State OF
 		END_IF
 		
 	CALIBRATE_STEPPER:
-			IF Stepper.Calibrate(DriverCalibrationValue) THEN
-				State := GETNEXTPOS;
+			IF Stepper.SetCalibrated() THEN
+				State := SETCOUNTER_STEPPER;
 			END_IF
 	
+	SETCOUNTER_STEPPER:
+			IF Stepper.SetCounter(DriverCalibrationValue) THEN
+				State := GETNEXTPOS;
+			END_IF
+			
 	GETNEXTPOS:
 		IF NextPos = Pos1 THEN
 			NextPos := Pos0;

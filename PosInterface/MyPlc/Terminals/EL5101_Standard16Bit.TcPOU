@@ -37,17 +37,12 @@ END_VAR
 CASE State OF
 	0:
 		Data.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Set_counter_value := CounterValue;
-		Data.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := FALSE;
-		Next(State);
-	1:
 		Data.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := TRUE;
 		Next(State);
-	2:
+	1:
 		Data.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := FALSE;
-		Next(State);
-	3:	
 		SetCounter := TRUE;
-		First(State);	
+		First(State);
 END_CASE]]></ST>
       </Implementation>
     </Method>

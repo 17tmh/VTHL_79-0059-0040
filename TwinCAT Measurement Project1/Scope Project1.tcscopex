@@ -79,7 +79,7 @@
           <DataType>BIT</DataType>
           <DisplayColor>Black</DisplayColor>
           <Enabled>true</Enabled>
-          <FileHandle>1</FileHandle>
+          <FileHandle>0</FileHandle>
           <ForceOversampling>false</ForceOversampling>
           <Guid>93ca5709-a79b-4719-8ad5-647fa40cd176</Guid>
           <IndexGroup>16449</IndexGroup>
@@ -161,7 +161,7 @@
           <DataType>UINT32</DataType>
           <DisplayColor>Black</DisplayColor>
           <Enabled>true</Enabled>
-          <FileHandle>2</FileHandle>
+          <FileHandle>0</FileHandle>
           <ForceOversampling>false</ForceOversampling>
           <Guid>fb4d4bae-0458-4cb0-b975-4295f63097e4</Guid>
           <IndexGroup>16448</IndexGroup>
@@ -243,7 +243,7 @@
           <DataType>INT16</DataType>
           <DisplayColor>Black</DisplayColor>
           <Enabled>true</Enabled>
-          <FileHandle>3</FileHandle>
+          <FileHandle>0</FileHandle>
           <ForceOversampling>false</ForceOversampling>
           <Guid>f8a994ed-4d5f-4082-9c9b-7413bb324b8c</Guid>
           <IndexGroup>16448</IndexGroup>
@@ -325,7 +325,7 @@
           <DataType>INT32</DataType>
           <DisplayColor>Black</DisplayColor>
           <Enabled>true</Enabled>
-          <FileHandle>4</FileHandle>
+          <FileHandle>0</FileHandle>
           <ForceOversampling>false</ForceOversampling>
           <Guid>d93ddc10-7d24-4d3c-9d29-0e1a40b0a5a1</Guid>
           <IndexGroup>16448</IndexGroup>
@@ -407,7 +407,7 @@
           <DataType>UINT32</DataType>
           <DisplayColor>Black</DisplayColor>
           <Enabled>true</Enabled>
-          <FileHandle>5</FileHandle>
+          <FileHandle>0</FileHandle>
           <ForceOversampling>false</ForceOversampling>
           <Guid>d142cab9-b280-4a1b-87b0-3b7cb098ae52</Guid>
           <IndexGroup>16448</IndexGroup>
@@ -1258,7 +1258,7 @@
                   <ShowTitle>true</ShowTitle>
                   <SortPriority>100</SortPriority>
                   <SubMember />
-                  <TimePosition>133631028278799749</TimePosition>
+                  <TimePosition>44885718</TimePosition>
                   <Title>Time Marker (2)</Title>
                   <ValuePrecision>4</ValuePrecision>
                   <Visible>true</Visible>

@@ -84,7 +84,7 @@ CASE State OF
 			State := 2;
 		ELSIF TargetChanged THEN
 			StartType := EL70x1_PositioningInterfaceWithInfoData_StartType.ABSOLUTE_CHANGE;
-			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Target_position := Position;
+			TargetPosition := Position;
 			State := 1;
 		END_IF
 		
@@ -94,7 +94,7 @@ CASE State OF
 	2:
 		IF IsInTarget THEN
 			StartType:= EL70x1_PositioningInterfaceWithInfoData_StartType.IDLE;
-			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;
+			Execute := FALSE;
 			First(State);
 			ControlMovement := TRUE;
 		END_IF

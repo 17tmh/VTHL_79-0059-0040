@@ -21,7 +21,7 @@ VAR
 	Stepper2700 : EL7031_0030_PositioningInterfaceWithInfoData;
 	Stepper4000: EL7041_PositioningInterfaceWithInfoData;
 	
-	StepperNumber : INT := 1;
+	StepperNumber : INT := 2;
 	
 	State : (FIRSTRUN, INIT_ENCODER, ENABLE_STEPPER, CALIBRATE_STEPPER, SETCOUNTER_STEPPER, GETNEXTPOS,
 				CHECK, MOVEABS, CONTROLABS, LAST) := FIRSTRUN;
@@ -72,8 +72,14 @@ CASE State OF
 		END_IF
 		
 	ENABLE_STEPPER:
-		IF Stepper2700.Enable() THEN
-			State := CALIBRATE_STEPPER;
+		IF StepperNumber = 1 THEN
+			IF Stepper2700.Enable() THEN
+				State := CALIBRATE_STEPPER;
+			END_IF
+		ELSIF StepperNumber = 2 THEN
+			IF Stepper4000.Enable() THEN
+				State := CALIBRATE_STEPPER;
+			END_IF			
 		END_IF
 		
 	CALIBRATE_STEPPER:
@@ -132,6 +138,7 @@ CASE State OF
 		IF StepperNumber = 1 THEN
 			
 		
+
 		IF ChangeDirectionOnce THEN
 			IF PosIndex = 1 THEN
 				IF Stepper2700.ActualPosition > GoToPos/2 THEN
@@ -146,11 +153,14 @@ CASE State OF
 			State := GETNEXTPOS;
 		END_IF
 
+		
+		
+		
 		ELSIF StepperNumber = 2 THEN
 		
 				IF ChangeDirectionOnce THEN
 			IF PosIndex = 1 THEN
-				IF Stepper2700.ActualPosition > GoToPos/2 THEN
+				IF Stepper4000.ActualPosition > GoToPos/2 THEN
 					PosIndex := 0;
 					GoToPos := Pos[PosIndex];
 					ChangeDirectionOnce := FALSE;
@@ -158,7 +168,7 @@ CASE State OF
 			END_IF
 		END_IF
 	
-		IF Stepper2700.ControlMovement(GoToPos) THEN
+		IF Stepper4000.ControlMovement(GoToPos) THEN
 			State := GETNEXTPOS;
 		END_IF
 		

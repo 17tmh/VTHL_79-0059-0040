@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <POU Name="EL7041_PositioningInterfaceWithInfoData" Id="{5fc81b93-31c3-001f-051b-54a16d491b1d}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK EL7041_PositioningInterfaceWithInfoData
+    <Declaration><![CDATA[FUNCTION_BLOCK EL7041_PositioningInterfaceWithInfoData IMPLEMENTS StepperTerminal
 
 VAR
 //	Data : MDP5001_300_511_703_704_0AD3BB22;
@@ -197,7 +197,7 @@ IsBusy := Data.MDP5001_511_703_704_Input.MDP5001_704_POS_Status_Status.Busy;]]><
       </Get>
     </Property>
     <Property Name="IsCalibrated" Id="{b20bd933-1edc-02f2-1495-49651fae6192}">
-      <Declaration><![CDATA[PROPERTY PRIVATE IsCalibrated : BOOL]]></Declaration>
+      <Declaration><![CDATA[PROPERTY IsCalibrated : BOOL]]></Declaration>
       <Get Name="Get" Id="{63d612ee-2df6-078c-3930-4d6c3c5cd74a}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>

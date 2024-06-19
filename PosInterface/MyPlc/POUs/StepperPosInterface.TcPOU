@@ -20,6 +20,8 @@ VAR
 	Encoder: EL5101_Standard16Bit;
 	Stepper2700 : EL7031_0030_PositioningInterfaceWithInfoData;
 	Stepper4000: EL7041_PositioningInterfaceWithInfoData;
+
+	Stepper : StepperTerminal;
 	
 	StepperNumber : INT := 2;
 	
@@ -50,7 +52,9 @@ VAR
 			
 END_VAR]]></Declaration>
     <Implementation>
-      <ST><![CDATA[Wait1(IN := State = CHECK);
+      <ST><![CDATA[Stepper:= Stepper4000;
+
+Wait1(IN := State = CHECK);
 
 Stepper2700.Velocity := velo;
 Stepper2700.Acceleration := acc;

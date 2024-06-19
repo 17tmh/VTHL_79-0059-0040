@@ -4,9 +4,7 @@
     <Declaration><![CDATA[FUNCTION_BLOCK EL7041_PositioningInterfaceWithInfoData IMPLEMENTS StepperTerminal
 
 VAR
-//	Data : MDP5001_300_511_703_704_0AD3BB22;
 	Data : MDP5001_511_703_704_6ADE4E58;
-	
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -17,17 +15,13 @@ END_VAR
       <Get Name="Get" Id="{efd4bd57-f081-077c-0fae-4d95a461c793}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[//Acceleration := Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Acceleration;
-
-Acceleration := Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Acceleration;]]></ST>
+          <ST><![CDATA[Acceleration := Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Acceleration;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{a252aaf9-0652-0c11-32ce-f3848c3e666b}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[//Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Acceleration := Acceleration;
-
-Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Acceleration := Acceleration;]]></ST>
+          <ST><![CDATA[Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Acceleration := Acceleration;]]></ST>
         </Implementation>
       </Set>
     </Property>
@@ -36,8 +30,7 @@ Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Acceleration := Accelera
       <Get Name="Get" Id="{8ff8a8e4-812f-06d4-0fe3-fccb34a962b9}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[//ActualPosition := Data.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Actual_position;
-ActualPosition := Data.MDP5001_511_703_704_Input.MDP5001_704_POS_Status_Actual_position;]]></ST>
+          <ST><![CDATA[ActualPosition := Data.MDP5001_511_703_704_Input.MDP5001_704_POS_Status_Actual_position;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -58,7 +51,6 @@ END_VAR
 CASE State OF
 	0:
 		StartType := EL70x1_PositioningInterfaceWithInfoData_StartType.ABSOLUTE_CHANGE;
-//		Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Target_position := Position;
 		TargetPosition := Position;
 		Next(State);
 	1:
@@ -115,15 +107,13 @@ END_CASE
       <Get Name="Get" Id="{7780ec69-7f8a-0b67-001b-cda7195b73f1}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[//Deacceleration := Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Deceleration;
-Deceleration := Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Deceleration;]]></ST>
+          <ST><![CDATA[Deceleration := Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Deceleration;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{076befa3-a656-0213-1fa5-f4f8f6bbb554}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[//Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Deceleration := Deacceleration;
-Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Deceleration := Deceleration;]]></ST>
+          <ST><![CDATA[Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Deceleration := Deceleration;]]></ST>
         </Implementation>
       </Set>
     </Property>
@@ -157,15 +147,13 @@ END_CASE]]></ST>
       <Get Name="Get" Id="{66c03b53-59c5-0f15-32d7-314bacee6cca}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[//EnableBit := Data.MDP5001_300_511_703_704_Output.MDP5001_703_STM_Control_Enable;
-EnableBit := Data.MDP5001_511_703_704_Output.MDP5001_703_STM_Control_Control.Enable;]]></ST>
+          <ST><![CDATA[EnableBit := Data.MDP5001_511_703_704_Output.MDP5001_703_STM_Control_Control.Enable;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{433d0922-2595-0473-2dfc-f9e105d068e3}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[//Data.MDP5001_300_511_703_704_Output.MDP5001_703_STM_Control_Enable := EnableBit;
-Data.MDP5001_511_703_704_Output.MDP5001_703_STM_Control_Control.Enable := EnableBit;]]></ST>
+          <ST><![CDATA[Data.MDP5001_511_703_704_Output.MDP5001_703_STM_Control_Control.Enable := EnableBit;]]></ST>
         </Implementation>
       </Set>
     </Property>
@@ -174,15 +162,13 @@ Data.MDP5001_511_703_704_Output.MDP5001_703_STM_Control_Control.Enable := Enable
       <Get Name="Get" Id="{61ddbf97-dddc-0465-225b-81118690b57b}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[//Execute := Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute;
-Execute := Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Control.Execute;]]></ST>
+          <ST><![CDATA[Execute := Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Control.Execute;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{6bce9492-4089-013e-152b-694661497052}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[//Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := Execute;
-Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Control.Execute := Execute;]]></ST>
+          <ST><![CDATA[Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Control.Execute := Execute;]]></ST>
         </Implementation>
       </Set>
     </Property>
@@ -191,8 +177,7 @@ Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Control.Execute := Execu
       <Get Name="Get" Id="{b3c6ac31-f636-0076-3b1f-8f3b0e451049}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[//IsBusy := Data.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Busy;
-IsBusy := Data.MDP5001_511_703_704_Input.MDP5001_704_POS_Status_Status.Busy;]]></ST>
+          <ST><![CDATA[IsBusy := Data.MDP5001_511_703_704_Input.MDP5001_704_POS_Status_Status.Busy;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -201,8 +186,7 @@ IsBusy := Data.MDP5001_511_703_704_Input.MDP5001_704_POS_Status_Status.Busy;]]><
       <Get Name="Get" Id="{63d612ee-2df6-078c-3930-4d6c3c5cd74a}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[//IsCalibrated := Data.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Calibrated;
-IsCalibrated := Data.MDP5001_511_703_704_Input.MDP5001_704_POS_Status_Status.Calibrated;]]></ST>
+          <ST><![CDATA[IsCalibrated := Data.MDP5001_511_703_704_Input.MDP5001_704_POS_Status_Status.Calibrated;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -211,8 +195,7 @@ IsCalibrated := Data.MDP5001_511_703_704_Input.MDP5001_704_POS_Status_Status.Cal
       <Get Name="Get" Id="{a09cf8d7-0ae9-0f81-3705-ee76d47eb138}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[//IsInTarget := Data.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_In_Target;
-IsInTarget := Data.MDP5001_511_703_704_Input.MDP5001_704_POS_Status_Status.In_Target;]]></ST>
+          <ST><![CDATA[IsInTarget := Data.MDP5001_511_703_704_Input.MDP5001_704_POS_Status_Status.In_Target;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -221,8 +204,7 @@ IsInTarget := Data.MDP5001_511_703_704_Input.MDP5001_704_POS_Status_Status.In_Ta
       <Get Name="Get" Id="{cde7f376-0479-0fe2-131d-1b73a91b3118}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[//IsReady := Data.MDP5001_300_511_703_704_Input.MDP5001_703_STM_Status_Ready;
-IsReady := Data.MDP5001_511_703_704_Input.MDP5001_703_STM_Status_Status.Ready;]]></ST>
+          <ST><![CDATA[IsReady := Data.MDP5001_511_703_704_Input.MDP5001_703_STM_Status_Status.Ready;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -231,8 +213,7 @@ IsReady := Data.MDP5001_511_703_704_Input.MDP5001_703_STM_Status_Status.Ready;]]
       <Get Name="Get" Id="{c91b64f8-bbd8-09a4-18d1-338500dd9a48}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[//IsReadyToEnable := Data.MDP5001_300_511_703_704_Input.MDP5001_703_STM_Status_Ready_to_enable;
-IsReadyToEnable := Data.MDP5001_511_703_704_Input.MDP5001_703_STM_Status_Status.Ready_to_enable;]]></ST>
+          <ST><![CDATA[IsReadyToEnable := Data.MDP5001_511_703_704_Input.MDP5001_703_STM_Status_Status.Ready_to_enable;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -241,8 +222,7 @@ IsReadyToEnable := Data.MDP5001_511_703_704_Input.MDP5001_703_STM_Status_Status.
       <Get Name="Get" Id="{4f63b367-9e6c-0111-2f7e-b2505bdf27c1}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[//IsReadyToExecute := Data.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Ready_to_execute;
-IsReadyToExecute := Data.MDP5001_511_703_704_Input.MDP5001_704_POS_Status_Status.Ready_to_execute;]]></ST>
+          <ST><![CDATA[IsReadyToExecute := Data.MDP5001_511_703_704_Input.MDP5001_704_POS_Status_Status.Ready_to_execute;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -304,15 +284,13 @@ END_CASE]]></ST>
       <Get Name="Get" Id="{43a63d3c-3f2e-035e-0777-e8e8a08d4b0c}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[//SetCounterBit := Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter;
-SetCounterBit := Data.MDP5001_511_703_704_Output.MDP5001_511_ENC_Control_Control.Set_counter;]]></ST>
+          <ST><![CDATA[SetCounterBit := Data.MDP5001_511_703_704_Output.MDP5001_511_ENC_Control_Control.Set_counter;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{e63b6880-f9c6-06e9-1e23-d16c3197c399}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[//Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := SetCounterBit;
-Data.MDP5001_511_703_704_Output.MDP5001_511_ENC_Control_Control.Set_counter := SetCounterBit;]]></ST>
+          <ST><![CDATA[Data.MDP5001_511_703_704_Output.MDP5001_511_ENC_Control_Control.Set_counter := SetCounterBit;]]></ST>
         </Implementation>
       </Set>
     </Property>
@@ -321,15 +299,13 @@ Data.MDP5001_511_703_704_Output.MDP5001_511_ENC_Control_Control.Set_counter := S
       <Get Name="Get" Id="{647ece14-9912-0321-26ad-fb4106802375}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[//SetCounterValue := Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter_value;
-SetCounterValue := Data.MDP5001_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter_value;]]></ST>
+          <ST><![CDATA[SetCounterValue := Data.MDP5001_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter_value;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{3136e251-6fae-0d7e-1a0b-e50d9fcdfbdc}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[//Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter_value := SetCounterValue;
-Data.MDP5001_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter_value := SetCounterValue;]]></ST>
+          <ST><![CDATA[Data.MDP5001_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter_value := SetCounterValue;]]></ST>
         </Implementation>
       </Set>
     </Property>
@@ -367,8 +343,7 @@ END_CASE]]></ST>
       <Set Name="Set" Id="{9b2b4286-b3d7-0355-0fa7-758caa2b0e7e}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[//Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Start_type := StartType;
-Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Start_type := StartType;]]></ST>
+          <ST><![CDATA[Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Start_type := StartType;]]></ST>
         </Implementation>
       </Set>
     </Property>
@@ -377,15 +352,13 @@ Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Start_type := StartType;
       <Get Name="Get" Id="{cbf151d6-4c0f-0541-0a5a-d70feab52ad7}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[//TargetPosition := Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Target_position;
-TargetPosition := Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Target_position;]]></ST>
+          <ST><![CDATA[TargetPosition := Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Target_position;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{578a758a-dc7c-060d-0670-48bbae512400}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[//Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Target_position := TargetPosition;
-Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Target_position := TargetPosition;]]></ST>
+          <ST><![CDATA[Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Target_position := TargetPosition;]]></ST>
         </Implementation>
       </Set>
     </Property>
@@ -394,15 +367,13 @@ Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Target_position := Targe
       <Get Name="Get" Id="{91b5e359-a4bf-041d-0b5d-f1c8e3119a65}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[//Velocity := Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Velocity;
-Velocity := Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Velocity;]]></ST>
+          <ST><![CDATA[Velocity := Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Velocity;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{7b5ecd34-8f57-048e-1d5c-9a04e7a46248}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[//Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Velocity := Velocity;
-Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Velocity := Velocity;]]></ST>
+          <ST><![CDATA[Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Velocity := Velocity;]]></ST>
         </Implementation>
       </Set>
     </Property>

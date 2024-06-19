@@ -7,7 +7,6 @@ TYPE EL70x1_PositioningInterfaceWithInfoData_StartType :
 (
 	IDLE := 16#0000,
 	ABSOLUTE := 16#0001,
-//	RELATIVE := 16#0002,
 	ABSOLUTE_CHANGE := 16#1001,
 	SET_CALIBRATION := 16#6E00
 )UINT := IDLE

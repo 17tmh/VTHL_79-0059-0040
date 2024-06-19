@@ -50,11 +50,12 @@ END_VAR
 
 CASE State OF
 	0:
-		StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.ABSOLUTE_CHANGE;
-		Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Target_position := Position;
+		StartType := EL70x1_PositioningInterfaceWithInfoData_StartType.ABSOLUTE_CHANGE;
+//		Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Target_position := Position;
+		TargetPosition := Position;
 		Next(State);
 	1:
-		StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.ABSOLUTE;
+		StartType := EL70x1_PositioningInterfaceWithInfoData_StartType.ABSOLUTE;
 		ChangeMovement := TRUE;
 END_CASE
 ]]></ST>
@@ -79,20 +80,20 @@ TargetChanged := (Position <> TargetPosition);
 
 CASE State OF
 	0:
-		IF NOT Data.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Busy THEN
+		IF NOT IsBusy THEN
 			State := 2;
 		ELSIF TargetChanged THEN
-			StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.ABSOLUTE_CHANGE;
+			StartType := EL70x1_PositioningInterfaceWithInfoData_StartType.ABSOLUTE_CHANGE;
 			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Target_position := Position;
 			State := 1;
 		END_IF
 		
 	1:
-		StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.ABSOLUTE;
+		StartType := EL70x1_PositioningInterfaceWithInfoData_StartType.ABSOLUTE;
 		First(State);
 	2:
 		IF IsInTarget THEN
-			StartType:= EL7031_0030_PositioningInterfaceWithInfoData_StartType.IDLE;
+			StartType:= EL70x1_PositioningInterfaceWithInfoData_StartType.IDLE;
 			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;
 			First(State);
 			ControlMovement := TRUE;
@@ -157,6 +158,15 @@ END_CASE]]></ST>
         </Implementation>
       </Set>
     </Property>
+    <Property Name="IsBusy" Id="{d8137a91-67e5-0859-13e3-eb6afab4b63c}">
+      <Declaration><![CDATA[PROPERTY PUBLIC IsBusy : BOOL]]></Declaration>
+      <Get Name="Get" Id="{6f6f2741-e639-0cae-3471-bbcf66d727e2}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[IsBusy := Data.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Busy;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Property Name="IsCalibrated" Id="{2fd5720c-c04f-06e3-3e2f-4916217b5c29}">
       <Declaration><![CDATA[PROPERTY PRIVATE IsCalibrated : BOOL]]></Declaration>
       <Get Name="Get" Id="{aa744215-c221-0e04-17e5-1259851e8252}">
@@ -196,14 +206,14 @@ END_VAR]]></Declaration>
 CASE State OF
 	0:
 		IF IsReadyToExecute THEN
-			StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.SET_CALIBRATION;
+			StartType := EL70x1_PositioningInterfaceWithInfoData_StartType.SET_CALIBRATION;
 			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := TRUE;
 			Next(State);
 		END_IF
 	1:
 		IF IsCalibrated THEN 
 			// Counter will now be at value of 8020:08 = Calibration position
-			StartType:= EL7031_0030_PositioningInterfaceWithInfoData_StartType.IDLE;
+			StartType:= EL70x1_PositioningInterfaceWithInfoData_StartType.IDLE;
 			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := FALSE;
 			SetCalibrated := TRUE;
 			First(State);
@@ -253,7 +263,7 @@ END_VAR]]></Declaration>
 CASE State OF
 	0:
 		IF IsReadyToExecute THEN
-			StartType := EL7031_0030_PositioningInterfaceWithInfoData_StartType.ABSOLUTE;
+			StartType := EL70x1_PositioningInterfaceWithInfoData_StartType.ABSOLUTE;
 			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Target_position := Position;
 			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := TRUE;
 			Next(State);
@@ -267,7 +277,7 @@ END_CASE]]></ST>
       </Implementation>
     </Method>
     <Property Name="StartType" Id="{86415c74-2045-06e3-249d-15c4f1a35bc2}">
-      <Declaration><![CDATA[PROPERTY PRIVATE StartType : EL7031_0030_PositioningInterfaceWithInfoData_StartType]]></Declaration>
+      <Declaration><![CDATA[PROPERTY PRIVATE StartType : EL70x1_PositioningInterfaceWithInfoData_StartType]]></Declaration>
       <Set Name="Set" Id="{0b46a15f-4bd5-078c-25b3-0285def870ae}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>

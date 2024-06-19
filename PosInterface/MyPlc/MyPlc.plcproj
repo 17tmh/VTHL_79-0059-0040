@@ -57,7 +57,7 @@
     <Compile Include="Terminals\EL7031_0030_PositioningInterfaceWithInfoData.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Terminals\EL7031_0030_PositioningInterfaceWithInfoData_StartType.TcDUT">
+    <Compile Include="Terminals\EL70x1_PositioningInterfaceWithInfoData_StartType.TcDUT">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Visualisierungsmanager.TcVMO">

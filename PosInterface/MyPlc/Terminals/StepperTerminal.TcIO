@@ -36,8 +36,8 @@ END_VAR
 
 ]]></Declaration>
     </Method>
-    <Property Name="Deacceleration" Id="{8ea020fc-6fa4-06df-060d-e13fa8b4fcf7}">
-      <Declaration><![CDATA[PROPERTY Deacceleration : UINT]]></Declaration>
+    <Property Name="Deceleration" Id="{8ea020fc-6fa4-06df-060d-e13fa8b4fcf7}">
+      <Declaration><![CDATA[PROPERTY Deceleration : UINT]]></Declaration>
       <Get Name="Get" Id="{979bf830-8d30-0dbe-2b8e-09e5c2d9c67c}">
         <Declaration><![CDATA[]]></Declaration>
       </Get>

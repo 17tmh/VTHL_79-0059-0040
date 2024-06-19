@@ -62,7 +62,7 @@ Wait1(IN := State = CHECK);
 
 Stepper.Velocity := velo;
 Stepper.Acceleration := acc;
-Stepper.Deacceleration := acc;
+Stepper.Deceleration := acc;
 
 CASE State OF
 	

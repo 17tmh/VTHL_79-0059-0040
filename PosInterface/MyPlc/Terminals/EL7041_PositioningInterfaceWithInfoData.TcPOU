@@ -110,20 +110,20 @@ END_CASE
 ]]></ST>
       </Implementation>
     </Method>
-    <Property Name="Deacceleration" Id="{9e2680a3-230d-0a89-226c-54847563f0a1}">
-      <Declaration><![CDATA[PROPERTY Deacceleration : UINT]]></Declaration>
+    <Property Name="Deceleration" Id="{9e2680a3-230d-0a89-226c-54847563f0a1}">
+      <Declaration><![CDATA[PROPERTY Deceleration : UINT]]></Declaration>
       <Get Name="Get" Id="{7780ec69-7f8a-0b67-001b-cda7195b73f1}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
           <ST><![CDATA[//Deacceleration := Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Deceleration;
-Deacceleration := Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Deceleration;]]></ST>
+Deceleration := Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Deceleration;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{076befa3-a656-0213-1fa5-f4f8f6bbb554}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
           <ST><![CDATA[//Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Deceleration := Deacceleration;
-Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Deceleration := Deacceleration;]]></ST>
+Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Deceleration := Deceleration;]]></ST>
         </Implementation>
       </Set>
     </Property>

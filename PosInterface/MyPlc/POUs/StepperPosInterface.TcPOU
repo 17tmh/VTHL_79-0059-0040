@@ -21,7 +21,7 @@ VAR
 	Stepper2700 : EL7031_0030_PositioningInterfaceWithInfoData;
 	Stepper4000: EL7041_PositioningInterfaceWithInfoData;
 
-	Stepper : StepperTerminal;
+	Stepper : IStepperTerminal;
 	
 	StepperNumber : INT := 2;
 	

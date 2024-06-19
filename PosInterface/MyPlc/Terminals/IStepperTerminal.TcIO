@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <Itf Name="StepperTerminal" Id="{e6b18e26-9c0f-09d8-10ed-a6234a287ca3}">
-    <Declaration><![CDATA[INTERFACE StepperTerminal
+  <Itf Name="IStepperTerminal" Id="{e6b18e26-9c0f-09d8-10ed-a6234a287ca3}">
+    <Declaration><![CDATA[INTERFACE IStepperTerminal
 ]]></Declaration>
     <Property Name="Acceleration" Id="{62b131e6-cb34-02a5-0fc2-a9ef297e51b9}">
       <Declaration><![CDATA[PROPERTY Acceleration : UINT]]></Declaration>

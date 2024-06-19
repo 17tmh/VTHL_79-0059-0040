@@ -327,12 +327,12 @@ CASE State OF
 	0:
 		IF IsReadyToExecute THEN
 			StartType := EL70x1_PositioningInterfaceWithInfoData_StartType.ABSOLUTE;
-			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Target_position := Position;
-			Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := TRUE;
+			TargetPosition := Position;
+			Execute := TRUE;
 			Next(State);
 		END_IF
 	1: 
-		IF 	Data.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Busy THEN
+		IF 	IsBusy THEN
 			First(State);
 			StartMoveAbsolute := TRUE;
 		END_IF

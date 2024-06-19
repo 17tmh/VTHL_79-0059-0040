@@ -7,7 +7,7 @@ VAR
 	bremse2 AT %Q*: BOOL := TRUE; 
 	
 	output AT %Q*: BOOL;
-	blinker : FB_Blinker;
+	blinker : FB_Blinky;
 	
 	stepper : StepperPosInterface;
 	

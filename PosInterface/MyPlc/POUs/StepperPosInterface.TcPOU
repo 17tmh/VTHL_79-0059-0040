@@ -18,7 +18,7 @@ VAR
 	doit: bool := false;	
 
 	Encoder: EL5101_Standard16Bit;
-	Stepper2700 : EL7031_0030_PositioningInterfaceWithInfoData;
+	Stepper2800 : EL7031_0030_PositioningInterfaceWithInfoData;
 	Stepper4000: EL7041_PositioningInterfaceWithInfoData;
 
 	Stepper : IStepperTerminal;
@@ -53,7 +53,7 @@ VAR
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[IF StepperNumber = 1 THEN
-	Stepper := Stepper2700;
+	Stepper := Stepper2800;
 ELSIF StepperNumber = 2 THEN
 	Stepper := Stepper4000;
 END_IF

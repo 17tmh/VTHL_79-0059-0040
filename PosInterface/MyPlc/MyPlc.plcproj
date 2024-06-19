@@ -24,22 +24,16 @@
     <Compile Include="GlobalTextList.TcGTLO">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Math\Next.TcPOU">
+    <Compile Include="Utils\FB_Blinky.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Math\LinearEquation.TcPOU">
+    <Compile Include="Utils\Next.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Math\First.TcPOU">
+    <Compile Include="Utils\LinearEquation.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Misc\E_OffOnState.TcDUT">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Misc\FB_Blinker.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Misc\FB_OffOnStateMachine.TcPOU">
+    <Compile Include="Utils\First.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="PlcTask.TcTTO">
@@ -81,10 +75,7 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="DUTs" />
-    <Folder Include="GVLs" />
-    <Folder Include="Math" />
-    <Folder Include="Misc" />
+    <Folder Include="Utils" />
     <Folder Include="Terminals" />
     <Folder Include="VISUs" />
     <Folder Include="POUs" />

@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="FB_Blinker" Id="{406516b3-53dc-46a1-8abc-3ebb108a87cd}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK FB_Blinker
+  <POU Name="FB_Blinky" Id="{406516b3-53dc-46a1-8abc-3ebb108a87cd}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_Blinky
 
 VAR_INPUT
   bEnable: BOOL; // Kommentar: schaltet die Funktion ein

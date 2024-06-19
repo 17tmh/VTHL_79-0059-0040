@@ -26,6 +26,11 @@
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>
+              <v n="TextID">"926"</v>
+              <v n="TextDefault">"Act Pos Stepper2800"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
               <v n="TextID">"678"</v>
               <v n="TextDefault">"Act Pos Stepper4000"</v>
               <l n="LanguageTexts" t="ArrayList" />

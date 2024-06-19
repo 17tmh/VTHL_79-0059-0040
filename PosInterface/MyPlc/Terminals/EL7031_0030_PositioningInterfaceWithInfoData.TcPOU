@@ -183,7 +183,7 @@ END_CASE]]></ST>
       </Get>
     </Property>
     <Property Name="IsCalibrated" Id="{2fd5720c-c04f-06e3-3e2f-4916217b5c29}">
-      <Declaration><![CDATA[PROPERTY PRIVATE IsCalibrated : BOOL]]></Declaration>
+      <Declaration><![CDATA[PROPERTY IsCalibrated : BOOL]]></Declaration>
       <Get Name="Get" Id="{aa744215-c221-0e04-17e5-1259851e8252}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
@@ -210,7 +210,7 @@ END_CASE]]></ST>
       </Get>
     </Property>
     <Property Name="IsReadyToEnable" Id="{71420e0d-abac-07b4-1271-0502dbabcc2d}">
-      <Declaration><![CDATA[PROPERTY PRIVATE IsReadyToEnable : BOOL]]></Declaration>
+      <Declaration><![CDATA[PROPERTY IsReadyToEnable : BOOL]]></Declaration>
       <Get Name="Get" Id="{d259225d-1712-0448-2d5c-64de03b4115a}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
@@ -219,7 +219,7 @@ END_CASE]]></ST>
       </Get>
     </Property>
     <Property Name="IsReadyToExecute" Id="{238c3710-edc2-00e0-3dff-aaf570e41476}">
-      <Declaration><![CDATA[PROPERTY PRIVATE IsReadyToExecute : BOOL]]></Declaration>
+      <Declaration><![CDATA[PROPERTY IsReadyToExecute : BOOL]]></Declaration>
       <Get Name="Get" Id="{65222bed-157f-0570-3579-a854fe206e6f}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
@@ -340,7 +340,7 @@ END_CASE]]></ST>
       </Implementation>
     </Method>
     <Property Name="StartType" Id="{86415c74-2045-06e3-249d-15c4f1a35bc2}">
-      <Declaration><![CDATA[PROPERTY PRIVATE StartType : EL70x1_PositioningInterfaceWithInfoData_StartType]]></Declaration>
+      <Declaration><![CDATA[PROPERTY StartType : EL70x1_PositioningInterfaceWithInfoData_StartType]]></Declaration>
       <Set Name="Set" Id="{0b46a15f-4bd5-078c-25b3-0285def870ae}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>

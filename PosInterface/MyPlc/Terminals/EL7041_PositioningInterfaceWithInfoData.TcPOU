@@ -227,7 +227,7 @@ IsReady := Data.MDP5001_511_703_704_Input.MDP5001_703_STM_Status_Status.Ready;]]
       </Get>
     </Property>
     <Property Name="IsReadyToEnable" Id="{f8601551-b67b-0a31-0cc2-d53a977d7123}">
-      <Declaration><![CDATA[PROPERTY PRIVATE IsReadyToEnable : BOOL]]></Declaration>
+      <Declaration><![CDATA[PROPERTY IsReadyToEnable : BOOL]]></Declaration>
       <Get Name="Get" Id="{c91b64f8-bbd8-09a4-18d1-338500dd9a48}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
@@ -237,7 +237,7 @@ IsReadyToEnable := Data.MDP5001_511_703_704_Input.MDP5001_703_STM_Status_Status.
       </Get>
     </Property>
     <Property Name="IsReadyToExecute" Id="{5a125646-3c1f-0c08-07e9-0b667c424d16}">
-      <Declaration><![CDATA[PROPERTY PRIVATE IsReadyToExecute : BOOL]]></Declaration>
+      <Declaration><![CDATA[PROPERTY IsReadyToExecute : BOOL]]></Declaration>
       <Get Name="Get" Id="{4f63b367-9e6c-0111-2f7e-b2505bdf27c1}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
@@ -363,7 +363,7 @@ END_CASE]]></ST>
       </Implementation>
     </Method>
     <Property Name="StartType" Id="{b8813bc5-e6c6-0273-281f-6e1aa32e240e}">
-      <Declaration><![CDATA[PROPERTY PRIVATE StartType : EL70x1_PositioningInterfaceWithInfoData_StartType]]></Declaration>
+      <Declaration><![CDATA[PROPERTY StartType : EL70x1_PositioningInterfaceWithInfoData_StartType]]></Declaration>
       <Set Name="Set" Id="{9b2b4286-b3d7-0355-0fa7-758caa2b0e7e}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>

@@ -10,16 +10,12 @@ VAR
 	blinker : FB_Blinky;
 	
 	stepper : StepperPosInterface;
-	
-	CurrentPosition : DINT;
 END_VAR
 ]]></Declaration>
     <Implementation>
       <ST><![CDATA[blinker(bEnable := TRUE, bOut => output);
 
 stepper();
-
-CurrentPosition := stepper.ScaledEncoder;
 
 
 ]]></ST>

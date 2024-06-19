@@ -3,7 +3,7 @@
   <POU Name="StepperPosInterface" Id="{c92b8c13-ba69-0b14-0bb2-1a34f2726f80}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK StepperPosInterface
 
-VAR // CONSTANT
+VAR CONSTANT
 	DriverCalibrationValue : UDINT := 0;
 	EncoderCalibrationValue: UINT := 1000;
 	
@@ -45,6 +45,18 @@ VAR
 	
 	Wait: TON := (PT := T#2S);
 
+END_VAR
+
+VAR_OUTPUT
+	PositionActual : DINT;
+	PositionTerminalVirtualAxis : UDINT;
+	PositionTerminalCounter : UDINT;
+	PositionTarget : UDINT;
+	
+	VelocityTerminalVitualAxis : DINT;
+	
+	TerminalIsInTarget : BOOL;
+	TerminalIsBusy : BOOL;
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[IF StepperNumber = 1 THEN
@@ -128,7 +140,8 @@ CASE State OF
 		;
 		
 END_CASE
-]]></ST>
+
+UpdateOutput();]]></ST>
     </Implementation>
     <Property Name="ScaledEncoder" Id="{99cd50c7-b8bd-016b-1033-c4b2788a6aa2}">
       <Declaration><![CDATA[PROPERTY PUBLIC ScaledEncoder : DINT]]></Declaration>
@@ -139,5 +152,20 @@ END_CASE
         </Implementation>
       </Get>
     </Property>
+    <Method Name="UpdateOutput" Id="{52e3495f-70da-0889-08ee-193403ef90a5}">
+      <Declaration><![CDATA[METHOD UpdateOutput
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[	PositionActual := ScaledEncoder;
+	PositionTerminalVirtualAxis := Stepper.ActualPosition;
+	PositionTerminalCounter := Stepper.CounterValue;
+	PositionTarget := Stepper.TargetPosition;
+	
+    VelocityTerminalVitualAxis := Stepper.ActualVelocity;
+	
+	TerminalIsInTarget := Stepper.IsBusy;
+	TerminalIsBusy := Stepper.IsInTarget;]]></ST>
+      </Implementation>
+    </Method>
   </POU>
 </TcPlcObject>

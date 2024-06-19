@@ -34,6 +34,24 @@ END_VAR
         </Implementation>
       </Get>
     </Property>
+    <Property Name="ActualVelocity" Id="{ffea2d53-fa59-044d-3ae1-afb10880cc51}">
+      <Declaration><![CDATA[PROPERTY PUBLIC ActualVelocity : INT]]></Declaration>
+      <Get Name="Get" Id="{c465576a-2657-0839-0e4c-bbd0ef0b74c1}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[ActualVelocity := Data.MDP5001_511_703_704_Input.MDP5001_704_POS_Status_Actual_velocity;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="CounterValue" Id="{470d1a6a-3388-01e7-36c0-b1fda187e1a5}">
+      <Declaration><![CDATA[PROPERTY PUBLIC CounterValue : UDINT]]></Declaration>
+      <Get Name="Get" Id="{7ba381bc-b9de-0711-1559-0112928d7b32}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CounterValue := Data.MDP5001_511_703_704_Input.MDP5001_511_ENC_Status_Counter_value;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Property Name="Deceleration" Id="{9e2680a3-230d-0a89-226c-54847563f0a1}">
       <Declaration><![CDATA[PROPERTY Deceleration : UINT]]></Declaration>
       <Get Name="Get" Id="{7780ec69-7f8a-0b67-001b-cda7195b73f1}">

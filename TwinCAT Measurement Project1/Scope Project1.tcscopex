@@ -28,7 +28,7 @@
   <KeepPreviousImageExports>true</KeepPreviousImageExports>
   <Layout>&lt;?xml version="1.0" encoding="utf-16"?&gt;
 &lt;Layout&gt;
-  &lt;Window Guid="e35cda87-c41a-4da1-99a8-575760e860a1" LastFocused="133632639480597592" DockedSize="200" PopupSize="0" FloatingLocation="-1, -1" FloatingSize="550, 400" LastOpenDockSituation="Document" LastFixedDockSituation="Document" LastFixedDockLocation="Right" LastFloatingWindowGuid="00000000-0000-0000-0000-000000000000" LastDockContainerCount="0" LastDockContainerIndex="0" DockedWorkingSize="250, 400" DockedWindowGroupGuid="00000000-0000-0000-0000-000000000000" DockedIndexInWindowGroup="0" DockedSplitPath="0" DocumentWorkingSize="250, 400" DocumentWindowGroupGuid="a0e5020e-bc1b-4e4c-95bf-83a93da12d80" DocumentIndexInWindowGroup="0" DocumentSplitPath="0" FloatingWorkingSize="250, 400" FloatingWindowGroupGuid="00000000-0000-0000-0000-000000000000" FloatingIndexInWindowGroup="0" FloatingSplitPath="0" /&gt;
+  &lt;Window Guid="e35cda87-c41a-4da1-99a8-575760e860a1" LastFocused="133632819049998941" DockedSize="200" PopupSize="0" FloatingLocation="-1, -1" FloatingSize="550, 400" LastOpenDockSituation="Document" LastFixedDockSituation="Document" LastFixedDockLocation="Right" LastFloatingWindowGuid="00000000-0000-0000-0000-000000000000" LastDockContainerCount="0" LastDockContainerIndex="0" DockedWorkingSize="250, 400" DockedWindowGroupGuid="00000000-0000-0000-0000-000000000000" DockedIndexInWindowGroup="0" DockedSplitPath="0" DocumentWorkingSize="250, 400" DocumentWindowGroupGuid="a0e5020e-bc1b-4e4c-95bf-83a93da12d80" DocumentIndexInWindowGroup="0" DocumentSplitPath="0" FloatingWorkingSize="250, 400" FloatingWindowGroupGuid="00000000-0000-0000-0000-000000000000" FloatingIndexInWindowGroup="0" FloatingSplitPath="0" /&gt;
   &lt;DocumentContainer Dock="5"&gt;
     &lt;SplitLayoutSystem WorkingSize="250, 400" SplitMode="0"&gt;
       &lt;ControlLayoutSystem WorkingSize="250, 400" Guid="a0e5020e-bc1b-4e4c-95bf-83a93da12d80" Collapsed="0" SelectedControl="e35cda87-c41a-4da1-99a8-575760e860a1"&gt;
@@ -81,11 +81,11 @@
           <Enabled>true</Enabled>
           <FileHandle>1</FileHandle>
           <ForceOversampling>false</ForceOversampling>
-          <Guid>726ef635-fdd2-45fd-a7da-a4df9b86c2e5</Guid>
+          <Guid>dd73a0ee-c77c-4777-b251-20435b06c4b5</Guid>
           <IndexGroup>16448</IndexGroup>
-          <IndexOffset>418060</IndexOffset>
+          <IndexOffset>884008</IndexOffset>
           <IsHistorical>false</IsHistorical>
-          <Name>CurrentPosition</Name>
+          <Name>PositionActual</Name>
           <Oversample>0</Oversample>
           <RawUnit>
             <Transformation>
@@ -128,7 +128,7 @@
           <SortPriority>10</SortPriority>
           <SubMember />
           <SymbolBased>true</SymbolBased>
-          <SymbolName>MAIN.CurrentPosition</SymbolName>
+          <SymbolName>MAIN.stepper.PositionActual</SymbolName>
           <TargetPort>851</TargetPort>
           <TimeOffset>0</TimeOffset>
           <Title>AdsAcquisition_89</Title>
@@ -163,11 +163,11 @@
           <Enabled>true</Enabled>
           <FileHandle>2</FileHandle>
           <ForceOversampling>false</ForceOversampling>
-          <Guid>b136de93-7113-4810-b286-6d653d11cb37</Guid>
+          <Guid>dbfc5ff9-b970-435a-a0f6-df4fc78b7b7a</Guid>
           <IndexGroup>16448</IndexGroup>
-          <IndexOffset>879844</IndexOffset>
+          <IndexOffset>884012</IndexOffset>
           <IsHistorical>false</IsHistorical>
-          <Name>MDP5001_704_POS_Status_Actual_position</Name>
+          <Name>PositionTerminalVirtualAxis</Name>
           <Oversample>0</Oversample>
           <RawUnit>
             <Transformation>
@@ -210,7 +210,7 @@
           <SortPriority>10</SortPriority>
           <SubMember />
           <SymbolBased>true</SymbolBased>
-          <SymbolName>MAIN.stepper.Stepper2700.Data.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Actual_position</SymbolName>
+          <SymbolName>MAIN.stepper.PositionTerminalVirtualAxis</SymbolName>
           <TargetPort>851</TargetPort>
           <TimeOffset>0</TimeOffset>
           <Title>AdsAcquisition_89</Title>
@@ -245,11 +245,11 @@
           <Enabled>true</Enabled>
           <FileHandle>3</FileHandle>
           <ForceOversampling>false</ForceOversampling>
-          <Guid>704a76df-46fb-40c2-9b89-64ecf1afd4fb</Guid>
+          <Guid>5918ff1f-2979-480c-b800-a58a772d9cbf</Guid>
           <IndexGroup>16448</IndexGroup>
-          <IndexOffset>879828</IndexOffset>
+          <IndexOffset>884016</IndexOffset>
           <IsHistorical>false</IsHistorical>
-          <Name>MDP5001_511_ENC_Status_Counter_value</Name>
+          <Name>PositionTerminalCounter</Name>
           <Oversample>0</Oversample>
           <RawUnit>
             <Transformation>
@@ -292,7 +292,253 @@
           <SortPriority>10</SortPriority>
           <SubMember />
           <SymbolBased>true</SymbolBased>
-          <SymbolName>MAIN.stepper.Stepper2700.Data.MDP5001_300_511_703_704_Input.MDP5001_511_ENC_Status_Counter_value</SymbolName>
+          <SymbolName>MAIN.stepper.PositionTerminalCounter</SymbolName>
+          <TargetPort>851</TargetPort>
+          <TimeOffset>0</TimeOffset>
+          <Title>AdsAcquisition_89</Title>
+          <UseLocalServer>true</UseLocalServer>
+          <UseTaskSampleTime>true</UseTaskSampleTime>
+          <UTF8Encoding>false</UTF8Encoding>
+          <VariableSize>4</VariableSize>
+        </AdsAcquisition>
+        <AdsAcquisition AssemblyName="TwinCAT.Measurement.Scope.API.Model">
+          <AmsNetId>5.88.77.194.1.1</AmsNetId>
+          <Area>Local</Area>
+          <ArrayLength>0</ArrayLength>
+          <BaseSampleTime>10000</BaseSampleTime>
+          <ChannelStyleInformation />
+          <Comment></Comment>
+          <CompressionMode>Uncompressed</CompressionMode>
+          <ContextMask>0</ContextMask>
+          <DataAccess>
+            <DataAccessMode>
+              <Source>TwinCAT</Source>
+              <Protocoll>ADS</Protocoll>
+              <Format>TcBinary</Format>
+              <TimeContext>Present</TimeContext>
+              <TimeTangeInfo>
+                <StartTimeStamp>0</StartTimeStamp>
+                <EndTimeStamp>0</EndTimeStamp>
+              </TimeTangeInfo>
+            </DataAccessMode>
+          </DataAccess>
+          <DataType>BIT</DataType>
+          <DisplayColor>Black</DisplayColor>
+          <Enabled>true</Enabled>
+          <FileHandle>4</FileHandle>
+          <ForceOversampling>false</ForceOversampling>
+          <Guid>79203a7f-d812-42c9-8e5b-07fe91ee65e9</Guid>
+          <IndexGroup>16448</IndexGroup>
+          <IndexOffset>884025</IndexOffset>
+          <IsHistorical>false</IsHistorical>
+          <Name>TerminalIsBusy</Name>
+          <Oversample>0</Oversample>
+          <RawUnit>
+            <Transformation>
+              <BaseUnitValue>0</BaseUnitValue>
+              <Name>None</Name>
+              <ScaleFactor>1</ScaleFactor>
+              <SourceUnitPrefix>none</SourceUnitPrefix>
+              <SourceUnitString />
+              <Symbol>1</Symbol>
+              <TargetUnitString />
+              <TargetUnitValue>0</TargetUnitValue>
+            </Transformation>
+            <Unit>
+              <BaseUnitString />
+              <BaseUnitValue>0</BaseUnitValue>
+              <NameExtension />
+              <Offset>0</Offset>
+              <Prefix>none</Prefix>
+              <ReturnText> (None) </ReturnText>
+              <ScaleFactor>1</ScaleFactor>
+              <Symbol></Symbol>
+            </Unit>
+            <UnitOffsetResult>0</UnitOffsetResult>
+            <UnitScaleResult>1</UnitScaleResult>
+            <UserUnit>
+              <BaseName>UnitOfOne</BaseName>
+              <BaseUnitString />
+              <BaseUnitValue>0</BaseUnitValue>
+              <Name>None</Name>
+              <NameExtension />
+              <Offset>0</Offset>
+              <Prefix>none</Prefix>
+              <ScaleFactor>1</ScaleFactor>
+              <Symbol></Symbol>
+              <UserPrefix>none</UserPrefix>
+            </UserUnit>
+          </RawUnit>
+          <SaveOption>IncludeDataInSVDX</SaveOption>
+          <ServerHandle>0</ServerHandle>
+          <SortPriority>10</SortPriority>
+          <SubMember />
+          <SymbolBased>true</SymbolBased>
+          <SymbolName>MAIN.stepper.TerminalIsBusy</SymbolName>
+          <TargetPort>851</TargetPort>
+          <TimeOffset>0</TimeOffset>
+          <Title>AdsAcquisition_89</Title>
+          <UseLocalServer>true</UseLocalServer>
+          <UseTaskSampleTime>true</UseTaskSampleTime>
+          <UTF8Encoding>false</UTF8Encoding>
+          <VariableSize>1</VariableSize>
+        </AdsAcquisition>
+        <AdsAcquisition AssemblyName="TwinCAT.Measurement.Scope.API.Model">
+          <AmsNetId>5.88.77.194.1.1</AmsNetId>
+          <Area>Local</Area>
+          <ArrayLength>0</ArrayLength>
+          <BaseSampleTime>10000</BaseSampleTime>
+          <ChannelStyleInformation />
+          <Comment></Comment>
+          <CompressionMode>Uncompressed</CompressionMode>
+          <ContextMask>0</ContextMask>
+          <DataAccess>
+            <DataAccessMode>
+              <Source>TwinCAT</Source>
+              <Protocoll>ADS</Protocoll>
+              <Format>TcBinary</Format>
+              <TimeContext>Present</TimeContext>
+              <TimeTangeInfo>
+                <StartTimeStamp>0</StartTimeStamp>
+                <EndTimeStamp>0</EndTimeStamp>
+              </TimeTangeInfo>
+            </DataAccessMode>
+          </DataAccess>
+          <DataType>BIT</DataType>
+          <DisplayColor>Black</DisplayColor>
+          <Enabled>true</Enabled>
+          <FileHandle>5</FileHandle>
+          <ForceOversampling>false</ForceOversampling>
+          <Guid>d1598a58-93f0-4964-b7aa-e66c1c5feeba</Guid>
+          <IndexGroup>16448</IndexGroup>
+          <IndexOffset>884024</IndexOffset>
+          <IsHistorical>false</IsHistorical>
+          <Name>TerminalIsInTarget</Name>
+          <Oversample>0</Oversample>
+          <RawUnit>
+            <Transformation>
+              <BaseUnitValue>0</BaseUnitValue>
+              <Name>None</Name>
+              <ScaleFactor>1</ScaleFactor>
+              <SourceUnitPrefix>none</SourceUnitPrefix>
+              <SourceUnitString />
+              <Symbol>1</Symbol>
+              <TargetUnitString />
+              <TargetUnitValue>0</TargetUnitValue>
+            </Transformation>
+            <Unit>
+              <BaseUnitString />
+              <BaseUnitValue>0</BaseUnitValue>
+              <NameExtension />
+              <Offset>0</Offset>
+              <Prefix>none</Prefix>
+              <ReturnText> (None) </ReturnText>
+              <ScaleFactor>1</ScaleFactor>
+              <Symbol></Symbol>
+            </Unit>
+            <UnitOffsetResult>0</UnitOffsetResult>
+            <UnitScaleResult>1</UnitScaleResult>
+            <UserUnit>
+              <BaseName>UnitOfOne</BaseName>
+              <BaseUnitString />
+              <BaseUnitValue>0</BaseUnitValue>
+              <Name>None</Name>
+              <NameExtension />
+              <Offset>0</Offset>
+              <Prefix>none</Prefix>
+              <ScaleFactor>1</ScaleFactor>
+              <Symbol></Symbol>
+              <UserPrefix>none</UserPrefix>
+            </UserUnit>
+          </RawUnit>
+          <SaveOption>IncludeDataInSVDX</SaveOption>
+          <ServerHandle>0</ServerHandle>
+          <SortPriority>10</SortPriority>
+          <SubMember />
+          <SymbolBased>true</SymbolBased>
+          <SymbolName>MAIN.stepper.TerminalIsInTarget</SymbolName>
+          <TargetPort>851</TargetPort>
+          <TimeOffset>0</TimeOffset>
+          <Title>AdsAcquisition_89</Title>
+          <UseLocalServer>true</UseLocalServer>
+          <UseTaskSampleTime>true</UseTaskSampleTime>
+          <UTF8Encoding>false</UTF8Encoding>
+          <VariableSize>1</VariableSize>
+        </AdsAcquisition>
+        <AdsAcquisition AssemblyName="TwinCAT.Measurement.Scope.API.Model">
+          <AmsNetId>5.88.77.194.1.1</AmsNetId>
+          <Area>Local</Area>
+          <ArrayLength>0</ArrayLength>
+          <BaseSampleTime>10000</BaseSampleTime>
+          <ChannelStyleInformation />
+          <Comment></Comment>
+          <CompressionMode>Uncompressed</CompressionMode>
+          <ContextMask>0</ContextMask>
+          <DataAccess>
+            <DataAccessMode>
+              <Source>TwinCAT</Source>
+              <Protocoll>ADS</Protocoll>
+              <Format>TcBinary</Format>
+              <TimeContext>Present</TimeContext>
+              <TimeTangeInfo>
+                <StartTimeStamp>0</StartTimeStamp>
+                <EndTimeStamp>0</EndTimeStamp>
+              </TimeTangeInfo>
+            </DataAccessMode>
+          </DataAccess>
+          <DataType>INT32</DataType>
+          <DisplayColor>Black</DisplayColor>
+          <Enabled>true</Enabled>
+          <FileHandle>6</FileHandle>
+          <ForceOversampling>false</ForceOversampling>
+          <Guid>d6f28518-7421-4456-8a80-449b54a1e693</Guid>
+          <IndexGroup>16448</IndexGroup>
+          <IndexOffset>442936</IndexOffset>
+          <IsHistorical>false</IsHistorical>
+          <Name>VelocityTerminalVitualAxis</Name>
+          <Oversample>0</Oversample>
+          <RawUnit>
+            <Transformation>
+              <BaseUnitValue>0</BaseUnitValue>
+              <Name>None</Name>
+              <ScaleFactor>1</ScaleFactor>
+              <SourceUnitPrefix>none</SourceUnitPrefix>
+              <SourceUnitString />
+              <Symbol>1</Symbol>
+              <TargetUnitString />
+              <TargetUnitValue>0</TargetUnitValue>
+            </Transformation>
+            <Unit>
+              <BaseUnitString />
+              <BaseUnitValue>0</BaseUnitValue>
+              <NameExtension />
+              <Offset>0</Offset>
+              <Prefix>none</Prefix>
+              <ReturnText> (None) </ReturnText>
+              <ScaleFactor>1</ScaleFactor>
+              <Symbol></Symbol>
+            </Unit>
+            <UnitOffsetResult>0</UnitOffsetResult>
+            <UnitScaleResult>1</UnitScaleResult>
+            <UserUnit>
+              <BaseName>UnitOfOne</BaseName>
+              <BaseUnitString />
+              <BaseUnitValue>0</BaseUnitValue>
+              <Name>None</Name>
+              <NameExtension />
+              <Offset>0</Offset>
+              <Prefix>none</Prefix>
+              <ScaleFactor>1</ScaleFactor>
+              <Symbol></Symbol>
+              <UserPrefix>none</UserPrefix>
+            </UserUnit>
+          </RawUnit>
+          <SaveOption>IncludeDataInSVDX</SaveOption>
+          <ServerHandle>0</ServerHandle>
+          <SortPriority>10</SortPriority>
+          <SubMember />
+          <SymbolBased>true</SymbolBased>
+          <SymbolName>MAIN.stepper.VelocityTerminalVitualAxis</SymbolName>
           <TargetPort>851</TargetPort>
           <TimeOffset>0</TimeOffset>
           <Title>AdsAcquisition_89</Title>
@@ -325,13 +571,13 @@
           <DataType>UINT32</DataType>
           <DisplayColor>Black</DisplayColor>
           <Enabled>true</Enabled>
-          <FileHandle>4</FileHandle>
+          <FileHandle>7</FileHandle>
           <ForceOversampling>false</ForceOversampling>
-          <Guid>28f74ab8-3451-446e-aaf9-4e9f309a6f8f</Guid>
+          <Guid>bf908d06-3589-4381-ab36-15d88325f847</Guid>
           <IndexGroup>16448</IndexGroup>
-          <IndexOffset>879876</IndexOffset>
+          <IndexOffset>442932</IndexOffset>
           <IsHistorical>false</IsHistorical>
-          <Name>MDP5001_704_POS_Control_Target_position</Name>
+          <Name>PositionTarget</Name>
           <Oversample>0</Oversample>
           <RawUnit>
             <Transformation>
@@ -374,7 +620,7 @@
           <SortPriority>10</SortPriority>
           <SubMember />
           <SymbolBased>true</SymbolBased>
-          <SymbolName>MAIN.stepper.Stepper2700.Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Target_position</SymbolName>
+          <SymbolName>MAIN.stepper.PositionTarget</SymbolName>
           <TargetPort>851</TargetPort>
           <TimeOffset>0</TimeOffset>
           <Title>AdsAcquisition_89</Title>
@@ -382,252 +628,6 @@
           <UseTaskSampleTime>true</UseTaskSampleTime>
           <UTF8Encoding>false</UTF8Encoding>
           <VariableSize>4</VariableSize>
-        </AdsAcquisition>
-        <AdsAcquisition AssemblyName="TwinCAT.Measurement.Scope.API.Model">
-          <AmsNetId>5.88.77.194.1.1</AmsNetId>
-          <Area>Local</Area>
-          <ArrayLength>0</ArrayLength>
-          <BaseSampleTime>10000</BaseSampleTime>
-          <ChannelStyleInformation />
-          <Comment></Comment>
-          <CompressionMode>Uncompressed</CompressionMode>
-          <ContextMask>0</ContextMask>
-          <DataAccess>
-            <DataAccessMode>
-              <Source>TwinCAT</Source>
-              <Protocoll>ADS</Protocoll>
-              <Format>TcBinary</Format>
-              <TimeContext>Present</TimeContext>
-              <TimeTangeInfo>
-                <StartTimeStamp>0</StartTimeStamp>
-                <EndTimeStamp>0</EndTimeStamp>
-              </TimeTangeInfo>
-            </DataAccessMode>
-          </DataAccess>
-          <DataType>INT16</DataType>
-          <DisplayColor>Black</DisplayColor>
-          <Enabled>true</Enabled>
-          <FileHandle>5</FileHandle>
-          <ForceOversampling>false</ForceOversampling>
-          <Guid>38215fa2-4181-4e2c-913d-e398d4a8e27d</Guid>
-          <IndexGroup>16448</IndexGroup>
-          <IndexOffset>879848</IndexOffset>
-          <IsHistorical>false</IsHistorical>
-          <Name>MDP5001_704_POS_Status_Actual_velocity</Name>
-          <Oversample>0</Oversample>
-          <RawUnit>
-            <Transformation>
-              <BaseUnitValue>0</BaseUnitValue>
-              <Name>None</Name>
-              <ScaleFactor>1</ScaleFactor>
-              <SourceUnitPrefix>none</SourceUnitPrefix>
-              <SourceUnitString />
-              <Symbol>1</Symbol>
-              <TargetUnitString />
-              <TargetUnitValue>0</TargetUnitValue>
-            </Transformation>
-            <Unit>
-              <BaseUnitString />
-              <BaseUnitValue>0</BaseUnitValue>
-              <NameExtension />
-              <Offset>0</Offset>
-              <Prefix>none</Prefix>
-              <ReturnText> (None) </ReturnText>
-              <ScaleFactor>1</ScaleFactor>
-              <Symbol></Symbol>
-            </Unit>
-            <UnitOffsetResult>0</UnitOffsetResult>
-            <UnitScaleResult>1</UnitScaleResult>
-            <UserUnit>
-              <BaseName>UnitOfOne</BaseName>
-              <BaseUnitString />
-              <BaseUnitValue>0</BaseUnitValue>
-              <Name>None</Name>
-              <NameExtension />
-              <Offset>0</Offset>
-              <Prefix>none</Prefix>
-              <ScaleFactor>1</ScaleFactor>
-              <Symbol></Symbol>
-              <UserPrefix>none</UserPrefix>
-            </UserUnit>
-          </RawUnit>
-          <SaveOption>IncludeDataInSVDX</SaveOption>
-          <ServerHandle>0</ServerHandle>
-          <SortPriority>10</SortPriority>
-          <SubMember />
-          <SymbolBased>true</SymbolBased>
-          <SymbolName>MAIN.stepper.Stepper2700.Data.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Actual_velocity</SymbolName>
-          <TargetPort>851</TargetPort>
-          <TimeOffset>0</TimeOffset>
-          <Title>AdsAcquisition_89</Title>
-          <UseLocalServer>true</UseLocalServer>
-          <UseTaskSampleTime>true</UseTaskSampleTime>
-          <UTF8Encoding>false</UTF8Encoding>
-          <VariableSize>2</VariableSize>
-        </AdsAcquisition>
-        <AdsAcquisition AssemblyName="TwinCAT.Measurement.Scope.API.Model">
-          <AmsNetId>5.88.77.194.1.1</AmsNetId>
-          <Area>Local</Area>
-          <ArrayLength>0</ArrayLength>
-          <BaseSampleTime>10000</BaseSampleTime>
-          <ChannelStyleInformation />
-          <Comment></Comment>
-          <CompressionMode>Uncompressed</CompressionMode>
-          <ContextMask>0</ContextMask>
-          <DataAccess>
-            <DataAccessMode>
-              <Source>TwinCAT</Source>
-              <Protocoll>ADS</Protocoll>
-              <Format>TcBinary</Format>
-              <TimeContext>Present</TimeContext>
-              <TimeTangeInfo>
-                <StartTimeStamp>0</StartTimeStamp>
-                <EndTimeStamp>0</EndTimeStamp>
-              </TimeTangeInfo>
-            </DataAccessMode>
-          </DataAccess>
-          <DataType>BIT</DataType>
-          <DisplayColor>Black</DisplayColor>
-          <Enabled>true</Enabled>
-          <FileHandle>6</FileHandle>
-          <ForceOversampling>false</ForceOversampling>
-          <Guid>2680a5b8-db52-45a1-8b23-4f2f9a3afc19</Guid>
-          <IndexGroup>16449</IndexGroup>
-          <IndexOffset>7038736</IndexOffset>
-          <IsHistorical>false</IsHistorical>
-          <Name>MDP5001_704_POS_Status_Busy</Name>
-          <Oversample>0</Oversample>
-          <RawUnit>
-            <Transformation>
-              <BaseUnitValue>0</BaseUnitValue>
-              <Name>None</Name>
-              <ScaleFactor>1</ScaleFactor>
-              <SourceUnitPrefix>none</SourceUnitPrefix>
-              <SourceUnitString />
-              <Symbol>1</Symbol>
-              <TargetUnitString />
-              <TargetUnitValue>0</TargetUnitValue>
-            </Transformation>
-            <Unit>
-              <BaseUnitString />
-              <BaseUnitValue>0</BaseUnitValue>
-              <NameExtension />
-              <Offset>0</Offset>
-              <Prefix>none</Prefix>
-              <ReturnText> (None) </ReturnText>
-              <ScaleFactor>1</ScaleFactor>
-              <Symbol></Symbol>
-            </Unit>
-            <UnitOffsetResult>0</UnitOffsetResult>
-            <UnitScaleResult>1</UnitScaleResult>
-            <UserUnit>
-              <BaseName>UnitOfOne</BaseName>
-              <BaseUnitString />
-              <BaseUnitValue>0</BaseUnitValue>
-              <Name>None</Name>
-              <NameExtension />
-              <Offset>0</Offset>
-              <Prefix>none</Prefix>
-              <ScaleFactor>1</ScaleFactor>
-              <Symbol></Symbol>
-              <UserPrefix>none</UserPrefix>
-            </UserUnit>
-          </RawUnit>
-          <SaveOption>IncludeDataInSVDX</SaveOption>
-          <ServerHandle>0</ServerHandle>
-          <SortPriority>10</SortPriority>
-          <SubMember />
-          <SymbolBased>true</SymbolBased>
-          <SymbolName>MAIN.stepper.Stepper2700.Data.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Busy</SymbolName>
-          <TargetPort>851</TargetPort>
-          <TimeOffset>0</TimeOffset>
-          <Title>AdsAcquisition_89</Title>
-          <UseLocalServer>true</UseLocalServer>
-          <UseTaskSampleTime>true</UseTaskSampleTime>
-          <UTF8Encoding>false</UTF8Encoding>
-          <VariableSize>1</VariableSize>
-        </AdsAcquisition>
-        <AdsAcquisition AssemblyName="TwinCAT.Measurement.Scope.API.Model">
-          <AmsNetId>5.88.77.194.1.1</AmsNetId>
-          <Area>Local</Area>
-          <ArrayLength>0</ArrayLength>
-          <BaseSampleTime>10000</BaseSampleTime>
-          <ChannelStyleInformation />
-          <Comment></Comment>
-          <CompressionMode>Uncompressed</CompressionMode>
-          <ContextMask>0</ContextMask>
-          <DataAccess>
-            <DataAccessMode>
-              <Source>TwinCAT</Source>
-              <Protocoll>ADS</Protocoll>
-              <Format>TcBinary</Format>
-              <TimeContext>Present</TimeContext>
-              <TimeTangeInfo>
-                <StartTimeStamp>0</StartTimeStamp>
-                <EndTimeStamp>0</EndTimeStamp>
-              </TimeTangeInfo>
-            </DataAccessMode>
-          </DataAccess>
-          <DataType>BIT</DataType>
-          <DisplayColor>Black</DisplayColor>
-          <Enabled>true</Enabled>
-          <FileHandle>7</FileHandle>
-          <ForceOversampling>false</ForceOversampling>
-          <Guid>c79cb436-1829-466d-a7b9-ec9434d0fbcf</Guid>
-          <IndexGroup>16449</IndexGroup>
-          <IndexOffset>7038737</IndexOffset>
-          <IsHistorical>false</IsHistorical>
-          <Name>MDP5001_704_POS_Status_In_Target</Name>
-          <Oversample>0</Oversample>
-          <RawUnit>
-            <Transformation>
-              <BaseUnitValue>0</BaseUnitValue>
-              <Name>None</Name>
-              <ScaleFactor>1</ScaleFactor>
-              <SourceUnitPrefix>none</SourceUnitPrefix>
-              <SourceUnitString />
-              <Symbol>1</Symbol>
-              <TargetUnitString />
-              <TargetUnitValue>0</TargetUnitValue>
-            </Transformation>
-            <Unit>
-              <BaseUnitString />
-              <BaseUnitValue>0</BaseUnitValue>
-              <NameExtension />
-              <Offset>0</Offset>
-              <Prefix>none</Prefix>
-              <ReturnText> (None) </ReturnText>
-              <ScaleFactor>1</ScaleFactor>
-              <Symbol></Symbol>
-            </Unit>
-            <UnitOffsetResult>0</UnitOffsetResult>
-            <UnitScaleResult>1</UnitScaleResult>
-            <UserUnit>
-              <BaseName>UnitOfOne</BaseName>
-              <BaseUnitString />
-              <BaseUnitValue>0</BaseUnitValue>
-              <Name>None</Name>
-              <NameExtension />
-              <Offset>0</Offset>
-              <Prefix>none</Prefix>
-              <ScaleFactor>1</ScaleFactor>
-              <Symbol></Symbol>
-              <UserPrefix>none</UserPrefix>
-            </UserUnit>
-          </RawUnit>
-          <SaveOption>IncludeDataInSVDX</SaveOption>
-          <ServerHandle>0</ServerHandle>
-          <SortPriority>10</SortPriority>
-          <SubMember />
-          <SymbolBased>true</SymbolBased>
-          <SymbolName>MAIN.stepper.Stepper2700.Data.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_In_Target</SymbolName>
-          <TargetPort>851</TargetPort>
-          <TimeOffset>0</TimeOffset>
-          <Title>AdsAcquisition_89</Title>
-          <UseLocalServer>true</UseLocalServer>
-          <UseTaskSampleTime>true</UseTaskSampleTime>
-          <UTF8Encoding>false</UTF8Encoding>
-          <VariableSize>1</VariableSize>
         </AdsAcquisition>
       </SubMember>
       <Title>DataPool_65</Title>
@@ -758,7 +758,7 @@
                   <ShowTitle>true</ShowTitle>
                   <SortPriority>100</SortPriority>
                   <SubMember />
-                  <TimePosition>133632622448010000</TimePosition>
+                  <TimePosition>133632801839010000</TimePosition>
                   <Title>Time Marker</Title>
                   <ValuePrecision>4</ValuePrecision>
                   <Visible>true</Visible>
@@ -782,7 +782,7 @@
                   <ShowTitle>true</ShowTitle>
                   <SortPriority>100</SortPriority>
                   <SubMember />
-                  <TimePosition>133632622448010000</TimePosition>
+                  <TimePosition>133632801839010000</TimePosition>
                   <Title>Time Marker (1)</Title>
                   <ValuePrecision>4</ValuePrecision>
                   <Visible>true</Visible>
@@ -795,17 +795,17 @@
               <Comment />
               <DisplayColor>-16744448</DisplayColor>
               <Enabled>true</Enabled>
-              <Guid>20cac75e-24ba-437d-97ae-0e46ebbd753e</Guid>
-              <Name>CurrentPosition</Name>
+              <Guid>07db75ef-c49f-48c7-b261-824efbe022bb</Guid>
+              <Name>PositionActual</Name>
               <SortPriority>10</SortPriority>
               <SubMember>
                 <AcquisitionInterpreter AssemblyName="TwinCAT.Measurement.Scope.API.Model">
-                  <AcquisitionGUID>726ef635-fdd2-45fd-a7da-a4df9b86c2e5</AcquisitionGUID>
+                  <AcquisitionGUID>dd73a0ee-c77c-4777-b251-20435b06c4b5</AcquisitionGUID>
                   <BitMask>18446744073709551615</BitMask>
                   <Comment />
                   <DisplayColor>Black</DisplayColor>
-                  <Guid>c4a2514c-b67f-40d4-be94-b6eb6dc831e6</Guid>
-                  <Name>Y: CurrentPosition</Name>
+                  <Guid>30352130-5116-4be0-86c6-a6dbb25d38a0</Guid>
+                  <Name>Y: PositionActual</Name>
                   <Offset>0</Offset>
                   <ResultingUnit>
                     <Transformation>
@@ -853,7 +853,7 @@
                 <ChannelStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
                   <Comment />
                   <DisplayColor>Black</DisplayColor>
-                  <Guid>af39614d-8b9a-49d6-a760-c334bde02f41</Guid>
+                  <Guid>6fdace75-db6d-409c-89ea-975948dc0cf7</Guid>
                   <Name>Channel Style</Name>
                   <SortPriority>100</SortPriority>
                   <SubMember>
@@ -863,7 +863,7 @@
                       <DisplayColor>-16744448</DisplayColor>
                       <FillColor>838893568</FillColor>
                       <FillMode>None</FillMode>
-                      <Guid>375de1f8-798a-47a5-b273-96b9ddba4fc6</Guid>
+                      <Guid>e73f2d0c-d0aa-4949-857a-ede2b8900ae4</Guid>
                       <LineWidth>1</LineWidth>
                       <MarkColor>-16744448</MarkColor>
                       <MarkSize>2</MarkSize>
@@ -876,21 +876,21 @@
                     <MinMaxStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
                       <Comment />
                       <DisplayColor>Black</DisplayColor>
-                      <Guid>360d55fa-a6cb-429e-ba2d-9159e7333348</Guid>
+                      <Guid>d640f769-a10e-4589-ae8f-d38bcfa603f2</Guid>
                       <Name>Min/Max Style</Name>
                       <ShowMax>false</ShowMax>
                       <ShowMin>false</ShowMin>
                       <SortPriority>100</SortPriority>
-                      <Title>MinMaxStyle_98</Title>
+                      <Title>MinMaxStyle_148</Title>
                     </MinMaxStyle>
                     <TimeShiftStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
                       <Comment />
                       <DisplayColor>Black</DisplayColor>
-                      <Guid>c8f5d1d4-e660-4c27-b72d-e0d80b40a296</Guid>
-                      <Name>TimeShiftStyle_99</Name>
+                      <Guid>57d6b76f-e25b-45ac-a7c9-cc80d928cfa4</Guid>
+                      <Name>TimeShiftStyle_149</Name>
                       <SortPriority>100</SortPriority>
                       <TimeShift>0</TimeShift>
-                      <Title>TimeShiftStyle_99</Title>
+                      <Title>TimeShiftStyle_149</Title>
                     </TimeShiftStyle>
                   </SubMember>
                   <Title>ChannelStyle_95</Title>
@@ -903,17 +903,17 @@
               <Comment />
               <DisplayColor>-16776961</DisplayColor>
               <Enabled>true</Enabled>
-              <Guid>9723bc57-dd46-4dab-be05-804eabbfd0f7</Guid>
-              <Name>MDP5001_704_POS_Status_Actual_position</Name>
+              <Guid>41006075-727b-4a0d-aceb-bc180a333a53</Guid>
+              <Name>PositionTerminalVirtualAxis</Name>
               <SortPriority>11</SortPriority>
               <SubMember>
                 <AcquisitionInterpreter AssemblyName="TwinCAT.Measurement.Scope.API.Model">
-                  <AcquisitionGUID>b136de93-7113-4810-b286-6d653d11cb37</AcquisitionGUID>
+                  <AcquisitionGUID>dbfc5ff9-b970-435a-a0f6-df4fc78b7b7a</AcquisitionGUID>
                   <BitMask>18446744073709551615</BitMask>
                   <Comment />
                   <DisplayColor>Black</DisplayColor>
-                  <Guid>87150901-5a3c-41e4-9dce-c594a611a926</Guid>
-                  <Name>Y: MDP5001_704_POS_Status_Actual_position</Name>
+                  <Guid>044e0a1c-7c0f-4419-9f90-19909514905b</Guid>
+                  <Name>Y: PositionTerminalVirtualAxis</Name>
                   <Offset>0</Offset>
                   <ResultingUnit>
                     <Transformation>
@@ -961,7 +961,7 @@
                 <ChannelStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
                   <Comment />
                   <DisplayColor>Black</DisplayColor>
-                  <Guid>46aa4f23-7cd6-407f-88ab-45d33df470e7</Guid>
+                  <Guid>4c37ee92-a087-46b5-8ca3-c474652cb681</Guid>
                   <Name>Channel Style (1)</Name>
                   <SortPriority>100</SortPriority>
                   <SubMember>
@@ -971,7 +971,7 @@
                       <DisplayColor>-16776961</DisplayColor>
                       <FillColor>838861055</FillColor>
                       <FillMode>None</FillMode>
-                      <Guid>14d68bb9-c89e-4c8d-b149-1929d8b3f60b</Guid>
+                      <Guid>b643e908-fc70-4f4b-a5fc-69c5dad7a74a</Guid>
                       <LineWidth>1</LineWidth>
                       <MarkColor>-16776961</MarkColor>
                       <MarkSize>2</MarkSize>
@@ -984,21 +984,21 @@
                     <MinMaxStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
                       <Comment />
                       <DisplayColor>Black</DisplayColor>
-                      <Guid>d89e91de-40d9-4306-a0f9-2417ebe98332</Guid>
+                      <Guid>bb52a3be-4d32-441b-9bb1-1944e3e4edf6</Guid>
                       <Name>Min/Max Style (1)</Name>
                       <ShowMax>false</ShowMax>
                       <ShowMin>false</ShowMin>
                       <SortPriority>100</SortPriority>
-                      <Title>MinMaxStyle_105</Title>
+                      <Title>MinMaxStyle_155</Title>
                     </MinMaxStyle>
                     <TimeShiftStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
                       <Comment />
                       <DisplayColor>Black</DisplayColor>
-                      <Guid>ffe90af6-089e-4ad6-ac03-b3214c6c9579</Guid>
-                      <Name>TimeShiftStyle_106</Name>
+                      <Guid>b500c6d2-f53d-45c9-abbf-e1bad69e8f54</Guid>
+                      <Name>TimeShiftStyle_156</Name>
                       <SortPriority>100</SortPriority>
                       <TimeShift>0</TimeShift>
-                      <Title>TimeShiftStyle_106</Title>
+                      <Title>TimeShiftStyle_156</Title>
                     </TimeShiftStyle>
                   </SubMember>
                   <Title>ChannelStyle_95</Title>
@@ -1011,17 +1011,17 @@
               <Comment />
               <DisplayColor>-23296</DisplayColor>
               <Enabled>true</Enabled>
-              <Guid>37caf036-bad7-49ae-b51c-75c7d22436b7</Guid>
-              <Name>MDP5001_511_ENC_Status_Counter_value</Name>
+              <Guid>511810d9-5c0d-4dde-bceb-a153ef195da1</Guid>
+              <Name>PositionTerminalCounter</Name>
               <SortPriority>12</SortPriority>
               <SubMember>
                 <AcquisitionInterpreter AssemblyName="TwinCAT.Measurement.Scope.API.Model">
-                  <AcquisitionGUID>704a76df-46fb-40c2-9b89-64ecf1afd4fb</AcquisitionGUID>
+                  <AcquisitionGUID>5918ff1f-2979-480c-b800-a58a772d9cbf</AcquisitionGUID>
                   <BitMask>18446744073709551615</BitMask>
                   <Comment />
                   <DisplayColor>Black</DisplayColor>
-                  <Guid>91c42e45-bd72-48dc-8c09-fcfddd677664</Guid>
-                  <Name>Y: MDP5001_511_ENC_Status_Counter_value</Name>
+                  <Guid>8766a6db-5ea1-463d-98d0-7712072f6d86</Guid>
+                  <Name>Y: PositionTerminalCounter</Name>
                   <Offset>0</Offset>
                   <ResultingUnit>
                     <Transformation>
@@ -1069,7 +1069,7 @@
                 <ChannelStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
                   <Comment />
                   <DisplayColor>Black</DisplayColor>
-                  <Guid>bf25107a-9b43-4275-a803-6574bf691bda</Guid>
+                  <Guid>9f81bc27-3034-47ca-b795-6b59a75633eb</Guid>
                   <Name>Channel Style (2)</Name>
                   <SortPriority>100</SortPriority>
                   <SubMember>
@@ -1079,7 +1079,7 @@
                       <DisplayColor>-23296</DisplayColor>
                       <FillColor>855614720</FillColor>
                       <FillMode>None</FillMode>
-                      <Guid>24b30de1-d859-4154-8b85-a9d46df26774</Guid>
+                      <Guid>6053e3f3-2f06-4e89-be67-755be89db526</Guid>
                       <LineWidth>1</LineWidth>
                       <MarkColor>-23296</MarkColor>
                       <MarkSize>2</MarkSize>
@@ -1092,21 +1092,21 @@
                     <MinMaxStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
                       <Comment />
                       <DisplayColor>Black</DisplayColor>
-                      <Guid>230c02fb-d41b-4d82-b937-999f3cd71857</Guid>
+                      <Guid>04c6f01f-719e-4456-935a-6af0721dd6d4</Guid>
                       <Name>Min/Max Style (2)</Name>
                       <ShowMax>false</ShowMax>
                       <ShowMin>false</ShowMin>
                       <SortPriority>100</SortPriority>
-                      <Title>MinMaxStyle_112</Title>
+                      <Title>MinMaxStyle_162</Title>
                     </MinMaxStyle>
                     <TimeShiftStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
                       <Comment />
                       <DisplayColor>Black</DisplayColor>
-                      <Guid>715acc9a-ee3c-49fe-8a01-d9c8ce4f40af</Guid>
-                      <Name>TimeShiftStyle_113</Name>
+                      <Guid>5e1118da-ae79-4a3a-bc86-7edbcdd5475c</Guid>
+                      <Name>TimeShiftStyle_163</Name>
                       <SortPriority>100</SortPriority>
                       <TimeShift>0</TimeShift>
-                      <Title>TimeShiftStyle_113</Title>
+                      <Title>TimeShiftStyle_163</Title>
                     </TimeShiftStyle>
                   </SubMember>
                   <Title>ChannelStyle_95</Title>
@@ -1117,19 +1117,19 @@
             </Channel>
             <Channel AssemblyName="TwinCAT.Measurement.Scope.API.Model">
               <Comment />
-              <DisplayColor>-16711936</DisplayColor>
+              <DisplayColor>-8355840</DisplayColor>
               <Enabled>true</Enabled>
-              <Guid>bcf0e141-5c84-41ff-b591-9a4aa5066519</Guid>
-              <Name>MDP5001_704_POS_Control_Target_position</Name>
+              <Guid>b779b6fd-e574-4c6f-9f49-dd9b374a75e9</Guid>
+              <Name>PositionTarget</Name>
               <SortPriority>13</SortPriority>
               <SubMember>
                 <AcquisitionInterpreter AssemblyName="TwinCAT.Measurement.Scope.API.Model">
-                  <AcquisitionGUID>28f74ab8-3451-446e-aaf9-4e9f309a6f8f</AcquisitionGUID>
+                  <AcquisitionGUID>bf908d06-3589-4381-ab36-15d88325f847</AcquisitionGUID>
                   <BitMask>18446744073709551615</BitMask>
                   <Comment />
                   <DisplayColor>Black</DisplayColor>
-                  <Guid>5c74e092-90a4-462d-a597-408519b10905</Guid>
-                  <Name>Y: MDP5001_704_POS_Control_Target_position</Name>
+                  <Guid>0ed1e60d-b53f-4354-a22a-ed486fabb329</Guid>
+                  <Name>Y: PositionTarget</Name>
                   <Offset>0</Offset>
                   <ResultingUnit>
                     <Transformation>
@@ -1177,22 +1177,22 @@
                 <ChannelStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
                   <Comment />
                   <DisplayColor>Black</DisplayColor>
-                  <Guid>e8044b8b-0b4b-4c6d-9fe4-164ef316eb3b</Guid>
-                  <Name>Channel Style (3)</Name>
+                  <Guid>e4ca6c5c-cd50-44a5-9ee2-3b2c94930ba7</Guid>
+                  <Name>Channel Style (6)</Name>
                   <SortPriority>100</SortPriority>
                   <SubMember>
                     <SeriesStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
                       <Antialias>true</Antialias>
                       <Comment />
-                      <DisplayColor>-16711936</DisplayColor>
-                      <FillColor>838926080</FillColor>
+                      <DisplayColor>-8355840</DisplayColor>
+                      <FillColor>847282176</FillColor>
                       <FillMode>None</FillMode>
-                      <Guid>46f4bb0b-9ede-4118-b0fb-b4e17dd02461</Guid>
+                      <Guid>79794718-3255-40ef-acf5-e36bd7273573</Guid>
                       <LineWidth>1</LineWidth>
-                      <MarkColor>-16711936</MarkColor>
+                      <MarkColor>-8355840</MarkColor>
                       <MarkSize>2</MarkSize>
                       <MarkState>Auto</MarkState>
-                      <Name>Series Style (3)</Name>
+                      <Name>Series Style (6)</Name>
                       <SeriesType>Line</SeriesType>
                       <SortPriority>100</SortPriority>
                       <Title>SeriesStyle_97</Title>
@@ -1200,21 +1200,21 @@
                     <MinMaxStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
                       <Comment />
                       <DisplayColor>Black</DisplayColor>
-                      <Guid>1589f845-4d7f-455c-a614-f22b0c932fc5</Guid>
-                      <Name>Min/Max Style (3)</Name>
+                      <Guid>afca0efd-9417-4782-a6e2-f0521431015a</Guid>
+                      <Name>Min/Max Style (6)</Name>
                       <ShowMax>false</ShowMax>
                       <ShowMin>false</ShowMin>
                       <SortPriority>100</SortPriority>
-                      <Title>MinMaxStyle_119</Title>
+                      <Title>MinMaxStyle_192</Title>
                     </MinMaxStyle>
                     <TimeShiftStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
                       <Comment />
                       <DisplayColor>Black</DisplayColor>
-                      <Guid>e2f298a5-e856-48d1-b3b1-8e6566ea9ab6</Guid>
-                      <Name>TimeShiftStyle_120</Name>
+                      <Guid>21c9f4ab-608b-4cfd-89c8-6a06323a7187</Guid>
+                      <Name>TimeShiftStyle_193</Name>
                       <SortPriority>100</SortPriority>
                       <TimeShift>0</TimeShift>
-                      <Title>TimeShiftStyle_120</Title>
+                      <Title>TimeShiftStyle_193</Title>
                     </TimeShiftStyle>
                   </SubMember>
                   <Title>ChannelStyle_95</Title>
@@ -1232,7 +1232,7 @@
           <ForeColor>-16777216</ForeColor>
           <Guid>c9f77246-64a8-4fd2-a13a-8169242079a8</Guid>
           <Name>Overview Chart</Name>
-          <OverviewVisible>false</OverviewVisible>
+          <OverviewVisible>true</OverviewVisible>
           <SortPriority>100</SortPriority>
           <Title>OverviewChart_73</Title>
         </OverviewChart>
@@ -1348,19 +1348,19 @@
             </MarkerContainer>
             <Channel AssemblyName="TwinCAT.Measurement.Scope.API.Model">
               <Comment />
-              <DisplayColor>-14774017</DisplayColor>
+              <DisplayColor>-65281</DisplayColor>
               <Enabled>true</Enabled>
-              <Guid>21ccf3e9-312e-4567-92cd-e067f3aa241c</Guid>
-              <Name>MDP5001_704_POS_Status_Actual_velocity</Name>
+              <Guid>aa7bab81-279e-41b0-8bb6-4a2f12e00c8d</Guid>
+              <Name>VelocityTerminalVitualAxis</Name>
               <SortPriority>10</SortPriority>
               <SubMember>
                 <AcquisitionInterpreter AssemblyName="TwinCAT.Measurement.Scope.API.Model">
-                  <AcquisitionGUID>38215fa2-4181-4e2c-913d-e398d4a8e27d</AcquisitionGUID>
+                  <AcquisitionGUID>d6f28518-7421-4456-8a80-449b54a1e693</AcquisitionGUID>
                   <BitMask>18446744073709551615</BitMask>
                   <Comment />
                   <DisplayColor>Black</DisplayColor>
-                  <Guid>5c133674-ae9c-4698-be36-bac659131f31</Guid>
-                  <Name>Y: MDP5001_704_POS_Status_Actual_velocity</Name>
+                  <Guid>5d2fcac6-ba39-4b87-b7d7-0da1faa762e7</Guid>
+                  <Name>Y: VelocityTerminalVitualAxis</Name>
                   <Offset>0</Offset>
                   <ResultingUnit>
                     <Transformation>
@@ -1408,22 +1408,22 @@
                 <ChannelStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
                   <Comment />
                   <DisplayColor>Black</DisplayColor>
-                  <Guid>f60ac43f-6ad0-450d-9308-f9e524a7b4e5</Guid>
-                  <Name>Channel Style (4)</Name>
+                  <Guid>9d414523-58f5-4f37-968b-c066a95973b8</Guid>
+                  <Name>Channel Style (5)</Name>
                   <SortPriority>100</SortPriority>
                   <SubMember>
                     <SeriesStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
                       <Antialias>true</Antialias>
                       <Comment />
-                      <DisplayColor>-14774017</DisplayColor>
-                      <FillColor>840863999</FillColor>
+                      <DisplayColor>-65281</DisplayColor>
+                      <FillColor>855572735</FillColor>
                       <FillMode>None</FillMode>
-                      <Guid>60a1d151-7538-49ac-97d4-6e7daf2a1bdf</Guid>
+                      <Guid>12510f16-d9d3-4a97-9a77-ebb0bfc1ca93</Guid>
                       <LineWidth>1</LineWidth>
-                      <MarkColor>-14774017</MarkColor>
+                      <MarkColor>-65281</MarkColor>
                       <MarkSize>2</MarkSize>
                       <MarkState>Auto</MarkState>
-                      <Name>Series Style (4)</Name>
+                      <Name>Series Style (5)</Name>
                       <SeriesType>Line</SeriesType>
                       <SortPriority>100</SortPriority>
                       <Title>SeriesStyle_97</Title>
@@ -1431,21 +1431,21 @@
                     <MinMaxStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
                       <Comment />
                       <DisplayColor>Black</DisplayColor>
-                      <Guid>8946ac86-738b-4eb6-8bc3-de985055570e</Guid>
-                      <Name>Min/Max Style (4)</Name>
+                      <Guid>12dcb259-52b3-4e34-95a1-4fc649cde936</Guid>
+                      <Name>Min/Max Style (5)</Name>
                       <ShowMax>false</ShowMax>
                       <ShowMin>false</ShowMin>
                       <SortPriority>100</SortPriority>
-                      <Title>MinMaxStyle_126</Title>
+                      <Title>MinMaxStyle_185</Title>
                     </MinMaxStyle>
                     <TimeShiftStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
                       <Comment />
                       <DisplayColor>Black</DisplayColor>
-                      <Guid>60135481-6382-47dc-ba0a-ef0a5848a186</Guid>
-                      <Name>TimeShiftStyle_127</Name>
+                      <Guid>f6d1724e-4db1-4c39-841a-32bbaba5d9a8</Guid>
+                      <Name>TimeShiftStyle_186</Name>
                       <SortPriority>100</SortPriority>
                       <TimeShift>0</TimeShift>
-                      <Title>TimeShiftStyle_127</Title>
+                      <Title>TimeShiftStyle_186</Title>
                     </TimeShiftStyle>
                   </SubMember>
                   <Title>ChannelStyle_95</Title>
@@ -1530,7 +1530,7 @@
                   <ShowTitle>true</ShowTitle>
                   <SortPriority>100</SortPriority>
                   <SubMember />
-                  <TimePosition>133632622468204084</TimePosition>
+                  <TimePosition>133632802060466523</TimePosition>
                   <Title>Time Marker (2)</Title>
                   <ValuePrecision>4</ValuePrecision>
                   <Visible>true</Visible>
@@ -1541,19 +1541,19 @@
             </MarkerContainer>
             <Channel AssemblyName="TwinCAT.Measurement.Scope.API.Model">
               <Comment />
-              <DisplayColor>-65281</DisplayColor>
+              <DisplayColor>-16711936</DisplayColor>
               <Enabled>true</Enabled>
-              <Guid>fc49d30b-2e9f-47de-ada6-cb9440be99f1</Guid>
-              <Name>MDP5001_704_POS_Status_Busy</Name>
+              <Guid>0e8b61fc-346c-408e-86a3-f0813a1513df</Guid>
+              <Name>TerminalIsBusy</Name>
               <SortPriority>10</SortPriority>
               <SubMember>
                 <AcquisitionInterpreter AssemblyName="TwinCAT.Measurement.Scope.API.Model">
-                  <AcquisitionGUID>2680a5b8-db52-45a1-8b23-4f2f9a3afc19</AcquisitionGUID>
+                  <AcquisitionGUID>79203a7f-d812-42c9-8e5b-07fe91ee65e9</AcquisitionGUID>
                   <BitMask>18446744073709551615</BitMask>
                   <Comment />
                   <DisplayColor>Black</DisplayColor>
-                  <Guid>303b6eac-04b8-4b3f-9008-c0f0588124e5</Guid>
-                  <Name>Y: MDP5001_704_POS_Status_Busy</Name>
+                  <Guid>b85bb696-9600-4401-b398-786d6be379d3</Guid>
+                  <Name>Y: TerminalIsBusy</Name>
                   <Offset>0</Offset>
                   <ResultingUnit>
                     <Transformation>
@@ -1601,22 +1601,22 @@
                 <ChannelStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
                   <Comment />
                   <DisplayColor>Black</DisplayColor>
-                  <Guid>b8e4e670-88c4-43c7-ad4f-2ce3100bfabc</Guid>
-                  <Name>Channel Style (5)</Name>
+                  <Guid>6e1d24a1-b61e-4db0-b4d3-58e782c723a3</Guid>
+                  <Name>Channel Style (3)</Name>
                   <SortPriority>100</SortPriority>
                   <SubMember>
                     <SeriesStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
                       <Antialias>true</Antialias>
                       <Comment />
-                      <DisplayColor>-65281</DisplayColor>
-                      <FillColor>855572735</FillColor>
+                      <DisplayColor>-16711936</DisplayColor>
+                      <FillColor>838926080</FillColor>
                       <FillMode>FromHorizontalZero</FillMode>
-                      <Guid>75d5c452-4134-4c55-811d-b4d1880f7e27</Guid>
+                      <Guid>179c18fb-30dd-4a81-a3cd-8a4a27e28aae</Guid>
                       <LineWidth>1</LineWidth>
-                      <MarkColor>-65281</MarkColor>
+                      <MarkColor>-16711936</MarkColor>
                       <MarkSize>2</MarkSize>
                       <MarkState>Auto</MarkState>
-                      <Name>Series Style (5)</Name>
+                      <Name>Series Style (3)</Name>
                       <SeriesType>Line</SeriesType>
                       <SortPriority>100</SortPriority>
                       <Title>SeriesStyle_97</Title>
@@ -1624,21 +1624,21 @@
                     <MinMaxStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
                       <Comment />
                       <DisplayColor>Black</DisplayColor>
-                      <Guid>0cafc77d-5294-4e5b-9351-f578d28c56a8</Guid>
-                      <Name>Min/Max Style (5)</Name>
+                      <Guid>e7555a21-44bf-4be3-b567-61273842c184</Guid>
+                      <Name>Min/Max Style (3)</Name>
                       <ShowMax>false</ShowMax>
                       <ShowMin>false</ShowMin>
                       <SortPriority>100</SortPriority>
-                      <Title>MinMaxStyle_133</Title>
+                      <Title>MinMaxStyle_169</Title>
                     </MinMaxStyle>
                     <TimeShiftStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
                       <Comment />
                       <DisplayColor>Black</DisplayColor>
-                      <Guid>31a8d49a-2610-402d-bb58-7b951515cecf</Guid>
-                      <Name>TimeShiftStyle_134</Name>
+                      <Guid>97bae004-0b11-45b8-a1b4-a13de95462d7</Guid>
+                      <Name>TimeShiftStyle_170</Name>
                       <SortPriority>100</SortPriority>
                       <TimeShift>0</TimeShift>
-                      <Title>TimeShiftStyle_134</Title>
+                      <Title>TimeShiftStyle_170</Title>
                     </TimeShiftStyle>
                   </SubMember>
                   <Title>ChannelStyle_95</Title>
@@ -1649,19 +1649,19 @@
             </Channel>
             <Channel AssemblyName="TwinCAT.Measurement.Scope.API.Model">
               <Comment />
-              <DisplayColor>-8355840</DisplayColor>
+              <DisplayColor>-14774017</DisplayColor>
               <Enabled>true</Enabled>
-              <Guid>194f77e9-fe16-4552-a2cc-6e0808efe03d</Guid>
-              <Name>MDP5001_704_POS_Status_In_Target</Name>
+              <Guid>e4bfe70f-c535-48a2-a88f-371b09d88218</Guid>
+              <Name>TerminalIsInTarget</Name>
               <SortPriority>11</SortPriority>
               <SubMember>
                 <AcquisitionInterpreter AssemblyName="TwinCAT.Measurement.Scope.API.Model">
-                  <AcquisitionGUID>c79cb436-1829-466d-a7b9-ec9434d0fbcf</AcquisitionGUID>
+                  <AcquisitionGUID>d1598a58-93f0-4964-b7aa-e66c1c5feeba</AcquisitionGUID>
                   <BitMask>18446744073709551615</BitMask>
                   <Comment />
                   <DisplayColor>Black</DisplayColor>
-                  <Guid>9bf8fe52-60a3-416d-a271-2bec3fedeafd</Guid>
-                  <Name>Y: MDP5001_704_POS_Status_In_Target</Name>
+                  <Guid>ce9c2825-71b5-4616-aa37-65a8f7f90de7</Guid>
+                  <Name>Y: TerminalIsInTarget</Name>
                   <Offset>0</Offset>
                   <ResultingUnit>
                     <Transformation>
@@ -1709,22 +1709,22 @@
                 <ChannelStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
                   <Comment />
                   <DisplayColor>Black</DisplayColor>
-                  <Guid>f76aaf65-5e7e-48e1-b04d-4f404204bab8</Guid>
-                  <Name>Channel Style (6)</Name>
+                  <Guid>e6683110-a656-4234-a5a7-f1e7c5f38185</Guid>
+                  <Name>Channel Style (4)</Name>
                   <SortPriority>100</SortPriority>
                   <SubMember>
                     <SeriesStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
                       <Antialias>true</Antialias>
                       <Comment />
-                      <DisplayColor>-8355840</DisplayColor>
-                      <FillColor>847282176</FillColor>
+                      <DisplayColor>-14774017</DisplayColor>
+                      <FillColor>840863999</FillColor>
                       <FillMode>FromHorizontalZero</FillMode>
-                      <Guid>d1ba9d15-2907-4a8a-b0b7-75fc3e126ee2</Guid>
+                      <Guid>09da724a-0fde-4ca8-8442-986e6bd0be31</Guid>
                       <LineWidth>1</LineWidth>
-                      <MarkColor>-8355840</MarkColor>
+                      <MarkColor>-14774017</MarkColor>
                       <MarkSize>2</MarkSize>
                       <MarkState>Auto</MarkState>
-                      <Name>Series Style (6)</Name>
+                      <Name>Series Style (4)</Name>
                       <SeriesType>Line</SeriesType>
                       <SortPriority>100</SortPriority>
                       <Title>SeriesStyle_97</Title>
@@ -1732,21 +1732,21 @@
                     <MinMaxStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
                       <Comment />
                       <DisplayColor>Black</DisplayColor>
-                      <Guid>d0725e06-c537-47f3-b8b5-5ff600010bb0</Guid>
-                      <Name>Min/Max Style (6)</Name>
+                      <Guid>5cb14524-a079-45e6-94d1-729d3c3af043</Guid>
+                      <Name>Min/Max Style (4)</Name>
                       <ShowMax>false</ShowMax>
                       <ShowMin>false</ShowMin>
                       <SortPriority>100</SortPriority>
-                      <Title>MinMaxStyle_140</Title>
+                      <Title>MinMaxStyle_176</Title>
                     </MinMaxStyle>
                     <TimeShiftStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
                       <Comment />
                       <DisplayColor>Black</DisplayColor>
-                      <Guid>6719e6ca-dd80-4b5f-9dd9-6173c736f860</Guid>
-                      <Name>TimeShiftStyle_141</Name>
+                      <Guid>e27c09a4-1c5e-4027-8649-4ba29ff2c5bd</Guid>
+                      <Name>TimeShiftStyle_177</Name>
                       <SortPriority>100</SortPriority>
                       <TimeShift>0</TimeShift>
-                      <Title>TimeShiftStyle_141</Title>
+                      <Title>TimeShiftStyle_177</Title>
                     </TimeShiftStyle>
                   </SubMember>
                   <Title>ChannelStyle_95</Title>

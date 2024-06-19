@@ -14,43 +14,43 @@
           <FileName></FileName>
           <Children>
             <Node>
-              <Title>CurrentPosition</Title>
+              <Title>PositionActual</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
               <Children />
             </Node>
             <Node>
-              <Title>MDP5001_511_ENC_Status_Counter_value</Title>
+              <Title>PositionTarget</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
               <Children />
             </Node>
             <Node>
-              <Title>MDP5001_704_POS_Control_Target_position</Title>
+              <Title>PositionTerminalCounter</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
               <Children />
             </Node>
             <Node>
-              <Title>MDP5001_704_POS_Status_Actual_position</Title>
+              <Title>PositionTerminalVirtualAxis</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
               <Children />
             </Node>
             <Node>
-              <Title>MDP5001_704_POS_Status_Actual_velocity</Title>
+              <Title>TerminalIsBusy</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
               <Children />
             </Node>
             <Node>
-              <Title>MDP5001_704_POS_Status_Busy</Title>
+              <Title>TerminalIsInTarget</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
               <Children />
             </Node>
             <Node>
-              <Title>MDP5001_704_POS_Status_In_Target</Title>
+              <Title>VelocityTerminalVitualAxis</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
               <Children />
@@ -68,25 +68,25 @@
               <FileName></FileName>
               <Children>
                 <Node>
-                  <Title>CurrentPosition</Title>
+                  <Title>PositionActual</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />
                 </Node>
                 <Node>
-                  <Title>MDP5001_704_POS_Status_Actual_position</Title>
+                  <Title>PositionTerminalVirtualAxis</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />
                 </Node>
                 <Node>
-                  <Title>MDP5001_511_ENC_Status_Counter_value</Title>
+                  <Title>PositionTerminalCounter</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />
                 </Node>
                 <Node>
-                  <Title>MDP5001_704_POS_Control_Target_position</Title>
+                  <Title>PositionTarget</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />
@@ -111,7 +111,7 @@
               <FileName></FileName>
               <Children>
                 <Node>
-                  <Title>MDP5001_704_POS_Status_Actual_velocity</Title>
+                  <Title>VelocityTerminalVitualAxis</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />
@@ -124,13 +124,13 @@
               <FileName></FileName>
               <Children>
                 <Node>
-                  <Title>MDP5001_704_POS_Status_Busy</Title>
+                  <Title>TerminalIsBusy</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />
                 </Node>
                 <Node>
-                  <Title>MDP5001_704_POS_Status_In_Target</Title>
+                  <Title>TerminalIsInTarget</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />

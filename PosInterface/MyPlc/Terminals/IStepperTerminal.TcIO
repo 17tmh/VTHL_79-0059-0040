@@ -18,6 +18,12 @@
         <Declaration><![CDATA[]]></Declaration>
       </Get>
     </Property>
+    <Property Name="ActualVelocity" Id="{f6b401dc-74ad-0917-3fe1-3226549a945f}">
+      <Declaration><![CDATA[PROPERTY ActualVelocity : INT]]></Declaration>
+      <Get Name="Get" Id="{8c4de15b-cf21-0023-33b1-7f5abf734cfa}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
     <Method Name="ChangeMovement" Id="{bbe3050b-6866-0803-1fa9-40a1722807d6}">
       <Declaration><![CDATA[METHOD PUBLIC ChangeMovement : BOOL
 
@@ -36,6 +42,12 @@ END_VAR
 
 ]]></Declaration>
     </Method>
+    <Property Name="CounterValue" Id="{6c13b488-d10e-0c89-04f9-84724f92c5d7}">
+      <Declaration><![CDATA[PROPERTY CounterValue : UDINT]]></Declaration>
+      <Get Name="Get" Id="{4b958db2-f0e4-0369-0da3-f95a60f72151}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
     <Property Name="Deceleration" Id="{8ea020fc-6fa4-06df-060d-e13fa8b4fcf7}">
       <Declaration><![CDATA[PROPERTY Deceleration : UINT]]></Declaration>
       <Get Name="Get" Id="{979bf830-8d30-0dbe-2b8e-09e5c2d9c67c}">

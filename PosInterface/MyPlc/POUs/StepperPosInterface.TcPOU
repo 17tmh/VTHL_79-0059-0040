@@ -76,22 +76,19 @@ CASE State OF
 		END_IF
 		
 	ENABLE_STEPPER:
-
-			IF Stepper.Enable() THEN
-				State := CALIBRATE_STEPPER;
-			END_IF
-
+		IF Stepper.Enable() THEN
+			State := CALIBRATE_STEPPER;
+		END_IF
 		
 	CALIBRATE_STEPPER:
-
-				IF Stepper.SetCalibrated() THEN
-					State := SETCOUNTER_STEPPER;
-				END_IF
+		IF Stepper.SetCalibrated() THEN
+			State := SETCOUNTER_STEPPER;
+		END_IF
 
 	SETCOUNTER_STEPPER:
-			IF Stepper.SetCounter(DriverCalibrationValue) THEN
-				State := GETNEXTPOS;
-			END_IF
+		IF Stepper.SetCounter(DriverCalibrationValue) THEN
+			State := GETNEXTPOS;
+		END_IF
 			
 	GETNEXTPOS:
 		PosIndex := PosIndex +1;
@@ -113,13 +110,11 @@ CASE State OF
 		END_IF
 		
 	MOVEABS:
-
-			IF Stepper.StartMoveAbsolute(GoToPos) THEN
-				State := CONTROLABS;
-			END_IF
+		IF Stepper.StartMoveAbsolute(GoToPos) THEN
+			State := CONTROLABS;
+		END_IF
 		
 	CONTROLABS:
-
 		IF ChangeDirectionOnce THEN
 			IF PosIndex = 1 THEN
 				IF Stepper.ActualPosition > GoToPos/2 THEN

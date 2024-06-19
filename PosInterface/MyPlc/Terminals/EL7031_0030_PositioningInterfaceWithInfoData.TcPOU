@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <POU Name="EL7031_0030_PositioningInterfaceWithInfoData" Id="{1c629842-22cd-01b7-2122-71a5d21fc5d6}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK EL7031_0030_PositioningInterfaceWithInfoData IMPLEMENTS IStepperTerminal
+    <Declaration><![CDATA[FUNCTION_BLOCK EL7031_0030_PositioningInterfaceWithInfoData EXTENDS StepperTerminal IMPLEMENTS IStepperTerminal
 
 VAR
 	Data : MDP5001_300_511_703_704_0AD3BB22;
@@ -34,75 +34,6 @@ END_VAR
         </Implementation>
       </Get>
     </Property>
-    <Method Name="ChangeMovement" Id="{50481de7-e7cf-0b98-0dbf-87b8fedc98f6}">
-      <Declaration><![CDATA[METHOD PUBLIC ChangeMovement : BOOL
-
-VAR_INPUT
-	Position : UDINT;
-END_VAR
-
-VAR_INST
-	State: INT := 0;
-END_VAR
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[ChangeMovement := FALSE;
-
-CASE State OF
-	0:
-		StartType := EL70x1_PositioningInterfaceWithInfoData_StartType.ABSOLUTE_CHANGE;
-//		Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Target_position := Position;
-		TargetPosition := Position;
-		Next(State);
-	1:
-		StartType := EL70x1_PositioningInterfaceWithInfoData_StartType.ABSOLUTE;
-		ChangeMovement := TRUE;
-END_CASE
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="ControlMovement" Id="{cb58322c-f5ae-0938-313d-51110745da57}">
-      <Declaration><![CDATA[METHOD PUBLIC ControlMovement : BOOL
-
-VAR_INPUT
-	Position : UDINT;
-END_VAR
-
-VAR_INST
-	State: INT := 0;
-	TargetChanged : BOOL;
-END_VAR
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[ControlMovement := FALSE;
-
-TargetChanged := (Position <> TargetPosition);
-
-CASE State OF
-	0:
-		IF NOT IsBusy THEN
-			State := 2;
-		ELSIF TargetChanged THEN
-			StartType := EL70x1_PositioningInterfaceWithInfoData_StartType.ABSOLUTE_CHANGE;
-			TargetPosition := Position;
-			State := 1;
-		END_IF
-		
-	1:
-		StartType := EL70x1_PositioningInterfaceWithInfoData_StartType.ABSOLUTE;
-		First(State);
-	2:
-		IF IsInTarget THEN
-			StartType:= EL70x1_PositioningInterfaceWithInfoData_StartType.IDLE;
-			Execute := FALSE;
-			First(State);
-			ControlMovement := TRUE;
-		END_IF
-
-END_CASE
-]]></ST>
-      </Implementation>
-    </Method>
     <Property Name="Deceleration" Id="{4b24f911-e628-0c9d-3182-4dcd37e5b2cf}">
       <Declaration><![CDATA[PROPERTY Deceleration : UINT]]></Declaration>
       <Get Name="Get" Id="{55d75269-6573-0407-21b8-04c30371a239}">
@@ -118,31 +49,6 @@ END_CASE
         </Implementation>
       </Set>
     </Property>
-    <Method Name="Enable" Id="{c35cbcdc-9275-0488-3765-99cc1936405e}">
-      <Declaration><![CDATA[METHOD PUBLIC Enable : BOOL
-
-VAR_INST
-	State: INT := 0;
-END_VAR]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[Enable := FALSE;
-
-CASE State OF
-	0:
-		IF IsReadyToEnable THEN
-			EnableBit := TRUE;	
-			Next(State);
-		END_IF
-	1:
-		IF IsReady THEN
-			Next(State);
-		END_IF
-	2:
-		First(State);
-		Enable := TRUE;
-END_CASE]]></ST>
-      </Implementation>
-    </Method>
     <Property Name="EnableBit" Id="{01ed26fb-e544-0e97-24c3-cdf8b2427516}">
       <Declaration><![CDATA[PROPERTY PUBLIC EnableBit : BOOL]]></Declaration>
       <Get Name="Get" Id="{f3aa4e4e-341f-0e3e-23ba-5f46180c24ac}">
@@ -227,59 +133,6 @@ END_CASE]]></ST>
         </Implementation>
       </Get>
     </Property>
-    <Method Name="SetCalibrated" Id="{bc5da147-71f9-0afa-22f2-4d9b36dfb8bd}">
-      <Declaration><![CDATA[METHOD PUBLIC SetCalibrated : BOOL
-
-VAR_INST
-	State: INT := 0;
-END_VAR]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[SetCalibrated := FALSE;
-
-CASE State OF
-	0:
-		IF IsReadyToExecute THEN
-			StartType := EL70x1_PositioningInterfaceWithInfoData_StartType.SET_CALIBRATION;
-			Execute := TRUE;
-			Next(State);
-		END_IF
-	1:
-		IF IsCalibrated THEN 
-			// Counter will now be at value of 8020:08 = Calibration position
-			StartType:= EL70x1_PositioningInterfaceWithInfoData_StartType.IDLE;
-			Execute := FALSE;
-			SetCalibrated := TRUE;
-			First(State);
-		END_IF
-
-END_CASE]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="SetCounter" Id="{67cced76-47d6-064d-24dd-b83fdb81fda0}">
-      <Declaration><![CDATA[METHOD PUBLIC SetCounter : BOOL
-
-VAR_INPUT
-	CounterValue : UDINT;
-END_VAR
-
-VAR_INST
-	State: INT := 0;
-END_VAR]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[SetCounter := FALSE;
-
-CASE state OF
-	0:
-		SetCounterValue := CounterValue;
-		SetCounterBit := TRUE;
-		Next(State);
-	1:
-		SetCounterBit := FALSE;
-		SetCounter := TRUE;
-		First(State);	
-END_CASE]]></ST>
-      </Implementation>
-    </Method>
     <Property Name="SetCounterBit" Id="{197233c5-a8ba-080a-19be-aeee987aab9e}">
       <Declaration><![CDATA[PROPERTY PUBLIC SetCounterBit : BOOL]]></Declaration>
       <Get Name="Get" Id="{b93bd47f-b899-0de5-2713-c482bca550c9}">
@@ -310,35 +163,6 @@ END_CASE]]></ST>
         </Implementation>
       </Set>
     </Property>
-    <Method Name="StartMoveAbsolute" Id="{87668fee-071b-0a0b-0afd-cfb67c582a16}">
-      <Declaration><![CDATA[METHOD PUBLIC StartMoveAbsolute : BOOL
-
-VAR_INPUT
-	Position : UDINT;
-END_VAR
-
-VAR_INST
-	State: INT := 0;
-END_VAR]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[StartMoveAbsolute := FALSE;
-
-CASE State OF
-	0:
-		IF IsReadyToExecute THEN
-			StartType := EL70x1_PositioningInterfaceWithInfoData_StartType.ABSOLUTE;
-			TargetPosition := Position;
-			Execute := TRUE;
-			Next(State);
-		END_IF
-	1: 
-		IF 	IsBusy THEN
-			First(State);
-			StartMoveAbsolute := TRUE;
-		END_IF
-END_CASE]]></ST>
-      </Implementation>
-    </Method>
     <Property Name="StartType" Id="{86415c74-2045-06e3-249d-15c4f1a35bc2}">
       <Declaration><![CDATA[PROPERTY StartType : EL70x1_PositioningInterfaceWithInfoData_StartType]]></Declaration>
       <Set Name="Set" Id="{0b46a15f-4bd5-078c-25b3-0285def870ae}">

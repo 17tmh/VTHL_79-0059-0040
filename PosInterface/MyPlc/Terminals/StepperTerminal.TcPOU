@@ -1,0 +1,427 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="StepperTerminal" Id="{e66293b8-dc5a-008b-26ac-532e5ed3aefb}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK ABSTRACT StepperTerminal
+
+
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Property Name="Acceleration" Id="{cbeae930-16f1-035c-10da-df23d94f43da}">
+      <Declaration><![CDATA[PROPERTY PUBLIC ABSTRACT Acceleration : UINT]]></Declaration>
+      <Get Name="Get" Id="{ba65c1fd-db92-0d35-1308-2b2890cb8a75}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{09d7b3ac-482f-0bb2-363d-548314e0f5f9}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="ActualPosition" Id="{ebc652cb-b040-0bd7-0ae1-8a18bee57c22}">
+      <Declaration><![CDATA[PROPERTY PUBLIC ABSTRACT ActualPosition : UDINT]]></Declaration>
+      <Get Name="Get" Id="{86c0003f-2d93-0d28-1c3f-7c166fa68c58}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Method Name="ChangeMovement" Id="{446332d9-7169-00a9-0682-040a0d9b58d3}">
+      <Declaration><![CDATA[METHOD PUBLIC ChangeMovement : BOOL
+
+VAR_INPUT
+	Position : UDINT;
+END_VAR
+
+VAR_INST
+	State: INT := 0;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ChangeMovement := FALSE;
+
+CASE State OF
+	0:
+		StartType := EL70x1_PositioningInterfaceWithInfoData_StartType.ABSOLUTE_CHANGE;
+		TargetPosition := Position;
+		Next(State);
+	1:
+		StartType := EL70x1_PositioningInterfaceWithInfoData_StartType.ABSOLUTE;
+		ChangeMovement := TRUE;
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ControlMovement" Id="{ae9b71ff-b4dc-0c73-113d-61a99cf2daf4}">
+      <Declaration><![CDATA[METHOD PUBLIC ControlMovement : BOOL
+
+VAR_INPUT
+	Position : UDINT;
+END_VAR
+
+VAR_INST
+	State: INT := 0;
+	TargetChanged : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ControlMovement := FALSE;
+
+TargetChanged := (Position <> TargetPosition);
+
+CASE State OF
+	0:
+		IF NOT IsBusy THEN
+			State := 2;
+		ELSIF TargetChanged THEN
+			StartType := EL70x1_PositioningInterfaceWithInfoData_StartType.ABSOLUTE_CHANGE;
+			TargetPosition := Position;
+			State := 1;
+		END_IF
+		
+	1:
+		StartType := EL70x1_PositioningInterfaceWithInfoData_StartType.ABSOLUTE;
+		First(State);
+	2:
+		IF IsInTarget THEN
+			StartType:= EL70x1_PositioningInterfaceWithInfoData_StartType.IDLE;
+			Execute := FALSE;
+			First(State);
+			ControlMovement := TRUE;
+		END_IF
+
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="Deceleration" Id="{399efcd1-6bb8-085b-1258-402ac6ec2e19}">
+      <Declaration><![CDATA[PROPERTY PUBLIC ABSTRACT Deceleration : UINT]]></Declaration>
+      <Get Name="Get" Id="{2ebea277-4f00-0861-3288-080b4027aa20}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{d1bed399-b566-0e25-3dc6-974661262735}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Method Name="Enable" Id="{9ef1ecc6-d081-0bdd-1f4e-d7f2e0609804}">
+      <Declaration><![CDATA[METHOD PUBLIC Enable : BOOL
+
+VAR_INST
+	State: INT := 0;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[Enable := FALSE;
+
+CASE State OF
+	0:
+		IF IsReadyToEnable THEN
+			EnableBit := TRUE;	
+			Next(State);
+		END_IF
+	1:
+		IF IsReady THEN
+			Next(State);
+		END_IF
+	2:
+		First(State);
+		Enable := TRUE;
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="EnableBit" Id="{377704f6-cc14-0243-1730-c162db640455}">
+      <Declaration><![CDATA[PROPERTY PUBLIC ABSTRACT EnableBit : BOOL]]></Declaration>
+      <Get Name="Get" Id="{81df6524-9fd1-09e8-1ba5-fc002746529a}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{56d0e99d-f0c6-0e4c-1ece-9c542247b57a}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="Execute" Id="{59782ba0-dc1f-0653-1661-b30a8b76e7ef}">
+      <Declaration><![CDATA[PROPERTY PUBLIC ABSTRACT Execute : BOOL]]></Declaration>
+      <Get Name="Get" Id="{4b14f2b5-f136-0d68-1286-235ad90eac7a}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{00b51ae2-7d7c-0152-20a2-9c4d63876cbb}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="IsBusy" Id="{27e4cb33-3882-0b06-3a5e-e357bf24b49a}">
+      <Declaration><![CDATA[PROPERTY PUBLIC ABSTRACT IsBusy : BOOL]]></Declaration>
+      <Get Name="Get" Id="{701b9b40-9750-0536-0108-85464f07bc46}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="IsCalibrated" Id="{732dbcee-5787-0bf8-2a1d-9668da73e7aa}">
+      <Declaration><![CDATA[PROPERTY PUBLIC ABSTRACT IsCalibrated : BOOL]]></Declaration>
+      <Get Name="Get" Id="{bcd37bba-aa52-0f9e-0b09-660997c2cdf1}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="IsInTarget" Id="{5c13519c-3927-0f69-0ba9-861d34623405}">
+      <Declaration><![CDATA[PROPERTY PUBLIC ABSTRACT IsInTarget : BOOL]]></Declaration>
+      <Get Name="Get" Id="{5f0518e0-6f26-0eaa-0803-6e6b83cee2a4}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="IsReady" Id="{98cb365e-83f2-07b9-39eb-33df4a084bc5}">
+      <Declaration><![CDATA[PROPERTY PUBLIC ABSTRACT IsReady : BOOL]]></Declaration>
+      <Get Name="Get" Id="{77e87dc6-06c3-0d71-02ce-6bc194d308b1}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="IsReadyToEnable" Id="{5c3983a2-af55-0299-3a47-a7f16dbbb171}">
+      <Declaration><![CDATA[PROPERTY PUBLIC ABSTRACT IsReadyToEnable : BOOL]]></Declaration>
+      <Get Name="Get" Id="{db77be8b-28a7-0da9-3110-2d8b06a0f6fb}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="IsReadyToExecute" Id="{a7fae077-ade5-018a-3b30-f08f4de21f7f}">
+      <Declaration><![CDATA[PROPERTY PUBLIC ABSTRACT IsReadyToExecute : BOOL]]></Declaration>
+      <Get Name="Get" Id="{68129f9e-2456-06b6-2db8-c264d5861e10}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Method Name="SetCalibrated" Id="{a2b26ee3-a038-0366-103f-2be1e3ba0e7b}">
+      <Declaration><![CDATA[METHOD PUBLIC SetCalibrated : BOOL
+
+VAR_INST
+	State: INT := 0;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[SetCalibrated := FALSE;
+
+CASE State OF
+	0:
+		IF IsReadyToExecute THEN
+			StartType := EL70x1_PositioningInterfaceWithInfoData_StartType.SET_CALIBRATION;
+			Execute := TRUE;
+			Next(State);
+		END_IF
+	1:
+		IF IsCalibrated THEN 
+			// Counter will now be at value of 8020:08 = Calibration position
+			StartType:= EL70x1_PositioningInterfaceWithInfoData_StartType.IDLE;
+			Execute := FALSE;
+			SetCalibrated := TRUE;
+			First(State);
+		END_IF
+
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetCounter" Id="{828c18a8-6133-0ce0-0024-322b45637a5d}">
+      <Declaration><![CDATA[METHOD PUBLIC SetCounter : BOOL
+
+VAR_INPUT
+	CounterValue : UDINT;
+END_VAR
+
+VAR_INST
+	State: INT := 0;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[SetCounter := FALSE;
+
+CASE state OF
+	0:
+		SetCounterValue := CounterValue;
+		SetCounterBit := TRUE;
+		Next(State);
+	1:
+		SetCounterBit := FALSE;
+		SetCounter := TRUE;
+		First(State);	
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="SetCounterBit" Id="{3924d8a2-3eaf-0ec8-1102-47b464b98711}">
+      <Declaration><![CDATA[PROPERTY PUBLIC ABSTRACT SetCounterBit : BOOL]]></Declaration>
+      <Get Name="Get" Id="{a5049f43-a8af-099c-2c8b-2d507ea9f629}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{acfd303e-8273-0ff8-0b4d-d0b60a6d80e9}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="SetCounterValue" Id="{a0c38ea7-5234-0b3d-3733-0c6ac5051db3}">
+      <Declaration><![CDATA[PROPERTY PUBLIC ABSTRACT SetCounterValue : UDINT]]></Declaration>
+      <Get Name="Get" Id="{aa6857f0-2de7-0f5b-300d-f3f186b0932a}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{f75a419e-5258-08e4-1cc5-61040031fffa}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Method Name="StartMoveAbsolute" Id="{3369b2c8-6ef8-03ea-394c-f58d48bd59f6}">
+      <Declaration><![CDATA[METHOD PUBLIC StartMoveAbsolute : BOOL
+
+VAR_INPUT
+	Position : UDINT;
+END_VAR
+
+VAR_INST
+	State: INT := 0;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[StartMoveAbsolute := FALSE;
+
+CASE State OF
+	0:
+		IF IsReadyToExecute THEN
+			StartType := EL70x1_PositioningInterfaceWithInfoData_StartType.ABSOLUTE;
+			TargetPosition := Position;
+			Execute := TRUE;
+			Next(State);
+		END_IF
+	1: 
+		IF 	IsBusy THEN
+			First(State);
+			StartMoveAbsolute := TRUE;
+		END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="StartType" Id="{5269efc1-5ec9-0eec-0672-454dafb69d57}">
+      <Declaration><![CDATA[PROPERTY PUBLIC ABSTRACT StartType : EL70x1_PositioningInterfaceWithInfoData_StartType]]></Declaration>
+      <Set Name="Set" Id="{7c2f3b2e-230e-04dc-34b6-6bcc22fcc837}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="TargetPosition" Id="{d0770a80-08f0-0a5b-2606-e95162dd45b6}">
+      <Declaration><![CDATA[PROPERTY PUBLIC ABSTRACT TargetPosition : UDINT]]></Declaration>
+      <Get Name="Get" Id="{d175f007-86b8-0eb5-0533-678d962e92b1}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{504cf75e-e835-0db2-0864-26a933d35e46}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="Velocity" Id="{60e97f34-bd21-024e-3d10-1e24c22ef405}">
+      <Declaration><![CDATA[PROPERTY PUBLIC ABSTRACT Velocity : INT]]></Declaration>
+      <Get Name="Get" Id="{7392fa43-0183-0eb0-22d7-96e8d91cadaf}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{469e0f23-367f-03bf-0a16-0eed21994c2b}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+  </POU>
+</TcPlcObject>

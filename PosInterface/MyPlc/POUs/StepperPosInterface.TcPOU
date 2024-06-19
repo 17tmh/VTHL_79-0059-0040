@@ -52,17 +52,17 @@ VAR
 			
 END_VAR]]></Declaration>
     <Implementation>
-      <ST><![CDATA[Stepper:= Stepper4000;
+      <ST><![CDATA[IF StepperNumber = 1 THEN
+	Stepper := Stepper2700;
+ELSIF StepperNumber = 2 THEN
+	Stepper := Stepper4000;
+END_IF
 
 Wait1(IN := State = CHECK);
 
-Stepper2700.Velocity := velo;
-Stepper2700.Acceleration := acc;
-Stepper2700.Deacceleration := acc;
-
-Stepper4000.Velocity := velo;
-Stepper4000.Acceleration := acc;
-Stepper4000.Deacceleration := acc;
+Stepper.Velocity := velo;
+Stepper.Acceleration := acc;
+Stepper.Deacceleration := acc;
 
 CASE State OF
 	
@@ -76,37 +76,22 @@ CASE State OF
 		END_IF
 		
 	ENABLE_STEPPER:
-		IF StepperNumber = 1 THEN
-			IF Stepper2700.Enable() THEN
+
+			IF Stepper.Enable() THEN
 				State := CALIBRATE_STEPPER;
-			END_IF
-		ELSIF StepperNumber = 2 THEN
-			IF Stepper4000.Enable() THEN
-				State := CALIBRATE_STEPPER;
-			END_IF			
-		END_IF
-		
-	CALIBRATE_STEPPER:
-			IF StepperNumber = 1 THEN
-				IF Stepper2700.SetCalibrated() THEN
-					State := SETCOUNTER_STEPPER;
-				END_IF
-			ELSIF StepperNumber = 2 THEN
-				IF Stepper4000.SetCalibrated() THEN
-					State := SETCOUNTER_STEPPER;
-				END_IF				
 			END_IF
 
+		
+	CALIBRATE_STEPPER:
+
+				IF Stepper.SetCalibrated() THEN
+					State := SETCOUNTER_STEPPER;
+				END_IF
+
 	SETCOUNTER_STEPPER:
-		IF StepperNumber = 1 THEN
-			IF Stepper2700.SetCounter(DriverCalibrationValue) THEN
+			IF Stepper.SetCounter(DriverCalibrationValue) THEN
 				State := GETNEXTPOS;
 			END_IF
-		ELSIF StepperNumber = 2 THEN
-			IF Stepper4000.SetCounter(DriverCalibrationValue) THEN
-				State := GETNEXTPOS;
-			END_IF
-		END_IF
 			
 	GETNEXTPOS:
 		PosIndex := PosIndex +1;
@@ -128,24 +113,16 @@ CASE State OF
 		END_IF
 		
 	MOVEABS:
-		IF StepperNumber = 1 THEN
-			IF Stepper2700.StartMoveAbsolute(GoToPos) THEN
+
+			IF Stepper.StartMoveAbsolute(GoToPos) THEN
 				State := CONTROLABS;
 			END_IF
-		ELSIF StepperNumber = 2 THEN
-			IF Stepper4000.StartMoveAbsolute(GoToPos) THEN
-				State := CONTROLABS;
-			END_IF
-		END_IF
 		
 	CONTROLABS:
-		IF StepperNumber = 1 THEN
-			
-		
 
 		IF ChangeDirectionOnce THEN
 			IF PosIndex = 1 THEN
-				IF Stepper2700.ActualPosition > GoToPos/2 THEN
+				IF Stepper.ActualPosition > GoToPos/2 THEN
 					PosIndex := 0;
 					GoToPos := Pos[PosIndex];
 					ChangeDirectionOnce := FALSE;
@@ -153,30 +130,8 @@ CASE State OF
 			END_IF
 		END_IF
 	
-		IF Stepper2700.ControlMovement(GoToPos) THEN
+		IF Stepper.ControlMovement(GoToPos) THEN
 			State := GETNEXTPOS;
-		END_IF
-
-		
-		
-		
-		ELSIF StepperNumber = 2 THEN
-		
-				IF ChangeDirectionOnce THEN
-			IF PosIndex = 1 THEN
-				IF Stepper4000.ActualPosition > GoToPos/2 THEN
-					PosIndex := 0;
-					GoToPos := Pos[PosIndex];
-					ChangeDirectionOnce := FALSE;
-				END_IF
-			END_IF
-		END_IF
-	
-		IF Stepper4000.ControlMovement(GoToPos) THEN
-			State := GETNEXTPOS;
-		END_IF
-		
-		
 		END_IF
 		
 	LAST:

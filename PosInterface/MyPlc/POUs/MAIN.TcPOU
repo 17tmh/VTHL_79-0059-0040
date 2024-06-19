@@ -12,28 +12,15 @@ VAR
 	stepper : StepperPosInterface;
 	
 	CurrentPosition : DINT;
-	
-	
-	m : FB_OffOnStateMachine;
-	button : BOOL;
-	button_flanke : R_TRIG;
-	out : BOOL;
-
 END_VAR
 ]]></Declaration>
     <Implementation>
       <ST><![CDATA[blinker(bEnable := TRUE, bOut => output);
 
 stepper();
+
 CurrentPosition := stepper.ScaledEncoder;
 
-button_flanke(CLK := button);
-m(Switch := button_flanke.Q);
-IF m.State = E_OffOnState.OFF THEN
-	out := FALSE;
-ELSIF m.State = E_OffOnState.ON THEN
-	out := TRUE;
-END_IF
 
 ]]></ST>
     </Implementation>

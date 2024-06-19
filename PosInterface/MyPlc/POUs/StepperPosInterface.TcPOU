@@ -23,7 +23,7 @@ VAR
 
 	Stepper : IStepperTerminal;
 	
-	StepperNumber : INT := 2;
+	StepperNumber : INT := 1;
 	
 	State : (FIRSTRUN, INIT_ENCODER, ENABLE_STEPPER, CALIBRATE_STEPPER, SETCOUNTER_STEPPER, GETNEXTPOS,
 				CHECK, MOVEABS, CONTROLABS, LAST) := FIRSTRUN;

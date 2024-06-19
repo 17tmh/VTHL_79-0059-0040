@@ -79,7 +79,7 @@
           <DataType>INT32</DataType>
           <DisplayColor>Black</DisplayColor>
           <Enabled>true</Enabled>
-          <FileHandle>1</FileHandle>
+          <FileHandle>0</FileHandle>
           <ForceOversampling>false</ForceOversampling>
           <Guid>dd73a0ee-c77c-4777-b251-20435b06c4b5</Guid>
           <IndexGroup>16448</IndexGroup>
@@ -161,7 +161,7 @@
           <DataType>UINT32</DataType>
           <DisplayColor>Black</DisplayColor>
           <Enabled>true</Enabled>
-          <FileHandle>2</FileHandle>
+          <FileHandle>0</FileHandle>
           <ForceOversampling>false</ForceOversampling>
           <Guid>dbfc5ff9-b970-435a-a0f6-df4fc78b7b7a</Guid>
           <IndexGroup>16448</IndexGroup>
@@ -243,7 +243,7 @@
           <DataType>UINT32</DataType>
           <DisplayColor>Black</DisplayColor>
           <Enabled>true</Enabled>
-          <FileHandle>3</FileHandle>
+          <FileHandle>0</FileHandle>
           <ForceOversampling>false</ForceOversampling>
           <Guid>5918ff1f-2979-480c-b800-a58a772d9cbf</Guid>
           <IndexGroup>16448</IndexGroup>
@@ -325,7 +325,7 @@
           <DataType>BIT</DataType>
           <DisplayColor>Black</DisplayColor>
           <Enabled>true</Enabled>
-          <FileHandle>4</FileHandle>
+          <FileHandle>0</FileHandle>
           <ForceOversampling>false</ForceOversampling>
           <Guid>79203a7f-d812-42c9-8e5b-07fe91ee65e9</Guid>
           <IndexGroup>16448</IndexGroup>
@@ -407,7 +407,7 @@
           <DataType>BIT</DataType>
           <DisplayColor>Black</DisplayColor>
           <Enabled>true</Enabled>
-          <FileHandle>5</FileHandle>
+          <FileHandle>0</FileHandle>
           <ForceOversampling>false</ForceOversampling>
           <Guid>d1598a58-93f0-4964-b7aa-e66c1c5feeba</Guid>
           <IndexGroup>16448</IndexGroup>
@@ -489,7 +489,7 @@
           <DataType>INT32</DataType>
           <DisplayColor>Black</DisplayColor>
           <Enabled>true</Enabled>
-          <FileHandle>6</FileHandle>
+          <FileHandle>0</FileHandle>
           <ForceOversampling>false</ForceOversampling>
           <Guid>d6f28518-7421-4456-8a80-449b54a1e693</Guid>
           <IndexGroup>16448</IndexGroup>
@@ -571,7 +571,7 @@
           <DataType>UINT32</DataType>
           <DisplayColor>Black</DisplayColor>
           <Enabled>true</Enabled>
-          <FileHandle>7</FileHandle>
+          <FileHandle>0</FileHandle>
           <ForceOversampling>false</ForceOversampling>
           <Guid>bf908d06-3589-4381-ab36-15d88325f847</Guid>
           <IndexGroup>16448</IndexGroup>
@@ -1530,7 +1530,7 @@
                   <ShowTitle>true</ShowTitle>
                   <SortPriority>100</SortPriority>
                   <SubMember />
-                  <TimePosition>133632804351104525</TimePosition>
+                  <TimePosition>44885718</TimePosition>
                   <Title>Time Marker (2)</Title>
                   <ValuePrecision>4</ValuePrecision>
                   <Visible>true</Visible>

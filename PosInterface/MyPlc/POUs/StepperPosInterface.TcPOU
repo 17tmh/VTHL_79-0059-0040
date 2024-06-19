@@ -12,18 +12,15 @@ VAR // CONSTANT
 END_VAR
 
 VAR
-	velo : INT := 8000;
-	acc : UINT := 3;
-
-	doit: bool := false;	
-
 	Encoder: EL5101_Standard16Bit;
 	Stepper2800 : EL7031_0030_PositioningInterfaceWithInfoData;
 	Stepper4000: EL7041_PositioningInterfaceWithInfoData;
 
 	Stepper : IStepperTerminal;
-	
 	StepperNumber : INT := 1;
+	
+	Velocity : INT := 8000;
+	Acceleration : UINT := 3;	
 	
 	State : (FIRSTRUN, INIT_ENCODER, ENABLE_STEPPER, CALIBRATE_STEPPER, SETCOUNTER_STEPPER, GETNEXTPOS,
 				CHECK, MOVEABS, CONTROLABS, LAST) := FIRSTRUN;
@@ -34,22 +31,20 @@ VAR
 	PosIndex : INT := 0;
 	MaxIndex : INT := 1;
 	Pos : ARRAY[0..1] OF UDINT:= [0, 12800];
-	
-//	Pos0 : UDINT :=  0;
-//	Pos1 : UDINT :=  12800;
-
 	GoToPos : UDINT := 0;
 	
 	ChangeDirectionOnce : BOOL;
 	ChangeDirectionAlways : BOOL;
 
-	ScaledEncoderHelper : LinearEquation := (x1:= UINT_TO_LREAL(EncoderCalibrationValue),
+	ScaledEncoderHelper : LinearEquation := (
+							x1:= UINT_TO_LREAL(EncoderCalibrationValue),
 						    y1:= UDINT_TO_LREAL(DriverCalibrationValue),
                             x2:= UDINT_TO_LREAL(EncoderCalibrationValue + EncoderStepsPerRotation),
-                            y2:= UDINT_TO_LREAL(DriverCalibrationValue + DriverStepsPerRotation));
+                            y2:= UDINT_TO_LREAL(DriverCalibrationValue + DriverStepsPerRotation)
+							);
 	
-	Wait1: TON := (PT := T#2S);
-			
+	Wait: TON := (PT := T#2S);
+
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[IF StepperNumber = 1 THEN
@@ -58,11 +53,11 @@ ELSIF StepperNumber = 2 THEN
 	Stepper := Stepper4000;
 END_IF
 
-Wait1(IN := State = CHECK);
+Wait(IN := State = CHECK);
 
-Stepper.Velocity := velo;
-Stepper.Acceleration := acc;
-Stepper.Deceleration := acc;
+Stepper.Velocity := Velocity;
+Stepper.Acceleration := Acceleration;
+Stepper.Deceleration := Acceleration;
 
 CASE State OF
 	
@@ -105,7 +100,7 @@ CASE State OF
 		State := CHECK;
 			
 	CHECK:
-		IF Go AND Wait1.Q THEN
+		IF Go AND Wait.Q THEN
 			State := MOVEABS;
 		END_IF
 		

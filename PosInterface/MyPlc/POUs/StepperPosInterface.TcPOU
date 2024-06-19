@@ -18,9 +18,9 @@ VAR
 	doit: bool := false;	
 
 	Encoder: EL5101_Standard16Bit;
-	Stepper : EL7031_0030_PositioningInterfaceWithInfoData;
+	Stepper2700 : EL7031_0030_PositioningInterfaceWithInfoData;
 	
-	Stepper2: EL7041_PositioningInterfaceWithInfoData;
+	Stepper4000: EL7041_PositioningInterfaceWithInfoData;
 	
 	State : (FIRSTRUN, INIT_ENCODER, ENABLE_STEPPER, CALIBRATE_STEPPER, SETCOUNTER_STEPPER, GETNEXTPOS,
 				CHECK, MOVEABS, CONTROLABS, LAST) := FIRSTRUN;
@@ -51,9 +51,9 @@ END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[Wait1(IN := State = CHECK);
 
-Stepper.Velocity := velo;
-Stepper.Acceleration := acc;
-Stepper.Deacceleration := acc;
+Stepper2700.Velocity := velo;
+Stepper2700.Acceleration := acc;
+Stepper2700.Deacceleration := acc;
 
 CASE State OF
 	
@@ -67,17 +67,17 @@ CASE State OF
 		END_IF
 		
 	ENABLE_STEPPER:
-		IF Stepper.Enable() THEN
+		IF Stepper2700.Enable() THEN
 			State := CALIBRATE_STEPPER;
 		END_IF
 		
 	CALIBRATE_STEPPER:
-			IF Stepper.SetCalibrated() THEN
+			IF Stepper2700.SetCalibrated() THEN
 				State := SETCOUNTER_STEPPER;
 			END_IF
 	
 	SETCOUNTER_STEPPER:
-			IF Stepper.SetCounter(DriverCalibrationValue) THEN
+			IF Stepper2700.SetCounter(DriverCalibrationValue) THEN
 				State := GETNEXTPOS;
 			END_IF
 			
@@ -101,14 +101,14 @@ CASE State OF
 		END_IF
 		
 	MOVEABS:
-		IF Stepper.StartMoveAbsolute(GoToPos) THEN
+		IF Stepper2700.StartMoveAbsolute(GoToPos) THEN
 			State := CONTROLABS;
 		END_IF
 		
 	CONTROLABS:
 		IF ChangeDirectionOnce THEN
 			IF PosIndex = 1 THEN
-				IF Stepper.ActualPosition > GoToPos/2 THEN
+				IF Stepper2700.ActualPosition > GoToPos/2 THEN
 					PosIndex := 0;
 					GoToPos := Pos[PosIndex];
 					ChangeDirectionOnce := FALSE;
@@ -116,7 +116,7 @@ CASE State OF
 			END_IF
 		END_IF
 	
-		IF Stepper.ControlMovement(GoToPos) THEN
+		IF Stepper2700.ControlMovement(GoToPos) THEN
 			State := GETNEXTPOS;
 		END_IF
 		

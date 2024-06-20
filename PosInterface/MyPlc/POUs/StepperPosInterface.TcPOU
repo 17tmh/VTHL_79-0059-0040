@@ -22,8 +22,8 @@ VAR
 	Velocity : INT := 8000;
 	Acceleration : UINT := 3;	
 	
-	State : (FIRSTRUN, INIT_ENCODER, ENABLE_STEPPER, CALIBRATE_STEPPER, SETCOUNTER_STEPPER, GETNEXTPOS,
-				CHECK, MOVEABS, CONTROLABS, LAST) := FIRSTRUN;
+	State : (IDLE, FIRSTRUN, INIT_ENCODER, ENABLE_STEPPER, CALIBRATE_STEPPER, SETCOUNTER_STEPPER, GETNEXTPOS,
+				CHECK, MOVEABS, CONTROLABS, LAST) := IDLE;
 
 	Go : BOOL;
 	GoTrigger : R_TRIG; 
@@ -55,6 +55,9 @@ VAR_OUTPUT
 	
 	VelocityTerminalVitualAxis : DINT;
 	
+	Error : BOOL;
+	Warning : BOOl;
+	
 	TerminalIsInTarget : BOOL;
 	TerminalIsBusy : BOOL;
 END_VAR]]></Declaration>
@@ -73,6 +76,9 @@ Stepper.Deceleration := Acceleration;
 
 CASE State OF
 	
+	IDLE:
+		;
+
 	FIRSTRUN:
 		ScaledEncoderHelper.Init();
 		State := INIT_ENCODER;
@@ -162,6 +168,9 @@ UpdateOutput();]]></ST>
 	PositionTarget := Stepper.TargetPosition;
 	
     VelocityTerminalVitualAxis := Stepper.ActualVelocity;
+	
+	Error := Stepper.Error;
+	Warning := Stepper.Warning;
 	
 	TerminalIsInTarget := Stepper.IsBusy;
 	TerminalIsBusy := Stepper.IsInTarget;]]></ST>

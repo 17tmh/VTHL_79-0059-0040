@@ -71,6 +71,12 @@ END_VAR
         <Declaration><![CDATA[]]></Declaration>
       </Set>
     </Property>
+    <Property Name="Error" Id="{284d72b0-f19a-0baa-2d20-0598b8017c83}">
+      <Declaration><![CDATA[PROPERTY Error : BOOL]]></Declaration>
+      <Get Name="Get" Id="{33aebc4e-8e2d-05d7-0442-de67a876320d}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
     <Property Name="Execute" Id="{12b94992-150b-0102-0853-44c859672a96}">
       <Declaration><![CDATA[PROPERTY PUBLIC Execute : BOOL]]></Declaration>
       <Get Name="Get" Id="{b40142c7-02d1-038f-034e-37e74803f8c9}">
@@ -180,6 +186,12 @@ END_VAR
       <Set Name="Set" Id="{ab1d19f9-dffa-0ae3-3a3a-4f8eb908c424}">
         <Declaration><![CDATA[]]></Declaration>
       </Set>
+    </Property>
+    <Property Name="Warning" Id="{35e80bd2-9f63-09e8-21d0-dbbd69e1d29f}">
+      <Declaration><![CDATA[PROPERTY Warning : BOOL]]></Declaration>
+      <Get Name="Get" Id="{b6681377-bb71-036f-04db-c9eae4c34bd9}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
     </Property>
   </Itf>
 </TcPlcObject>

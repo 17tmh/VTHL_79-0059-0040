@@ -61,6 +61,16 @@
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>
+              <v n="TextID">"428"</v>
+              <v n="TextDefault">"Error"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"245"</v>
+              <v n="TextDefault">"Go"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
               <v n="TextID">"475"</v>
               <v n="TextDefault">"moveon"</v>
               <l n="LanguageTexts" t="ArrayList" />
@@ -68,6 +78,11 @@
             <o>
               <v n="TextID">"374"</v>
               <v n="TextDefault">"Scaled Enc %d"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"223"</v>
+              <v n="TextDefault">"Warning"</v>
               <l n="LanguageTexts" t="ArrayList" />
             </o>
           </l>

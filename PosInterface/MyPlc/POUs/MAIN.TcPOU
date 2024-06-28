@@ -13,9 +13,20 @@ VAR
 	
 	Controller : ThrottleController(Stepper := Stepper2800);
 END_VAR
+
+VAR
+	ResetEncoder : BOOL;
+	Encoder: EL5101_Standard16Bit;
+END_VAR
 ]]></Declaration>
     <Implementation>
       <ST><![CDATA[Blinky(bEnable := TRUE, bOut => Output);
+
+IF ResetEncoder THEN
+	IF Encoder.SetCounter(10) = TRUE THEN
+		ResetEncoder := FALSE;
+	END_IF
+END_IF
 
 Controller();
 

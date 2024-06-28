@@ -4,18 +4,16 @@
     <Declaration><![CDATA[FUNCTION_BLOCK ThrottleController
 
 VAR CONSTANT
-	DriverCalibrationValue : UDINT := 0;
+	StepperTerminalCalibrationValue : UDINT := 0;
 	EncoderCalibrationValue: UINT := 1000;
 	
-	DriverStepsPerRotation : UDINT := 12800;
+	StepperTerimanlStepsPerRotation : UDINT := 12800;
 	EncoderStepsPerRotation: UDINT := 4000;
 END_VAR
 
 VAR
 	Brake AT %Q*: BOOL := TRUE; 
-	_Stepper : IStepperTerminal;	
-
-	Encoder: EL5101_Standard16Bit;
+	_Stepper : IStepperTerminal;
 	
 	Velocity : INT := 8000;
 	Acceleration : UINT := 3;	
@@ -35,9 +33,9 @@ VAR
 
 	ScaledEncoderHelper : LinearEquation := (
 							x1:= UINT_TO_LREAL(EncoderCalibrationValue),
-						    y1:= UDINT_TO_LREAL(DriverCalibrationValue),
+						    y1:= UDINT_TO_LREAL(StepperTerminalCalibrationValue),
                             x2:= UDINT_TO_LREAL(EncoderCalibrationValue + EncoderStepsPerRotation),
-                            y2:= UDINT_TO_LREAL(DriverCalibrationValue + DriverStepsPerRotation)
+                            y2:= UDINT_TO_LREAL(StepperTerminalCalibrationValue + StepperTerimanlStepsPerRotation)
 							);
 	
 	Wait: TON := (PT := T#2S);
@@ -75,9 +73,9 @@ CASE State OF
 		State := INIT_ENCODER;
 		
 	INIT_ENCODER:
-		IF Encoder.SetCounter(EncoderCalibrationValue) THEN
+//		IF Encoder.SetCounter(EncoderCalibrationValue) THEN
 			State := ENABLE_STEPPER;
-		END_IF
+//		END_IF
 		
 	ENABLE_STEPPER:
 		IF _Stepper.Enable() THEN
@@ -90,7 +88,7 @@ CASE State OF
 		END_IF
 
 	SETCOUNTER_STEPPER:
-		IF _Stepper.SetCounter(DriverCalibrationValue) THEN
+		IF _Stepper.SetCounter(StepperTerminalCalibrationValue) THEN
 			State := GETNEXTPOS;
 		END_IF
 			
@@ -157,7 +155,8 @@ END_VAR
       <Get Name="Get" Id="{bad83ab4-29dd-09ea-27e0-7fa72a6e891d}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[ScaledEncoder := LREAL_TO_DINT(ScaledEncoderHelper.y(Encoder.CounterValue));]]></ST>
+          <ST><![CDATA[//ScaledEncoder := LREAL_TO_DINT(ScaledEncoderHelper.y(Encoder.CounterValue));
+ScaledEncoder := 17;]]></ST>
         </Implementation>
       </Get>
     </Property>

@@ -28,8 +28,8 @@ VAR
 	
 	PosIndex : INT := 0;
 	MaxIndex : INT := 1;
-	Pos : ARRAY[0..1] OF UDINT:= [0, 12800];
-	GoToPos : UDINT := 0;
+	PosValues : ARRAY[0..1] OF UDINT:= [0, 12800];
+	Position : UDINT := 0;
 	
 	ChangeDirectionOnce : BOOL;
 	ChangeDirectionAlways : BOOL;
@@ -101,7 +101,7 @@ CASE State OF
 			PosIndex := 0;
 		END_IF
 		
-		GoToPos := Pos[PosIndex];
+		Position := PosValues[PosIndex];
 
 		IF ChangeDirectionAlways THEN
 			ChangeDirectionOnce := TRUE;
@@ -115,22 +115,22 @@ CASE State OF
 		END_IF
 		
 	MOVEABS:
-		IF Stepper.StartMoveAbsolute(GoToPos) THEN
+		IF Stepper.StartMoveAbsolute(Position) THEN
 			State := CONTROLABS;
 		END_IF
 		
 	CONTROLABS:
-		IF ChangeDirectionOnce THEN
-			IF PosIndex = 1 THEN
-				IF Stepper.ActualPosition > GoToPos/2 THEN
-					PosIndex := 0;
-					GoToPos := Pos[PosIndex];
-					ChangeDirectionOnce := FALSE;
-				END_IF
-			END_IF
-		END_IF
+//		IF ChangeDirectionOnce THEN
+//			IF PosIndex = 1 THEN
+//				IF Stepper.ActualPosition > Position/2 THEN
+//					PosIndex := 0;
+//					Position := PosValues[PosIndex];
+//					ChangeDirectionOnce := FALSE;
+//				END_IF
+//			END_IF
+//		END_IF
 	
-		IF Stepper.ControlMovement(GoToPos) THEN
+		IF Stepper.ControlMovement(Position) THEN
 			State := GETNEXTPOS;
 		END_IF
 		

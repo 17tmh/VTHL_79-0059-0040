@@ -5,7 +5,9 @@
 VAR
 	Output AT %Q*: BOOL;
 	Blinky : FB_Blinky;
-	
+END_VAR
+
+VAR
 	Stepper2800 : EL7031_0030_PositioningInterfaceWithInfoData;
 	Stepper4000: EL7041_PositioningInterfaceWithInfoData;
 	

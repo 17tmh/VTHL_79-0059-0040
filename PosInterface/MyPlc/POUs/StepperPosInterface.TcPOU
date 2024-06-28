@@ -25,7 +25,6 @@ VAR
 				CHECK, MOVEABS, CONTROLABS, LAST) := IDLE;
 
 	Go : BOOL;
-	GoTrigger : R_TRIG; 
 	
 	PosIndex : INT := 0;
 	MaxIndex : INT := 1;

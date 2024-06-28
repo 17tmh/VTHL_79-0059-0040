@@ -13,19 +13,19 @@ VAR
 	Stepper2800 : EL7031_0030_PositioningInterfaceWithInfoData;
 	Stepper4000: EL7041_PositioningInterfaceWithInfoData;
 	
-	stepper : StepperPosInterface;
+	Controller : StepperController;
 END_VAR
 ]]></Declaration>
     <Implementation>
       <ST><![CDATA[blinker(bEnable := TRUE, bOut => output);
 
 IF StepperNumber = 1 THEN
-	Stepper.Stepper := Stepper2800;
+	Controller.Stepper := Stepper2800;
 ELSIF StepperNumber = 2 THEN
-	Stepper.Stepper := Stepper4000;
+	Controller.Stepper := Stepper4000;
 END_IF
 
-stepper();
+Controller();
 
 
 ]]></ST>

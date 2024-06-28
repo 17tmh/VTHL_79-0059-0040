@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="StepperPosInterface" Id="{c92b8c13-ba69-0b14-0bb2-1a34f2726f80}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK StepperPosInterface
+  <POU Name="StepperController" Id="{c92b8c13-ba69-0b14-0bb2-1a34f2726f80}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK StepperController
 
 VAR_INPUT
 	Stepper : IStepperTerminal;

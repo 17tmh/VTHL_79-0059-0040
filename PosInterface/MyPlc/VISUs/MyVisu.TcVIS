@@ -16,7 +16,7 @@
                       <l n="VisualElemMemberList" t="VisualElemMemberCollection" cet="VisualElemMember">
                         <o>
                           <v n="Id">1186196937L</v>
-                          <v n="Value">"MAIN.stepper.Go"</v>
+                          <v n="Value">"MAIN.Controller.Go"</v>
                         </o>
                       </l>
                     </o>
@@ -325,7 +325,7 @@
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"MAIN.stepper.Encoder.CounterValue"</v>
+                      <v n="Value">"MAIN.Controller.Encoder.CounterValue"</v>
                     </o>
                     <o>
                       <v n="Id">2597686782L</v>
@@ -490,7 +490,7 @@
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"MAIN.stepper.PositionTerminalVirtualAxis"</v>
+                      <v n="Value">"MAIN.Controller.PositionTerminalVirtualAxis"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -647,7 +647,7 @@
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"MAIN.stepper.ScaledEncoder"</v>
+                      <v n="Value">"MAIN.Controller.ScaledEncoder"</v>
                     </o>
                     <o>
                       <v n="Id">2597686782L</v>
@@ -1132,7 +1132,7 @@
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"MAIN.stepper.Warning"</v>
+                      <v n="Value">"MAIN.Controller.Warning"</v>
                     </o>
                     <o>
                       <v n="Id">2597686782L</v>
@@ -1226,7 +1226,7 @@
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"MAIN.stepper.Error"</v>
+                      <v n="Value">"MAIN.Controller.Error"</v>
                     </o>
                     <o>
                       <v n="Id">2597686782L</v>

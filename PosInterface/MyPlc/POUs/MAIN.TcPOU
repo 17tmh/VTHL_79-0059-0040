@@ -3,11 +3,8 @@
   <POU Name="MAIN" Id="{10fa7155-a232-44d5-bf79-d25f14945b11}" SpecialFunc="None">
     <Declaration><![CDATA[PROGRAM MAIN
 VAR
-	Brake2800 AT %Q*: BOOL := TRUE; 	
-	Brake4000 AT %Q*: BOOL := TRUE; 
-	
-	output AT %Q*: BOOL;
-	blinker : FB_Blinky;
+	Output AT %Q*: BOOL;
+	Blinky : FB_Blinky;
 	
 	Stepper2800 : EL7031_0030_PositioningInterfaceWithInfoData;
 	Stepper4000: EL7041_PositioningInterfaceWithInfoData;
@@ -16,7 +13,7 @@ VAR
 END_VAR
 ]]></Declaration>
     <Implementation>
-      <ST><![CDATA[blinker(bEnable := TRUE, bOut => output);
+      <ST><![CDATA[Blinky(bEnable := TRUE, bOut => Output);
 
 Controller();
 

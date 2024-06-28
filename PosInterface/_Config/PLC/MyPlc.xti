@@ -660,6 +660,94 @@
 			</SubItem>
 		</DataType>
 		<DataType>
+			<Name GUID="{6E26D5AA-7DA3-9C8F-9DEE-C460B4FDBE98}" AutoDeleteType="true" ForceIecDecl="true">MDP5001_300_511_703_704_O_0AD3BB22</Name>
+			<BitSize>192</BitSize>
+			<SubItem>
+				<Name>MDP5001_511_ENC_Control_Enable_latch_extern_on_positive_edge</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>0</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>MDP5001_511_ENC_Control_Set_counter</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>1</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>MDP5001_511_ENC_Control_Enable_latch_extern_on_negative_edge</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>2</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>MDP5001_511_ENC_Control_Set_counter_value</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000008}">UDINT</Type>
+				<BitSize>32</BitSize>
+				<BitOffs>32</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>MDP5001_703_STM_Control_Enable</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>64</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>MDP5001_703_STM_Control_Reset</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>65</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>MDP5001_703_STM_Control_Reduce_torque</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>66</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>MDP5001_704_POS_Control_Execute</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>67</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>MDP5001_704_POS_Control_Emergency_stop</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
+				<BitSize>1</BitSize>
+				<BitOffs>68</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>MDP5001_704_POS_Control_Target_position</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000008}">UDINT</Type>
+				<BitSize>32</BitSize>
+				<BitOffs>96</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>MDP5001_704_POS_Control_Velocity</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000006}">INT</Type>
+				<BitSize>16</BitSize>
+				<BitOffs>128</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>MDP5001_704_POS_Control_Start_type</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000005}">UINT</Type>
+				<BitSize>16</BitSize>
+				<BitOffs>144</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>MDP5001_704_POS_Control_Acceleration</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000005}">UINT</Type>
+				<BitSize>16</BitSize>
+				<BitOffs>160</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>MDP5001_704_POS_Control_Deceleration</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000005}">UINT</Type>
+				<BitSize>16</BitSize>
+				<BitOffs>176</BitOffs>
+			</SubItem>
+		</DataType>
+		<DataType>
 			<Name GUID="{71C26753-DDEB-5B2F-C777-DDDBEEDEC7F1}" AutoDeleteType="true" ForceIecDecl="true">Control_00F71390_Plc</Name>
 			<BitSize>16</BitSize>
 			<SubItem>
@@ -784,94 +872,6 @@
 			</SubItem>
 		</DataType>
 		<DataType>
-			<Name GUID="{6E26D5AA-7DA3-9C8F-9DEE-C460B4FDBE98}" AutoDeleteType="true" ForceIecDecl="true">MDP5001_300_511_703_704_O_0AD3BB22</Name>
-			<BitSize>192</BitSize>
-			<SubItem>
-				<Name>MDP5001_511_ENC_Control_Enable_latch_extern_on_positive_edge</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<BitSize>1</BitSize>
-				<BitOffs>0</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>MDP5001_511_ENC_Control_Set_counter</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<BitSize>1</BitSize>
-				<BitOffs>1</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>MDP5001_511_ENC_Control_Enable_latch_extern_on_negative_edge</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<BitSize>1</BitSize>
-				<BitOffs>2</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>MDP5001_511_ENC_Control_Set_counter_value</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000008}">UDINT</Type>
-				<BitSize>32</BitSize>
-				<BitOffs>32</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>MDP5001_703_STM_Control_Enable</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<BitSize>1</BitSize>
-				<BitOffs>64</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>MDP5001_703_STM_Control_Reset</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<BitSize>1</BitSize>
-				<BitOffs>65</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>MDP5001_703_STM_Control_Reduce_torque</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<BitSize>1</BitSize>
-				<BitOffs>66</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>MDP5001_704_POS_Control_Execute</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<BitSize>1</BitSize>
-				<BitOffs>67</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>MDP5001_704_POS_Control_Emergency_stop</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000010}">BIT</Type>
-				<BitSize>1</BitSize>
-				<BitOffs>68</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>MDP5001_704_POS_Control_Target_position</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000008}">UDINT</Type>
-				<BitSize>32</BitSize>
-				<BitOffs>96</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>MDP5001_704_POS_Control_Velocity</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000006}">INT</Type>
-				<BitSize>16</BitSize>
-				<BitOffs>128</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>MDP5001_704_POS_Control_Start_type</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000005}">UINT</Type>
-				<BitSize>16</BitSize>
-				<BitOffs>144</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>MDP5001_704_POS_Control_Acceleration</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000005}">UINT</Type>
-				<BitSize>16</BitSize>
-				<BitOffs>160</BitOffs>
-			</SubItem>
-			<SubItem>
-				<Name>MDP5001_704_POS_Control_Deceleration</Name>
-				<Type GUID="{18071995-0000-0000-0000-000000000005}">UINT</Type>
-				<BitSize>16</BitSize>
-				<BitOffs>176</BitOffs>
-			</SubItem>
-		</DataType>
-		<DataType>
 			<Name GUID="{C850E594-E2F6-2786-DB8F-E5CE3CBD1019}" AutoDeleteType="true" ForceIecDecl="true">MDP5001_511_O_38233583</Name>
 			<BitSize>32</BitSize>
 			<SubItem>
@@ -889,7 +889,7 @@
 		</DataType>
 	</DataTypes>
 	<Project GUID="{BFCF4CC2-E790-405A-8405-8B4B46865037}" Name="MyPlc" PrjFilePath="..\..\MyPlc\MyPlc.plcproj" TmcFilePath="..\..\MyPlc\MyPlc.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" SymbolicMapping="true">
-		<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="MyPlc\MyPlc.tmc" TmcHash="{858B2CE3-A871-9EF9-BF77-7EF76A81FC12}">
+		<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="MyPlc\MyPlc.tmc" TmcHash="{CF622CD0-07D1-AEE3-06E2-29223866A35E}">
 			<Name>MyPlc Instance</Name>
 			<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
 			<Vars VarGrpType="1">
@@ -910,24 +910,20 @@
 			<Vars VarGrpType="2" AreaNo="1">
 				<Name>PlcTask Outputs</Name>
 				<Var>
-					<Name>MAIN.Brake2800</Name>
+					<Name>MAIN.Output</Name>
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
-					<Name>MAIN.Brake4000</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>MAIN.output</Name>
-					<Type>BOOL</Type>
+					<Name>MAIN.Stepper2800.Data.MDP5001_300_511_703_704_Output</Name>
+					<Type GUID="{6E26D5AA-7DA3-9C8F-9DEE-C460B4FDBE98}">MDP5001_300_511_703_704_O_0AD3BB22</Type>
 				</Var>
 				<Var>
 					<Name>MAIN.Stepper4000.Data.MDP5001_511_703_704_Output</Name>
 					<Type GUID="{BFD54A10-D62F-0354-B0BB-8F1BC969D0CD}">MDP5001_511_703_704_O_6ADE4E58</Type>
 				</Var>
 				<Var>
-					<Name>MAIN.Stepper2800.Data.MDP5001_300_511_703_704_Output</Name>
-					<Type GUID="{6E26D5AA-7DA3-9C8F-9DEE-C460B4FDBE98}">MDP5001_300_511_703_704_O_0AD3BB22</Type>
+					<Name>MAIN.Controller.Brake</Name>
+					<Type>BOOL</Type>
 				</Var>
 				<Var>
 					<Name>MAIN.Controller.Encoder.Data.MDP5001_511_Output</Name>
@@ -984,8 +980,8 @@
 				<Link VarA="PlcTask Outputs^MAIN.Stepper4000.Data.MDP5001_511_703_704_Output^MDP5001_704_POS_Control_Velocity" VarB="POS Control^Velocity"/>
 			</OwnerB>
 			<OwnerB Name="TIID^Device 1 (EtherCAT)^Term 1 (EK1200)^Term 3 (EL2008)">
-				<Link VarA="PlcTask Outputs^MAIN.Brake2800" VarB="Channel 2^Output" Size="1"/>
-				<Link VarA="PlcTask Outputs^MAIN.output" VarB="Channel 1^Output" Size="1"/>
+				<Link VarA="PlcTask Outputs^MAIN.Controller.Brake" VarB="Channel 2^Output" Size="1"/>
+				<Link VarA="PlcTask Outputs^MAIN.Output" VarB="Channel 1^Output" Size="1"/>
 			</OwnerB>
 			<OwnerB Name="TIID^Device 1 (EtherCAT)^Term 1 (EK1200)^Term 5 (EL5101)">
 				<Link VarA="PlcTask Inputs^MAIN.Controller.Encoder.Data.MDP5001_511_Input^MDP5001_511_ENC_Status_compact_Counter_value" VarB="ENC Status compact^Counter value"/>

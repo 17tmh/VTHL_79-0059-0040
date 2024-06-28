@@ -49,32 +49,6 @@ END_VAR
         </Implementation>
       </Get>
     </Property>
-    <Method Name="ChangeMovement" Id="{446332d9-7169-00a9-0682-040a0d9b58d3}">
-      <Declaration><![CDATA[METHOD PUBLIC ChangeMovement : BOOL
-
-VAR_INPUT
-	Position : UDINT;
-END_VAR
-
-VAR_INST
-	State: INT := 0;
-END_VAR
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[ChangeMovement := FALSE;
-
-CASE State OF
-	0:
-		StartType := EL70x1_PositioningInterfaceWithInfoData_StartType.ABSOLUTE_CHANGE;
-		TargetPosition := Position;
-		Next(State);
-	1:
-		StartType := EL70x1_PositioningInterfaceWithInfoData_StartType.ABSOLUTE;
-		ChangeMovement := TRUE;
-END_CASE
-]]></ST>
-      </Implementation>
-    </Method>
     <Method Name="ControlMovement" Id="{ae9b71ff-b4dc-0c73-113d-61a99cf2daf4}">
       <Declaration><![CDATA[METHOD PUBLIC ControlMovement : BOOL
 

@@ -24,15 +24,6 @@
         <Declaration><![CDATA[]]></Declaration>
       </Get>
     </Property>
-    <Method Name="ChangeMovement" Id="{bbe3050b-6866-0803-1fa9-40a1722807d6}">
-      <Declaration><![CDATA[METHOD PUBLIC ChangeMovement : BOOL
-
-VAR_INPUT
-	Position : UDINT;
-END_VAR
-
-]]></Declaration>
-    </Method>
     <Method Name="ControlMovement" Id="{50570cca-4b95-09ba-275d-fd6bab4a8deb}">
       <Declaration><![CDATA[METHOD PUBLIC ControlMovement : BOOL
 

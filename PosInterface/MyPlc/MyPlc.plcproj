@@ -42,7 +42,7 @@
     <Compile Include="POUs\MAIN.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="POUs\StepperController.TcPOU">
+    <Compile Include="POUs\ThrottleController.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Terminals\EL5101_Standard16Bit.TcPOU">

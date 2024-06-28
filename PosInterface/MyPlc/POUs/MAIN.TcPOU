@@ -9,21 +9,14 @@ VAR
 	output AT %Q*: BOOL;
 	blinker : FB_Blinky;
 	
-	StepperNumber : INT := 1;
 	Stepper2800 : EL7031_0030_PositioningInterfaceWithInfoData;
 	Stepper4000: EL7041_PositioningInterfaceWithInfoData;
 	
-	Controller : StepperController;
+	Controller : ThrottleController(Stepper := Stepper2800);
 END_VAR
 ]]></Declaration>
     <Implementation>
       <ST><![CDATA[blinker(bEnable := TRUE, bOut => output);
-
-IF StepperNumber = 1 THEN
-	Controller.Stepper := Stepper2800;
-ELSIF StepperNumber = 2 THEN
-	Controller.Stepper := Stepper4000;
-END_IF
 
 Controller();
 

@@ -9,7 +9,7 @@ VAR
 	IsFirstCycle: BOOL := TRUE;
 END_VAR
 
-VAR CONSTANT
+VAR
 	StepperTerminalCalibrationValue : UDINT := 0;
 	EncoderCalibrationValue: UINT := 1000;
 	

@@ -3,12 +3,26 @@
   <POU Name="EL5101_Standard16Bit" Id="{aa5aa379-9ca8-00e3-2a2c-65aea07ab5e7}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK EL5101_Standard16Bit
 
+VAR_INPUT
+	StepperTerminalCalibrationValue : UDINT;
+	EncoderCalibrationValue: UINT;
+	StepperTerimanlStepsPerRotation : UDINT;
+	EncoderStepsPerRotation: UDINT;
+END_VAR
+ 
 VAR
 	Data: MDP5001_511_38233583;
+	
+	ScaledEncoderHelper : LinearEquation;
 END_VAR
 ]]></Declaration>
     <Implementation>
-      <ST><![CDATA[]]></ST>
+      <ST><![CDATA[InitScaledEncoder(
+x1:= UINT_TO_LREAL(EncoderCalibrationValue),
+y1:= UDINT_TO_LREAL(StepperTerminalCalibrationValue),
+x2:= UDINT_TO_LREAL(EncoderCalibrationValue + EncoderStepsPerRotation),
+y2:= UDINT_TO_LREAL(StepperTerminalCalibrationValue + StepperTerimanlStepsPerRotation)
+);]]></ST>
     </Implementation>
     <Property Name="CounterValue" Id="{3da2406d-88ac-03e8-2166-746d1db04cfe}">
       <Declaration><![CDATA[PROPERTY PUBLIC CounterValue : UINT]]></Declaration>
@@ -16,6 +30,34 @@ END_VAR
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
           <ST><![CDATA[CounterValue := Data.MDP5001_511_Input.MDP5001_511_ENC_Status_compact_Counter_value;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Method Name="InitScaledEncoder" Id="{d2e0d3f0-745b-06cf-0c97-c0deb6e7de40}">
+      <Declaration><![CDATA[METHOD InitScaledEncoder : BOOL
+VAR_INPUT
+    x1 : LREAL;  // First point x-coordinate
+    y1 : LREAL;  // First point y-coordinate
+    x2 : LREAL;  // Second point x-coordinate
+    y2 : LREAL;  // Second point y-coordinate
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ScaledEncoderHelper.x1 := x1;
+ScaledEncoderHelper.x2 := x2;
+ScaledEncoderHelper.y1 := y1;
+ScaledEncoderHelper.y2 := y2;
+
+ScaledEncoderHelper.Init();]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="ScaledEncoder" Id="{efb01fd1-e2a1-0d33-3d2d-74bd39178f9e}">
+      <Declaration><![CDATA[PROPERTY PUBLIC ScaledEncoder : DINT]]></Declaration>
+      <Get Name="Get" Id="{679b49d9-001e-0eaa-318f-f6b95797886c}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[ScaledEncoder := LREAL_TO_DINT(ScaledEncoderHelper.y(CounterValue));
+//ScaledEncoder := 17;]]></ST>
         </Implementation>
       </Get>
     </Property>

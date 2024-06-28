@@ -2,9 +2,19 @@
 <TcPlcObject Version="1.1.0.1">
   <POU Name="MAIN" Id="{10fa7155-a232-44d5-bf79-d25f14945b11}" SpecialFunc="None">
     <Declaration><![CDATA[PROGRAM MAIN
+
 VAR
 	Output AT %Q*: BOOL;
 	Blinky : FB_Blinky;
+	IsFirstCycle: BOOL := TRUE;
+END_VAR
+
+VAR CONSTANT
+	StepperTerminalCalibrationValue : UDINT := 0;
+	EncoderCalibrationValue: UINT := 1000;
+	
+	StepperTerimanlStepsPerRotation : UDINT := 12800;
+	EncoderStepsPerRotation: UDINT := 4000;
 END_VAR
 
 VAR
@@ -18,17 +28,35 @@ VAR
 	ResetEncoder : BOOL;
 	Encoder: EL5101_Standard16Bit;
 END_VAR
-]]></Declaration>
+
+VAR_OUTPUT
+		PositionActual : DINT;
+END_VAR]]></Declaration>
     <Implementation>
-      <ST><![CDATA[Blinky(bEnable := TRUE, bOut => Output);
+      <ST><![CDATA[IF IsFirstCycle THEN
+	IsFirstCycle := FALSE;
+	
+	Encoder.StepperTerminalCalibrationValue := StepperTerminalCalibrationValue;
+	Encoder.EncoderCalibrationValue := EncoderCalibrationValue;
+	Encoder.StepperTerimanlStepsPerRotation := StepperTerimanlStepsPerRotation;
+	Encoder.EncoderStepsPerRotation := EncoderStepsPerRotation;
+	Encoder();
+END_IF
+
+
+
+Blinky(bEnable := TRUE, bOut => Output);
 
 IF ResetEncoder THEN
-	IF Encoder.SetCounter(10) = TRUE THEN
+	IF Encoder.SetCounter(EncoderCalibrationValue) = TRUE THEN
 		ResetEncoder := FALSE;
 	END_IF
 END_IF
 
-Controller();
+Controller(StepperTerminalCalibrationValue := StepperTerminalCalibrationValue);
+
+
+PositionActual := Encoder.ScaledEncoder;
 
 
 ]]></ST>

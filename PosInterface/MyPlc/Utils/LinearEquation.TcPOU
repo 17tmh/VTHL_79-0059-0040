@@ -3,12 +3,14 @@
   <POU Name="LinearEquation" Id="{97fa9f48-1317-033b-0ec9-271ce8b1cdb8}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK LinearEquation
 
-VAR
-    x1 : LREAL;  // First point x-coordinate
+VAR_INPUT
+	x1 : LREAL;  // First point x-coordinate
     y1 : LREAL;  // First point y-coordinate
     x2 : LREAL;  // Second point x-coordinate
     y2 : LREAL;  // Second point y-coordinate
-	
+END_VAR
+
+VAR
     m : LREAL;   // Slope of the line
     b : LREAL;   // Y-intercept of the line
 END_VAR

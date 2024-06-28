@@ -3,13 +3,6 @@
   <POU Name="EL5101_Standard16Bit" Id="{aa5aa379-9ca8-00e3-2a2c-65aea07ab5e7}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK EL5101_Standard16Bit
 
-VAR_INPUT
-	StepperTerminalCalibrationValue : UDINT;
-	EncoderCalibrationValue: UINT;
-	StepperTerimanlStepsPerRotation : UDINT;
-	EncoderStepsPerRotation: UDINT;
-END_VAR
- 
 VAR
 	Data: MDP5001_511_38233583;
 	
@@ -17,12 +10,7 @@ VAR
 END_VAR
 ]]></Declaration>
     <Implementation>
-      <ST><![CDATA[InitScaledEncoder(
-x1:= UINT_TO_LREAL(EncoderCalibrationValue),
-y1:= UDINT_TO_LREAL(StepperTerminalCalibrationValue),
-x2:= UDINT_TO_LREAL(EncoderCalibrationValue + EncoderStepsPerRotation),
-y2:= UDINT_TO_LREAL(StepperTerminalCalibrationValue + StepperTerimanlStepsPerRotation)
-);]]></ST>
+      <ST><![CDATA[]]></ST>
     </Implementation>
     <Property Name="CounterValue" Id="{3da2406d-88ac-03e8-2166-746d1db04cfe}">
       <Declaration><![CDATA[PROPERTY PUBLIC CounterValue : UINT]]></Declaration>
@@ -36,17 +24,17 @@ y2:= UDINT_TO_LREAL(StepperTerminalCalibrationValue + StepperTerimanlStepsPerRot
     <Method Name="InitScaledEncoder" Id="{d2e0d3f0-745b-06cf-0c97-c0deb6e7de40}">
       <Declaration><![CDATA[METHOD InitScaledEncoder : BOOL
 VAR_INPUT
-    x1 : LREAL;  // First point x-coordinate
-    y1 : LREAL;  // First point y-coordinate
-    x2 : LREAL;  // Second point x-coordinate
-    y2 : LREAL;  // Second point y-coordinate
+	Point1_Encoder : LREAL;
+	Point1_Scaled : LREAL;
+	Point2_Encoder : LREAL;
+	Point2_Scaled : LREAL;
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[ScaledEncoderHelper.x1 := x1;
-ScaledEncoderHelper.x2 := x2;
-ScaledEncoderHelper.y1 := y1;
-ScaledEncoderHelper.y2 := y2;
+        <ST><![CDATA[ScaledEncoderHelper.x1 := Point1_Encoder;
+ScaledEncoderHelper.y1 := Point1_Scaled;
+ScaledEncoderHelper.x2 := Point2_Encoder;
+ScaledEncoderHelper.y2 := Point2_Scaled;
 
 ScaledEncoderHelper.Init();]]></ST>
       </Implementation>

@@ -36,14 +36,12 @@ END_VAR]]></Declaration>
       <ST><![CDATA[IF IsFirstCycle THEN
 	IsFirstCycle := FALSE;
 	
-	Encoder.StepperTerminalCalibrationValue := StepperTerminalCalibrationValue;
-	Encoder.EncoderCalibrationValue := EncoderCalibrationValue;
-	Encoder.StepperTerimanlStepsPerRotation := StepperTerimanlStepsPerRotation;
-	Encoder.EncoderStepsPerRotation := EncoderStepsPerRotation;
-	Encoder();
+	Encoder.InitScaledEncoder(
+		Point1_Encoder := UINT_TO_LREAL(EncoderCalibrationValue),
+		Point1_Scaled := UDINT_TO_LREAL(StepperTerminalCalibrationValue),
+		Point2_Encoder := UDINT_TO_LREAL(EncoderCalibrationValue + EncoderStepsPerRotation),
+		Point2_Scaled := UDINT_TO_LREAL(StepperTerminalCalibrationValue + StepperTerimanlStepsPerRotation));
 END_IF
-
-
 
 Blinky(bEnable := TRUE, bOut => Output);
 

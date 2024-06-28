@@ -9,11 +9,21 @@ VAR
 	output AT %Q*: BOOL;
 	blinker : FB_Blinky;
 	
+	StepperNumber : INT := 1;
+	Stepper2800 : EL7031_0030_PositioningInterfaceWithInfoData;
+	Stepper4000: EL7041_PositioningInterfaceWithInfoData;
+	
 	stepper : StepperPosInterface;
 END_VAR
 ]]></Declaration>
     <Implementation>
       <ST><![CDATA[blinker(bEnable := TRUE, bOut => output);
+
+IF StepperNumber = 1 THEN
+	Stepper.Stepper := Stepper2800;
+ELSIF StepperNumber = 2 THEN
+	Stepper.Stepper := Stepper4000;
+END_IF
 
 stepper();
 

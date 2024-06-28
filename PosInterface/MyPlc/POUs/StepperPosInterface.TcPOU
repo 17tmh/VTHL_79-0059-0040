@@ -3,6 +3,10 @@
   <POU Name="StepperPosInterface" Id="{c92b8c13-ba69-0b14-0bb2-1a34f2726f80}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK StepperPosInterface
 
+VAR_INPUT
+	Stepper : IStepperTerminal;
+END_VAR
+
 VAR CONSTANT
 	DriverCalibrationValue : UDINT := 0;
 	EncoderCalibrationValue: UINT := 1000;
@@ -13,11 +17,6 @@ END_VAR
 
 VAR
 	Encoder: EL5101_Standard16Bit;
-	Stepper2800 : EL7031_0030_PositioningInterfaceWithInfoData;
-	Stepper4000: EL7041_PositioningInterfaceWithInfoData;
-
-	Stepper : IStepperTerminal;
-	StepperNumber : INT := 1;
 	
 	Velocity : INT := 8000;
 	Acceleration : UINT := 3;	
@@ -62,13 +61,7 @@ VAR_OUTPUT
 	TerminalIsBusy : BOOL;
 END_VAR]]></Declaration>
     <Implementation>
-      <ST><![CDATA[IF StepperNumber = 1 THEN
-	Stepper := Stepper2800;
-ELSIF StepperNumber = 2 THEN
-	Stepper := Stepper4000;
-END_IF
-
-Wait(IN := State = CHECK);
+      <ST><![CDATA[Wait(IN := State = CHECK);
 
 Stepper.Velocity := Velocity;
 Stepper.Acceleration := Acceleration;

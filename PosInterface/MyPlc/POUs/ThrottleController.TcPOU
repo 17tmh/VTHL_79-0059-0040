@@ -136,17 +136,17 @@ END_VAR
       <Declaration><![CDATA[METHOD UpdateOutput
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[	PositionTerminalVirtualAxis := _Stepper.ActualPosition;
-	PositionTerminalCounter := _Stepper.CounterValue;
-	PositionTarget := _Stepper.TargetPosition;
+        <ST><![CDATA[PositionTerminalVirtualAxis := _Stepper.ActualPosition;
+PositionTerminalCounter := _Stepper.CounterValue;
+PositionTarget := _Stepper.TargetPosition;
 	
-    VelocityTerminalVitualAxis := _Stepper.ActualVelocity;
+VelocityTerminalVitualAxis := _Stepper.ActualVelocity;
 	
-	Error := _Stepper.Error;
-	Warning := _Stepper.Warning;
+Error := _Stepper.Error;
+Warning := _Stepper.Warning;
 	
-	TerminalIsInTarget := _Stepper.IsBusy;
-	TerminalIsBusy := _Stepper.IsInTarget;]]></ST>
+TerminalIsInTarget := _Stepper.IsBusy;
+TerminalIsBusy := _Stepper.IsInTarget;]]></ST>
       </Implementation>
     </Method>
   </POU>

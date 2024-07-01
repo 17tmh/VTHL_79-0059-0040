@@ -6,7 +6,7 @@
 VAR
 	Data: MDP5001_511_38233583;
 	
-	ScaledEncoderHelper : LinearEquation;
+	ScaledCounterValueHelper : LinearEquation;
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -21,8 +21,8 @@ END_VAR
         </Implementation>
       </Get>
     </Property>
-    <Method Name="InitScaledEncoder" Id="{d2e0d3f0-745b-06cf-0c97-c0deb6e7de40}">
-      <Declaration><![CDATA[METHOD InitScaledEncoder : BOOL
+    <Method Name="InitScaledCounterValue" Id="{d2e0d3f0-745b-06cf-0c97-c0deb6e7de40}">
+      <Declaration><![CDATA[METHOD InitScaledCounterValue : BOOL
 VAR_INPUT
 	Point1_Encoder : LREAL;
 	Point1_Scaled : LREAL;
@@ -31,21 +31,20 @@ VAR_INPUT
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[ScaledEncoderHelper.x1 := Point1_Encoder;
-ScaledEncoderHelper.y1 := Point1_Scaled;
-ScaledEncoderHelper.x2 := Point2_Encoder;
-ScaledEncoderHelper.y2 := Point2_Scaled;
+        <ST><![CDATA[ScaledCounterValueHelper.x1 := Point1_Encoder;
+ScaledCounterValueHelper.y1 := Point1_Scaled;
+ScaledCounterValueHelper.x2 := Point2_Encoder;
+ScaledCounterValueHelper.y2 := Point2_Scaled;
 
-ScaledEncoderHelper.Init();]]></ST>
+ScaledCounterValueHelper.Init();]]></ST>
       </Implementation>
     </Method>
-    <Property Name="ScaledEncoder" Id="{efb01fd1-e2a1-0d33-3d2d-74bd39178f9e}">
-      <Declaration><![CDATA[PROPERTY PUBLIC ScaledEncoder : DINT]]></Declaration>
+    <Property Name="ScaledCounterValue" Id="{efb01fd1-e2a1-0d33-3d2d-74bd39178f9e}">
+      <Declaration><![CDATA[PROPERTY PUBLIC ScaledCounterValue : DINT]]></Declaration>
       <Get Name="Get" Id="{679b49d9-001e-0eaa-318f-f6b95797886c}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[ScaledEncoder := LREAL_TO_DINT(ScaledEncoderHelper.y(CounterValue));
-//ScaledEncoder := 17;]]></ST>
+          <ST><![CDATA[ScaledCounterValue := LREAL_TO_DINT(ScaledCounterValueHelper.y(CounterValue));]]></ST>
         </Implementation>
       </Get>
     </Property>

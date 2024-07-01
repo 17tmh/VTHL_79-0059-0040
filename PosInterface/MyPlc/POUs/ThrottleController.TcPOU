@@ -9,7 +9,7 @@ END_VAR
 
 VAR
 	Brake AT %Q*: BOOL := TRUE; 
-	_Stepper : IStepperTerminal;
+	_StepperTerminal : IStepperTerminal;
 	
 	Velocity : INT := 8000;
 	Acceleration : UINT := 3;	
@@ -34,25 +34,24 @@ VAR
 END_VAR
 
 VAR_OUTPUT
-
-	PositionTerminalVirtualAxis : UDINT;
-	PositionTerminalCounter : UDINT;
-	PositionTarget : UDINT;
+	StepperTerminalError : BOOL;
+	StepperTerminalWarning : BOOL;
+	StepperTerminalIsBusy : BOOL;
+	StepperTerminalIsInTarget : BOOL;
 	
-	VelocityTerminalVitualAxis : DINT;
+	StepperTerminalVirtualAxisPosition : UDINT;
+	StepperTerminalVirtualAxisVelocity : DINT;
 	
-	Error : BOOL;
-	Warning : BOOl;
+	StepperTerminalCounter : UDINT;
 	
-	TerminalIsInTarget : BOOL;
-	TerminalIsBusy : BOOL;
+	StepperTerminalTargetPosition : UDINT;
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[Wait(IN := State = CHECK);
 
-_Stepper.Velocity := Velocity;
-_Stepper.Acceleration := Acceleration;
-_Stepper.Deceleration := Acceleration;
+_StepperTerminal.Velocity := Velocity;
+_StepperTerminal.Acceleration := Acceleration;
+_StepperTerminal.Deceleration := Acceleration;
 
 CASE State OF
 	
@@ -60,17 +59,17 @@ CASE State OF
 		;
 		
 	ENABLE_STEPPER:
-		IF _Stepper.Enable() THEN
+		IF _StepperTerminal.Enable() THEN
 			State := CALIBRATE_STEPPER;
 		END_IF
 		
 	CALIBRATE_STEPPER:
-		IF _Stepper.SetCalibrated() THEN
+		IF _StepperTerminal.SetCalibrated() THEN
 			State := SETCOUNTER_STEPPER;
 		END_IF
 
 	SETCOUNTER_STEPPER:
-		IF _Stepper.SetCounter(StepperTerminalCalibrationValue) THEN
+		IF _StepperTerminal.SetCounter(StepperTerminalCalibrationValue) THEN
 			State := GETNEXTPOS;
 		END_IF
 			
@@ -94,14 +93,14 @@ CASE State OF
 		END_IF
 		
 	MOVEABS:
-		IF _Stepper.StartMoveAbsolute(Position) THEN
+		IF _StepperTerminal.StartMoveAbsolute(Position) THEN
 			State := CONTROLABS;
 		END_IF
 		
 	CONTROLABS:
 		IF ChangeDirectionOnce THEN
 			IF PosIndex = 1 THEN
-				IF _Stepper.ActualPosition > Position/2 THEN
+				IF _StepperTerminal.ActualPosition > Position/2 THEN
 					PosIndex := 0;
 					Position := PosValues[PosIndex];
 					ChangeDirectionOnce := FALSE;
@@ -109,7 +108,7 @@ CASE State OF
 			END_IF
 		END_IF
 	
-		IF _Stepper.ControlMovement(Position) THEN
+		IF _StepperTerminal.ControlMovement(Position) THEN
 			State := GETNEXTPOS;
 		END_IF
 		
@@ -125,28 +124,34 @@ UpdateOutput();]]></ST>
 VAR_INPUT
 	bInitRetains : BOOL; // if TRUE, the retain variables are initialized (warm start / cold start)
 	bInCopyCode : BOOL;  // if TRUE, the instance afterwards gets moved into the copy code (online change)
-	Stepper : IStepperTerminal;
+	StepperTerminal : IStepperTerminal;
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_Stepper := Stepper;]]></ST>
+        <ST><![CDATA[_StepperTerminal := StepperTerminal;]]></ST>
       </Implementation>
     </Method>
     <Method Name="UpdateOutput" Id="{52e3495f-70da-0889-08ee-193403ef90a5}">
       <Declaration><![CDATA[METHOD UpdateOutput
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[PositionTerminalVirtualAxis := _Stepper.ActualPosition;
-PositionTerminalCounter := _Stepper.CounterValue;
-PositionTarget := _Stepper.TargetPosition;
+        <ST><![CDATA[StepperTerminalError := _StepperTerminal.Error;
+StepperTerminalWarning := _StepperTerminal.Warning;
+StepperTerminalIsInTarget := _StepperTerminal.IsBusy;
+StepperTerminalIsBusy := _StepperTerminal.IsInTarget;
+
+StepperTerminalVirtualAxisPosition := _StepperTerminal.ActualPosition;
+StepperTerminalVirtualAxisVelocity := _StepperTerminal.ActualVelocity;
+
+StepperTerminalCounter := _StepperTerminal.CounterValue;
+
+StepperTerminalTargetPosition := _StepperTerminal.TargetPosition;
 	
-VelocityTerminalVitualAxis := _Stepper.ActualVelocity;
+
 	
-Error := _Stepper.Error;
-Warning := _Stepper.Warning;
+
 	
-TerminalIsInTarget := _Stepper.IsBusy;
-TerminalIsBusy := _Stepper.IsInTarget;]]></ST>
+]]></ST>
       </Implementation>
     </Method>
   </POU>

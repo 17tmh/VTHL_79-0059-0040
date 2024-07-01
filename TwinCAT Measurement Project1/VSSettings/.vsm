@@ -14,43 +14,43 @@
           <FileName></FileName>
           <Children>
             <Node>
-              <Title>PositionActual</Title>
+              <Title>EncoderTerminalScaledCounter</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
               <Children />
             </Node>
             <Node>
-              <Title>PositionTarget</Title>
+              <Title>StepperTerminalCounter</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
               <Children />
             </Node>
             <Node>
-              <Title>PositionTerminalCounter</Title>
+              <Title>StepperTerminalIsBusy</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
               <Children />
             </Node>
             <Node>
-              <Title>PositionTerminalVirtualAxis</Title>
+              <Title>StepperTerminalIsInTarget</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
               <Children />
             </Node>
             <Node>
-              <Title>TerminalIsBusy</Title>
+              <Title>StepperTerminalTargetPosition</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
               <Children />
             </Node>
             <Node>
-              <Title>TerminalIsInTarget</Title>
+              <Title>StepperTerminalVirtualAxisPosition</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
               <Children />
             </Node>
             <Node>
-              <Title>VelocityTerminalVitualAxis</Title>
+              <Title>StepperTerminalVirtualAxisVelocity</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
               <Children />
@@ -68,25 +68,25 @@
               <FileName></FileName>
               <Children>
                 <Node>
-                  <Title>PositionActual</Title>
+                  <Title>EncoderTerminalScaledCounter</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />
                 </Node>
                 <Node>
-                  <Title>PositionTerminalVirtualAxis</Title>
+                  <Title>StepperTerminalTargetPosition</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />
                 </Node>
                 <Node>
-                  <Title>PositionTerminalCounter</Title>
+                  <Title>StepperTerminalVirtualAxisPosition</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />
                 </Node>
                 <Node>
-                  <Title>PositionTarget</Title>
+                  <Title>StepperTerminalCounter</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />
@@ -111,7 +111,7 @@
               <FileName></FileName>
               <Children>
                 <Node>
-                  <Title>VelocityTerminalVitualAxis</Title>
+                  <Title>StepperTerminalVirtualAxisVelocity</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />
@@ -124,13 +124,13 @@
               <FileName></FileName>
               <Children>
                 <Node>
-                  <Title>TerminalIsBusy</Title>
+                  <Title>StepperTerminalIsBusy</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />
                 </Node>
                 <Node>
-                  <Title>TerminalIsInTarget</Title>
+                  <Title>StepperTerminalIsInTarget</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />

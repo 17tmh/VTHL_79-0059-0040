@@ -11,9 +11,9 @@ END_VAR
 
 VAR
 	StepperTerminalCalibrationValue : UDINT := 0;
-	EncoderCalibrationValue: UINT := 1000;
-	
 	StepperTerimanlStepsPerRotation : UDINT := 12800;
+	
+	EncoderCalibrationValue: UINT := 1000;
 	EncoderStepsPerRotation: UDINT := 4000;
 END_VAR
 
@@ -21,22 +21,23 @@ VAR
 	Stepper2800 : EL7031_0030_PositioningInterfaceWithInfoData;
 	Stepper4000: EL7041_PositioningInterfaceWithInfoData;
 	
-	Controller : ThrottleController(Stepper := Stepper2800);
+	Controller : ThrottleController(StepperTerminal := Stepper2800);
 END_VAR
 
 VAR
 	ResetEncoder : BOOL;
-	Encoder: EL5101_Standard16Bit;
+	EncoderTerminal: EL5101_Standard16Bit;
 END_VAR
 
 VAR_OUTPUT
-		PositionActual : DINT;
+	EncoderTerminalCounter : UINT;
+	EncoderTerminalScaledCounter : DINT;
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[IF IsFirstCycle THEN
 	IsFirstCycle := FALSE;
 	
-	Encoder.InitScaledEncoder(
+	EncoderTerminal.InitScaledCounterValue(
 		Point1_Encoder := UINT_TO_LREAL(EncoderCalibrationValue),
 		Point1_Scaled := UDINT_TO_LREAL(StepperTerminalCalibrationValue),
 		Point2_Encoder := UDINT_TO_LREAL(EncoderCalibrationValue + EncoderStepsPerRotation),
@@ -46,18 +47,23 @@ END_IF
 Blinky(bEnable := TRUE, bOut => Output);
 
 IF ResetEncoder THEN
-	IF Encoder.SetCounter(EncoderCalibrationValue) = TRUE THEN
+	IF EncoderTerminal.SetCounter(EncoderCalibrationValue) = TRUE THEN
 		ResetEncoder := FALSE;
 	END_IF
 END_IF
 
 Controller(StepperTerminalCalibrationValue := StepperTerminalCalibrationValue);
 
-
-PositionActual := Encoder.ScaledEncoder;
-
-
+UpdateOutput();
 ]]></ST>
     </Implementation>
+    <Method Name="UpdateOutput" Id="{0e0823d3-cb11-0e66-3778-077c0c1018d6}">
+      <Declaration><![CDATA[METHOD UpdateOutput
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[EncoderTerminalCounter := EncoderTerminal.CounterValue;
+EncoderTerminalScaledCounter := EncoderTerminal.ScaledCounterValue;]]></ST>
+      </Implementation>
+    </Method>
   </POU>
 </TcPlcObject>

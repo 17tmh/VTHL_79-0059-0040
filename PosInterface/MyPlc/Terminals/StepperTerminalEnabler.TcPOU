@@ -1,0 +1,102 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="StepperTerminalEnabler" Id="{ba6b1595-8b2f-0411-1784-ea4c36f272d1}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK StepperTerminalEnabler
+
+VAR_INPUT
+	_StepperTerminal : IStepperTerminal;
+END_VAR
+
+VAR
+	_State : StepperTerminalEnablerState;
+	Timer : TON := (PT := T#1000MS);
+	_Error : ErrorStruct;
+END_VAR
+
+VAR CONSTANT
+	ErrorIdBase : INT := 1000;
+
+	ErrorReady : ErrorStruct := (Id := ErrorIdBase + 1, Text := 'Ready timeout when when enabling');
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="Disable" Id="{5d9290c5-d6b3-096c-12b8-0dc786398ada}">
+      <Declaration><![CDATA[METHOD Disable]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Enable" Id="{3ce8ce64-e6e1-070a-3b3c-508308b373ed}">
+      <Declaration><![CDATA[METHOD PUBLIC Enable
+
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE State OF
+	
+	StepperTerminalEnablerState.Disabled:
+		IF _StepperTerminal.IsReadyToEnable THEN
+			TimerReset();
+			TimerRun();
+			_StepperTerminal.EnableBit := TRUE;
+			_State := StepperTerminalEnablerState.Busy;
+		END_IF
+		
+	StepperTerminalEnablerState.Busy:
+		TimerRun();
+		IF _StepperTerminal.IsReady THEN
+			_State := StepperTerminalEnablerState.Enabled;
+		ELSIF TimerHasTimeout() THEN
+			_StepperTerminal.EnableBit := FALSE;
+			_Error := ErrorReady;
+		END_IF
+	
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="Error" Id="{13d36df9-d69f-09d3-140e-ff1b1e1b66dc}">
+      <Declaration><![CDATA[PROPERTY Error : ErrorStruct]]></Declaration>
+      <Get Name="Get" Id="{52301a57-820e-0273-2f00-e08ec1aa345c}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Error := _Error;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="State" Id="{e9d3619e-d7d8-0a8e-1d81-e913a712faa2}">
+      <Declaration><![CDATA[PROPERTY State : StepperTerminalEnablerState]]></Declaration>
+      <Get Name="Get" Id="{cb14028a-9694-02ac-321d-b52aacf3baba}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[State := _State;
+]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Method Name="TimerHasTimeout" Id="{3bce035e-725d-0f32-2ead-1632947f91d5}">
+      <Declaration><![CDATA[METHOD PRIVATE TimerHasTimeout : BOOL
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[TimerHasTimeout := Timer.Q;
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="TimerReset" Id="{06a4868a-686e-043c-3df0-7ad56cb72c53}">
+      <Declaration><![CDATA[METHOD PRIVATE TimerReset
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[Timer(IN := FALSE);
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="TimerRun" Id="{732a5210-14eb-0252-354a-876238cfb2ef}">
+      <Declaration><![CDATA[METHOD PRIVATE TimerRun
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[Timer(IN := TRUE);
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

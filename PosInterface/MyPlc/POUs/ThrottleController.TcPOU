@@ -9,7 +9,9 @@ END_VAR
 
 VAR
 	Brake AT %Q*: BOOL := TRUE; 
+	
 	_StepperTerminal : IStepperTerminal;
+	_StepperTerminalEnabler : StepperTerminalEnabler;
 	
 	Velocity : INT := 8000;
 	Acceleration : UINT := 3;	
@@ -66,9 +68,18 @@ CASE State OF
 		END_IF
 		
 	ENABLE_STEPPER:
-		IF _StepperTerminal.Enable() THEN
+		_StepperTerminalEnabler.Enable();
+
+		IF _StepperTerminalEnabler.State = StepperTerminalEnablerState.Enabled THEN
 			State := CALIBRATE_STEPPER;
+		ELSIF _StepperTerminalEnabler.State = StepperTerminalEnablerState.Error THEN
+			;
 		END_IF
+		
+	
+//		IF _StepperTerminal.Enable() THEN
+//			State := CALIBRATE_STEPPER;
+//		END_IF
 		
 	CALIBRATE_STEPPER:
 		IF _StepperTerminal.SetCalibrated() THEN
@@ -135,7 +146,8 @@ VAR_INPUT
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_StepperTerminal := StepperTerminal;]]></ST>
+        <ST><![CDATA[_StepperTerminal := StepperTerminal;
+_StepperTerminalEnabler._StepperTerminal := StepperTerminal;]]></ST>
       </Implementation>
     </Method>
     <Method Name="SetCurrent" Id="{b31623de-f223-011a-18d5-1b2032f4f1cc}">

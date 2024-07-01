@@ -121,31 +121,6 @@ END_VAR
         </Implementation>
       </Set>
     </Property>
-    <Method Name="Enable" Id="{9ef1ecc6-d081-0bdd-1f4e-d7f2e0609804}">
-      <Declaration><![CDATA[METHOD PUBLIC Enable : BOOL
-
-VAR_INST
-	State: INT := 0;
-END_VAR]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[Enable := FALSE;
-
-CASE State OF
-	0:
-		IF IsReadyToEnable THEN
-			EnableBit := TRUE;	
-			Next(State);
-		END_IF
-	1:
-		IF IsReady THEN
-			Next(State);
-		END_IF
-	2:
-		First(State);
-		Enable := TRUE;
-END_CASE]]></ST>
-      </Implementation>
-    </Method>
     <Property Name="EnableBit" Id="{377704f6-cc14-0243-1730-c162db640455}">
       <Declaration><![CDATA[PROPERTY PUBLIC ABSTRACT EnableBit : BOOL]]></Declaration>
       <Get Name="Get" Id="{81df6524-9fd1-09e8-1ba5-fc002746529a}">

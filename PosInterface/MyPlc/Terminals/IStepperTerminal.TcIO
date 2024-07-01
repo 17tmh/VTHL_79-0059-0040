@@ -48,11 +48,6 @@ END_VAR
         <Declaration><![CDATA[]]></Declaration>
       </Set>
     </Property>
-    <Method Name="Enable" Id="{a620520f-00b2-0817-0f03-d20833627c0c}">
-      <Declaration><![CDATA[METHOD PUBLIC Enable : BOOL
-
-]]></Declaration>
-    </Method>
     <Property Name="EnableBit" Id="{6ad9ae5b-f1e3-040d-35a6-bdc0d022c4ce}">
       <Declaration><![CDATA[PROPERTY PUBLIC EnableBit : BOOL]]></Declaration>
       <Get Name="Get" Id="{cffd8c9b-e40a-0f86-3204-5c6770894a83}">

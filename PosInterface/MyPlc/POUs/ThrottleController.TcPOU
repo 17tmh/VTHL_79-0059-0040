@@ -14,7 +14,7 @@ VAR
 	Velocity : INT := 8000;
 	Acceleration : UINT := 3;	
 	
-	State : (IDLE, ENABLE_STEPPER, CALIBRATE_STEPPER, SETCOUNTER_STEPPER, GETNEXTPOS,
+	State : (IDLE, SET_CURRENT, ENABLE_STEPPER, CALIBRATE_STEPPER, SETCOUNTER_STEPPER, GETNEXTPOS,
 				CHECK, MOVEABS, CONTROLABS, LAST) := IDLE;
 
 	Go : BOOL;
@@ -27,7 +27,8 @@ VAR
 	ChangeDirectionOnce : BOOL;
 	ChangeDirectionAlways : BOOL;
 
-
+	SetReducedCurrent : BOOL;
+	ReducedCurrent : UINT := 2800; (* variable to be written to the CoE Object *)
 	
 	Wait: TON := (PT := T#2S);
 
@@ -57,6 +58,12 @@ CASE State OF
 	
 	IDLE:
 		;
+		
+	SET_CURRENT:
+		IF SetCurrent('5.88.77.194.2.1', 1005, SetReducedCurrent) THEN
+			SetReducedCurrent := FALSE;
+			State := ENABLE_STEPPER;
+		END_IF
 		
 	ENABLE_STEPPER:
 		IF _StepperTerminal.Enable() THEN
@@ -129,6 +136,53 @@ END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_StepperTerminal := StepperTerminal;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetCurrent" Id="{b31623de-f223-011a-18d5-1b2032f4f1cc}">
+      <Declaration><![CDATA[METHOD SetCurrent : BOOL
+
+VAR_INPUT
+	sNetId     : T_AmsNetId; (* NetId of EtherCAT Master *)
+    nSlaveAddr : UINT; (* Port Number of EtherCAT Slave *)
+	bExecute : BOOL; (* rising edge starts writing to the CoE Object *)
+END_VAR
+
+VAR_INST
+	fbSdoWrite : FB_EcCoESdoWrite;
+    nIndex     : WORD := 16#8010; (* CoE Object Index *)
+    nSubIndex  : BYTE := 2; (* Subindex of CoE Object *)
+    bError     : BOOL;
+    nErrId     : UDINT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[SetCurrent := FALSE;
+
+fbSdoWrite(
+    sNetId     := sNetId,
+    nSlaveAddr := nSlaveAddr,
+    nIndex     := nIndex,
+    nSubIndex  := nSubIndex,
+    pSrcBuf    := ADR(ReducedCurrent),
+    cbBufLen   := SIZEOF(ReducedCurrent),
+    bExecute   := bExecute
+);
+
+
+IF NOT fbSdoWrite.bBusy THEN
+    IF NOT fbSdoWrite.bError THEN 
+        (* write successful *)
+        bError := FALSE;
+        nErrId := 0;
+    ELSE 
+        (* write failed *)
+        bError := fbSdoWrite.bError;
+        nErrId := fbSdoWrite.nErrId;
+    END_IF
+
+    fbSdoWrite(bExecute := FALSE);
+	
+	SetCurrent := TRUE;
+END_IF]]></ST>
       </Implementation>
     </Method>
     <Method Name="UpdateOutput" Id="{52e3495f-70da-0889-08ee-193403ef90a5}">

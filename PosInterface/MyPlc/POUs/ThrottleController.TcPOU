@@ -10,7 +10,7 @@ END_VAR
 VAR
 	Brake AT %Q*: BOOL := TRUE; 
 	
-	_StepperTerminal : IStepperTerminal;
+	_StepperTerminal : IStepperTerminalAccessFull;
 	_StepperTerminalEnabler : StepperTerminalEnabler;
 	
 	Velocity : INT := 8000;
@@ -76,11 +76,6 @@ CASE State OF
 			;
 		END_IF
 		
-	
-//		IF _StepperTerminal.Enable() THEN
-//			State := CALIBRATE_STEPPER;
-//		END_IF
-		
 	CALIBRATE_STEPPER:
 		IF _StepperTerminal.SetCalibrated() THEN
 			State := SETCOUNTER_STEPPER;
@@ -142,7 +137,7 @@ UpdateOutput();]]></ST>
 VAR_INPUT
 	bInitRetains : BOOL; // if TRUE, the retain variables are initialized (warm start / cold start)
 	bInCopyCode : BOOL;  // if TRUE, the instance afterwards gets moved into the copy code (online change)
-	StepperTerminal : IStepperTerminal;
+	StepperTerminal : IStepperTerminalAccessFull;
 END_VAR
 ]]></Declaration>
       <Implementation>

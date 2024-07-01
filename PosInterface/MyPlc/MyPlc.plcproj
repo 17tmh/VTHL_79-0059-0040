@@ -27,6 +27,9 @@
     <Compile Include="Terminals\ErrorStruct.TcDUT">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Terminals\IStepperTerminalAccessEnabler.TcIO">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Terminals\StepperTerminalEnabler.TcPOU">
       <SubType>Code</SubType>
     </Compile>
@@ -66,7 +69,7 @@
     <Compile Include="Terminals\EL70x1_PositioningInterfaceWithInfoData_StartType.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Terminals\IStepperTerminal.TcIO">
+    <Compile Include="Terminals\IStepperTerminalAccessFull.TcIO">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Terminals\StepperTerminal.TcPOU">

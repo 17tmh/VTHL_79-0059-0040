@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <POU Name="EL7041_PositioningInterfaceWithInfoData" Id="{5fc81b93-31c3-001f-051b-54a16d491b1d}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK EL7041_PositioningInterfaceWithInfoData EXTENDS StepperTerminal IMPLEMENTS IStepperTerminal
+    <Declaration><![CDATA[FUNCTION_BLOCK EL7041_PositioningInterfaceWithInfoData EXTENDS StepperTerminal IMPLEMENTS IStepperTerminalAccessFull
 
 VAR
 	Data : MDP5001_511_703_704_6ADE4E58;

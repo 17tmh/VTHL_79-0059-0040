@@ -4,7 +4,7 @@
     <Declaration><![CDATA[FUNCTION_BLOCK StepperTerminalEnabler
 
 VAR_INPUT
-	_StepperTerminal : IStepperTerminal;
+	_StepperTerminal : IStepperTerminalAccessEnabler;
 END_VAR
 
 VAR
@@ -25,7 +25,10 @@ END_VAR
     <Method Name="Disable" Id="{5d9290c5-d6b3-096c-12b8-0dc786398ada}">
       <Declaration><![CDATA[METHOD Disable]]></Declaration>
       <Implementation>
-        <ST><![CDATA[]]></ST>
+        <ST><![CDATA[CASE State OF
+	
+
+END_CASE]]></ST>
       </Implementation>
     </Method>
     <Method Name="Enable" Id="{3ce8ce64-e6e1-070a-3b3c-508308b373ed}">

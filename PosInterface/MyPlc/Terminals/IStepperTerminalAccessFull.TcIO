@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <Itf Name="IStepperTerminal" Id="{e6b18e26-9c0f-09d8-10ed-a6234a287ca3}">
-    <Declaration><![CDATA[INTERFACE IStepperTerminal
+  <Itf Name="IStepperTerminalAccessFull" Id="{e6b18e26-9c0f-09d8-10ed-a6234a287ca3}">
+    <Declaration><![CDATA[INTERFACE IStepperTerminalAccessFull EXTENDS IStepperTerminalAccessEnabler
 ]]></Declaration>
     <Property Name="Acceleration" Id="{62b131e6-cb34-02a5-0fc2-a9ef297e51b9}">
       <Declaration><![CDATA[PROPERTY Acceleration : UINT]]></Declaration>
@@ -48,15 +48,6 @@ END_VAR
         <Declaration><![CDATA[]]></Declaration>
       </Set>
     </Property>
-    <Property Name="EnableBit" Id="{6ad9ae5b-f1e3-040d-35a6-bdc0d022c4ce}">
-      <Declaration><![CDATA[PROPERTY PUBLIC EnableBit : BOOL]]></Declaration>
-      <Get Name="Get" Id="{cffd8c9b-e40a-0f86-3204-5c6770894a83}">
-        <Declaration><![CDATA[]]></Declaration>
-      </Get>
-      <Set Name="Set" Id="{761e1570-476a-0f67-10bf-abdbc4316432}">
-        <Declaration><![CDATA[]]></Declaration>
-      </Set>
-    </Property>
     <Property Name="Error" Id="{284d72b0-f19a-0baa-2d20-0598b8017c83}">
       <Declaration><![CDATA[PROPERTY Error : BOOL]]></Declaration>
       <Get Name="Get" Id="{33aebc4e-8e2d-05d7-0442-de67a876320d}">
@@ -87,18 +78,6 @@ END_VAR
     <Property Name="IsInTarget" Id="{b62c1e09-af0a-04f2-00cd-00a49aa68d64}">
       <Declaration><![CDATA[PROPERTY PUBLIC IsInTarget : BOOL]]></Declaration>
       <Get Name="Get" Id="{4a87f966-fd22-0a0f-2e5a-f19c67218b93}">
-        <Declaration><![CDATA[]]></Declaration>
-      </Get>
-    </Property>
-    <Property Name="IsReady" Id="{5cd3fa30-95a6-0223-00e7-afabd9ebe9f7}">
-      <Declaration><![CDATA[PROPERTY PUBLIC IsReady : BOOL]]></Declaration>
-      <Get Name="Get" Id="{a93e874e-aec7-0b1c-20c5-dc22040ab044}">
-        <Declaration><![CDATA[]]></Declaration>
-      </Get>
-    </Property>
-    <Property Name="IsReadyToEnable" Id="{5262f219-4215-017e-1f4c-c36064296b4b}">
-      <Declaration><![CDATA[PROPERTY IsReadyToEnable : BOOL]]></Declaration>
-      <Get Name="Get" Id="{6fa62a1d-92be-0276-03d6-c8ceccaffdaa}">
         <Declaration><![CDATA[]]></Declaration>
       </Get>
     </Property>

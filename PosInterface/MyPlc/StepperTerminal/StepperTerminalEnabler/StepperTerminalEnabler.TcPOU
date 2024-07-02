@@ -12,7 +12,7 @@ VAR
 END_VAR
 
 VAR CONSTANT
-	NoError : ErrorStruct  := (Id := 0, Text := 'No error');
+	ErrorNone : ErrorStruct  := (Id := 0, Text := 'No error');
 	ErrorInvalidMethodCall : ErrorStruct := (Id := 1, Text := 'Method call is invalid in the current function block state');
 	ErrorReadyTimeout : ErrorStruct := (Id := 2, Text := 'Ready timeout when enabling');
 END_VAR
@@ -112,6 +112,7 @@ END_CASE]]></ST>
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_StepperTerminal.EnableBit := FALSE;
+_Error := ErrorNone;
 
 _State := StepperTerminalEnablerState.Disabled;]]></ST>
       </Implementation>

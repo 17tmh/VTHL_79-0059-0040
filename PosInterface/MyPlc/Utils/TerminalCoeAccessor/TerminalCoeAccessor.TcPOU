@@ -53,6 +53,16 @@ END_IF
         </Implementation>
       </Get>
     </Property>
+    <Property Name="CanReadBool" Id="{63bb9918-cf86-0234-1940-87ff95baae7f}">
+      <Declaration><![CDATA[PROPERTY CanReadBool : BOOL]]></Declaration>
+      <Get Name="Get" Id="{e26077f0-67d8-017a-225c-b92bd8a52993}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanReadBool :=    (_State = TerminalCoeAccessorState.Ready)
+			   OR (_State = TerminalCoeAccessorState.BusyReadBool);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Property Name="CanReadUint" Id="{550b68bf-0b61-0cd9-3335-5eb4039af07d}">
       <Declaration><![CDATA[PROPERTY CanReadUint : BOOL]]></Declaration>
       <Get Name="Get" Id="{9588680d-2602-09b8-1fca-bb299685f7af}">
@@ -162,6 +172,53 @@ ELSE
 END_CASE
 
 ]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ReadBool" Id="{8ef78fd2-263e-0e0b-3b3b-67c1e0aadbbf}">
+      <Declaration><![CDATA[METHOD ReadBool
+VAR_INPUT
+	Index : WORD;
+	SubIndex : BYTE;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE _State OF
+	
+	TerminalCoeAccessorState.Ready:
+	
+		_CoESdoReader.nIndex := Index;
+		_CoESdoReader.nSubIndex := SubIndex;
+		_CoESdoReader.pDstBuf := ADR(_BufferBool);
+		_CoESdoReader.cbBufLen := SIZEOF(_BufferBool);
+		
+		_CoESdoReader(bExecute := TRUE);
+		
+		_State := TerminalCoeAccessorState.BusyReadBool;
+		
+	TerminalCoeAccessorState.BusyReadBool:
+		
+		IF _CoESdoReader.bBusy THEN
+			
+			IF ReadInputHasChanged(Index, SubIndex) THEN
+				EnterStateError(ErrorParameterChangedWhileBusy);
+			ELSE
+				_CoESdoReader(bExecute := TRUE);
+			END_IF
+		
+		ELSE
+			
+			IF _CoESdoReader.bError THEN
+				_CoESdoWriterReaderErrorId := _CoESdoReader.nErrId;
+				EnterStateError(ErrorCoESdoWriterReaderError);
+			ELSE
+				EnterStateDone();
+			END_IF
+		
+		END_IF
+
+ELSE
+	AssertIfUndefined();
+
+END_CASE]]></ST>
       </Implementation>
     </Method>
     <Method Name="ReadInputHasChanged" Id="{26c03923-93d6-09c5-11d0-75c10d46c22f}">

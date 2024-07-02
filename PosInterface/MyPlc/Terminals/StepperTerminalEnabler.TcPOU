@@ -50,6 +50,15 @@ END_IF
         </Implementation>
       </Get>
     </Property>
+    <Property Name="CanReset" Id="{b8a8e0b8-3bcd-0907-242d-ea6c66d05375}">
+      <Declaration><![CDATA[PROPERTY CanReset : BOOL]]></Declaration>
+      <Get Name="Get" Id="{c3fc0d14-8acf-0ecc-35be-13aa1d16e3fc}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanReset := _State = StepperTerminalEnablerState.Error;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Method Name="Disable" Id="{5d9290c5-d6b3-096c-12b8-0dc786398ada}">
       <Declaration><![CDATA[METHOD Disable]]></Declaration>
       <Implementation>

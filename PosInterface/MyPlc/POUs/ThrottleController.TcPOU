@@ -18,9 +18,13 @@ VAR
 	Acceleration : UINT := 3;	
 	
 	State : (IDLE, SET_CURRENT, ENABLE_STEPPER, CALIBRATE_STEPPER, SETCOUNTER_STEPPER, GETNEXTPOS,
-				CHECK, MOVEABS, CONTROLABS, LAST) := IDLE;
+				CHECK, MOVEABS, CONTROLABS, LAST,
+				ENABLER_ENABLE, ENABLER_DISABLE, ENABLER_RESET				
+			) := IDLE;
 
 	Go : BOOL;
+	GoEvent : R_TRIG;
+	BusyTimeout : TIME := T#500MS;
 	
 	PosIndex : INT := 0;
 	MaxIndex : INT := 1;
@@ -34,7 +38,6 @@ VAR
 	ReducedCurrent : UINT := 2800; (* variable to be written to the CoE Object *)
 	
 	Wait: TON := (PT := T#2S);
-
 END_VAR
 
 VAR_OUTPUT
@@ -53,15 +56,50 @@ END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[Wait(IN := State = CHECK);
 
+GoEvent(CLK := Go);
+
 _StepperTerminal.Velocity := Velocity;
 _StepperTerminal.Acceleration := Acceleration;
 _StepperTerminal.Deceleration := Acceleration;
+
+_StepperTerminalEnabler.TimeToTimeout := BusyTimeout;
 
 CASE State OF
 	
 	IDLE:
 		;
+	
+	ENABLER_ENABLE:
+		IF _StepperTerminalEnabler.CanEnable THEN
+			_StepperTerminalEnabler.Enable();
+		END_IF
 		
+		IF _StepperTerminalEnabler.State = StepperTerminalEnablerState.Enabled AND GoEvent.Q THEN
+			State := ENABLER_DISABLE;
+		END_IF
+		
+		IF _StepperTerminalEnabler.State = StepperTerminalEnablerState.Error AND GoEvent.Q THEN
+			State := ENABLER_RESET;
+		END_IF
+		
+	ENABLER_DISABLE:
+		IF _StepperTerminalEnabler.CanDisable THEN
+			_StepperTerminalEnabler.Disable();
+		END_IF
+		
+		IF _StepperTerminalEnabler.State = StepperTerminalEnablerState.Disabled AND GoEvent.Q THEN
+			State := ENABLER_ENABLE;
+		END_IF
+		
+	ENABLER_RESET:
+		IF _StepperTerminalEnabler.CanReset THEN
+			_StepperTerminalEnabler.Reset();
+		END_IF
+	
+		IF _StepperTerminalEnabler.State = StepperTerminalEnablerState.Disabled AND GoEvent.Q THEN
+			State := ENABLER_DISABLE;
+		END_IF
+	
 	SET_CURRENT:
 		IF SetCurrent('5.88.77.194.2.1', 1005, SetReducedCurrent) THEN
 			SetReducedCurrent := FALSE;

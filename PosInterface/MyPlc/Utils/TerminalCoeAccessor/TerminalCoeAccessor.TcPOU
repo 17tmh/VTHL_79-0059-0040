@@ -18,5 +18,74 @@ END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
+    <Method Name="AssertIfUndefined" Id="{5d0284f5-2bbe-03eb-0a99-6bcb7561cd40}">
+      <Declaration><![CDATA[METHOD PRIVATE AssertIfUndefined : BOOL
+
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF _State = TerminalCoeAccessorState.Undefined THEN
+	Assert(Enable := TRUE, Condition := FALSE);
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="Error" Id="{1969a8ed-e582-0e6f-05a9-a42b2c458842}">
+      <Declaration><![CDATA[PROPERTY Error : ErrorStruct]]></Declaration>
+      <Get Name="Get" Id="{be713c8e-3eb6-02bf-3229-91d7a0572267}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Error := _Error;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="ErrorIdBase" Id="{478caf1d-2216-0b3a-0858-957ceba85173}">
+      <Declaration><![CDATA[PROPERTY ErrorIdBase : INT]]></Declaration>
+      <Get Name="Get" Id="{f65155ec-7c30-0657-0e4b-b9e65c4dd7f5}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[ErrorIdBase := _ErrorIdBase;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Method Name="Init" Id="{a4e8f75f-b09a-0b81-0280-1dd2868406a5}">
+      <Declaration><![CDATA[METHOD Init
+VAR_INPUT
+	ErrorIdBase : INT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE State OF
+	TerminalCoeAccessorState.Undefined:
+		_ErrorIdBase := ErrorIdBase;
+		_State := TerminalCoeAccessorState.Ready;
+
+ELSE
+	SetError(ErrorInvalidMethodCall);		
+
+END_CASE
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetError" Id="{eced1ed1-66de-088a-3ae6-43b2b9aca92d}">
+      <Declaration><![CDATA[METHOD PRIVATE SetError
+VAR_INPUT
+	Error : ErrorStruct;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_Error := Error;
+_State := TerminalCoeAccessorState.Error;]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="State" Id="{c552eec6-afaa-0c31-15cc-228afeaf8fcd}">
+      <Declaration><![CDATA[PROPERTY State : StepperTerminalEnablerState]]></Declaration>
+      <Get Name="Get" Id="{f7618cc1-f1f6-07e9-10d8-d5ebed7a7144}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[State := _State;
+]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
   </POU>
 </TcPlcObject>

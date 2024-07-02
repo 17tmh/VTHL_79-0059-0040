@@ -62,7 +62,7 @@ END_IF
     <Method Name="Disable" Id="{5d9290c5-d6b3-096c-12b8-0dc786398ada}">
       <Declaration><![CDATA[METHOD Disable]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE State OF
+        <ST><![CDATA[CASE _State OF
 	
 	StepperTerminalEnablerState.Enabled:
 		_StepperTerminal.EnableBit := FALSE;
@@ -83,7 +83,7 @@ VAR
 	HandleInvalidMethodCall: INT;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE State OF
+        <ST><![CDATA[CASE _State OF
 
 	StepperTerminalEnablerState.Disabled:
 		IF _StepperTerminal.IsReadyToEnable THEN
@@ -134,7 +134,7 @@ VAR_INPUT
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE State OF
+        <ST><![CDATA[CASE _State OF
 	StepperTerminalEnablerState.Undefined:
 		_StepperTerminal := StepperTerminal;
 		_ErrorIdBase := ErrorIdBase;
@@ -156,7 +156,7 @@ VAR_INPUT
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE State OF
+        <ST><![CDATA[CASE _State OF
 	
 	StepperTerminalEnablerState.Error:
 		_StepperTerminal.EnableBit := FALSE;

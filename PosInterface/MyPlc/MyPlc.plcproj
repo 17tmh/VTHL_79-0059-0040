@@ -36,6 +36,12 @@
     <Compile Include="Terminals\StepperTerminalEnablerState.TcDUT">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Terminals\TerminalCoeAccessor.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Terminals\TerminalCoeAccessorState.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Utils\Assert.TcPOU">
       <SubType>Code</SubType>
     </Compile>

@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="TerminalCoeAccessorState" Id="{54b56d80-6954-000c-13e2-f53f9a59b12b}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE TerminalCoeAccessorState :
+(
+	Undefined,
+	Ready
+) := Undefined;
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

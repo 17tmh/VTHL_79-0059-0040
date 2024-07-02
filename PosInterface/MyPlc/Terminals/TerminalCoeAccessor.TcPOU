@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="TerminalCoeAccessor" Id="{cf4f8d03-b752-08c9-2c44-48cb876b39c3}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK TerminalCoeAccessor
+
+VAR
+	_EthercatMasterNetId : T_AmsNetId;
+	_EthercatSlaveAddress : UINT;
+	_State : TerminalCoeAccessorState;
+	_Error : ErrorStruct;
+	_ErrorIdBase : INT;
+END_VAR
+
+VAR CONSTANT
+	ErrorInvalidMethodCall : ErrorStruct := (Id := _ErrorIdBase + 1, Text := 'Method call is invalid in the current function block state');
+	ErrorTimeout : ErrorStruct := (Id := _ErrorIdBase + 2, Text := 'Timeout');
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

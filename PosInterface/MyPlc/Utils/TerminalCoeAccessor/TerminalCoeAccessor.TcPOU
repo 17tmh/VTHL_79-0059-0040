@@ -36,6 +36,26 @@ END_IF
 ]]></ST>
       </Implementation>
     </Method>
+    <Property Name="CanWriteBool" Id="{6e7e1e89-39be-009d-012a-1ab4f92fd33c}">
+      <Declaration><![CDATA[PROPERTY CanWriteBool : BOOL]]></Declaration>
+      <Get Name="Get" Id="{6fad8415-be53-07be-2a47-fb744b817732}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanWriteBool :=    (_State = TerminalCoeAccessorState.Ready)
+			    OR (_State = TerminalCoeAccessorState.BusyWriteBool);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="CanWriteUint" Id="{6a1ddf38-258b-032b-079c-5428cd6957d2}">
+      <Declaration><![CDATA[PROPERTY CanWriteUint : BOOL]]></Declaration>
+      <Get Name="Get" Id="{99c5dd69-475d-0c87-2871-a370d6a5055f}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanWriteUint :=    (_State = TerminalCoeAccessorState.Ready)
+			    OR (_State = TerminalCoeAccessorState.BusyWriteUint);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Property Name="CoESdoWriterReaderErrorId" Id="{b7b84d72-dcb9-02bc-0bd6-6504190ecdf2}">
       <Declaration><![CDATA[PROPERTY CoESdoWriterReaderErrorId : UDINT]]></Declaration>
       <Get Name="Get" Id="{9d3a5613-a534-0b6e-0e26-9bdc2285b713}">
@@ -73,7 +93,9 @@ _State := TerminalCoeAccessorState.Error;]]></ST>
       <Declaration><![CDATA[METHOD PRIVATE EnterStateReady
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_Error := ErrorNone;
+        <ST><![CDATA[_CoESdoWriterReaderErrorId := 0;
+
+_Error := ErrorNone;
 _State := TerminalCoeAccessorState.Ready;]]></ST>
       </Implementation>
     </Method>
@@ -99,6 +121,9 @@ END_VAR
 		_CoESdoWriter.sNetId := EthercatMasterNetId;
 		_CoESdoWriter.nSlaveAddr := EthercatSlaveAddress;
 		
+		_CoESdoReader.sNetId := EthercatMasterNetId;
+		_CoESdoReader.nSlaveAddr := EthercatSlaveAddress;
+		
 		EnterStateReady();
 ELSE
 	EnterStateError(ErrorInvalidMethodCall);		
@@ -106,6 +131,25 @@ ELSE
 END_CASE
 
 ]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Reset" Id="{b173c75d-d4e0-0122-085a-72b0ff520b89}">
+      <Declaration><![CDATA[METHOD Reset
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE _State OF
+	
+	TerminalCoeAccessorState.Done:
+		EnterStateReady();
+		
+	TerminalCoeAccessorState.Error:
+		EnterStateReady();
+		
+ELSE
+	AssertIfUndefined();
+	EnterStateError(ErrorInvalidMethodCall);
+
+END_CASE]]></ST>
       </Implementation>
     </Method>
     <Property Name="State" Id="{c552eec6-afaa-0c31-15cc-228afeaf8fcd}">
@@ -138,6 +182,8 @@ END_VAR]]></Declaration>
 		_CoESdoWriter.cbBufLen := SIZEOF(_BufferBool);
 		
 		_CoESdoWriter(bExecute := TRUE);
+		
+		_State := TerminalCoeAccessorState.BusyWriteBool;
 		
 	TerminalCoeAccessorState.BusyWriteBool:
 		
@@ -179,6 +225,71 @@ END_VAR
         <ST><![CDATA[WriteBoolInputHasChanged :=    (Index <> _CoESdoWriter.nIndex)
 							OR (SubIndex <> _CoESdoWriter.nSubIndex)
                           	OR (Value <> _BufferBool);]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="WriteUint" Id="{0b261bd8-52c5-0b38-0bfd-b74c2f9f0986}">
+      <Declaration><![CDATA[METHOD WriteUint
+VAR_INPUT
+	Index : WORD;
+	SubIndex : BYTE;
+	Value : UINT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE _State OF
+	
+	TerminalCoeAccessorState.Ready:
+	
+		_BufferUint := Value;
+	
+		_CoESdoWriter.nIndex := Index;
+		_CoESdoWriter.nSubIndex := SubIndex;
+		_CoESdoWriter.pSrcBuf := ADR(_BufferUint);
+		_CoESdoWriter.cbBufLen := SIZEOF(_BufferUint);
+		
+		_CoESdoWriter(bExecute := TRUE);
+		
+		_State := TerminalCoeAccessorState.BusyWriteUint;
+		
+	TerminalCoeAccessorState.BusyWriteUint:
+		
+		IF _CoESdoWriter.bBusy THEN
+			
+			IF WriteUintInputHasChanged(Index, SubIndex, Value) THEN
+				EnterStateError(ErrorParameterChangedWhileBusy);
+			ELSE
+				_CoESdoWriter(bExecute := TRUE);
+			END_IF
+		
+		ELSE
+			
+			IF _CoESdoWriter.bError THEN
+				_CoESdoWriterReaderErrorId := _CoESdoWriter.nErrId;
+				EnterStateError(ErrorCoESdoWriterReaderError);
+			ELSE
+				EnterStateDone();
+			END_IF
+		
+		END_IF
+
+ELSE
+	AssertIfUndefined();
+	EnterStateError(ErrorInvalidMethodCall);
+
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="WriteUintInputHasChanged" Id="{64e9ea8c-e59f-0e45-02e2-467edb2772ae}">
+      <Declaration><![CDATA[METHOD PRIVATE WriteUintInputHasChanged : BOOL
+VAR_INPUT
+	Index : WORD;
+	SubIndex : BYTE;
+	Value : UINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[WriteUintInputHasChanged :=    (Index <> _CoESdoWriter.nIndex)
+							OR (SubIndex <> _CoESdoWriter.nSubIndex)
+                          	OR (Value <> _BufferUint);]]></ST>
       </Implementation>
     </Method>
   </POU>

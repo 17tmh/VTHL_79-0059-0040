@@ -103,10 +103,18 @@ CASE State OF
 		END_IF
 	
 	SET_CURRENT:
-		IF SetCurrent('5.88.77.194.2.1', 1005, SetReducedCurrent) THEN
-			SetReducedCurrent := FALSE;
-			State := ENABLE_STEPPER;
+	
+		IF _TerminalCoeAccessor.CanWriteUint THEN
+			_TerminalCoeAccessor.WriteUint(16#8010, 16#02, 2000);
 		END_IF
+	
+		IF _TerminalCoeAccessor.State = TerminalCoeAccessorState.Done AND GoEvent.Q THEN
+			_TerminalCoeAccessor.Reset();
+			IF _TerminalCoeAccessor.State = TerminalCoeAccessorState.Ready THEN
+				State := ENABLE_STEPPER;
+			END_IF
+		END_IF
+
 		
 	ENABLE_STEPPER:
 		_StepperTerminalEnabler.Enable();
@@ -183,6 +191,7 @@ END_VAR
         <ST><![CDATA[_StepperTerminal := StepperTerminal;
 
 _StepperTerminalEnabler.Init(StepperTerminal := _StepperTerminal);
+_TerminalCoeAccessor.Init(EthercatMasterNetId := '5.88.77.194.2.1', EthercatSlaveAddress := 1005);
 ]]></ST>
       </Implementation>
     </Method>

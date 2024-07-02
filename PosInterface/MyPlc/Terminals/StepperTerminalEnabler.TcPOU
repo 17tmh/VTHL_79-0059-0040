@@ -14,7 +14,7 @@ END_VAR
 
 VAR CONSTANT
 	ErrorInvalidMethodCall : ErrorStruct := (Id := _ErrorIdBase + 1, Text := 'Method call is invalid in the current function block state');
-	ErrorReady : ErrorStruct := (Id := _ErrorIdBase + 2, Text := 'Ready timeout when enabling');
+	ErrorReadyTimeout : ErrorStruct := (Id := _ErrorIdBase + 2, Text := 'Ready timeout when enabling');
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -98,7 +98,7 @@ END_VAR]]></Declaration>
 		IF _StepperTerminal.IsReady THEN
 			_State := StepperTerminalEnablerState.Enabled;
 		ELSIF _Timer.HasTimeout() THEN
-			SetError(ErrorReady);
+			SetError(ErrorReadyTimeout);
 		END_IF
 
 ELSE

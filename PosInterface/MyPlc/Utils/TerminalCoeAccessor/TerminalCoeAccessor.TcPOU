@@ -237,7 +237,6 @@ END_CASE]]></ST>
 		
 ELSE
 	AssertIfUndefined();
-	EnterStateError(ErrorInvalidMethodCall);
 
 END_CASE]]></ST>
       </Implementation>

@@ -31,6 +31,25 @@ END_IF
 ]]></ST>
       </Implementation>
     </Method>
+    <Property Name="CanDisable" Id="{a68ed30a-8449-0932-3bf3-4683ce7a5d4a}">
+      <Declaration><![CDATA[PROPERTY CanDisable : BOOL]]></Declaration>
+      <Get Name="Get" Id="{60bd7bf0-ffc3-0649-3f50-ea51062b9127}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanDisable := _State = StepperTerminalEnablerState.Enabled;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="CanEnable" Id="{e1994d89-5479-0050-280d-bb797b31e102}">
+      <Declaration><![CDATA[PROPERTY CanEnable : BOOL]]></Declaration>
+      <Get Name="Get" Id="{7ecbca05-f46a-01e9-003e-39dcb9d7650d}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanEnable := 	(_State = StepperTerminalEnablerState.Disabled)
+			 OR (_State = StepperTerminalEnablerState.Busy);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Method Name="Disable" Id="{5d9290c5-d6b3-096c-12b8-0dc786398ada}">
       <Declaration><![CDATA[METHOD Disable]]></Declaration>
       <Implementation>
@@ -120,6 +139,25 @@ ELSE
 END_CASE
 
 ]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Reset" Id="{07645c84-25dc-0933-066a-6cc2b684b8fb}">
+      <Declaration><![CDATA[METHOD Reset
+VAR_INPUT
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE State OF
+	
+	StepperTerminalEnablerState.Error:
+		_StepperTerminal.EnableBit := FALSE;
+		_State := StepperTerminalEnablerState.Disabled;
+
+ELSE
+	AssertIfUndefined();
+	SetError(ErrorInvalidMethodCall);
+
+END_CASE]]></ST>
       </Implementation>
     </Method>
     <Method Name="SetError" Id="{50182e11-4dd5-0d74-236e-276f4454e932}">

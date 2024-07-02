@@ -2,6 +2,7 @@
 <TcPlcObject Version="1.1.0.1">
   <POU Name="Next" Id="{ae7734aa-1e8a-07b8-1c89-d781dcacd938}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION Next
+
 VAR_INPUT
 	Value : REFERENCE TO INT;	
 END_VAR

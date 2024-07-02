@@ -31,12 +31,11 @@ VAR_INPUT
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[ScaledCounterValueHelper.x1 := Point1_Encoder;
-ScaledCounterValueHelper.y1 := Point1_Scaled;
-ScaledCounterValueHelper.x2 := Point2_Encoder;
-ScaledCounterValueHelper.y2 := Point2_Scaled;
-
-ScaledCounterValueHelper.Init();]]></ST>
+        <ST><![CDATA[ScaledCounterValueHelper.Init(
+	SupportPoint1_x := Point1_Encoder,
+    SupportPoint1_y := Point1_Scaled,
+    SupportPoint2_x := Point2_Encoder,
+    SupportPoint2_y := Point2_Scaled);]]></ST>
       </Implementation>
     </Method>
     <Property Name="ScaledCounterValue" Id="{efb01fd1-e2a1-0d33-3d2d-74bd39178f9e}">

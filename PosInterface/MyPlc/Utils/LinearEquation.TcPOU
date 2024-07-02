@@ -3,16 +3,14 @@
   <POU Name="LinearEquation" Id="{97fa9f48-1317-033b-0ec9-271ce8b1cdb8}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK LinearEquation
 
-VAR_INPUT
-	x1 : LREAL;  // First point x-coordinate
-    y1 : LREAL;  // First point y-coordinate
-    x2 : LREAL;  // Second point x-coordinate
-    y2 : LREAL;  // Second point y-coordinate
-END_VAR
-
 VAR
-    m : LREAL;   // Slope of the line
-    b : LREAL;   // Y-intercept of the line
+	_SupportPoint1_x : LREAL;
+    _SupportPoint1_y : LREAL;
+    _SupportPoint2_x : LREAL;
+    _SupportPoint2_y : LREAL;	
+
+    Slope : LREAL;
+    YIntercept : LREAL;
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -20,22 +18,34 @@ END_VAR
     </Implementation>
     <Method Name="Init" Id="{d83a4db2-aa95-0983-0de5-f57b026823e0}">
       <Declaration><![CDATA[METHOD PUBLIC Init
-]]></Declaration>
+
+VAR_INPUT
+	SupportPoint1_x : LREAL;
+    SupportPoint1_y : LREAL;
+    SupportPoint2_x : LREAL;
+    SupportPoint2_y : LREAL;
+END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[m := (y2 - y1) / (x2 - x1);
-b := y1 - (m * x1);
+        <ST><![CDATA[_SupportPoint1_x := SupportPoint1_x;
+_SupportPoint1_y := SupportPoint1_y;
+_SupportPoint2_x := SupportPoint2_x;
+_SupportPoint2_y := SupportPoint2_y;
+
+Slope := (_SupportPoint2_y - _SupportPoint1_y) / (_SupportPoint2_x - _SupportPoint1_x);
+YIntercept := _SupportPoint1_y - (Slope * _SupportPoint1_x);
 
 ]]></ST>
       </Implementation>
     </Method>
     <Method Name="y" Id="{077e126a-6e95-0083-3a4e-b58c07bd0c3a}">
       <Declaration><![CDATA[METHOD y : LREAL
+
 VAR_INPUT
-	x : LREAL;   // Input x
+	x : LREAL;
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[y := m*x+b; // Output y]]></ST>
+        <ST><![CDATA[y := Slope * x + YIntercept;]]></ST>
       </Implementation>
     </Method>
   </POU>

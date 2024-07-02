@@ -101,7 +101,6 @@
   <ItemGroup>
     <Folder Include="StepperTerminal" />
     <Folder Include="Utils" />
-    <Folder Include="Terminals" />
     <Folder Include="Utils\TerminalCoeAccessor" />
     <Folder Include="VISUs" />
     <Folder Include="POUs" />

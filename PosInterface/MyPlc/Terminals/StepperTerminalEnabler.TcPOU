@@ -1,19 +1,19 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <POU Name="StepperTerminalEnabler" Id="{ba6b1595-8b2f-0411-1784-ea4c36f272d1}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK StepperTerminalEnabler
+    <Declaration><![CDATA[{attribute 'no_assign'}
+FUNCTION_BLOCK StepperTerminalEnabler
 
 VAR
 	_StepperTerminal : IStepperTerminalAccessEnabler;
 	_State : StepperTerminalEnablerState;
-	Timer : TON := (PT := T#1000MS);
+	_Timer : TON := (PT := T#1000MS);
 	_Error : ErrorStruct;
+	_ErrorIdBase : INT;
 END_VAR
 
 VAR CONSTANT
-	ErrorIdBase : INT := 1000;
-
-	ErrorReady : ErrorStruct := (Id := ErrorIdBase + 1, Text := 'Ready timeout when when enabling');
+	ErrorReady : ErrorStruct := (Id := _ErrorIdBase + 1, Text := 'Ready timeout when when enabling');
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -64,14 +64,32 @@ END_CASE]]></ST>
         </Implementation>
       </Get>
     </Property>
+    <Property Name="ErrorIdBase" Id="{f9e2f129-8b56-0078-1ebb-44eca23682b0}">
+      <Declaration><![CDATA[PROPERTY ErrorIdBase : INT]]></Declaration>
+      <Get Name="Get" Id="{29c5e18d-278f-0402-03fa-6d68a6740e33}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[ErrorIdBase := _ErrorIdBase;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Method Name="Init" Id="{33744724-3798-0b74-3013-f4ca20f5bdaf}">
       <Declaration><![CDATA[METHOD Init
 VAR_INPUT
 	StepperTerminal : IStepperTerminalAccessEnabler;
+	ErrorIdBase : INT;
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_StepperTerminal := StepperTerminal;]]></ST>
+        <ST><![CDATA[CASE State OF
+	StepperTerminalEnablerState.Undefined:
+		_StepperTerminal := StepperTerminal;
+		_ErrorIdBase := ErrorIdBase;
+		_StepperTerminal.EnableBit := FALSE;
+		_State := StepperTerminalEnablerState.Disabled;
+END_CASE
+
+]]></ST>
       </Implementation>
     </Method>
     <Property Name="State" Id="{e9d3619e-d7d8-0a8e-1d81-e913a712faa2}">
@@ -88,7 +106,7 @@ END_VAR
       <Declaration><![CDATA[METHOD PRIVATE TimerHasTimeout : BOOL
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[TimerHasTimeout := Timer.Q;
+        <ST><![CDATA[TimerHasTimeout := _Timer.Q;
 ]]></ST>
       </Implementation>
     </Method>
@@ -96,7 +114,7 @@ END_VAR
       <Declaration><![CDATA[METHOD PRIVATE TimerReset
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Timer(IN := FALSE);
+        <ST><![CDATA[_Timer(IN := FALSE);
 ]]></ST>
       </Implementation>
     </Method>
@@ -104,9 +122,24 @@ END_VAR
       <Declaration><![CDATA[METHOD PRIVATE TimerRun
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Timer(IN := TRUE);
+        <ST><![CDATA[_Timer(IN := TRUE);
 ]]></ST>
       </Implementation>
     </Method>
+    <Property Name="TimeToTimeout" Id="{f3167d18-236e-0d39-1265-b4da7e07ebd5}">
+      <Declaration><![CDATA[PROPERTY TimeToTimeout : TIME]]></Declaration>
+      <Get Name="Get" Id="{7d69e315-8de1-00cf-18cc-3284610e981f}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[TimeToTimeout := _Timer.PT;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{47fb61dc-b5bd-0948-1f34-8c42b41607d7}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_Timer.PT := TimeToTimeout;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
   </POU>
 </TcPlcObject>

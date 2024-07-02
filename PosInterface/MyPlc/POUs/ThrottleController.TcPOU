@@ -1,7 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <POU Name="ThrottleController" Id="{c92b8c13-ba69-0b14-0bb2-1a34f2726f80}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK ThrottleController
+    <Declaration><![CDATA[{attribute 'no_assign'}
+FUNCTION_BLOCK ThrottleController
 
 VAR_INPUT
 	StepperTerminalCalibrationValue : UDINT;
@@ -140,7 +141,9 @@ END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_StepperTerminal := StepperTerminal;
-_StepperTerminalEnabler.Init(StepperTerminal := _StepperTerminal);]]></ST>
+
+_StepperTerminalEnabler.Init(StepperTerminal := _StepperTerminal, ErrorIdBase := 1000);
+//_StepperTerminalEnabler.TimeToTimeout := T#100MS;]]></ST>
       </Implementation>
     </Method>
     <Method Name="SetCurrent" Id="{b31623de-f223-011a-18d5-1b2032f4f1cc}">

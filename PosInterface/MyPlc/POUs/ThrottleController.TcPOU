@@ -182,7 +182,7 @@ END_VAR
       <Implementation>
         <ST><![CDATA[_StepperTerminal := StepperTerminal;
 
-_StepperTerminalEnabler.Init(StepperTerminal := _StepperTerminal, ErrorIdBase := 1000);
+_StepperTerminalEnabler.Init(StepperTerminal := _StepperTerminal);
 ]]></ST>
       </Implementation>
     </Method>

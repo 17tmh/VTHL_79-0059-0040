@@ -9,13 +9,12 @@ VAR
 	_State : StepperTerminalEnablerState;
 	_Timer : TimeoutTimer;
 	_Error : ErrorStruct;
-	_ErrorIdBase : INT;
 END_VAR
 
-VAR
-	NoError : ErrorStruct  := (Id := _ErrorIdBase + 0, Text := 'No error');
-	ErrorInvalidMethodCall : ErrorStruct := (Id := _ErrorIdBase + 1, Text := 'Method call is invalid in the current function block state');
-	ErrorReadyTimeout : ErrorStruct := (Id := _ErrorIdBase + 2, Text := 'Ready timeout when enabling');
+VAR CONSTANT
+	NoError : ErrorStruct  := (Id := 0, Text := 'No error');
+	ErrorInvalidMethodCall : ErrorStruct := (Id := 1, Text := 'Method call is invalid in the current function block state');
+	ErrorReadyTimeout : ErrorStruct := (Id := 2, Text := 'Ready timeout when enabling');
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -66,12 +65,11 @@ END_IF
         <ST><![CDATA[CASE _State OF
 	
 	StepperTerminalEnablerState.Enabled:
-		_StepperTerminal.EnableBit := FALSE;
-		_State := StepperTerminalEnablerState.Disabled;
+		EnterStateDisabled();
 
 ELSE
 	AssertIfUndefined();
-	SetError(ErrorInvalidMethodCall);
+	EnterStateError(ErrorInvalidMethodCall);
 
 END_CASE]]></ST>
       </Implementation>
@@ -97,16 +95,45 @@ END_VAR]]></Declaration>
 	StepperTerminalEnablerState.Busy:
 		_Timer.Run();
 		IF _StepperTerminal.IsReady THEN
-			_State := StepperTerminalEnablerState.Enabled;
+			EnterStateEnabled();
 		ELSIF _Timer.HasTimeout() THEN
-			SetError(ErrorReadyTimeout);
+			EnterStateError(ErrorReadyTimeout);
 		END_IF
 
 ELSE
 	AssertIfUndefined();
-	SetError(ErrorInvalidMethodCall);
+	EnterStateError(ErrorInvalidMethodCall);
 	
 END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="EnterStateDisabled" Id="{629a94b2-3ed9-0855-0871-0ad2b28d11c3}">
+      <Declaration><![CDATA[METHOD PRIVATE EnterStateDisabled
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_StepperTerminal.EnableBit := FALSE;
+
+_State := StepperTerminalEnablerState.Disabled;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="EnterStateEnabled" Id="{cdb2a6dc-cb1c-057f-1daf-a0b3cf7c8fbd}">
+      <Declaration><![CDATA[METHOD PRIVATE EnterStateEnabled
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_State := StepperTerminalEnablerState.Enabled;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="EnterStateError" Id="{50182e11-4dd5-0d74-236e-276f4454e932}">
+      <Declaration><![CDATA[METHOD PRIVATE EnterStateError
+VAR_INPUT
+	Error : ErrorStruct;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_StepperTerminal.EnableBit := FALSE;
+
+_Error := Error;
+
+_State := StepperTerminalEnablerState.Error;]]></ST>
       </Implementation>
     </Method>
     <Property Name="Error" Id="{13d36df9-d69f-09d3-140e-ff1b1e1b66dc}">
@@ -118,33 +145,22 @@ END_CASE]]></ST>
         </Implementation>
       </Get>
     </Property>
-    <Property Name="ErrorIdBase" Id="{f9e2f129-8b56-0078-1ebb-44eca23682b0}">
-      <Declaration><![CDATA[PROPERTY ErrorIdBase : INT]]></Declaration>
-      <Get Name="Get" Id="{29c5e18d-278f-0402-03fa-6d68a6740e33}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[ErrorIdBase := _ErrorIdBase;]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
     <Method Name="Init" Id="{33744724-3798-0b74-3013-f4ca20f5bdaf}">
       <Declaration><![CDATA[METHOD Init
 VAR_INPUT
 	StepperTerminal : IStepperTerminalAccessEnabler;
-	ErrorIdBase : INT;
 END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	StepperTerminalEnablerState.Undefined:
 		_StepperTerminal := StepperTerminal;
-		_ErrorIdBase := ErrorIdBase;
 		_Timer.TimeToTimeout := T#1000MS;
-		_StepperTerminal.EnableBit := FALSE;
-		_State := StepperTerminalEnablerState.Disabled;
+		
+		EnterStateDisabled();
 
 ELSE
-	SetError(ErrorInvalidMethodCall);		
+	EnterStateError(ErrorInvalidMethodCall);		
 
 END_CASE
 
@@ -160,26 +176,13 @@ END_VAR
         <ST><![CDATA[CASE _State OF
 	
 	StepperTerminalEnablerState.Error:
-		_StepperTerminal.EnableBit := FALSE;
-		_State := StepperTerminalEnablerState.Disabled;
+		EnterStateDisabled();
 
 ELSE
 	AssertIfUndefined();
-	SetError(ErrorInvalidMethodCall);
+	EnterStateError(ErrorInvalidMethodCall);
 
 END_CASE]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="SetError" Id="{50182e11-4dd5-0d74-236e-276f4454e932}">
-      <Declaration><![CDATA[METHOD PRIVATE SetError
-VAR_INPUT
-	Error : ErrorStruct;
-END_VAR]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[_StepperTerminal.EnableBit := FALSE;
-
-_Error := Error;
-_State := StepperTerminalEnablerState.Error;]]></ST>
       </Implementation>
     </Method>
     <Property Name="State" Id="{e9d3619e-d7d8-0a8e-1d81-e913a712faa2}">

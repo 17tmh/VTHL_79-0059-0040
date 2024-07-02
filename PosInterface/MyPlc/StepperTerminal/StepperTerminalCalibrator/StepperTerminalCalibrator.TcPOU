@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="StepperTerminalCalibrator" Id="{4a4091df-79e9-03b8-0eb9-82f28530f48d}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK StepperTerminalCalibrator
+VAR_INPUT
+END_VAR
+VAR_OUTPUT
+END_VAR
+VAR
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

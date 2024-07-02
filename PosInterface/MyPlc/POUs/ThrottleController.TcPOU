@@ -74,7 +74,7 @@ CASE State OF
 		IF _StepperTerminalEnabler.State = StepperTerminalEnablerState.Enabled THEN
 			State := CALIBRATE_STEPPER;
 		ELSIF _StepperTerminalEnabler.State = StepperTerminalEnablerState.Error THEN
-			;
+			Assert(TRUE, FALSE);
 		END_IF
 		
 	CALIBRATE_STEPPER:

@@ -13,18 +13,32 @@ VAR
 END_VAR
 
 VAR CONSTANT
-	ErrorUndefined : ErrorStruct := (Id := _ErrorIdBase + 1, Text := 'Function block in undefined state');
-	ErrorReady : ErrorStruct := (Id := _ErrorIdBase + 2, Text := 'Ready timeout when when enabling');
+	ErrorInvalidMethodCall : ErrorStruct := (Id := _ErrorIdBase + 1, Text := 'Method call is invalid in the current function block state');
+	ErrorReady : ErrorStruct := (Id := _ErrorIdBase + 2, Text := 'Ready timeout when enabling');
 END_VAR
 ]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
+    <Method Name="AssertIfUndefined" Id="{af122b6c-743d-0a67-0f33-663a78101caa}">
+      <Declaration><![CDATA[METHOD PRIVATE AssertIfUndefined : BOOL
+
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF _State = StepperTerminalEnablerState.Undefined THEN
+	Assert(Enable := TRUE, Condition := FALSE);
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="Disable" Id="{5d9290c5-d6b3-096c-12b8-0dc786398ada}">
       <Declaration><![CDATA[METHOD Disable]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE State OF
 	
+ELSE
+	AssertIfUndefined();
+	HandleInvalidMethodCall();
 
 END_CASE]]></ST>
       </Implementation>
@@ -35,10 +49,6 @@ END_CASE]]></ST>
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE State OF
-	
-	StepperTerminalEnablerState.Undefined:
-		_Error := ErrorReady;
-		_State := StepperTerminalEnablerState.Error;
 
 	StepperTerminalEnablerState.Disabled:
 		IF _StepperTerminal.IsReadyToEnable THEN
@@ -57,6 +67,10 @@ END_CASE]]></ST>
 			_Error := ErrorReady;
 			_State := StepperTerminalEnablerState.Error;
 		END_IF
+
+ELSE
+	AssertIfUndefined();
+	HandleInvalidMethodCall();
 	
 END_CASE]]></ST>
       </Implementation>
@@ -79,6 +93,13 @@ END_CASE]]></ST>
         </Implementation>
       </Get>
     </Property>
+    <Method Name="HandleInvalidMethodCall" Id="{29a5c820-d238-0b54-2869-5c1f70b8f203}">
+      <Declaration><![CDATA[METHOD PRIVATE HandleInvalidMethodCall]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_Error := ErrorInvalidMethodCall;
+_State := StepperTerminalEnablerState.Error;]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="Init" Id="{33744724-3798-0b74-3013-f4ca20f5bdaf}">
       <Declaration><![CDATA[METHOD Init
 VAR_INPUT
@@ -94,6 +115,10 @@ END_VAR
 		_Timer.TimeToTimeout := T#1000MS;
 		_StepperTerminal.EnableBit := FALSE;
 		_State := StepperTerminalEnablerState.Disabled;
+
+ELSE
+	HandleInvalidMethodCall();		
+
 END_CASE
 
 ]]></ST>

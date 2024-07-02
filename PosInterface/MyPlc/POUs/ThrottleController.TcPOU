@@ -38,6 +38,8 @@ VAR
 	ReducedCurrent : UINT := 2800; (* variable to be written to the CoE Object *)
 	
 	Wait: TON := (PT := T#2S);
+	
+	_TerminalCoeAccessor : TerminalCoeAccessor;
 END_VAR
 
 VAR_OUTPUT

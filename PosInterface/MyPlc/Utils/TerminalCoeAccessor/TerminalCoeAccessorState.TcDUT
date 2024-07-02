@@ -8,7 +8,8 @@ TYPE TerminalCoeAccessorState :
 	Undefined,
 	Ready,
 	Done,
-	Error
+	Error,
+	BusyWriteBool
 ) := Undefined;
 END_TYPE
 ]]></Declaration>

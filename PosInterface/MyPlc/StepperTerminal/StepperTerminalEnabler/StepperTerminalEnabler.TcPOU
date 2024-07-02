@@ -12,7 +12,8 @@ VAR
 	_ErrorIdBase : INT;
 END_VAR
 
-VAR CONSTANT
+VAR
+	NoError : ErrorStruct  := (Id := _ErrorIdBase + 0, Text := 'No error');
 	ErrorInvalidMethodCall : ErrorStruct := (Id := _ErrorIdBase + 1, Text := 'Method call is invalid in the current function block state');
 	ErrorReadyTimeout : ErrorStruct := (Id := _ErrorIdBase + 2, Text := 'Ready timeout when enabling');
 END_VAR

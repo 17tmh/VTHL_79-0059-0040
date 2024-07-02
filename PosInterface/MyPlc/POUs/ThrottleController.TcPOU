@@ -17,7 +17,7 @@ VAR
 	Velocity : INT := 8000;
 	Acceleration : UINT := 3;	
 	
-	State : (IDLE, SET_CURRENT, ENABLE_STEPPER, CALIBRATE_STEPPER, SETCOUNTER_STEPPER, GETNEXTPOS,
+	State : (IDLE, SET_CURRENT,READ_CURRENT, ENABLE_STEPPER, CALIBRATE_STEPPER, SETCOUNTER_STEPPER, GETNEXTPOS,
 				CHECK, MOVEABS, CONTROLABS, LAST,
 				ENABLER_ENABLE, ENABLER_DISABLE, ENABLER_RESET				
 			) := IDLE;
@@ -105,19 +105,36 @@ CASE State OF
 	SET_CURRENT:
 	
 		IF _TerminalCoeAccessor.CanWriteUint THEN
-			_TerminalCoeAccessor.WriteUint(16#8010, 16#02, 2000);
+			_TerminalCoeAccessor.WriteUint(16#8010, 16#02, ReducedCurrent);
 		END_IF
 	
 		IF _TerminalCoeAccessor.State = TerminalCoeAccessorState.Done AND GoEvent.Q THEN
 			_TerminalCoeAccessor.Reset();
 			IF _TerminalCoeAccessor.State = TerminalCoeAccessorState.Ready THEN
+				State := READ_CURRENT;
+			END_IF
+		END_IF
+		
+		
+	READ_CURRENT:
+		IF _TerminalCoeAccessor.CanReadUint THEN
+			_TerminalCoeAccessor.ReadUint(16#8010, 16#02);
+		END_IF
+		
+		IF _TerminalCoeAccessor.State = TerminalCoeAccessorState.Done AND GoEvent.Q THEN
+			Assert(TRUE, _TerminalCoeAccessor.BufferUint = ReducedCurrent);
+			_TerminalCoeAccessor.Reset();
+			IF _TerminalCoeAccessor.State = TerminalCoeAccessorState.Ready THEN
 				State := ENABLE_STEPPER;
 			END_IF
 		END_IF
-
+		
 		
 	ENABLE_STEPPER:
-		_StepperTerminalEnabler.Enable();
+	
+		IF _StepperTerminalEnabler.CanEnable THEN
+			_StepperTerminalEnabler.Enable();
+		END_IF
 
 		IF _StepperTerminalEnabler.State = StepperTerminalEnablerState.Enabled THEN
 			State := CALIBRATE_STEPPER;

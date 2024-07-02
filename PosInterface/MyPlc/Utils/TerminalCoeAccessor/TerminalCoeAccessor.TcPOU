@@ -36,6 +36,34 @@ END_IF
 ]]></ST>
       </Implementation>
     </Method>
+    <Property Name="BufferBool" Id="{9466c8b7-c027-0a30-360b-d494b0794940}">
+      <Declaration><![CDATA[PROPERTY BufferBool : BOOL]]></Declaration>
+      <Get Name="Get" Id="{408b7b3d-618d-01f7-2638-2f43c6efe681}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[BufferBool := _BufferBool;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="BufferUint" Id="{be55a4a3-f893-0035-259e-2c3e20b8f26e}">
+      <Declaration><![CDATA[PROPERTY BufferUint : UINT]]></Declaration>
+      <Get Name="Get" Id="{8bd5baf8-c96b-05b7-2f0d-19c2dbb1418f}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[BufferUint := _BufferUint;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="CanReadUint" Id="{550b68bf-0b61-0cd9-3335-5eb4039af07d}">
+      <Declaration><![CDATA[PROPERTY CanReadUint : BOOL]]></Declaration>
+      <Get Name="Get" Id="{9588680d-2602-09b8-1fca-bb299685f7af}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanReadUint :=    (_State = TerminalCoeAccessorState.Ready)
+			   OR (_State = TerminalCoeAccessorState.BusyReadUint);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Property Name="CanWriteBool" Id="{6e7e1e89-39be-009d-012a-1ab4f92fd33c}">
       <Declaration><![CDATA[PROPERTY CanWriteBool : BOOL]]></Declaration>
       <Get Name="Get" Id="{6fad8415-be53-07be-2a47-fb744b817732}">
@@ -95,6 +123,9 @@ _State := TerminalCoeAccessorState.Error;]]></ST>
       <Implementation>
         <ST><![CDATA[_CoESdoWriterReaderErrorId := 0;
 
+_BufferBool := FALSE;
+_BufferUint := 0;
+
 _Error := ErrorNone;
 _State := TerminalCoeAccessorState.Ready;]]></ST>
       </Implementation>
@@ -131,6 +162,66 @@ ELSE
 END_CASE
 
 ]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ReadInputHasChanged" Id="{26c03923-93d6-09c5-11d0-75c10d46c22f}">
+      <Declaration><![CDATA[METHOD PRIVATE ReadInputHasChanged : BOOL
+VAR_INPUT
+	Index : WORD;
+	SubIndex : BYTE;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ReadInputHasChanged :=    (Index <> _CoESdoReader.nIndex)
+					   OR (SubIndex <> _CoESdoReader.nSubIndex);]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ReadUint" Id="{376ca1d0-9250-00f5-13a8-180ef1a55f60}">
+      <Declaration><![CDATA[METHOD ReadUint
+VAR_INPUT
+	Index : WORD;
+	SubIndex : BYTE;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE _State OF
+	
+	TerminalCoeAccessorState.Ready:
+	
+		_CoESdoReader.nIndex := Index;
+		_CoESdoReader.nSubIndex := SubIndex;
+		_CoESdoReader.pDstBuf := ADR(_BufferUint);
+		_CoESdoReader.cbBufLen := SIZEOF(_BufferUint);
+		
+		_CoESdoReader(bExecute := TRUE);
+		
+		_State := TerminalCoeAccessorState.BusyReadUint;
+		
+	TerminalCoeAccessorState.BusyReadUint:
+		
+		IF _CoESdoReader.bBusy THEN
+			
+			IF ReadInputHasChanged(Index, SubIndex) THEN
+				EnterStateError(ErrorParameterChangedWhileBusy);
+			ELSE
+				_CoESdoReader(bExecute := TRUE);
+			END_IF
+		
+		ELSE
+			
+			IF _CoESdoReader.bError THEN
+				_CoESdoWriterReaderErrorId := _CoESdoReader.nErrId;
+				EnterStateError(ErrorCoESdoWriterReaderError);
+			ELSE
+				EnterStateDone();
+			END_IF
+		
+		END_IF
+
+ELSE
+	AssertIfUndefined();
+	EnterStateError(ErrorInvalidMethodCall);
+
+END_CASE]]></ST>
       </Implementation>
     </Method>
     <Method Name="Reset" Id="{b173c75d-d4e0-0122-085a-72b0ff520b89}">

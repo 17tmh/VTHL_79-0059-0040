@@ -10,7 +10,8 @@ TYPE TerminalCoeAccessorState :
 	Done,
 	Error,
 	BusyWriteBool,
-	BusyWriteUint
+	BusyWriteUint,
+	BusyReadUint
 ) := Undefined;
 END_TYPE
 ]]></Declaration>

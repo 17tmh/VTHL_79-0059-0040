@@ -75,7 +75,7 @@
     <Compile Include="Terminals\StepperTerminal.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\SimpleTimer.TcPOU">
+    <Compile Include="Utils\TimeoutTimer.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Visualisierungsmanager.TcVMO">

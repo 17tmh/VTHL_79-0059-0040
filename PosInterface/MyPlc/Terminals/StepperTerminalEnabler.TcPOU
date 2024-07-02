@@ -7,7 +7,7 @@ FUNCTION_BLOCK StepperTerminalEnabler
 VAR
 	_StepperTerminal : IStepperTerminalAccessEnabler;
 	_State : StepperTerminalEnablerState;
-	_Timer : TON := (PT := T#1000MS);
+	_Timer : TimeoutTimer;
 	_Error : ErrorStruct;
 	_ErrorIdBase : INT;
 END_VAR
@@ -37,17 +37,17 @@ END_CASE]]></ST>
 	
 	StepperTerminalEnablerState.Disabled:
 		IF _StepperTerminal.IsReadyToEnable THEN
-			TimerReset();
-			TimerRun();
+			_Timer.Reset();
+			_Timer.Run();
 			_StepperTerminal.EnableBit := TRUE;
 			_State := StepperTerminalEnablerState.Busy;
 		END_IF
 		
 	StepperTerminalEnablerState.Busy:
-		TimerRun();
+		_Timer.Run();
 		IF _StepperTerminal.IsReady THEN
 			_State := StepperTerminalEnablerState.Enabled;
-		ELSIF TimerHasTimeout() THEN
+		ELSIF _Timer.HasTimeout() THEN
 			_StepperTerminal.EnableBit := FALSE;
 			_Error := ErrorReady;
 		END_IF
@@ -102,42 +102,18 @@ END_CASE
         </Implementation>
       </Get>
     </Property>
-    <Method Name="TimerHasTimeout" Id="{3bce035e-725d-0f32-2ead-1632947f91d5}">
-      <Declaration><![CDATA[METHOD PRIVATE TimerHasTimeout : BOOL
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[TimerHasTimeout := _Timer.Q;
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="TimerReset" Id="{06a4868a-686e-043c-3df0-7ad56cb72c53}">
-      <Declaration><![CDATA[METHOD PRIVATE TimerReset
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[_Timer(IN := FALSE);
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="TimerRun" Id="{732a5210-14eb-0252-354a-876238cfb2ef}">
-      <Declaration><![CDATA[METHOD PRIVATE TimerRun
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[_Timer(IN := TRUE);
-]]></ST>
-      </Implementation>
-    </Method>
     <Property Name="TimeToTimeout" Id="{f3167d18-236e-0d39-1265-b4da7e07ebd5}">
       <Declaration><![CDATA[PROPERTY TimeToTimeout : TIME]]></Declaration>
       <Get Name="Get" Id="{7d69e315-8de1-00cf-18cc-3284610e981f}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeToTimeout := _Timer.PT;]]></ST>
+          <ST><![CDATA[TimeToTimeout := _Timer.TimeToTimeout;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{47fb61dc-b5bd-0948-1f34-8c42b41607d7}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_Timer.PT := TimeToTimeout;]]></ST>
+          <ST><![CDATA[_Timer.TimeToTimeout := TimeToTimeout;]]></ST>
         </Implementation>
       </Set>
     </Property>

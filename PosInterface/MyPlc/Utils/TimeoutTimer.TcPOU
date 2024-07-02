@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="SimpleTimer" Id="{cf73043a-5766-02b3-2904-90071fcef97f}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK SimpleTimer
+  <POU Name="TimeoutTimer" Id="{cf73043a-5766-02b3-2904-90071fcef97f}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK TimeoutTimer
 
 VAR
 	_Timer : TON;

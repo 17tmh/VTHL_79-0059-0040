@@ -24,9 +24,6 @@
     <Compile Include="GlobalTextList.TcGTLO">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Terminals\ErrorStruct.TcDUT">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="Terminals\IStepperTerminalAccessEnabler.TcIO">
       <SubType>Code</SubType>
     </Compile>
@@ -43,6 +40,9 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\Assert.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Utils\ErrorStruct.TcDUT">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\FB_Blinky.TcPOU">

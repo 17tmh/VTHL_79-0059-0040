@@ -33,12 +33,6 @@
     <Compile Include="Terminals\StepperTerminalEnablerState.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Terminals\TerminalCoeAccessor.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Terminals\TerminalCoeAccessorState.TcDUT">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="Utils\Assert.TcPOU">
       <SubType>Code</SubType>
     </Compile>
@@ -84,6 +78,12 @@
     <Compile Include="Terminals\StepperTerminal.TcPOU">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Utils\TerminalCoeAccessor\TerminalCoeAccessor.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Utils\TerminalCoeAccessor\TerminalCoeAccessorState.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Utils\TimeoutTimer.TcPOU">
       <SubType>Code</SubType>
     </Compile>
@@ -101,6 +101,7 @@
   <ItemGroup>
     <Folder Include="Utils" />
     <Folder Include="Terminals" />
+    <Folder Include="Utils\TerminalCoeAccessor" />
     <Folder Include="VISUs" />
     <Folder Include="POUs" />
   </ItemGroup>

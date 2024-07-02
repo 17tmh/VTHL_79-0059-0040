@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="SimpleTimer" Id="{cf73043a-5766-02b3-2904-90071fcef97f}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK SimpleTimer
+
+VAR
+	_Timer : TON;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="HasTimeout" Id="{ea540ccc-53b4-0c6c-319c-f7d25a82b058}">
+      <Declaration><![CDATA[METHOD HasTimeout : BOOL
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[HasTimeout := _Timer.Q;
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Reset" Id="{cc5918a1-a016-0697-025a-96c73c933bf3}">
+      <Declaration><![CDATA[METHOD Reset
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_Timer(IN := FALSE);
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Run" Id="{c9147410-2423-0eab-1ca7-1f05c323038f}">
+      <Declaration><![CDATA[METHOD Run
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_Timer(IN := TRUE);
+]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="TimeToTimeout" Id="{8460d895-24ac-06cd-11d8-2c33270820ea}">
+      <Declaration><![CDATA[PROPERTY TimeToTimeout : TIME]]></Declaration>
+      <Get Name="Get" Id="{880fb3e2-7aa7-08c9-3708-2efbbe263df7}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[TimeToTimeout := _Timer.PT;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{7d797c8f-cfd4-0b7d-196a-cdc838eadcb3}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_Timer.PT := TimeToTimeout;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+  </POU>
+</TcPlcObject>

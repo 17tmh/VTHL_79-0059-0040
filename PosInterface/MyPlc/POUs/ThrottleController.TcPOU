@@ -132,17 +132,15 @@ END_CASE
 
 UpdateOutput();]]></ST>
     </Implementation>
-    <Method Name="FB_init" Id="{83e2c100-902b-0b48-1d6a-acb3cbf27e70}">
-      <Declaration><![CDATA[METHOD FB_init : BOOL
+    <Method Name="Init" Id="{a1c1a6b8-15c8-0303-272b-0cf8733bd084}">
+      <Declaration><![CDATA[METHOD Init
 VAR_INPUT
-	bInitRetains : BOOL; // if TRUE, the retain variables are initialized (warm start / cold start)
-	bInCopyCode : BOOL;  // if TRUE, the instance afterwards gets moved into the copy code (online change)
 	StepperTerminal : IStepperTerminalAccessFull;
 END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_StepperTerminal := StepperTerminal;
-_StepperTerminalEnabler._StepperTerminal := StepperTerminal;]]></ST>
+_StepperTerminalEnabler.Init(StepperTerminal := _StepperTerminal);]]></ST>
       </Implementation>
     </Method>
     <Method Name="SetCurrent" Id="{b31623de-f223-011a-18d5-1b2032f4f1cc}">

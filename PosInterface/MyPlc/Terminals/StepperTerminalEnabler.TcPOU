@@ -3,11 +3,8 @@
   <POU Name="StepperTerminalEnabler" Id="{ba6b1595-8b2f-0411-1784-ea4c36f272d1}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK StepperTerminalEnabler
 
-VAR_INPUT
-	_StepperTerminal : IStepperTerminalAccessEnabler;
-END_VAR
-
 VAR
+	_StepperTerminal : IStepperTerminalAccessEnabler;
 	_State : StepperTerminalEnablerState;
 	Timer : TON := (PT := T#1000MS);
 	_Error : ErrorStruct;
@@ -67,6 +64,16 @@ END_CASE]]></ST>
         </Implementation>
       </Get>
     </Property>
+    <Method Name="Init" Id="{33744724-3798-0b74-3013-f4ca20f5bdaf}">
+      <Declaration><![CDATA[METHOD Init
+VAR_INPUT
+	StepperTerminal : IStepperTerminalAccessEnabler;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_StepperTerminal := StepperTerminal;]]></ST>
+      </Implementation>
+    </Method>
     <Property Name="State" Id="{e9d3619e-d7d8-0a8e-1d81-e913a712faa2}">
       <Declaration><![CDATA[PROPERTY State : StepperTerminalEnablerState]]></Declaration>
       <Get Name="Get" Id="{cb14028a-9694-02ac-321d-b52aacf3baba}">

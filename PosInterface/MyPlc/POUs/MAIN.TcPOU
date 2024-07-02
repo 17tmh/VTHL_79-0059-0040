@@ -21,7 +21,7 @@ VAR
 	Stepper2800 : EL7031_0030_PositioningInterfaceWithInfoData;
 	Stepper4000: EL7041_PositioningInterfaceWithInfoData;
 	
-	Controller : ThrottleController(StepperTerminal := Stepper2800);
+	Controller : ThrottleController;
 END_VAR
 
 VAR
@@ -36,6 +36,8 @@ END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[IF IsFirstCycle THEN
 	IsFirstCycle := FALSE;
+	
+	Controller.Init(StepperTerminal := Stepper2800);
 	
 	EncoderTerminal.InitScaledCounterValue(
 		Point1_Encoder := UINT_TO_LREAL(EncoderCalibrationValue),

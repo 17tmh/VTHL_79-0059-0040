@@ -91,6 +91,7 @@ END_VAR
 	StepperTerminalEnablerState.Undefined:
 		_StepperTerminal := StepperTerminal;
 		_ErrorIdBase := ErrorIdBase;
+		_Timer.TimeToTimeout := T#1000MS;
 		_StepperTerminal.EnableBit := FALSE;
 		_State := StepperTerminalEnablerState.Disabled;
 END_CASE

@@ -13,8 +13,8 @@ END_VAR
 
 VAR CONSTANT
 	ErrorNone : ErrorStruct  := (Id := 0, Text := 'No error');
-	ErrorInvalidMethodCall : ErrorStruct := (Id := 1, Text := 'Method call is invalid in the current function block state');
-	ErrorReadyTimeout : ErrorStruct := (Id := 2, Text := 'Ready timeout when enabling');
+	ErrorReadyTimeout : ErrorStruct := (Id := 1, Text := 'Ready timeout when enabling');
+	ErrorReadyLost : ErrorStruct := (Id := 2, Text := 'Ready lost while enabled');
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -31,6 +31,15 @@ END_IF
 ]]></ST>
       </Implementation>
     </Method>
+    <Property Name="CanCheckReady" Id="{f6a7cbe8-e2ae-0d37-0974-5d70e1f6088a}">
+      <Declaration><![CDATA[PROPERTY CanCheckReady : BOOL]]></Declaration>
+      <Get Name="Get" Id="{5a0e6176-c6cc-0746-054a-dddb376d6ec7}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanCheckReady := _State = StepperTerminalEnablerState.Enabled;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Property Name="CanDisable" Id="{a68ed30a-8449-0932-3bf3-4683ce7a5d4a}">
       <Declaration><![CDATA[PROPERTY CanDisable : BOOL]]></Declaration>
       <Get Name="Get" Id="{60bd7bf0-ffc3-0649-3f50-ea51062b9127}">
@@ -59,8 +68,26 @@ END_IF
         </Implementation>
       </Get>
     </Property>
+    <Method Name="CheckReady" Id="{7b13a31e-380a-0d4a-12fa-0db253b18ac5}">
+      <Declaration><![CDATA[METHOD PUBLIC CheckReady
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE _State OF
+
+	StepperTerminalEnablerState.Enabled:
+		IF NOT _StepperTerminal.IsReady THEN
+			EnterStateError(ErrorReadyLost);
+		END_IF
+
+ELSE
+	AssertIfUndefined();
+	
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="Disable" Id="{5d9290c5-d6b3-096c-12b8-0dc786398ada}">
-      <Declaration><![CDATA[METHOD Disable]]></Declaration>
+      <Declaration><![CDATA[METHOD Disable
+]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
@@ -69,18 +96,13 @@ END_IF
 
 ELSE
 	AssertIfUndefined();
-	EnterStateError(ErrorInvalidMethodCall);
 
 END_CASE]]></ST>
       </Implementation>
     </Method>
     <Method Name="Enable" Id="{3ce8ce64-e6e1-070a-3b3c-508308b373ed}">
       <Declaration><![CDATA[METHOD PUBLIC Enable
-
-
-VAR
-	HandleInvalidMethodCall: INT;
-END_VAR]]></Declaration>
+]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF
 
@@ -102,7 +124,6 @@ END_VAR]]></Declaration>
 
 ELSE
 	AssertIfUndefined();
-	EnterStateError(ErrorInvalidMethodCall);
 	
 END_CASE]]></ST>
       </Implementation>
@@ -121,7 +142,9 @@ _State := StepperTerminalEnablerState.Disabled;]]></ST>
       <Declaration><![CDATA[METHOD PRIVATE EnterStateEnabled
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_State := StepperTerminalEnablerState.Enabled;]]></ST>
+        <ST><![CDATA[_StepperTerminal.EnableBit := TRUE;
+
+_State := StepperTerminalEnablerState.Enabled;]]></ST>
       </Implementation>
     </Method>
     <Method Name="EnterStateError" Id="{50182e11-4dd5-0d74-236e-276f4454e932}">
@@ -147,6 +170,7 @@ _State := StepperTerminalEnablerState.Error;]]></ST>
     </Property>
     <Method Name="Init" Id="{33744724-3798-0b74-3013-f4ca20f5bdaf}">
       <Declaration><![CDATA[METHOD Init
+
 VAR_INPUT
 	StepperTerminal : IStepperTerminalAccessEnabler;
 END_VAR
@@ -158,19 +182,16 @@ END_VAR
 		_Timer.TimeToTimeout := T#1000MS;
 		
 		EnterStateDisabled();
-
+	
 ELSE
-	EnterStateError(ErrorInvalidMethodCall);		
-
+	;
+		
 END_CASE
-
 ]]></ST>
       </Implementation>
     </Method>
     <Method Name="Reset" Id="{07645c84-25dc-0933-066a-6cc2b684b8fb}">
       <Declaration><![CDATA[METHOD Reset
-VAR_INPUT
-END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF
@@ -180,7 +201,6 @@ END_VAR
 
 ELSE
 	AssertIfUndefined();
-	EnterStateError(ErrorInvalidMethodCall);
 
 END_CASE]]></ST>
       </Implementation>

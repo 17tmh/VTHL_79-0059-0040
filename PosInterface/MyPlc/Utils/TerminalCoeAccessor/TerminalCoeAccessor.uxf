@@ -117,7 +117,7 @@ valign=top
     <id>Relation</id>
     <coordinates>
       <x>480</x>
-      <y>210</y>
+      <y>160</y>
       <w>330</w>
       <h>40</h>
     </coordinates>
@@ -129,7 +129,7 @@ ReadBool()</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>480</x>
-      <y>170</y>
+      <y>200</y>
       <w>330</w>
       <h>50</h>
     </coordinates>
@@ -142,7 +142,7 @@ WriteUint()
     <id>Relation</id>
     <coordinates>
       <x>480</x>
-      <y>240</y>
+      <y>220</y>
       <w>330</w>
       <h>40</h>
     </coordinates>
@@ -177,7 +177,7 @@ Reset()</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>480</x>
-      <y>300</y>
+      <y>290</y>
       <w>330</w>
       <h>50</h>
     </coordinates>
@@ -202,15 +202,13 @@ In case of error</panel_attributes>
   <element>
     <id>UMLNote</id>
     <coordinates>
-      <x>1070</x>
-      <y>140</y>
+      <x>1050</x>
+      <y>130</y>
       <w>220</w>
-      <h>160</h>
+      <h>120</h>
     </coordinates>
-    <panel_attributes>WriteBool()
-WriteUint()
-ReadBool()
-ReadUint()
+    <panel_attributes>WriteBool() / ReadBool()
+WriteUint() / ReadUint()
 
 ...are just examples.
 There will be more methods for

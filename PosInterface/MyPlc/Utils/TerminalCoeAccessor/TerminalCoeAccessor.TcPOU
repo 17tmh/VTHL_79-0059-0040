@@ -18,9 +18,8 @@ END_VAR
 
 VAR CONSTANT
 	ErrorNone : ErrorStruct  := (Id := 0, Text := 'No error');
-	ErrorInvalidMethodCall : ErrorStruct := (Id := 1, Text := 'Method call is invalid in the current function block state');
-	ErrorParameterChangedWhileBusy : ErrorStruct := (Id := 2, Text := 'Paremter was changed while busy');
-	ErrorCoESdoWriterReaderError : ErrorStruct := (Id := 3, Text := 'Internal access function block has error');
+	ErrorParameterChangedWhileBusy : ErrorStruct := (Id := 1, Text := 'Paremter was changed while busy');
+	ErrorCoESdoWriterReaderError : ErrorStruct := (Id := 2, Text := 'Internal access function block has error');
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
@@ -156,8 +155,9 @@ END_VAR
 		_CoESdoReader.nSlaveAddr := EthercatSlaveAddress;
 		
 		EnterStateReady();
+		
 ELSE
-	EnterStateError(ErrorInvalidMethodCall);		
+	;		
 
 END_CASE
 
@@ -219,7 +219,6 @@ END_VAR]]></Declaration>
 
 ELSE
 	AssertIfUndefined();
-	EnterStateError(ErrorInvalidMethodCall);
 
 END_CASE]]></ST>
       </Implementation>
@@ -299,7 +298,6 @@ END_VAR]]></Declaration>
 
 ELSE
 	AssertIfUndefined();
-	EnterStateError(ErrorInvalidMethodCall);
 
 END_CASE]]></ST>
       </Implementation>
@@ -364,7 +362,6 @@ END_VAR]]></Declaration>
 
 ELSE
 	AssertIfUndefined();
-	EnterStateError(ErrorInvalidMethodCall);
 
 END_CASE]]></ST>
       </Implementation>

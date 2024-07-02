@@ -6,7 +6,9 @@
 TYPE TerminalCoeAccessorState :
 (
 	Undefined,
-	Ready
+	Ready,
+	Done,
+	Error
 ) := Undefined;
 END_TYPE
 ]]></Declaration>

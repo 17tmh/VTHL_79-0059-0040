@@ -133,7 +133,6 @@ END_VAR]]></Declaration>
         <ST><![CDATA[_StepperTerminal.EnableBit := FALSE;
 
 _Error := Error;
-
 _State := StepperTerminalEnablerState.Error;]]></ST>
       </Implementation>
     </Method>

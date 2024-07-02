@@ -14,13 +14,13 @@ VAR
 	
 	_State : TerminalCoeAccessorState;
 	_Error : ErrorStruct;
-	_ErrorIdBase : INT;
 END_VAR
 
 VAR CONSTANT
-	ErrorInvalidMethodCall : ErrorStruct := (Id := _ErrorIdBase + 1, Text := 'Method call is invalid in the current function block state');
-	ErrorParameterChangedWhileBusy : ErrorStruct := (Id := _ErrorIdBase + 2, Text := 'Paremter was changed while busy');
-	ErrorCoESdoWriterReaderError : ErrorStruct := (Id := _ErrorIdBase + 3, Text := 'Internal access function block has error');
+	ErrorNone : ErrorStruct  := (Id := 0, Text := 'No error');
+	ErrorInvalidMethodCall : ErrorStruct := (Id := 1, Text := 'Method call is invalid in the current function block state');
+	ErrorParameterChangedWhileBusy : ErrorStruct := (Id := 2, Text := 'Paremter was changed while busy');
+	ErrorCoESdoWriterReaderError : ErrorStruct := (Id := 3, Text := 'Internal access function block has error');
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
@@ -46,51 +46,8 @@ END_IF
         </Implementation>
       </Get>
     </Property>
-    <Property Name="Error" Id="{1969a8ed-e582-0e6f-05a9-a42b2c458842}">
-      <Declaration><![CDATA[PROPERTY Error : ErrorStruct]]></Declaration>
-      <Get Name="Get" Id="{be713c8e-3eb6-02bf-3229-91d7a0572267}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[Error := _Error;]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
-    <Property Name="ErrorIdBase" Id="{478caf1d-2216-0b3a-0858-957ceba85173}">
-      <Declaration><![CDATA[PROPERTY ErrorIdBase : INT]]></Declaration>
-      <Get Name="Get" Id="{f65155ec-7c30-0657-0e4b-b9e65c4dd7f5}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[ErrorIdBase := _ErrorIdBase;]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
-    <Method Name="Init" Id="{a4e8f75f-b09a-0b81-0280-1dd2868406a5}">
-      <Declaration><![CDATA[METHOD Init
-VAR_INPUT
-	EthercatMasterNetId : T_AmsNetId;
-	EthercatSlaveAddress : UINT;
-	
-	ErrorIdBase : INT;
-END_VAR
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[CASE State OF
-	TerminalCoeAccessorState.Undefined:
-		_CoESdoWriter.sNetId := EthercatMasterNetId;
-		_CoESdoWriter.nSlaveAddr := EthercatSlaveAddress;
-		
-		_ErrorIdBase := ErrorIdBase;
-		_State := TerminalCoeAccessorState.Ready;
-ELSE
-	SetError(ErrorInvalidMethodCall);		
-
-END_CASE
-
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="SetDone" Id="{72e90815-1d8e-031a-15da-8eb5fee9caca}">
-      <Declaration><![CDATA[METHOD PRIVATE SetDone
+    <Method Name="EnterStateDone" Id="{72e90815-1d8e-031a-15da-8eb5fee9caca}">
+      <Declaration><![CDATA[METHOD PRIVATE EnterStateDone
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_CoESdoWriter(bExecute := FALSE);
@@ -99,8 +56,8 @@ _CoESdoReader(bExecute := FALSE);
 _State := TerminalCoeAccessorState.Done;]]></ST>
       </Implementation>
     </Method>
-    <Method Name="SetError" Id="{eced1ed1-66de-088a-3ae6-43b2b9aca92d}">
-      <Declaration><![CDATA[METHOD PRIVATE SetError
+    <Method Name="EnterStateError" Id="{eced1ed1-66de-088a-3ae6-43b2b9aca92d}">
+      <Declaration><![CDATA[METHOD PRIVATE EnterStateError
 VAR_INPUT
 	Error : ErrorStruct;
 END_VAR]]></Declaration>
@@ -110,6 +67,45 @@ _CoESdoReader(bExecute := FALSE);
 
 _Error := Error;
 _State := TerminalCoeAccessorState.Error;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="EnterStateReady" Id="{42306fe1-6913-0b55-2528-003027a6dacd}">
+      <Declaration><![CDATA[METHOD PRIVATE EnterStateReady
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_Error := ErrorNone;
+_State := TerminalCoeAccessorState.Ready;]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="Error" Id="{1969a8ed-e582-0e6f-05a9-a42b2c458842}">
+      <Declaration><![CDATA[PROPERTY Error : ErrorStruct]]></Declaration>
+      <Get Name="Get" Id="{be713c8e-3eb6-02bf-3229-91d7a0572267}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Error := _Error;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Method Name="Init" Id="{a4e8f75f-b09a-0b81-0280-1dd2868406a5}">
+      <Declaration><![CDATA[METHOD Init
+VAR_INPUT
+	EthercatMasterNetId : T_AmsNetId;
+	EthercatSlaveAddress : UINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE State OF
+	TerminalCoeAccessorState.Undefined:
+		_CoESdoWriter.sNetId := EthercatMasterNetId;
+		_CoESdoWriter.nSlaveAddr := EthercatSlaveAddress;
+		
+		EnterStateReady();
+ELSE
+	EnterStateError(ErrorInvalidMethodCall);		
+
+END_CASE
+
+]]></ST>
       </Implementation>
     </Method>
     <Property Name="State" Id="{c552eec6-afaa-0c31-15cc-228afeaf8fcd}">
@@ -148,7 +144,7 @@ END_VAR]]></Declaration>
 		IF _CoESdoWriter.bBusy THEN
 			
 			IF WriteBoolInputHasChanged(Index, SubIndex, Value) THEN
-				SetError(ErrorParameterChangedWhileBusy);
+				EnterStateError(ErrorParameterChangedWhileBusy);
 			ELSE
 				_CoESdoWriter(bExecute := TRUE);
 			END_IF
@@ -157,16 +153,16 @@ END_VAR]]></Declaration>
 			
 			IF _CoESdoWriter.bError THEN
 				_CoESdoWriterReaderErrorId := _CoESdoWriter.nErrId;
-				SetError(ErrorCoESdoWriterReaderError);
+				EnterStateError(ErrorCoESdoWriterReaderError);
 			ELSE
-				SetDone();
+				EnterStateDone();
 			END_IF
 		
 		END_IF
 
 ELSE
 	AssertIfUndefined();
-	SetError(ErrorInvalidMethodCall);
+	EnterStateError(ErrorInvalidMethodCall);
 
 END_CASE]]></ST>
       </Implementation>

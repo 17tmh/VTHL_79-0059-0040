@@ -24,13 +24,31 @@
     <Compile Include="GlobalTextList.TcGTLO">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Terminals\IStepperTerminalAccessEnabler.TcIO">
+    <Compile Include="StepperTerminal\EL5101_Standard16Bit.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Terminals\StepperTerminalEnabler.TcPOU">
+    <Compile Include="StepperTerminal\EL7031_0030_PositioningInterfaceWithInfoData.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Terminals\StepperTerminalEnablerState.TcDUT">
+    <Compile Include="StepperTerminal\EL7041_PositioningInterfaceWithInfoData.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="StepperTerminal\EL70x1_PositioningInterfaceWithInfoData_StartType.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="StepperTerminal\IStepperTerminalAccessEnabler.TcIO">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="StepperTerminal\IStepperTerminalAccessFull.TcIO">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="StepperTerminal\StepperTerminal.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="StepperTerminal\StepperTerminalEnabler.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="StepperTerminal\StepperTerminalEnablerState.TcDUT">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\Assert.TcPOU">
@@ -60,24 +78,6 @@
     <Compile Include="POUs\ThrottleController.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Terminals\EL5101_Standard16Bit.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Terminals\EL7031_0030_PositioningInterfaceWithInfoData.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Terminals\EL7041_PositioningInterfaceWithInfoData.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Terminals\EL70x1_PositioningInterfaceWithInfoData_StartType.TcDUT">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Terminals\IStepperTerminalAccessFull.TcIO">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Terminals\StepperTerminal.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="Utils\TerminalCoeAccessor\TerminalCoeAccessor.TcPOU">
       <SubType>Code</SubType>
     </Compile>
@@ -99,6 +99,7 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="StepperTerminal" />
     <Folder Include="Utils" />
     <Folder Include="Terminals" />
     <Folder Include="Utils\TerminalCoeAccessor" />

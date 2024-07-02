@@ -13,7 +13,8 @@ VAR
 END_VAR
 
 VAR CONSTANT
-	ErrorReady : ErrorStruct := (Id := _ErrorIdBase + 1, Text := 'Ready timeout when when enabling');
+	ErrorUndefined : ErrorStruct := (Id := _ErrorIdBase + 1, Text := 'Function block in undefined state');
+	ErrorReady : ErrorStruct := (Id := _ErrorIdBase + 2, Text := 'Ready timeout when when enabling');
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -35,6 +36,10 @@ END_CASE]]></ST>
       <Implementation>
         <ST><![CDATA[CASE State OF
 	
+	StepperTerminalEnablerState.Undefined:
+		_Error := ErrorReady;
+		_State := StepperTerminalEnablerState.Error;
+
 	StepperTerminalEnablerState.Disabled:
 		IF _StepperTerminal.IsReadyToEnable THEN
 			_Timer.Reset();
@@ -50,6 +55,7 @@ END_CASE]]></ST>
 		ELSIF _Timer.HasTimeout() THEN
 			_StepperTerminal.EnableBit := FALSE;
 			_Error := ErrorReady;
+			_State := StepperTerminalEnablerState.Error;
 		END_IF
 	
 END_CASE]]></ST>

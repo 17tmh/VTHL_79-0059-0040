@@ -6,7 +6,9 @@
 TYPE StepperTerminalTravelCommanderState :
 (
 	Undefined := 0,
-	Initialized
+	Error,
+	Idle,
+	
 )INT := Undefined;
 END_TYPE
 ]]></Declaration>

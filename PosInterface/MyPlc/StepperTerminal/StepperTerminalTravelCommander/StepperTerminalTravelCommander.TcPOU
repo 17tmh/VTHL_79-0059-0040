@@ -12,6 +12,8 @@ END_VAR
 
 VAR CONSTANT
 	ErrorNone : ErrorStruct  := (Id := 0, Text := 'No error');
+	ErrorNotReadyToExecute : ErrorStruct  := (Id := 1, Text := 'Terminal not ready to execute travel command');
+	ErrorFailedToSetCalibrated : ErrorStruct  := (Id := 1, Text := 'Failed to set the calibrated bit');
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
@@ -39,7 +41,9 @@ VAR_INPUT
 	Error : ErrorStruct;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_Error := Error;
+        <ST><![CDATA[_StepperTerminal.Execute := FALSE;
+
+_Error := Error;
 _State := StepperTerminalTravelCommanderState.Error;]]></ST>
       </Implementation>
     </Method>
@@ -47,10 +51,22 @@ _State := StepperTerminalTravelCommanderState.Error;]]></ST>
       <Declaration><![CDATA[METHOD PRIVATE EnterStateIdle
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_Error := ErrorNone;
+        <ST><![CDATA[_StepperTerminal.StartType:= EL70x1_PositioningInterfaceStartType.IDLE;
+_StepperTerminal.Execute := FALSE;
+
+_Error := ErrorNone;
 _State := StepperTerminalTravelCommanderState.Idle;]]></ST>
       </Implementation>
     </Method>
+    <Property Name="Error" Id="{00253fc2-dbf7-0234-0010-d96e4fb17ce4}">
+      <Declaration><![CDATA[PROPERTY Error : ErrorStruct]]></Declaration>
+      <Get Name="Get" Id="{4d807bf2-9e60-0ce6-022d-2577922f6254}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Error := _Error;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Method Name="Init" Id="{65445bc5-4ea6-0f56-1d81-18c5cba46c92}">
       <Declaration><![CDATA[METHOD Init
 
@@ -71,14 +87,14 @@ END_CASE
 ]]></ST>
       </Implementation>
     </Method>
-    <Method Name="SetCalibrated" Id="{647a4164-a5ec-0dfb-257a-e99b3001a93f}">
-      <Declaration><![CDATA[METHOD SetCalibrated
+    <Method Name="Reset" Id="{19d9343c-fb4e-0c9a-266b-abe1116e045f}">
+      <Declaration><![CDATA[METHOD Reset
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
-	StepperTerminalTravelCommanderState.Idle:
-		
+	StepperTerminalTravelCommanderState.Error:
+		EnterStateIdle();
 
 ELSE
 	AssertIsNotUndefined(_State);
@@ -86,5 +102,43 @@ ELSE
 END_CASE]]></ST>
       </Implementation>
     </Method>
+    <Method Name="SetCalibrated" Id="{647a4164-a5ec-0dfb-257a-e99b3001a93f}">
+      <Declaration><![CDATA[METHOD SetCalibrated
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE _State OF
+	
+	StepperTerminalTravelCommanderState.Idle:
+		IF _StepperTerminal.IsReadyToExecute THEN
+			_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.SET_CALIBRATION;
+			_StepperTerminal.Execute := TRUE;
+			_State := StepperTerminalTravelCommanderState.SettingCalibrated;
+		ELSE
+			EnterStateError(ErrorNotReadyToExecute);
+		END_IF
+		
+	StepperTerminalTravelCommanderState.SettingCalibrated:
+		IF _StepperTerminal.IsCalibrated THEN
+			EnterStateIdle();
+		ELSE
+			EnterStateError(ErrorFailedToSetCalibrated);	
+		END_IF
+
+ELSE
+	AssertIsNotUndefined(_State);
+
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="State" Id="{1f4e5f40-5758-0e54-162d-02c8b4df9820}">
+      <Declaration><![CDATA[PROPERTY State : StepperTerminalTravelCommanderState]]></Declaration>
+      <Get Name="Get" Id="{cf5d6ce5-a2a7-0df8-3f34-177f0d1db4be}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[State := _State;
+]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
   </POU>
 </TcPlcObject>

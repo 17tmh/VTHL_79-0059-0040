@@ -36,6 +36,12 @@
         <Declaration><![CDATA[]]></Declaration>
       </Get>
     </Property>
+    <Property Name="IsCalibrated" Id="{2593184e-110e-09d2-0d9d-23cc1d93f754}">
+      <Declaration><![CDATA[PROPERTY IsCalibrated : BOOL]]></Declaration>
+      <Get Name="Get" Id="{a94bb432-25df-057b-0e92-863ce5dd548d}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
     <Property Name="IsInTarget" Id="{5ffa36da-4241-0023-3728-c040af28235e}">
       <Declaration><![CDATA[PROPERTY PUBLIC IsInTarget : BOOL]]></Declaration>
       <Get Name="Get" Id="{7d3f9e29-4355-0106-24d2-cce1249bd256}">

@@ -71,17 +71,17 @@ CASE State OF
 		IF NOT IsBusy THEN
 			State := 2;
 		ELSIF TargetChanged THEN
-			StartType := EL70x1_PositioningInterfaceWithInfoData_StartType.ABSOLUTE_CHANGE;
+			StartType := EL70x1_PositioningInterface_StartType.ABSOLUTE_CHANGE;
 			TargetPosition := Position;
 			State := 1;
 		END_IF
 		
 	1:
-		StartType := EL70x1_PositioningInterfaceWithInfoData_StartType.ABSOLUTE;
+		StartType := EL70x1_PositioningInterface_StartType.ABSOLUTE;
 		First(State);
 	2:
 		IF IsInTarget THEN
-			StartType:= EL70x1_PositioningInterfaceWithInfoData_StartType.IDLE;
+			StartType:= EL70x1_PositioningInterface_StartType.IDLE;
 			Execute := FALSE;
 			First(State);
 			ControlMovement := TRUE;
@@ -248,14 +248,14 @@ END_VAR]]></Declaration>
 CASE State OF
 	0:
 		IF IsReadyToExecute THEN
-			StartType := EL70x1_PositioningInterfaceWithInfoData_StartType.SET_CALIBRATION;
+			StartType := EL70x1_PositioningInterface_StartType.SET_CALIBRATION;
 			Execute := TRUE;
 			Next(State);
 		END_IF
 	1:
 		IF IsCalibrated THEN 
 			// Counter will now be at value of 8020:08 = Calibration position
-			StartType:= EL70x1_PositioningInterfaceWithInfoData_StartType.IDLE;
+			StartType:= EL70x1_PositioningInterface_StartType.IDLE;
 			Execute := FALSE;
 			SetCalibrated := TRUE;
 			First(State);
@@ -343,7 +343,7 @@ END_VAR]]></Declaration>
 CASE State OF
 	0:
 		IF IsReadyToExecute THEN
-			StartType := EL70x1_PositioningInterfaceWithInfoData_StartType.ABSOLUTE;
+			StartType := EL70x1_PositioningInterface_StartType.ABSOLUTE;
 			TargetPosition := Position;
 			Execute := TRUE;
 			Next(State);
@@ -357,7 +357,7 @@ END_CASE]]></ST>
       </Implementation>
     </Method>
     <Property Name="StartType" Id="{5269efc1-5ec9-0eec-0672-454dafb69d57}">
-      <Declaration><![CDATA[PROPERTY PUBLIC ABSTRACT StartType : EL70x1_PositioningInterfaceWithInfoData_StartType]]></Declaration>
+      <Declaration><![CDATA[PROPERTY PUBLIC ABSTRACT StartType : EL70x1_PositioningInterface_StartType]]></Declaration>
       <Set Name="Set" Id="{7c2f3b2e-230e-04dc-34b6-6bcc22fcc837}">
         <Declaration><![CDATA[VAR
 END_VAR

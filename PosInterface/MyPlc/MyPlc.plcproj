@@ -33,7 +33,7 @@
     <Compile Include="StepperTerminal\EL7041_PositioningInterfaceWithInfoData.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="StepperTerminal\EL70x1_PositioningInterfaceWithInfoData_StartType.TcDUT">
+    <Compile Include="StepperTerminal\EL70x1_PositioningInterface_StartType.TcDUT">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="StepperTerminal\IStepperTerminalAccessEnabler.TcIO">

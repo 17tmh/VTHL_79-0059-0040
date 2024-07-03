@@ -54,7 +54,7 @@
     <Compile Include="Utils\Assert.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\Blinky.TcPOU">
+    <Compile Include="Utils\Blinky\Blinky.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\ErrorStruct.TcDUT">

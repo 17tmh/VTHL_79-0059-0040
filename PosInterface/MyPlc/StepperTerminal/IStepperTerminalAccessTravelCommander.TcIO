@@ -12,6 +12,12 @@
         <Declaration><![CDATA[]]></Declaration>
       </Set>
     </Property>
+    <Property Name="ActualPosition" Id="{ee1a4dbb-2a49-0301-2f2d-b6a4456e228a}">
+      <Declaration><![CDATA[PROPERTY ActualPosition : UDINT]]></Declaration>
+      <Get Name="Get" Id="{eb4eb5ce-384f-005c-351e-447ed00f811b}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
     <Property Name="Deceleration" Id="{92a1d158-3a68-01a4-3822-3ad470f69a66}">
       <Declaration><![CDATA[PROPERTY Deceleration : UINT]]></Declaration>
       <Get Name="Get" Id="{f4dbdafd-ff01-0279-0649-631c4184a7ad}">
@@ -22,7 +28,7 @@
       </Set>
     </Property>
     <Property Name="Execute" Id="{ca478447-1fca-057f-239d-0190de999bf4}">
-      <Declaration><![CDATA[PROPERTY PUBLIC Execute : BOOL]]></Declaration>
+      <Declaration><![CDATA[PROPERTY Execute : BOOL]]></Declaration>
       <Get Name="Get" Id="{ed6a881c-5e4d-044b-0741-3d4a482baa95}">
         <Declaration><![CDATA[]]></Declaration>
       </Get>
@@ -31,7 +37,7 @@
       </Set>
     </Property>
     <Property Name="IsBusy" Id="{6e7bac80-ad70-0840-3f41-471eff2bc69d}">
-      <Declaration><![CDATA[PROPERTY PUBLIC IsBusy : BOOL]]></Declaration>
+      <Declaration><![CDATA[PROPERTY IsBusy : BOOL]]></Declaration>
       <Get Name="Get" Id="{66e74c00-b8ee-0ebd-31ff-a68ad4d51c33}">
         <Declaration><![CDATA[]]></Declaration>
       </Get>
@@ -43,8 +49,14 @@
       </Get>
     </Property>
     <Property Name="IsInTarget" Id="{5ffa36da-4241-0023-3728-c040af28235e}">
-      <Declaration><![CDATA[PROPERTY PUBLIC IsInTarget : BOOL]]></Declaration>
+      <Declaration><![CDATA[PROPERTY IsInTarget : BOOL]]></Declaration>
       <Get Name="Get" Id="{7d3f9e29-4355-0106-24d2-cce1249bd256}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+    <Property Name="IsMoving" Id="{142df895-c6d3-0d04-1de3-efbabbdeb79f}">
+      <Declaration><![CDATA[PROPERTY IsMoving : BOOL]]></Declaration>
+      <Get Name="Get" Id="{5e63689d-074e-06d2-3789-1add445e4efc}">
         <Declaration><![CDATA[]]></Declaration>
       </Get>
     </Property>

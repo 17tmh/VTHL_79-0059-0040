@@ -9,18 +9,37 @@ VAR
 	_State : StepperTerminalTravelCommanderState;
 	_Timer : TimeoutTimer;
 	_ErrorHelper : ErrorHelper;
+	
+	_TargetPosition : UDINT;
+	_Velocity : INT;
+	_Acceleration : UINT;
+	_Deceleration : UINT;
 END_VAR
 
 VAR CONSTANT
-	DefaultTimeToTimeoutCalibrated : TIME := T#100MS;	
+	DefaultTimeToTimeoutCalibrated : TIME := T#1000MS;	
 
-	ErrorNone : ErrorStruct  := (Id := 0, Text := 'No error');
 	ErrorNotReadyToExecute : ErrorStruct  := (Id := 1, Text := 'Terminal not ready to execute travel command');
 	ErrorFailedToSetCalibrated : ErrorStruct  := (Id := 1, Text := 'Failed to set the calibrated bit');
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
+    <Property Name="Acceleration" Id="{3332b92e-5fc7-0ed6-3387-3570d673ef38}">
+      <Declaration><![CDATA[PROPERTY Acceleration : UINT]]></Declaration>
+      <Get Name="Get" Id="{4c6c2ff5-ad30-0796-3b9c-542505174fd3}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Acceleration := _Acceleration;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{d95a5165-e952-036f-299b-be5841db4be8}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_Acceleration := Acceleration;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
     <Property Name="CanSetCalibrated" Id="{fd2f51f6-aa10-0139-141d-7956c9db72d9}">
       <Declaration><![CDATA[PROPERTY CanSetCalibrated : BOOL]]></Declaration>
       <Get Name="Get" Id="{42ae29cd-0cb5-06d9-107e-d76fcd6de713}">
@@ -48,6 +67,21 @@ ELSE
 END_CASE]]></ST>
       </Implementation>
     </Method>
+    <Property Name="Deceleration" Id="{11858875-69f6-0861-38c0-55acfc4dacf1}">
+      <Declaration><![CDATA[PROPERTY Deceleration : UINT]]></Declaration>
+      <Get Name="Get" Id="{960d375c-f307-031f-0f7d-534e53695707}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Deceleration := _Deceleration;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{d204cee4-2175-023e-1713-76fa54cef616}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_Deceleration := Deceleration;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
     <Method Name="EnterStateDoneSetCalibration" Id="{930e49d5-d8d0-0502-153b-7a9c16f95bd8}">
       <Declaration><![CDATA[METHOD PRIVATE EnterStateDoneSetCalibration
 ]]></Declaration>
@@ -109,6 +143,16 @@ END_CASE
 ]]></ST>
       </Implementation>
     </Method>
+    <Method Name="MovingParametersHaveChanged" Id="{32dce8ca-8cde-0584-1ac2-a696a93b79da}">
+      <Declaration><![CDATA[METHOD MovingParametersHaveChanged : BOOL
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[MovingParametersHaveChanged :=    (_TargetPosition <> _StepperTerminal.TargetPosition)
+							   OR (_Velocity <> _StepperTerminal.Velocity)
+							   OR (_Acceleration <> _StepperTerminal.Acceleration)
+							   OR (_Deceleration <> _StepperTerminal.Deceleration);]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="Reset" Id="{19d9343c-fb4e-0c9a-266b-abe1116e045f}">
       <Declaration><![CDATA[METHOD Reset
 ]]></Declaration>
@@ -168,6 +212,21 @@ END_CASE]]></ST>
         </Implementation>
       </Get>
     </Property>
+    <Property Name="TargetPosition" Id="{34f19b8a-9100-019d-22e9-af6bc31f7561}">
+      <Declaration><![CDATA[PROPERTY TargetPosition : UDINT]]></Declaration>
+      <Get Name="Get" Id="{1b5353e4-5afb-04e3-2dde-9d335633ed5e}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[TargetPosition := _TargetPosition;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{6d414561-4cce-0fd7-0047-667c5b6d8aff}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_TargetPosition := TargetPosition;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
     <Property Name="TimeToTimeoutCalibrated" Id="{79925cec-fa43-0fe4-3524-dd3d7e744520}">
       <Declaration><![CDATA[PROPERTY TimeToTimeoutCalibrated : TIME]]></Declaration>
       <Get Name="Get" Id="{6f388c07-e436-0778-2dbd-e155b3069f08}">
@@ -180,6 +239,21 @@ END_CASE]]></ST>
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
           <ST><![CDATA[_Timer.TimeToTimeout := TimeToTimeoutCalibrated;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="Velocity" Id="{332b0e44-437f-088a-17de-1bdaf3388f05}">
+      <Declaration><![CDATA[PROPERTY Velocity : INT]]></Declaration>
+      <Get Name="Get" Id="{e50c3fae-7645-0fbc-0308-00e6328958b4}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Velocity := _Velocity;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{86e63e52-d7ce-01c2-3998-bf830ac10a9a}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_Velocity := Velocity;]]></ST>
         </Implementation>
       </Set>
     </Property>

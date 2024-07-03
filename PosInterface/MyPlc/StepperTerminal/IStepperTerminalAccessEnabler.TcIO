@@ -4,7 +4,7 @@
     <Declaration><![CDATA[INTERFACE IStepperTerminalAccessEnabler
 ]]></Declaration>
     <Property Name="EnableBit" Id="{c644960b-f526-08b4-157c-c855806cc867}">
-      <Declaration><![CDATA[PROPERTY PUBLIC EnableBit : BOOL]]></Declaration>
+      <Declaration><![CDATA[PROPERTY EnableBit : BOOL]]></Declaration>
       <Get Name="Get" Id="{330c15c3-cf99-0cac-0a65-834bf695dccf}">
         <Declaration><![CDATA[]]></Declaration>
       </Get>
@@ -13,7 +13,7 @@
       </Set>
     </Property>
     <Property Name="IsReady" Id="{7eed068a-c626-0380-11b8-473b442fd5b2}">
-      <Declaration><![CDATA[PROPERTY PUBLIC IsReady : BOOL]]></Declaration>
+      <Declaration><![CDATA[PROPERTY IsReady : BOOL]]></Declaration>
       <Get Name="Get" Id="{9487c78d-53a8-0449-08f3-37653c373272}">
         <Declaration><![CDATA[]]></Declaration>
       </Get>

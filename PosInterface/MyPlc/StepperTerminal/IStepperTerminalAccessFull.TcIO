@@ -55,7 +55,7 @@ END_VAR
       </Get>
     </Property>
     <Property Name="Execute" Id="{12b94992-150b-0102-0853-44c859672a96}">
-      <Declaration><![CDATA[PROPERTY PUBLIC Execute : BOOL]]></Declaration>
+      <Declaration><![CDATA[PROPERTY Execute : BOOL]]></Declaration>
       <Get Name="Get" Id="{b40142c7-02d1-038f-034e-37e74803f8c9}">
         <Declaration><![CDATA[]]></Declaration>
       </Get>
@@ -64,7 +64,7 @@ END_VAR
       </Set>
     </Property>
     <Property Name="IsBusy" Id="{59a5cbaa-92fe-0328-178d-dd755d11b9de}">
-      <Declaration><![CDATA[PROPERTY PUBLIC IsBusy : BOOL]]></Declaration>
+      <Declaration><![CDATA[PROPERTY IsBusy : BOOL]]></Declaration>
       <Get Name="Get" Id="{03b775e3-9943-0c2a-1e72-440dd2ea3502}">
         <Declaration><![CDATA[]]></Declaration>
       </Get>
@@ -76,8 +76,14 @@ END_VAR
       </Get>
     </Property>
     <Property Name="IsInTarget" Id="{b62c1e09-af0a-04f2-00cd-00a49aa68d64}">
-      <Declaration><![CDATA[PROPERTY PUBLIC IsInTarget : BOOL]]></Declaration>
+      <Declaration><![CDATA[PROPERTY IsInTarget : BOOL]]></Declaration>
       <Get Name="Get" Id="{4a87f966-fd22-0a0f-2e5a-f19c67218b93}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+    <Property Name="IsMoving" Id="{fa610913-46b2-0e71-3ac3-80bde0df7a0e}">
+      <Declaration><![CDATA[PROPERTY IsMoving : BOOL]]></Declaration>
+      <Get Name="Get" Id="{188c4465-8bbb-05a3-22f7-92f13dca7369}">
         <Declaration><![CDATA[]]></Declaration>
       </Get>
     </Property>
@@ -88,12 +94,12 @@ END_VAR
       </Get>
     </Property>
     <Method Name="SetCalibrated" Id="{4f56570e-e316-03a4-195f-9d0ce2926b32}">
-      <Declaration><![CDATA[METHOD PUBLIC SetCalibrated : BOOL
+      <Declaration><![CDATA[METHOD SetCalibrated : BOOL
 
 ]]></Declaration>
     </Method>
     <Method Name="SetCounter" Id="{46a85006-d7e2-06c8-1094-26ab64f914da}">
-      <Declaration><![CDATA[METHOD PUBLIC SetCounter : BOOL
+      <Declaration><![CDATA[METHOD SetCounter : BOOL
 
 VAR_INPUT
 	CounterValue : UDINT;
@@ -102,7 +108,7 @@ END_VAR
 ]]></Declaration>
     </Method>
     <Property Name="SetCounterBit" Id="{c2909416-b72b-04e9-05fd-2ed7756b6c9e}">
-      <Declaration><![CDATA[PROPERTY PUBLIC SetCounterBit : BOOL]]></Declaration>
+      <Declaration><![CDATA[PROPERTY SetCounterBit : BOOL]]></Declaration>
       <Get Name="Get" Id="{b78b9340-dac8-08ee-0770-ae05168445c0}">
         <Declaration><![CDATA[]]></Declaration>
       </Get>
@@ -120,7 +126,7 @@ END_VAR
       </Set>
     </Property>
     <Method Name="StartMoveAbsolute" Id="{23e0c7a2-31fa-030d-3871-ab95b941799b}">
-      <Declaration><![CDATA[METHOD PUBLIC StartMoveAbsolute : BOOL
+      <Declaration><![CDATA[METHOD StartMoveAbsolute : BOOL
 
 VAR_INPUT
 	Position : UDINT;

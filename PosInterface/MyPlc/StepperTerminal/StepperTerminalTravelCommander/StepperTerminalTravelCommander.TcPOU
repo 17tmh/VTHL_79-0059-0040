@@ -50,23 +50,6 @@ END_VAR]]></Declaration>
         </Implementation>
       </Get>
     </Property>
-    <Method Name="CheckInput" Id="{b4e7ade0-1821-0ba8-3af7-05b331915ea1}">
-      <Declaration><![CDATA[METHOD PUBLIC CheckInput
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[CASE _State OF
-
-//	StepperTerminalTravelCommanderState.Initialized:
-//		IF NOT _StepperTerminal.IsReady THEN
-//			EnterStateError(ErrorReadyLost);
-//		END_IF
-
-ELSE
-	AssertIsNotUndefined(_State);
-	
-END_CASE]]></ST>
-      </Implementation>
-    </Method>
     <Property Name="Deceleration" Id="{11858875-69f6-0861-38c0-55acfc4dacf1}">
       <Declaration><![CDATA[PROPERTY Deceleration : UINT]]></Declaration>
       <Get Name="Get" Id="{960d375c-f307-031f-0f7d-534e53695707}">
@@ -164,6 +147,24 @@ END_CASE
 
 	StepperTerminalTravelCommanderState.Error:
 		EnterStateIdle();
+
+ELSE
+	AssertIsNotUndefined(_State);
+
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Run" Id="{0735b381-a26e-0e1b-29cb-c2dac2c35322}">
+      <Declaration><![CDATA[METHOD Run
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE _State OF
+	
+	StepperTerminalTravelCommanderState.Idle:
+		
+		
+	StepperTerminalTravelCommanderState.BusySetCalibration:
+
 
 ELSE
 	AssertIsNotUndefined(_State);

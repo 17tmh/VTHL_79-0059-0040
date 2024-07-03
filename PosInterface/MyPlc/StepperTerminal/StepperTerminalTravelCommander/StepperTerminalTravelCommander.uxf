@@ -201,7 +201,7 @@ Reset()</panel_attributes>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>700</x>
+      <x>690</x>
       <y>300</y>
       <w>170</w>
       <h>110</h>
@@ -219,23 +219,23 @@ valign=top
     <coordinates>
       <x>550</x>
       <y>330</y>
-      <w>170</w>
+      <w>160</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-Move()</panel_attributes>
-    <additional_attributes>10.0;20.0;150.0;20.0</additional_attributes>
+Run()</panel_attributes>
+    <additional_attributes>10.0;20.0;140.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>860</x>
+      <x>850</x>
       <y>330</y>
       <w>160</w>
       <h>80</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-Move()</panel_attributes>
-    <additional_attributes>10.0;10.0;100.0;10.0;100.0;60.0;10.0;60.0</additional_attributes>
+Run()</panel_attributes>
+    <additional_attributes>10.0;10.0;110.0;10.0;110.0;60.0;10.0;60.0</additional_attributes>
   </element>
 </diagram>

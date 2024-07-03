@@ -8,7 +8,7 @@ VAR
 	_StepperTerminal : IStepperTerminalAccessTravelCommander;
 	_State : StepperTerminalTravelCommanderState;
 	_Timer : TimeoutTimer;
-	_Error : ErrorStruct;
+	_ErrorHelper : ErrorHelper;
 END_VAR
 
 VAR CONSTANT
@@ -58,12 +58,12 @@ END_CASE]]></ST>
     <Method Name="EnterStateError" Id="{475caccf-832d-0d42-23c8-e4f2d4dacdc2}">
       <Declaration><![CDATA[METHOD PRIVATE EnterStateError
 VAR_INPUT
-	Error : ErrorStruct;
+	InputError : ErrorStruct;
 END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[_StepperTerminal.Execute := FALSE;
 
-_Error := Error;
+_ErrorHelper.Error := InputError;
 _State := StepperTerminalTravelCommanderState.Error;]]></ST>
       </Implementation>
     </Method>
@@ -74,7 +74,7 @@ _State := StepperTerminalTravelCommanderState.Error;]]></ST>
         <ST><![CDATA[_StepperTerminal.StartType:= EL70x1_PositioningInterfaceStartType.IDLE;
 _StepperTerminal.Execute := FALSE;
 
-_Error := ErrorNone;
+_ErrorHelper.ClearError();
 _State := StepperTerminalTravelCommanderState.Idle;]]></ST>
       </Implementation>
     </Method>
@@ -83,7 +83,7 @@ _State := StepperTerminalTravelCommanderState.Idle;]]></ST>
       <Get Name="Get" Id="{4d807bf2-9e60-0ce6-022d-2577922f6254}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[Error := _Error;]]></ST>
+          <ST><![CDATA[Error := _ErrorHelper.Error;]]></ST>
         </Implementation>
       </Get>
     </Property>

@@ -72,6 +72,9 @@
     <Compile Include="Utils\Blinky\BlinkyState.TcDUT">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Utils\ErrorHelper.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Utils\ErrorStruct.TcDUT">
       <SubType>Code</SubType>
     </Compile>

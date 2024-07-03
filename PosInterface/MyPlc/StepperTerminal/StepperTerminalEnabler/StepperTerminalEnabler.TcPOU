@@ -8,13 +8,12 @@ VAR
 	_StepperTerminal : IStepperTerminalAccessEnabler;
 	_State : StepperTerminalEnablerState;
 	_Timer : TimeoutTimer;
-	_Error : ErrorStruct;
+	_ErrorHelper : ErrorHelper;
 END_VAR
 
 VAR CONSTANT
 	DefaultTimeToTimeoutReady : TIME := T#1000MS;
 
-	ErrorNone : ErrorStruct  := (Id := 0, Text := 'No error');
 	ErrorReadyTimeout : ErrorStruct := (Id := 1, Text := 'Ready timeout when enabling');
 	ErrorReadyLost : ErrorStruct := (Id := 2, Text := 'Ready lost while enabled');
 END_VAR
@@ -124,8 +123,8 @@ END_CASE]]></ST>
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_StepperTerminal.EnableBit := FALSE;
-_Error := ErrorNone;
 
+_ErrorHelper.ClearError();
 _State := StepperTerminalEnablerState.Disabled;]]></ST>
       </Implementation>
     </Method>
@@ -141,12 +140,12 @@ _State := StepperTerminalEnablerState.Enabled;]]></ST>
     <Method Name="EnterStateError" Id="{50182e11-4dd5-0d74-236e-276f4454e932}">
       <Declaration><![CDATA[METHOD PRIVATE EnterStateError
 VAR_INPUT
-	Error : ErrorStruct;
+	InputError : ErrorStruct;
 END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[_StepperTerminal.EnableBit := FALSE;
 
-_Error := Error;
+_ErrorHelper.Error := InputError;
 _State := StepperTerminalEnablerState.Error;]]></ST>
       </Implementation>
     </Method>
@@ -155,7 +154,7 @@ _State := StepperTerminalEnablerState.Error;]]></ST>
       <Get Name="Get" Id="{52301a57-820e-0273-2f00-e08ec1aa345c}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[Error := _Error;]]></ST>
+          <ST><![CDATA[Error := _ErrorHelper.Error;]]></ST>
         </Implementation>
       </Get>
     </Property>

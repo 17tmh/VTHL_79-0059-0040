@@ -13,11 +13,10 @@ VAR
 	_BufferUint : UINT;
 	
 	_State : TerminalCoeAccessorState;
-	_Error : ErrorStruct;
+	_ErrorHelper : ErrorHelper;
 END_VAR
 
 VAR CONSTANT
-	ErrorNone : ErrorStruct  := (Id := 0, Text := 'No error');
 	ErrorParameterChangedWhileBusy : ErrorStruct := (Id := 1, Text := 'Paremter was changed while busy');
 	ErrorCoESdoWriterReaderError : ErrorStruct := (Id := 2, Text := 'Internal access function block has error');
 END_VAR]]></Declaration>
@@ -105,13 +104,13 @@ _State := TerminalCoeAccessorState.Done;]]></ST>
     <Method Name="EnterStateError" Id="{eced1ed1-66de-088a-3ae6-43b2b9aca92d}">
       <Declaration><![CDATA[METHOD PRIVATE EnterStateError
 VAR_INPUT
-	Error : ErrorStruct;
+	InputError : ErrorStruct;
 END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[_CoESdoWriter(bExecute := FALSE);
 _CoESdoReader(bExecute := FALSE);
 
-_Error := Error;
+_ErrorHelper.Error := InputError;
 _State := TerminalCoeAccessorState.Error;]]></ST>
       </Implementation>
     </Method>
@@ -124,7 +123,7 @@ _State := TerminalCoeAccessorState.Error;]]></ST>
 _BufferBool := FALSE;
 _BufferUint := 0;
 
-_Error := ErrorNone;
+_ErrorHelper.ClearError();
 _State := TerminalCoeAccessorState.Ready;]]></ST>
       </Implementation>
     </Method>
@@ -133,7 +132,7 @@ _State := TerminalCoeAccessorState.Ready;]]></ST>
       <Get Name="Get" Id="{be713c8e-3eb6-02bf-3229-91d7a0572267}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[Error := _Error;]]></ST>
+          <ST><![CDATA[Error := _ErrorHelper.Error;]]></ST>
         </Implementation>
       </Get>
     </Property>

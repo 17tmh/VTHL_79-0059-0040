@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="Blinky" Id="{a1f113c7-6ab3-01a8-1d79-a84192be0276}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK Blinky
+
+VAR
+	_TimerOn : TimeoutTimer;
+	_TimerOff : TimeoutTimer;
+	_Signal : BOOL;
+	_State : (On, Off);
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="EnterStateOff" Id="{9950ade1-89da-0b15-1170-eed095696b53}">
+      <Declaration><![CDATA[METHOD EnterStateOff : BOOL
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_Signal := FALSE;
+
+_State := Off;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="EnterStateOn" Id="{1ff233fc-659d-0f6c-1581-3c948a4ed7ed}">
+      <Declaration><![CDATA[METHOD EnterStateOn : BOOL
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_Signal := TRUE;
+
+_State := On;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Init" Id="{a3112419-b00a-0089-3734-471ad9b45de7}">
+      <Declaration><![CDATA[METHOD Init : BOOL
+VAR_INPUT
+	TimeOn : TIME;
+	TimeOff : TIME;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Run" Id="{361f519e-77ca-0e36-2218-c6be6fef7427}">
+      <Declaration><![CDATA[METHOD Run
+VAR_INPUT
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="Signal" Id="{e5f7a0e2-8803-07bc-3c0b-8ab3bb664b34}">
+      <Declaration><![CDATA[PROPERTY Signal : BOOL]]></Declaration>
+      <Get Name="Get" Id="{1eb89f66-eb09-0084-0ca7-62b3d92558b7}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Signal := _Signal;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="TimeOff" Id="{0135354a-b5ae-065e-3632-ee0cdb8358ab}">
+      <Declaration><![CDATA[PROPERTY TimeOff : TIME]]></Declaration>
+      <Get Name="Get" Id="{40f96e33-ec2c-012c-1762-271189599d76}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[TimeOff := _TimerOff.TimeToTimeout;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{f16f9119-0d18-06f1-1185-86b23f89cc20}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_TimerOff.TimeToTimeout := TimeOff;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="TimeOn" Id="{36bb8438-7893-0b62-1ea8-b1dce37857a3}">
+      <Declaration><![CDATA[PROPERTY TimeOn : TIME]]></Declaration>
+      <Get Name="Get" Id="{78c172d8-069e-043d-326f-01ff38944a75}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[TimeOn := _TimerOn.TimeToTimeout;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{4eaae945-c305-0879-0595-dcfe69d8e15e}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_TimerOn.TimeToTimeout := TimeOn;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+  </POU>
+</TcPlcObject>

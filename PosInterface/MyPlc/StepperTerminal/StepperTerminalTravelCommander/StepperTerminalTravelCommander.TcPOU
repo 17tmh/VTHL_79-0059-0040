@@ -146,7 +146,7 @@ END_CASE]]></ST>
 		
 	StepperTerminalTravelCommanderState.BusySetCalibration:
 		_Timer.Run();
-		IF _StepperTerminal.IsCalibrated THEN
+		IF _StepperTerminal.IsCalibrated AND NOT _StepperTerminal.IsBusy THEN
 			EnterStateDoneSetCalibration();
 		ELSIF _Timer.HasTimeout() THEN
 			EnterStateError(ErrorFailedToSetCalibrated);	

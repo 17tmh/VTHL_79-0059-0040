@@ -63,6 +63,9 @@
     <Compile Include="Utils\Assert.TcPOU">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Utils\AssertIsNotUndefined.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Utils\Blinky\Blinky.TcPOU">
       <SubType>Code</SubType>
     </Compile>

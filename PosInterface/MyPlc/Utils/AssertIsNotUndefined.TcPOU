@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="AssertIsNotUndefined" Id="{9757aaec-b75e-02e1-2e0f-7888e1593bcc}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION AssertIsNotUndefined : BOOL
+
+VAR_INPUT
+	State : INT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[Assert(Enable := TRUE, Condition := State <> 0);]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

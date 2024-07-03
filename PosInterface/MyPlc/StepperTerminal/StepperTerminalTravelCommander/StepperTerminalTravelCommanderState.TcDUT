@@ -5,9 +5,9 @@
 {attribute 'strict'}
 TYPE StepperTerminalTravelCommanderState :
 (
-	Undefined,
+	Undefined := 0,
 	Initialized
-) := Undefined;
+)INT := Undefined;
 END_TYPE
 ]]></Declaration>
   </DUT>

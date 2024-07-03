@@ -63,9 +63,6 @@
     <Compile Include="Utils\ErrorStruct.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\FB_Blinky.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="Utils\Next.TcPOU">
       <SubType>Code</SubType>
     </Compile>

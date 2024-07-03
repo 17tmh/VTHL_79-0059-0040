@@ -146,22 +146,13 @@ CASE State OF
 		END_IF
 		
 	CALIBRATE_STEPPER:
-//		IF _StepperTerminal.SetCalibrated() THEN
-//			State := SETCOUNTER_STEPPER;
-//		END_IF
+		IF _TravelCommander.CanSetCalibrated THEN
+			_TravelCommander.SetCalibrated();
+		ELSIF _TravelCommander.State = StepperTerminalTravelCommanderState.DoneSetCalibration THEN
+			_TravelCommander.Reset();
+			State := SETCOUNTER_STEPPER;
+		END_IF
 		
-//		IF _TravelCommander.RTE THEN
-			IF _TravelCommander.CanSetCalibrated THEN
-				_TravelCommander.SetCalibrated();
-			ELSIF _TravelCommander.State = StepperTerminalTravelCommanderState.DoneSetCalibration THEN
-				_TravelCommander.Reset();
-				State := SETCOUNTER_STEPPER;
-			END_IF
-//		END_IF
-
-
-		
-
 	SETCOUNTER_STEPPER:
 		IF _StepperTerminal.SetCounter(StepperTerminalCalibrationValue) THEN
 			State := GETNEXTPOS;

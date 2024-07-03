@@ -7,10 +7,13 @@ FUNCTION_BLOCK StepperTerminalTravelCommander
 VAR
 	_StepperTerminal : IStepperTerminalAccessTravelCommander;
 	_State : StepperTerminalTravelCommanderState;
+	_Timer : TimeoutTimer;
 	_Error : ErrorStruct;
 END_VAR
 
 VAR CONSTANT
+	DefaultTimeToTimeoutCalibrated : TIME := T#100MS;	
+
 	ErrorNone : ErrorStruct  := (Id := 0, Text := 'No error');
 	ErrorNotReadyToExecute : ErrorStruct  := (Id := 1, Text := 'Terminal not ready to execute travel command');
 	ErrorFailedToSetCalibrated : ErrorStruct  := (Id := 1, Text := 'Failed to set the calibrated bit');
@@ -18,6 +21,16 @@ END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
+    <Property Name="CanSetCalibrated" Id="{fd2f51f6-aa10-0139-141d-7956c9db72d9}">
+      <Declaration><![CDATA[PROPERTY CanSetCalibrated : BOOL]]></Declaration>
+      <Get Name="Get" Id="{42ae29cd-0cb5-06d9-107e-d76fcd6de713}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanSetCalibrated := 	(_State = StepperTerminalTravelCommanderState.Idle)
+			         OR (_State = StepperTerminalTravelCommanderState.BusySetCalibration);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Method Name="CheckInput" Id="{b4e7ade0-1821-0ba8-3af7-05b331915ea1}">
       <Declaration><![CDATA[METHOD PUBLIC CheckInput
 ]]></Declaration>
@@ -33,6 +46,13 @@ ELSE
 	AssertIsNotUndefined(_State);
 	
 END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="EnterStateDoneSetCalibration" Id="{930e49d5-d8d0-0502-153b-7a9c16f95bd8}">
+      <Declaration><![CDATA[METHOD PRIVATE EnterStateDoneSetCalibration
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_State := StepperTerminalTravelCommanderState.DoneSetCalibration;]]></ST>
       </Implementation>
     </Method>
     <Method Name="EnterStateError" Id="{475caccf-832d-0d42-23c8-e4f2d4dacdc2}">
@@ -78,6 +98,8 @@ END_VAR
         <ST><![CDATA[CASE _State OF
 	StepperTerminalTravelCommanderState.Undefined:
 		_StepperTerminal := StepperTerminal;
+		_Timer.TimeToTimeout := DefaultTimeToTimeoutCalibrated;
+		
 		EnterStateIdle();
 	
 ELSE
@@ -93,6 +115,9 @@ END_CASE
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
+	StepperTerminalTravelCommanderState.DoneSetCalibration:
+		EnterStateIdle();
+
 	StepperTerminalTravelCommanderState.Error:
 		EnterStateIdle();
 
@@ -110,17 +135,20 @@ END_CASE]]></ST>
 	
 	StepperTerminalTravelCommanderState.Idle:
 		IF _StepperTerminal.IsReadyToExecute THEN
+			_Timer.Reset();
+			_Timer.Run();
 			_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.SET_CALIBRATION;
 			_StepperTerminal.Execute := TRUE;
-			_State := StepperTerminalTravelCommanderState.SettingCalibrated;
+			_State := StepperTerminalTravelCommanderState.BusySetCalibration;
 		ELSE
 			EnterStateError(ErrorNotReadyToExecute);
 		END_IF
 		
-	StepperTerminalTravelCommanderState.SettingCalibrated:
+	StepperTerminalTravelCommanderState.BusySetCalibration:
+		_Timer.Run();
 		IF _StepperTerminal.IsCalibrated THEN
-			EnterStateIdle();
-		ELSE
+			EnterStateDoneSetCalibration();
+		ELSIF _Timer.HasTimeout() THEN
 			EnterStateError(ErrorFailedToSetCalibrated);	
 		END_IF
 
@@ -139,6 +167,21 @@ END_CASE]]></ST>
 ]]></ST>
         </Implementation>
       </Get>
+    </Property>
+    <Property Name="TimeToTimeoutCalibrated" Id="{79925cec-fa43-0fe4-3524-dd3d7e744520}">
+      <Declaration><![CDATA[PROPERTY TimeToTimeoutCalibrated : TIME]]></Declaration>
+      <Get Name="Get" Id="{6f388c07-e436-0778-2dbd-e155b3069f08}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[TimeToTimeoutCalibrated := _Timer.TimeToTimeout;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{43d16000-738e-0b97-3d69-f1c09440e72a}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_Timer.TimeToTimeout := TimeToTimeoutCalibrated;]]></ST>
+        </Implementation>
+      </Set>
     </Property>
   </POU>
 </TcPlcObject>

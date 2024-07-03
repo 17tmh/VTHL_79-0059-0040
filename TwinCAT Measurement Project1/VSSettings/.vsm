@@ -38,6 +38,12 @@
               <Children />
             </Node>
             <Node>
+              <Title>StepperTerminalIsReady</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+            <Node>
               <Title>StepperTerminalIsReadyToExecute</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
@@ -143,6 +149,12 @@
                 </Node>
                 <Node>
                   <Title>StepperTerminalIsReadyToExecute</Title>
+                  <Expanded>False</Expanded>
+                  <FileName></FileName>
+                  <Children />
+                </Node>
+                <Node>
+                  <Title>StepperTerminalIsReady</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />

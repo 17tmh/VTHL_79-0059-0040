@@ -12,6 +12,8 @@ VAR
 END_VAR
 
 VAR CONSTANT
+	DefaultTimeToTimeoutReady : TIME := T#1000MS;
+
 	ErrorNone : ErrorStruct  := (Id := 0, Text := 'No error');
 	ErrorReadyTimeout : ErrorStruct := (Id := 1, Text := 'Ready timeout when enabling');
 	ErrorReadyLost : ErrorStruct := (Id := 2, Text := 'Ready lost while enabled');
@@ -168,7 +170,7 @@ END_VAR
         <ST><![CDATA[CASE _State OF
 	StepperTerminalEnablerState.Undefined:
 		_StepperTerminal := StepperTerminal;
-		_Timer.TimeToTimeout := T#1000MS;
+		_Timer.TimeToTimeout := DefaultTimeToTimeoutReady;
 		
 		EnterStateDisabled();
 	
@@ -204,18 +206,18 @@ END_CASE]]></ST>
         </Implementation>
       </Get>
     </Property>
-    <Property Name="TimeToTimeout" Id="{f3167d18-236e-0d39-1265-b4da7e07ebd5}">
-      <Declaration><![CDATA[PROPERTY TimeToTimeout : TIME]]></Declaration>
+    <Property Name="TimeToTimeoutReady" Id="{f3167d18-236e-0d39-1265-b4da7e07ebd5}">
+      <Declaration><![CDATA[PROPERTY TimeToTimeoutReady : TIME]]></Declaration>
       <Get Name="Get" Id="{7d69e315-8de1-00cf-18cc-3284610e981f}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeToTimeout := _Timer.TimeToTimeout;]]></ST>
+          <ST><![CDATA[TimeToTimeoutReady := _Timer.TimeToTimeout;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{47fb61dc-b5bd-0948-1f34-8c42b41607d7}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_Timer.TimeToTimeout := TimeToTimeout;]]></ST>
+          <ST><![CDATA[_Timer.TimeToTimeout := TimeToTimeoutReady;]]></ST>
         </Implementation>
       </Set>
     </Property>

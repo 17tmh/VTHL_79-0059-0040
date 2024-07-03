@@ -49,6 +49,7 @@ VAR_OUTPUT
 	StepperTerminalIsBusy : BOOL;
 	StepperTerminalIsInTarget : BOOL;
 	StepperTerminalIsReadyToExecute : BOOL;
+	StepperTerminalIsReady : BOOL;
 	
 	StepperTerminalVirtualAxisPosition : UDINT;
 	StepperTerminalVirtualAxisVelocity : DINT;
@@ -66,7 +67,7 @@ _StepperTerminal.Velocity := Velocity;
 _StepperTerminal.Acceleration := Acceleration;
 _StepperTerminal.Deceleration := Acceleration;
 
-_Enabler.TimeToTimeout := BusyTimeout;
+_Enabler.TimeToTimeoutReady := BusyTimeout;
 
 CASE State OF
 	
@@ -145,11 +146,20 @@ CASE State OF
 		END_IF
 		
 	CALIBRATE_STEPPER:
-		IF _StepperTerminal.SetCalibrated() THEN
-			State := SETCOUNTER_STEPPER;
-		END_IF
+//		IF _StepperTerminal.SetCalibrated() THEN
+//			State := SETCOUNTER_STEPPER;
+//		END_IF
 		
-		
+//		IF _TravelCommander.RTE THEN
+			IF _TravelCommander.CanSetCalibrated THEN
+				_TravelCommander.SetCalibrated();
+			ELSIF _TravelCommander.State = StepperTerminalTravelCommanderState.DoneSetCalibration THEN
+				_TravelCommander.Reset();
+				State := SETCOUNTER_STEPPER;
+			END_IF
+//		END_IF
+
+
 		
 
 	SETCOUNTER_STEPPER:
@@ -276,6 +286,7 @@ StepperTerminalWarning := _StepperTerminal.Warning;
 StepperTerminalIsInTarget := _StepperTerminal.IsInTarget;
 StepperTerminalIsBusy := _StepperTerminal.IsBusy;
 StepperTerminalIsReadyToExecute := _StepperTerminal.IsReadyToExecute;
+StepperTerminalIsReady := _StepperTerminal.IsReady;
 
 StepperTerminalVirtualAxisPosition := _StepperTerminal.ActualPosition;
 StepperTerminalVirtualAxisVelocity := _StepperTerminal.ActualVelocity;

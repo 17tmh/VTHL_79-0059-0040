@@ -8,7 +8,8 @@ TYPE StepperTerminalTravelCommanderState :
 	Undefined := 0,
 	Error,
 	Idle,
-	SettingCalibrated
+	BusySetCalibration,
+	DoneSetCalibration
 )INT := Undefined;
 END_TYPE
 ]]></Declaration>

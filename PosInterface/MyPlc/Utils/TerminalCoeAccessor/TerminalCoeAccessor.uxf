@@ -71,15 +71,15 @@ valign=top
     <id>Relation</id>
     <coordinates>
       <x>500</x>
-      <y>150</y>
-      <w>330</w>
+      <y>160</y>
+      <w>140</w>
       <h>60</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 WriteBool()
 
 </panel_attributes>
-    <additional_attributes>10.0;20.0;310.0;20.0</additional_attributes>
+    <additional_attributes>10.0;20.0;120.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>
@@ -100,9 +100,9 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>810</x>
+      <x>910</x>
       <y>130</y>
-      <w>140</w>
+      <w>150</w>
       <h>220</h>
     </coordinates>
     <panel_attributes>Done
@@ -117,45 +117,20 @@ valign=top
     <id>Relation</id>
     <coordinates>
       <x>500</x>
-      <y>170</y>
-      <w>330</w>
+      <y>230</y>
+      <w>140</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 ReadBool()</panel_attributes>
-    <additional_attributes>10.0;20.0;310.0;20.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>500</x>
-      <y>210</y>
-      <w>330</w>
-      <h>50</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-WriteUint()
-</panel_attributes>
-    <additional_attributes>10.0;20.0;310.0;20.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>500</x>
-      <y>230</y>
-      <w>330</w>
-      <h>40</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-ReadUint()</panel_attributes>
-    <additional_attributes>10.0;20.0;310.0;20.0</additional_attributes>
+    <additional_attributes>10.0;20.0;120.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>
     <coordinates>
       <x>340</x>
       <y>110</y>
-      <w>640</w>
+      <w>750</w>
       <h>270</h>
     </coordinates>
     <panel_attributes/>
@@ -178,14 +153,12 @@ Reset()</panel_attributes>
     <coordinates>
       <x>500</x>
       <y>300</y>
-      <w>330</w>
-      <h>50</h>
+      <w>430</w>
+      <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-Reset()
-
-fg=blue</panel_attributes>
-    <additional_attributes>310.0;20.0;10.0;20.0</additional_attributes>
+Reset()</panel_attributes>
+    <additional_attributes>410.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -202,17 +175,16 @@ In case of error</panel_attributes>
   <element>
     <id>UMLNote</id>
     <coordinates>
-      <x>1070</x>
-      <y>140</y>
-      <w>220</w>
-      <h>120</h>
+      <x>40</x>
+      <y>410</y>
+      <w>320</w>
+      <h>100</h>
     </coordinates>
     <panel_attributes>WriteBool() / ReadBool()
-WriteUint() / ReadUint()
 
-...are just examples.
-There will be more methods for
-further data types when needed.
+...is just one example.
+There will be more methods and corresponding
+busy- states for other data types when needed.
 bg=orange</panel_attributes>
     <additional_attributes/>
   </element>
@@ -227,5 +199,63 @@ bg=orange</panel_attributes>
     <panel_attributes>TerminalCoeAccessor
 bg=green</panel_attributes>
     <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLState</id>
+    <coordinates>
+      <x>620</x>
+      <y>150</y>
+      <w>140</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>BusyWriteBool
+-
+
+
+valign=top
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLState</id>
+    <coordinates>
+      <x>620</x>
+      <y>220</y>
+      <w>140</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>BusyReadBool
+-
+
+
+valign=top
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>750</x>
+      <y>160</y>
+      <w>180</w>
+      <h>60</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+WriteBool() [Loop]
+
+</panel_attributes>
+    <additional_attributes>10.0;20.0;160.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>750</x>
+      <y>230</y>
+      <w>180</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+ReadBool() [Loop]</panel_attributes>
+    <additional_attributes>10.0;20.0;160.0;20.0</additional_attributes>
   </element>
 </diagram>

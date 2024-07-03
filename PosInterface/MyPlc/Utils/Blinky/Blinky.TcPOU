@@ -7,39 +7,71 @@ VAR
 	_TimerOn : TimeoutTimer;
 	_TimerOff : TimeoutTimer;
 	_Signal : BOOL;
-	_State : (On, Off);
+	_State : BlinkyState;
 END_VAR
 ]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
-    <Method Name="EnterStateOff" Id="{9950ade1-89da-0b15-1170-eed095696b53}">
-      <Declaration><![CDATA[METHOD EnterStateOff : BOOL
+    <Method Name="EnterStateIdle" Id="{e1434565-2685-0e4e-21b2-6ae9c2aa8686}">
+      <Declaration><![CDATA[METHOD PRIVATE EnterStateIdle : BOOL
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_Signal := FALSE;
 
-_State := Off;]]></ST>
+_TimerOff.Reset();
+_TimerOn.Reset();
+
+_State := BlinkyState.Idle;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="EnterStateOff" Id="{9950ade1-89da-0b15-1170-eed095696b53}">
+      <Declaration><![CDATA[METHOD PRIVATE EnterStateOff : BOOL
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_Signal := FALSE;
+
+_State := BlinkyState.Off;]]></ST>
       </Implementation>
     </Method>
     <Method Name="EnterStateOn" Id="{1ff233fc-659d-0f6c-1581-3c948a4ed7ed}">
-      <Declaration><![CDATA[METHOD EnterStateOn : BOOL
+      <Declaration><![CDATA[METHOD PRIVATE EnterStateOn : BOOL
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_Signal := TRUE;
 
-_State := On;]]></ST>
+_State := BlinkyState.On;]]></ST>
       </Implementation>
     </Method>
     <Method Name="Init" Id="{a3112419-b00a-0089-3734-471ad9b45de7}">
       <Declaration><![CDATA[METHOD Init : BOOL
+
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_TimerOn.TimeToTimeout := T#10MS;
+_TimerOff.TimeToTimeout := T#5MS;
+
+EnterStateOff();]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Reset" Id="{1fbb65bf-e884-0251-00ea-415e7f3f9e6b}">
+      <Declaration><![CDATA[METHOD Reset : BOOL
 VAR_INPUT
-	TimeOn : TIME;
-	TimeOff : TIME;
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[]]></ST>
+        <ST><![CDATA[CASE _State OF
+	
+	BlinkyState.Off:
+		EnterStateIdle();
+	
+	BlinkyState.On:
+		EnterStateIdle();
+
+ELSE
+	;
+		
+END_CASE]]></ST>
       </Implementation>
     </Method>
     <Method Name="Run" Id="{361f519e-77ca-0e36-2218-c6be6fef7427}">
@@ -48,7 +80,29 @@ VAR_INPUT
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[]]></ST>
+        <ST><![CDATA[CASE _State OF
+	
+	BlinkyState.Idle:
+		_TimerOff.Run();
+		EnterStateOff();
+
+	BlinkyState.Off:
+		_TimerOff.Run();
+		IF _TimerOff.HasTimeout() THEN
+			_TimerOff.Reset();
+			EnterStateOn();
+			_TimerOn.Run();
+		END_IF
+	
+	BlinkyState.On:
+		_TimerOn.Run();
+		IF _TimerOn.HasTimeout() THEN
+			_TimerOn.Reset();
+			EnterStateOff();
+			_TimerOff.Run();
+		END_IF
+
+END_CASE]]></ST>
       </Implementation>
     </Method>
     <Property Name="Signal" Id="{e5f7a0e2-8803-07bc-3c0b-8ab3bb664b34}">
@@ -57,6 +111,15 @@ END_VAR
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
           <ST><![CDATA[Signal := _Signal;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="State" Id="{c73c4ac6-49ff-0374-2549-e0907d4ed1e6}">
+      <Declaration><![CDATA[PROPERTY State : BlinkyState]]></Declaration>
+      <Get Name="Get" Id="{147ec12a-4557-038e-1e24-e98a0ae853e5}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[State := _State;]]></ST>
         </Implementation>
       </Get>
     </Property>

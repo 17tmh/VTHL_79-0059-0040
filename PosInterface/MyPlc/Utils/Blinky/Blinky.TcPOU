@@ -19,8 +19,8 @@ END_VAR
       <Implementation>
         <ST><![CDATA[_Signal := FALSE;
 
-_TimerOff.Reset();
 _TimerOn.Reset();
+_TimerOff.Reset();
 
 _State := BlinkyState.Idle;]]></ST>
       </Implementation>
@@ -48,10 +48,10 @@ _State := BlinkyState.On;]]></ST>
 
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_TimerOn.TimeToTimeout := T#10MS;
-_TimerOff.TimeToTimeout := T#5MS;
+        <ST><![CDATA[_TimerOn.TimeToTimeout := T#100MS;
+_TimerOff.TimeToTimeout := T#50MS;
 
-EnterStateOff();]]></ST>
+EnterStateOn();]]></ST>
       </Implementation>
     </Method>
     <Method Name="Reset" Id="{1fbb65bf-e884-0251-00ea-415e7f3f9e6b}">
@@ -62,10 +62,10 @@ END_VAR
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
-	BlinkyState.Off:
-		EnterStateIdle();
-	
 	BlinkyState.On:
+		EnterStateIdle();
+
+	BlinkyState.Off:
 		EnterStateIdle();
 
 ELSE
@@ -81,8 +81,16 @@ END_CASE]]></ST>
         <ST><![CDATA[CASE _State OF
 	
 	BlinkyState.Idle:
-		_TimerOff.Run();
-		EnterStateOff();
+		_TimerOn.Run();
+		EnterStateOn();
+		
+	BlinkyState.On:
+		_TimerOn.Run();
+		IF _TimerOn.HasTimeout() THEN
+			_TimerOn.Reset();
+			EnterStateOff();
+			_TimerOff.Run();
+		END_IF
 		
 	BlinkyState.Off:
 		_TimerOff.Run();
@@ -92,14 +100,6 @@ END_CASE]]></ST>
 			_TimerOn.Run();
 		END_IF
 	
-	BlinkyState.On:
-		_TimerOn.Run();
-		IF _TimerOn.HasTimeout() THEN
-			_TimerOn.Reset();
-			EnterStateOff();
-			_TimerOff.Run();
-		END_IF
-
 END_CASE]]></ST>
       </Implementation>
     </Method>
@@ -109,6 +109,15 @@ END_CASE]]></ST>
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
           <ST><![CDATA[Signal := _Signal;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="State" Id="{a10381d6-094c-0f90-2540-b67578682353}">
+      <Declaration><![CDATA[PROPERTY State : BlinkyState]]></Declaration>
+      <Get Name="Get" Id="{4b85d2de-0ef1-069c-1bad-66987fb38da2}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[State := _State;]]></ST>
         </Implementation>
       </Get>
     </Property>

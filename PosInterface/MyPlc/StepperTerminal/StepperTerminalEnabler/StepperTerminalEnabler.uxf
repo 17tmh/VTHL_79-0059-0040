@@ -29,7 +29,7 @@
       <x>400</x>
       <y>130</y>
       <w>150</w>
-      <h>70</h>
+      <h>250</h>
     </coordinates>
     <panel_attributes>Disabled
 -
@@ -42,14 +42,14 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>540</x>
-      <y>130</y>
-      <w>160</w>
+      <x>530</x>
+      <y>280</y>
+      <w>180</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-Enable()</panel_attributes>
-    <additional_attributes>10.0;20.0;140.0;20.0</additional_attributes>
+Enable() [Loop]</panel_attributes>
+    <additional_attributes>10.0;20.0;160.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>
@@ -70,10 +70,10 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>680</x>
+      <x>690</x>
       <y>130</y>
-      <w>150</w>
-      <h>80</h>
+      <w>90</w>
+      <h>250</h>
     </coordinates>
     <panel_attributes>Enabled
 -
@@ -99,19 +99,19 @@ Init()</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>540</x>
-      <y>160</y>
-      <w>160</w>
+      <y>200</y>
+      <w>170</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Disable()</panel_attributes>
-    <additional_attributes>140.0;20.0;10.0;20.0</additional_attributes>
+    <additional_attributes>150.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>
     <coordinates>
       <x>440</x>
-      <y>300</y>
+      <y>470</y>
       <w>320</w>
       <h>80</h>
     </coordinates>
@@ -128,8 +128,8 @@ valign=top
     <coordinates>
       <x>340</x>
       <y>100</y>
-      <w>640</w>
-      <h>140</h>
+      <w>600</w>
+      <h>310</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes/>
@@ -138,7 +138,7 @@ valign=top
     <id>Relation</id>
     <coordinates>
       <x>650</x>
-      <y>230</y>
+      <y>400</y>
       <w>120</w>
       <h>90</h>
     </coordinates>
@@ -150,13 +150,13 @@ In case of error</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>460</x>
-      <y>190</y>
+      <y>370</y>
       <w>70</w>
-      <h>130</h>
+      <h>120</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Reset()</panel_attributes>
-    <additional_attributes>10.0;110.0;10.0;10.0</additional_attributes>
+    <additional_attributes>10.0;100.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLNote</id>
@@ -173,13 +173,41 @@ bg=green</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>820</x>
-      <y>150</y>
+      <x>770</x>
+      <y>180</y>
       <w>160</w>
-      <h>60</h>
+      <h>80</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 CheckReady()</panel_attributes>
-    <additional_attributes>10.0;10.0;50.0;10.0;50.0;40.0;10.0;40.0</additional_attributes>
+    <additional_attributes>10.0;10.0;50.0;10.0;50.0;60.0;10.0;60.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLState</id>
+    <coordinates>
+      <x>490</x>
+      <y>260</y>
+      <w>50</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>Busy
+-
+
+
+valign=top
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>390</x>
+      <y>280</y>
+      <w>120</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Enable()</panel_attributes>
+    <additional_attributes>10.0;20.0;100.0;20.0</additional_attributes>
   </element>
 </diagram>

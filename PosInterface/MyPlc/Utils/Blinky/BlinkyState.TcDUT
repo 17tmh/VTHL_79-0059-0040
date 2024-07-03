@@ -7,9 +7,7 @@ TYPE BlinkyState :
 (
 	Idle,	
 	On,
-	OnTimerRunning,
-	Off,
-	OffTimerRunning
+	Off
 );
 END_TYPE
 ]]></Declaration>

@@ -55,7 +55,7 @@ Init()</panel_attributes>
     <id>UMLState</id>
     <coordinates>
       <x>470</x>
-      <y>530</y>
+      <y>670</y>
       <w>320</w>
       <h>80</h>
     </coordinates>
@@ -73,7 +73,7 @@ valign=top
       <x>390</x>
       <y>140</y>
       <w>790</w>
-      <h>310</h>
+      <h>460</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes/>
@@ -82,13 +82,13 @@ valign=top
     <id>Relation</id>
     <coordinates>
       <x>700</x>
-      <y>440</y>
+      <y>590</y>
       <w>120</w>
-      <h>110</h>
+      <h>100</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 In case of error</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;90.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;80.0</additional_attributes>
   </element>
   <element>
     <id>UMLNote</id>
@@ -108,11 +108,11 @@ bg=green</panel_attributes>
       <x>490</x>
       <y>400</y>
       <w>70</w>
-      <h>150</h>
+      <h>290</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Reset()</panel_attributes>
-    <additional_attributes>10.0;130.0;10.0;10.0</additional_attributes>
+    <additional_attributes>10.0;270.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>
@@ -203,8 +203,8 @@ Reset()</panel_attributes>
     <coordinates>
       <x>690</x>
       <y>300</y>
-      <w>170</w>
-      <h>110</h>
+      <w>350</w>
+      <h>270</h>
     </coordinates>
     <panel_attributes>Running
 -
@@ -229,13 +229,29 @@ Run()</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>850</x>
+      <x>1030</x>
       <y>330</y>
-      <w>160</w>
+      <w>140</w>
       <h>80</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Run()</panel_attributes>
-    <additional_attributes>10.0;10.0;110.0;10.0;110.0;60.0;10.0;60.0</additional_attributes>
+    <additional_attributes>10.0;10.0;90.0;10.0;90.0;60.0;10.0;60.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLState</id>
+    <coordinates>
+      <x>720</x>
+      <y>340</y>
+      <w>110</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>Error
+-
+
+
+valign=top
+</panel_attributes>
+    <additional_attributes/>
   </element>
 </diagram>

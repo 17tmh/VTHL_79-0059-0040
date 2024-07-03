@@ -194,7 +194,7 @@ END_VAR
       </Set>
     </Property>
     <Property Name="StartType" Id="{b8813bc5-e6c6-0273-281f-6e1aa32e240e}">
-      <Declaration><![CDATA[PROPERTY StartType : EL70x1_PositioningInterface_StartType]]></Declaration>
+      <Declaration><![CDATA[PROPERTY StartType : EL70x1_PositioningInterfaceStartType]]></Declaration>
       <Set Name="Set" Id="{9b2b4286-b3d7-0355-0fa7-758caa2b0e7e}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>

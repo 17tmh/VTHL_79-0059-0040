@@ -20,8 +20,8 @@ END_VAR
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
-    <Method Name="AssertIfUndefined" Id="{af122b6c-743d-0a67-0f33-663a78101caa}">
-      <Declaration><![CDATA[METHOD PRIVATE AssertIfUndefined : BOOL
+    <Method Name="AssertIsNotUndefined" Id="{af122b6c-743d-0a67-0f33-663a78101caa}">
+      <Declaration><![CDATA[METHOD PRIVATE AssertIsNotUndefined : BOOL
 
 ]]></Declaration>
       <Implementation>
@@ -77,7 +77,7 @@ END_VAR
 		END_IF
 
 ELSE
-	AssertIfUndefined();
+	AssertIsNotUndefined();
 	
 END_CASE]]></ST>
       </Implementation>
@@ -92,7 +92,7 @@ END_CASE]]></ST>
 		EnterStateDisabled();
 
 ELSE
-	AssertIfUndefined();
+	AssertIsNotUndefined();
 
 END_CASE]]></ST>
       </Implementation>
@@ -120,7 +120,7 @@ END_CASE]]></ST>
 		END_IF
 
 ELSE
-	AssertIfUndefined();
+	AssertIsNotUndefined();
 	
 END_CASE]]></ST>
       </Implementation>
@@ -197,7 +197,7 @@ END_CASE
 		EnterStateDisabled();
 
 ELSE
-	AssertIfUndefined();
+	AssertIsNotUndefined();
 
 END_CASE]]></ST>
       </Implementation>

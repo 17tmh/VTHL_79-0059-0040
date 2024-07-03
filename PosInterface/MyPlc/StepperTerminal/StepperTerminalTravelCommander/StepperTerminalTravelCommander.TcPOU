@@ -13,8 +13,8 @@ END_VAR
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
-    <Method Name="AssertIfUndefined" Id="{651cc87d-1786-0254-3f0a-5bfbb1390eb2}">
-      <Declaration><![CDATA[METHOD PRIVATE AssertIfUndefined : BOOL
+    <Method Name="AssertIsNotUndefined" Id="{651cc87d-1786-0254-3f0a-5bfbb1390eb2}">
+      <Declaration><![CDATA[METHOD PRIVATE AssertIsNotUndefined : BOOL
 
 ]]></Declaration>
       <Implementation>

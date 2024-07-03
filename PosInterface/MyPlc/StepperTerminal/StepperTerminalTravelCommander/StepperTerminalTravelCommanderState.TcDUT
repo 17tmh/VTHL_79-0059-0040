@@ -5,7 +5,8 @@
 {attribute 'strict'}
 TYPE StepperTerminalTravelCommanderState :
 (
-	Undefined
+	Undefined,
+	Initialized
 ) := Undefined;
 END_TYPE
 ]]></Declaration>

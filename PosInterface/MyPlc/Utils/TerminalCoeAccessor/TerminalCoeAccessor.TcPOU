@@ -29,10 +29,7 @@ END_VAR]]></Declaration>
 
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[IF _State = TerminalCoeAccessorState.Undefined THEN
-	Assert(Enable := TRUE, Condition := FALSE);
-END_IF
-]]></ST>
+        <ST><![CDATA[Assert(Enable := TRUE, Condition := _State <> TerminalCoeAccessorState.Undefined);]]></ST>
       </Implementation>
     </Method>
     <Property Name="BufferBool" Id="{9466c8b7-c027-0a30-360b-d494b0794940}">

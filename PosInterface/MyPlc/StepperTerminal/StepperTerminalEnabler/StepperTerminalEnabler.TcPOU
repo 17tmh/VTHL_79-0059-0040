@@ -25,10 +25,7 @@ END_VAR
 
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[IF _State = StepperTerminalEnablerState.Undefined THEN
-	Assert(Enable := TRUE, Condition := FALSE);
-END_IF
-]]></ST>
+        <ST><![CDATA[Assert(Enable := TRUE, Condition := _State <> StepperTerminalEnablerState.Undefined);]]></ST>
       </Implementation>
     </Method>
     <Property Name="CanCheckReady" Id="{f6a7cbe8-e2ae-0d37-0974-5d70e1f6088a}">
@@ -68,8 +65,8 @@ END_IF
         </Implementation>
       </Get>
     </Property>
-    <Method Name="CheckReady" Id="{7b13a31e-380a-0d4a-12fa-0db253b18ac5}">
-      <Declaration><![CDATA[METHOD PUBLIC CheckReady
+    <Method Name="CheckInput" Id="{7b13a31e-380a-0d4a-12fa-0db253b18ac5}">
+      <Declaration><![CDATA[METHOD PUBLIC CheckInput
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF

@@ -47,6 +47,7 @@ VAR_OUTPUT
 	StepperTerminalWarning : BOOL;
 	StepperTerminalIsBusy : BOOL;
 	StepperTerminalIsInTarget : BOOL;
+	StepperTerminalIsReadyToExecute : BOOL;
 	
 	StepperTerminalVirtualAxisPosition : UDINT;
 	StepperTerminalVirtualAxisVelocity : DINT;
@@ -265,8 +266,9 @@ END_IF]]></ST>
       <Implementation>
         <ST><![CDATA[StepperTerminalError := _StepperTerminal.Error;
 StepperTerminalWarning := _StepperTerminal.Warning;
-StepperTerminalIsInTarget := _StepperTerminal.IsBusy;
-StepperTerminalIsBusy := _StepperTerminal.IsInTarget;
+StepperTerminalIsInTarget := _StepperTerminal.IsInTarget;
+StepperTerminalIsBusy := _StepperTerminal.IsBusy;
+StepperTerminalIsReadyToExecute := _StepperTerminal.IsReadyToExecute;
 
 StepperTerminalVirtualAxisPosition := _StepperTerminal.ActualPosition;
 StepperTerminalVirtualAxisVelocity := _StepperTerminal.ActualVelocity;

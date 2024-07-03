@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="StepperTerminalTravelCommander" Id="{8f018be3-41bb-0b97-009c-d5165343410b}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK StepperTerminalTravelCommander
+
+VAR
+	_StepperTerminal : IStepperTerminalAccessEnabler;
+	_State : StepperTerminalTravelCommanderState;
+	_Error : ErrorStruct;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

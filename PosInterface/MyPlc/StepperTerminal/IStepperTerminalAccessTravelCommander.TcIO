@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <Itf Name="IStepperTerminalAccessTravelCommander" Id="{5823d69d-4768-065a-32a5-a573c7180be1}">
+    <Declaration><![CDATA[INTERFACE IStepperTerminalAccessTravelCommander EXTENDS IStepperTerminalAccessEnabler
+]]></Declaration>
+    <Property Name="Acceleration" Id="{ad03d745-9fb5-01bb-2591-3cb1afc95797}">
+      <Declaration><![CDATA[PROPERTY Acceleration : UINT]]></Declaration>
+      <Get Name="Get" Id="{60377559-41b5-002f-03b4-6923788895ad}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+      <Set Name="Set" Id="{a388f542-e09b-0e81-362f-a08069508ed9}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Set>
+    </Property>
+    <Property Name="Deceleration" Id="{92a1d158-3a68-01a4-3822-3ad470f69a66}">
+      <Declaration><![CDATA[PROPERTY Deceleration : UINT]]></Declaration>
+      <Get Name="Get" Id="{f4dbdafd-ff01-0279-0649-631c4184a7ad}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+      <Set Name="Set" Id="{dd346438-df4d-06d0-29f0-9a6c4f288e6f}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Set>
+    </Property>
+    <Property Name="Execute" Id="{ca478447-1fca-057f-239d-0190de999bf4}">
+      <Declaration><![CDATA[PROPERTY PUBLIC Execute : BOOL]]></Declaration>
+      <Get Name="Get" Id="{ed6a881c-5e4d-044b-0741-3d4a482baa95}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+      <Set Name="Set" Id="{62df6429-f5e6-0b63-285d-f8506de2b5e1}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Set>
+    </Property>
+    <Property Name="IsBusy" Id="{6e7bac80-ad70-0840-3f41-471eff2bc69d}">
+      <Declaration><![CDATA[PROPERTY PUBLIC IsBusy : BOOL]]></Declaration>
+      <Get Name="Get" Id="{66e74c00-b8ee-0ebd-31ff-a68ad4d51c33}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+    <Property Name="IsInTarget" Id="{5ffa36da-4241-0023-3728-c040af28235e}">
+      <Declaration><![CDATA[PROPERTY PUBLIC IsInTarget : BOOL]]></Declaration>
+      <Get Name="Get" Id="{7d3f9e29-4355-0106-24d2-cce1249bd256}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+    <Property Name="IsReadyToExecute" Id="{ef7b9d1d-7b0a-07be-08d7-24339a39a541}">
+      <Declaration><![CDATA[PROPERTY IsReadyToExecute : BOOL]]></Declaration>
+      <Get Name="Get" Id="{375e9fe0-b016-09e1-328e-b67897fac5f2}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+    <Property Name="StartType" Id="{c65af1b1-ee39-00af-1bfb-3dc55a515d07}">
+      <Declaration><![CDATA[PROPERTY StartType : EL70x1_PositioningInterfaceStartType]]></Declaration>
+      <Set Name="Set" Id="{7e66f642-c073-0b25-3129-96d565abf52b}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Set>
+    </Property>
+    <Property Name="TargetPosition" Id="{a67b8a87-f378-0406-2b1f-6d344ea870c4}">
+      <Declaration><![CDATA[PROPERTY TargetPosition : UDINT]]></Declaration>
+      <Get Name="Get" Id="{0ecae335-9d08-0736-0ab4-8f2494ef5859}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+      <Set Name="Set" Id="{7594792b-2f3d-0b4d-040b-2992d959fc16}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Set>
+    </Property>
+    <Property Name="Velocity" Id="{2e218d30-9112-0f4e-29cb-cb440a20f90e}">
+      <Declaration><![CDATA[PROPERTY Velocity : INT]]></Declaration>
+      <Get Name="Get" Id="{e149f209-accb-0815-2fee-f643b04eb887}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+      <Set Name="Set" Id="{d195fa77-94f4-098d-1e3b-8f1e61d35d5d}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Set>
+    </Property>
+  </Itf>
+</TcPlcObject>

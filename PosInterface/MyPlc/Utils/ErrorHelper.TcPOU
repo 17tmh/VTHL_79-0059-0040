@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="ErrorHelper" Id="{a5add64f-d380-0f66-3cce-bf52c04c97bf}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK ErrorHelper
+
+VAR
+	_Error : ErrorStruct;
+END_VAR
+
+VAR CONSTANT
+	ErrorNone : ErrorStruct  := (Id := 0, Text := 'No error');
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="ClearError" Id="{9cb32441-04a0-00e8-005a-6d444c34ac24}">
+      <Declaration><![CDATA[METHOD ClearError
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_Error := ErrorNone;]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="Error" Id="{f84ca3bb-ea3c-0ec1-093b-e54fb309076f}">
+      <Declaration><![CDATA[PROPERTY Error : ErrorStruct]]></Declaration>
+      <Get Name="Get" Id="{0525f50e-2d4b-0c73-3e2c-afd7ea34ad28}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Error := _Error;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{311407f5-d21f-04a9-3b4b-9ccbf413b703}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_Error := Error;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+  </POU>
+</TcPlcObject>

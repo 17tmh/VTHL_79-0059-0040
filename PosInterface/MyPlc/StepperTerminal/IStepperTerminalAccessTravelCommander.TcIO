@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <Itf Name="IStepperTerminalAccessTravelCommander" Id="{5823d69d-4768-065a-32a5-a573c7180be1}">
-    <Declaration><![CDATA[INTERFACE IStepperTerminalAccessTravelCommander EXTENDS IStepperTerminalAccessEnabler
+    <Declaration><![CDATA[INTERFACE IStepperTerminalAccessTravelCommander
 ]]></Declaration>
     <Property Name="Acceleration" Id="{ad03d745-9fb5-01bb-2591-3cb1afc95797}">
       <Declaration><![CDATA[PROPERTY Acceleration : UINT]]></Declaration>

@@ -1,10 +1,11 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <POU Name="StepperTerminalTravelCommander" Id="{8f018be3-41bb-0b97-009c-d5165343410b}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK StepperTerminalTravelCommander
+    <Declaration><![CDATA[{attribute 'no_assign'}
+FUNCTION_BLOCK StepperTerminalTravelCommander
 
 VAR
-	_StepperTerminal : IStepperTerminalAccessEnabler;
+	_StepperTerminal : IStepperTerminalAccessTravelCommander;
 	_State : StepperTerminalTravelCommanderState;
 	_Error : ErrorStruct;
 END_VAR
@@ -12,5 +13,26 @@ END_VAR
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
+    <Method Name="Init" Id="{65445bc5-4ea6-0f56-1d81-18c5cba46c92}">
+      <Declaration><![CDATA[METHOD Init
+
+VAR_INPUT
+	StepperTerminal : IStepperTerminalAccessTravelCommander;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE _State OF
+	StepperTerminalEnablerState.Undefined:
+		_StepperTerminal := StepperTerminal;
+//		_Timer.TimeToTimeout := T#1000MS;
+//		EnterStateDisabled();
+	
+ELSE
+	;
+		
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
   </POU>
 </TcPlcObject>

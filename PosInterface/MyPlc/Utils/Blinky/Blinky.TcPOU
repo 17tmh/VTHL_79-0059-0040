@@ -76,8 +76,6 @@ END_CASE]]></ST>
     </Method>
     <Method Name="Run" Id="{361f519e-77ca-0e36-2218-c6be6fef7427}">
       <Declaration><![CDATA[METHOD Run
-VAR_INPUT
-END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF
@@ -85,7 +83,7 @@ END_VAR
 	BlinkyState.Idle:
 		_TimerOff.Run();
 		EnterStateOff();
-
+		
 	BlinkyState.Off:
 		_TimerOff.Run();
 		IF _TimerOff.HasTimeout() THEN
@@ -111,15 +109,6 @@ END_CASE]]></ST>
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
           <ST><![CDATA[Signal := _Signal;]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
-    <Property Name="State" Id="{c73c4ac6-49ff-0374-2549-e0907d4ed1e6}">
-      <Declaration><![CDATA[PROPERTY State : BlinkyState]]></Declaration>
-      <Get Name="Get" Id="{147ec12a-4557-038e-1e24-e98a0ae853e5}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[State := _State;]]></ST>
         </Implementation>
       </Get>
     </Property>

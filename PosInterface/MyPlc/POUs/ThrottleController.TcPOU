@@ -12,8 +12,8 @@ VAR
 	Brake AT %Q*: BOOL := TRUE; 
 	
 	_StepperTerminal : IStepperTerminalAccessFull;
-	_StepperTerminalEnabler : StepperTerminalEnabler;
-	_StepperTerminalTravelCommander : StepperTerminalTravelCommander;
+	_Enabler : StepperTerminalEnabler;
+	_TravelCommander : StepperTerminalTravelCommander;
 	
 	Velocity : INT := 8000;
 	Acceleration : UINT := 3;	
@@ -66,7 +66,7 @@ _StepperTerminal.Velocity := Velocity;
 _StepperTerminal.Acceleration := Acceleration;
 _StepperTerminal.Deceleration := Acceleration;
 
-_StepperTerminalEnabler.TimeToTimeout := BusyTimeout;
+_Enabler.TimeToTimeout := BusyTimeout;
 
 CASE State OF
 	
@@ -74,33 +74,33 @@ CASE State OF
 		;
 	
 	ENABLER_ENABLE:
-		IF _StepperTerminalEnabler.CanEnable THEN
-			_StepperTerminalEnabler.Enable();
+		IF _Enabler.CanEnable THEN
+			_Enabler.Enable();
 		END_IF
 		
-		IF _StepperTerminalEnabler.State = StepperTerminalEnablerState.Enabled AND GoEvent.Q THEN
+		IF _Enabler.State = StepperTerminalEnablerState.Enabled AND GoEvent.Q THEN
 			State := ENABLER_DISABLE;
 		END_IF
 		
-		IF _StepperTerminalEnabler.State = StepperTerminalEnablerState.Error AND GoEvent.Q THEN
+		IF _Enabler.State = StepperTerminalEnablerState.Error AND GoEvent.Q THEN
 			State := ENABLER_RESET;
 		END_IF
 		
 	ENABLER_DISABLE:
-		IF _StepperTerminalEnabler.CanDisable THEN
-			_StepperTerminalEnabler.Disable();
+		IF _Enabler.CanDisable THEN
+			_Enabler.Disable();
 		END_IF
 		
-		IF _StepperTerminalEnabler.State = StepperTerminalEnablerState.Disabled AND GoEvent.Q THEN
+		IF _Enabler.State = StepperTerminalEnablerState.Disabled AND GoEvent.Q THEN
 			State := ENABLER_ENABLE;
 		END_IF
 		
 	ENABLER_RESET:
-		IF _StepperTerminalEnabler.CanReset THEN
-			_StepperTerminalEnabler.Reset();
+		IF _Enabler.CanReset THEN
+			_Enabler.Reset();
 		END_IF
 	
-		IF _StepperTerminalEnabler.State = StepperTerminalEnablerState.Disabled AND GoEvent.Q THEN
+		IF _Enabler.State = StepperTerminalEnablerState.Disabled AND GoEvent.Q THEN
 			State := ENABLER_DISABLE;
 		END_IF
 	
@@ -134,13 +134,13 @@ CASE State OF
 		
 	ENABLE_STEPPER:
 	
-		IF _StepperTerminalEnabler.CanEnable THEN
-			_StepperTerminalEnabler.Enable();
+		IF _Enabler.CanEnable THEN
+			_Enabler.Enable();
 		END_IF
 
-		IF _StepperTerminalEnabler.State = StepperTerminalEnablerState.Enabled THEN
+		IF _Enabler.State = StepperTerminalEnablerState.Enabled THEN
 			State := CALIBRATE_STEPPER;
-		ELSIF _StepperTerminalEnabler.State = StepperTerminalEnablerState.Error THEN
+		ELSIF _Enabler.State = StepperTerminalEnablerState.Error THEN
 			Assert(TRUE, FALSE);
 		END_IF
 		
@@ -148,6 +148,9 @@ CASE State OF
 		IF _StepperTerminal.SetCalibrated() THEN
 			State := SETCOUNTER_STEPPER;
 		END_IF
+		
+		
+		
 
 	SETCOUNTER_STEPPER:
 		IF _StepperTerminal.SetCounter(StepperTerminalCalibrationValue) THEN
@@ -211,8 +214,8 @@ END_VAR
 
 _TerminalCoeAccessor.Init(EthercatMasterNetId := '5.88.77.194.2.1', EthercatSlaveAddress := 1005);
 
-_StepperTerminalEnabler.Init(StepperTerminal := _StepperTerminal);
-_StepperTerminalTravelCommander.Init(StepperTerminal := _StepperTerminal);
+_Enabler.Init(StepperTerminal := _StepperTerminal);
+_TravelCommander.Init(StepperTerminal := _StepperTerminal);
 
 ]]></ST>
       </Implementation>

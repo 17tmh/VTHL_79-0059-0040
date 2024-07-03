@@ -13,14 +13,6 @@ END_VAR
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
-    <Method Name="AssertIsNotUndefined" Id="{651cc87d-1786-0254-3f0a-5bfbb1390eb2}">
-      <Declaration><![CDATA[METHOD PRIVATE AssertIsNotUndefined : BOOL
-
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[Assert(Enable := TRUE, Condition := _State <> StepperTerminalTravelCommanderState.Undefined);]]></ST>
-      </Implementation>
-    </Method>
     <Method Name="Init" Id="{65445bc5-4ea6-0f56-1d81-18c5cba46c92}">
       <Declaration><![CDATA[METHOD Init
 

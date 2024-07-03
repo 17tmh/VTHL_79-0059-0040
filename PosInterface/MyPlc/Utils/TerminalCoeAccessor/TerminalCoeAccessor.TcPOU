@@ -24,14 +24,6 @@ END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
-    <Method Name="AssertIsNotUndefined" Id="{5d0284f5-2bbe-03eb-0a99-6bcb7561cd40}">
-      <Declaration><![CDATA[METHOD PRIVATE AssertIsNotUndefined : BOOL
-
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[Assert(Enable := TRUE, Condition := _State <> TerminalCoeAccessorState.Undefined);]]></ST>
-      </Implementation>
-    </Method>
     <Property Name="BufferBool" Id="{9466c8b7-c027-0a30-360b-d494b0794940}">
       <Declaration><![CDATA[PROPERTY BufferBool : BOOL]]></Declaration>
       <Get Name="Get" Id="{408b7b3d-618d-01f7-2638-2f43c6efe681}">
@@ -213,7 +205,7 @@ END_VAR]]></Declaration>
 		END_IF
 
 ELSE
-	AssertIsNotUndefined();
+	AssertIsNotUndefined(_State);
 
 END_CASE]]></ST>
       </Implementation>
@@ -272,7 +264,7 @@ END_VAR]]></Declaration>
 		END_IF
 
 ELSE
-	AssertIsNotUndefined();
+	AssertIsNotUndefined(_State);
 
 END_CASE]]></ST>
       </Implementation>
@@ -290,7 +282,7 @@ END_CASE]]></ST>
 		EnterStateReady();
 		
 ELSE
-	AssertIsNotUndefined();
+	AssertIsNotUndefined(_State);
 
 END_CASE]]></ST>
       </Implementation>
@@ -350,7 +342,7 @@ END_VAR]]></Declaration>
 		END_IF
 
 ELSE
-	AssertIsNotUndefined();
+	AssertIsNotUndefined(_State);
 
 END_CASE]]></ST>
       </Implementation>
@@ -414,7 +406,7 @@ END_VAR]]></Declaration>
 		END_IF
 
 ELSE
-	AssertIsNotUndefined();
+	AssertIsNotUndefined(_State);
 
 END_CASE]]></ST>
       </Implementation>

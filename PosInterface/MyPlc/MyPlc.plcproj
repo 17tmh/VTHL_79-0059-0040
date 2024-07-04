@@ -60,6 +60,9 @@
     <Compile Include="StepperTerminal\StepperTerminalTravelCommander\StepperTerminalTravelCommanderState.TcDUT">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Utils\Assert.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Utils\Assert_old.TcPOU">
       <SubType>Code</SubType>
     </Compile>

@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="Assert" Id="{3590a7d7-6854-0718-14ed-efc3ab771014}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK Assert
+
+VAR
+	_Enable : BOOL;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="AreEqualInt" Id="{1554dbbc-2f6e-08e5-1c38-bfb2dc35e216}">
+      <Declaration><![CDATA[METHOD AreEqualInt
+VAR_INPUT
+	Expected : INT;
+	Actual : INT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF Actual <> Expected THEN
+	ThrowDivideByZeroException();
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="AreNotEqualInt" Id="{01fe6034-aff5-04a5-354b-d9bfc1cec0aa}">
+      <Declaration><![CDATA[METHOD AreNotEqualInt
+VAR_INPUT
+	NotExpected : INT;
+	Actual : INT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF Actual = NotExpected THEN
+	ThrowDivideByZeroException();
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="FB_init" Id="{e2a2333e-d4fc-073e-2c6e-f175dfe3d826}">
+      <Declaration><![CDATA[METHOD FB_init : BOOL
+VAR_INPUT
+	bInitRetains : BOOL; // if TRUE, the retain variables are initialized (warm start / cold start)
+	bInCopyCode : BOOL;  // if TRUE, the instance afterwards gets moved into the copy code (online change)
+	Enable : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_Enable := Enable;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="IsFalse" Id="{631e27ca-c7e6-0513-0375-2d2ef0800622}">
+      <Declaration><![CDATA[METHOD IsFalse
+VAR_INPUT
+	Condition : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF Condition = FALSE THEN
+	ThrowDivideByZeroException();
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="IsTrue" Id="{fc3de0fb-03c9-0031-2816-7452fc69efb7}">
+      <Declaration><![CDATA[METHOD IsTrue
+VAR_INPUT
+	Condition : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF NOT Condition = TRUE THEN
+	ThrowDivideByZeroException();
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ThrowDivideByZeroException" Id="{4c80861c-2227-07bb-1815-dcd5cd77e926}">
+      <Declaration><![CDATA[METHOD PRIVATE ThrowDivideByZeroException : INT
+
+VAR
+	Zero : INT := 0;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF _Enable THEN
+	ThrowDivideByZeroException := 1 / Zero;
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

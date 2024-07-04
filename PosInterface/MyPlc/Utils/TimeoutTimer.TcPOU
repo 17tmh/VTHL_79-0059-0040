@@ -10,14 +10,15 @@ END_VAR
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
-    <Method Name="HasTimeout" Id="{ea540ccc-53b4-0c6c-319c-f7d25a82b058}">
-      <Declaration><![CDATA[METHOD HasTimeout : BOOL
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[HasTimeout := _Timer.Q;
-]]></ST>
-      </Implementation>
-    </Method>
+    <Property Name="HasTimeout" Id="{4e25416a-21a6-01b9-26d9-53b22222220c}">
+      <Declaration><![CDATA[PROPERTY HasTimeout : BOOL]]></Declaration>
+      <Get Name="Get" Id="{a96bd909-2704-0d4e-1748-d7ffdeebc4b8}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[HasTimeout := _Timer.Q;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Method Name="Reset" Id="{cc5918a1-a016-0697-025a-96c73c933bf3}">
       <Declaration><![CDATA[METHOD Reset
 ]]></Declaration>

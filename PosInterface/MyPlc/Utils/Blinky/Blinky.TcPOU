@@ -4,12 +4,16 @@
     <Declaration><![CDATA[FUNCTION_BLOCK Blinky
 
 VAR
-	_TimerOn : TimeoutTimer;
-	_TimerOff : TimeoutTimer;
 	_Signal : BOOL;
 	_State : BlinkyState;
+	_TimerOn : TimeoutTimer;
+	_TimerOff : TimeoutTimer;
 END_VAR
-]]></Declaration>
+
+VAR CONSTANT
+	_TimeOnDefault : TIME := T#100MS;
+	_TimeOffDefault : TIME := T#50MS;
+END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
@@ -48,16 +52,14 @@ _State := BlinkyState.On;]]></ST>
 
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_TimerOn.TimeToTimeout := T#100MS;
-_TimerOff.TimeToTimeout := T#50MS;
+        <ST><![CDATA[_TimerOn.TimeToTimeout := _TimeOnDefault;
+_TimerOff.TimeToTimeout := _TimeOffDefault;
 
-EnterStateOn();]]></ST>
+EnterStateIdle();]]></ST>
       </Implementation>
     </Method>
     <Method Name="Reset" Id="{1fbb65bf-e884-0251-00ea-415e7f3f9e6b}">
       <Declaration><![CDATA[METHOD Reset : BOOL
-VAR_INPUT
-END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF
@@ -86,18 +88,18 @@ END_CASE]]></ST>
 		
 	BlinkyState.On:
 		_TimerOn.Run();
-		IF _TimerOn.HasTimeout() THEN
+		IF _TimerOn.HasTimeout THEN
 			_TimerOn.Reset();
-			EnterStateOff();
 			_TimerOff.Run();
+			EnterStateOff();
 		END_IF
 		
 	BlinkyState.Off:
 		_TimerOff.Run();
-		IF _TimerOff.HasTimeout() THEN
+		IF _TimerOff.HasTimeout THEN
 			_TimerOff.Reset();
-			EnterStateOn();
 			_TimerOn.Run();
+			EnterStateOn();
 		END_IF
 	
 END_CASE]]></ST>
@@ -109,15 +111,6 @@ END_CASE]]></ST>
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
           <ST><![CDATA[Signal := _Signal;]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
-    <Property Name="State" Id="{a10381d6-094c-0f90-2540-b67578682353}">
-      <Declaration><![CDATA[PROPERTY State : BlinkyState]]></Declaration>
-      <Get Name="Get" Id="{4b85d2de-0ef1-069c-1bad-66987fb38da2}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[State := _State;]]></ST>
         </Implementation>
       </Get>
     </Property>

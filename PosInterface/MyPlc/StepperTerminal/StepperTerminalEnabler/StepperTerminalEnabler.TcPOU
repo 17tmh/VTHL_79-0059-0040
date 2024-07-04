@@ -108,7 +108,7 @@ END_CASE]]></ST>
 		_Timer.Run();
 		IF _StepperTerminal.IsReady THEN
 			EnterStateEnabled();
-		ELSIF _Timer.HasTimeout() THEN
+		ELSIF _Timer.HasTimeout THEN
 			EnterStateError(ErrorReadyTimeout);
 		END_IF
 

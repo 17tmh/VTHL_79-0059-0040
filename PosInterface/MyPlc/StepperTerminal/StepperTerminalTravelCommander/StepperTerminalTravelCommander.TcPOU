@@ -193,7 +193,7 @@ END_CASE]]></ST>
 		_Timer.Run();
 		IF _StepperTerminal.IsCalibrated AND NOT _StepperTerminal.IsBusy THEN
 			EnterStateDoneSetCalibration();
-		ELSIF _Timer.HasTimeout() THEN
+		ELSIF _Timer.HasTimeout THEN
 			EnterStateError(ErrorFailedToSetCalibrated);	
 		END_IF
 

@@ -63,7 +63,7 @@
     <Compile Include="Utils\Assert.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\Blinky\BinarySignalGenerator.TcPOU">
+    <Compile Include="Utils\BinarySignalGenerator\BinarySignalGenerator.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\Blinky\BlinkyState.TcDUT">

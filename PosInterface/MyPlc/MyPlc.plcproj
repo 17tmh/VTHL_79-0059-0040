@@ -66,9 +66,6 @@
     <Compile Include="Utils\BinarySignalGenerator\BinarySignalGenerator.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\BinarySignalGenerator\BinarySignalGeneratorState.TcDUT">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="Utils\ErrorHelper.TcPOU">
       <SubType>Code</SubType>
     </Compile>

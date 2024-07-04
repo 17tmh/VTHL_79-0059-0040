@@ -5,7 +5,7 @@
 
 VAR
 	_Signal : BOOL;
-	_State : BinarySignalGeneratorState;
+	_State : (Idle, On, Off) := Idle;
 	_TimerOn : TimeoutTimer;
 	_TimerOff : TimeoutTimer;
 END_VAR
@@ -26,7 +26,7 @@ END_VAR]]></Declaration>
 _TimerOn.Reset();
 _TimerOff.Reset();
 
-_State := BinarySignalGeneratorState.Idle;]]></ST>
+_State := Idle;]]></ST>
       </Implementation>
     </Method>
     <Method Name="EnterStateOff" Id="{9950ade1-89da-0b15-1170-eed095696b53}">
@@ -35,7 +35,7 @@ _State := BinarySignalGeneratorState.Idle;]]></ST>
       <Implementation>
         <ST><![CDATA[_Signal := FALSE;
 
-_State := BinarySignalGeneratorState.Off;]]></ST>
+_State := Off;]]></ST>
       </Implementation>
     </Method>
     <Method Name="EnterStateOn" Id="{1ff233fc-659d-0f6c-1581-3c948a4ed7ed}">
@@ -44,7 +44,7 @@ _State := BinarySignalGeneratorState.Off;]]></ST>
       <Implementation>
         <ST><![CDATA[_Signal := TRUE;
 
-_State := BinarySignalGeneratorState.On;]]></ST>
+_State := On;]]></ST>
       </Implementation>
     </Method>
     <Method Name="Init" Id="{a3112419-b00a-0089-3734-471ad9b45de7}">
@@ -64,10 +64,10 @@ EnterStateIdle();]]></ST>
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
-	BinarySignalGeneratorState.On:
+	On:
 		EnterStateIdle();
 
-	BinarySignalGeneratorState.Off:
+	Off:
 		EnterStateIdle();
 
 ELSE
@@ -82,11 +82,11 @@ END_CASE]]></ST>
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
-	BinarySignalGeneratorState.Idle:
+	Idle:
 		_TimerOn.Start();
 		EnterStateOn();
 		
-	BinarySignalGeneratorState.On:
+	On:
 		_TimerOn.Run();
 		IF _TimerOn.HasTimeout THEN
 			_TimerOn.Reset();
@@ -94,7 +94,7 @@ END_CASE]]></ST>
 			EnterStateOff();
 		END_IF
 		
-	BinarySignalGeneratorState.Off:
+	Off:
 		_TimerOff.Run();
 		IF _TimerOff.HasTimeout THEN
 			_TimerOff.Reset();

@@ -22,11 +22,37 @@ END_VAR
 END_IF]]></ST>
       </Implementation>
     </Method>
+    <Method Name="AreEqualUint" Id="{2e869a93-2622-00d9-05ab-05b82722de53}">
+      <Declaration><![CDATA[METHOD AreEqualUint
+VAR_INPUT
+	Expected : UINT;
+	Actual : UINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF Actual <> Expected THEN
+	ThrowDivideByZeroException();
+END_IF]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="AreNotEqualInt" Id="{01fe6034-aff5-04a5-354b-d9bfc1cec0aa}">
       <Declaration><![CDATA[METHOD AreNotEqualInt
 VAR_INPUT
 	NotExpected : INT;
 	Actual : INT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF Actual = NotExpected THEN
+	ThrowDivideByZeroException();
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="AreNotEqualUint" Id="{0b1165ed-17ef-0a23-1881-dd83e6f92d4d}">
+      <Declaration><![CDATA[METHOD AreNotEqualUint
+VAR_INPUT
+	NotExpected : UINT;
+	Actual : UINT;
 END_VAR
 ]]></Declaration>
       <Implementation>

@@ -70,7 +70,7 @@ END_VAR
 		END_IF
 
 ELSE
-	AssertIsNotUndefined(_State);
+	Globals._Assert.AreNotEqualInt(StepperTerminalEnablerState.Undefined, _State);
 	
 END_CASE]]></ST>
       </Implementation>
@@ -85,7 +85,7 @@ END_CASE]]></ST>
 		EnterStateDisabled();
 
 ELSE
-	AssertIsNotUndefined(_State);
+	Globals._Assert.AreNotEqualInt(StepperTerminalEnablerState.Undefined, _State);
 
 END_CASE]]></ST>
       </Implementation>
@@ -113,7 +113,7 @@ END_CASE]]></ST>
 		END_IF
 
 ELSE
-	AssertIsNotUndefined(_State);
+	Globals._Assert.AreNotEqualInt(StepperTerminalEnablerState.Undefined, _State);
 	
 END_CASE]]></ST>
       </Implementation>
@@ -190,7 +190,7 @@ END_CASE
 		EnterStateDisabled();
 
 ELSE
-	AssertIsNotUndefined(_State);
+	Globals._Assert.AreNotEqualInt(StepperTerminalEnablerState.Undefined, _State);
 
 END_CASE]]></ST>
       </Implementation>

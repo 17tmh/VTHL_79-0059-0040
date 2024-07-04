@@ -127,7 +127,7 @@ END_CASE
       </Implementation>
     </Method>
     <Method Name="MovingParametersHaveChanged" Id="{32dce8ca-8cde-0584-1ac2-a696a93b79da}">
-      <Declaration><![CDATA[METHOD MovingParametersHaveChanged : BOOL
+      <Declaration><![CDATA[METHOD PRIVATE MovingParametersHaveChanged : BOOL
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[MovingParametersHaveChanged :=    (_TargetPosition <> _StepperTerminal.TargetPosition)
@@ -149,7 +149,7 @@ END_CASE
 		EnterStateIdle();
 
 ELSE
-	AssertIsNotUndefined(_State);
+	Globals._Assert.AreNotEqualInt(StepperTerminalTravelCommanderState.Undefined, _State);
 
 END_CASE]]></ST>
       </Implementation>
@@ -167,7 +167,7 @@ END_CASE]]></ST>
 		;
 
 ELSE
-	AssertIsNotUndefined(_State);
+	Globals._Assert.AreNotEqualInt(StepperTerminalTravelCommanderState.Undefined, _State);
 
 END_CASE]]></ST>
       </Implementation>
@@ -198,7 +198,7 @@ END_CASE]]></ST>
 		END_IF
 
 ELSE
-	AssertIsNotUndefined(_State);
+	Globals._Assert.AreNotEqualInt(StepperTerminalTravelCommanderState.Undefined, _State);
 
 END_CASE]]></ST>
       </Implementation>

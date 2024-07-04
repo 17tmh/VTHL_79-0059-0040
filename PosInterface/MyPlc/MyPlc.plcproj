@@ -63,12 +63,6 @@
     <Compile Include="Utils\Assert.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\Assert_old.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Utils\AssertIsNotUndefined.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="Utils\Blinky\Blinky.TcPOU">
       <SubType>Code</SubType>
     </Compile>
@@ -80,6 +74,10 @@
     </Compile>
     <Compile Include="Utils\ErrorStruct.TcDUT">
       <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Utils\Globals.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
     </Compile>
     <Compile Include="Utils\Next.TcPOU">
       <SubType>Code</SubType>

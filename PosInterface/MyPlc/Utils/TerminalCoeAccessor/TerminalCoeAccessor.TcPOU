@@ -204,7 +204,7 @@ END_VAR]]></Declaration>
 		END_IF
 
 ELSE
-	AssertIsNotUndefined(_State);
+	Globals._Assert.AreNotEqualInt(TerminalCoeAccessorState.Undefined, _State);
 
 END_CASE]]></ST>
       </Implementation>
@@ -263,7 +263,7 @@ END_VAR]]></Declaration>
 		END_IF
 
 ELSE
-	AssertIsNotUndefined(_State);
+	Globals._Assert.AreNotEqualInt(TerminalCoeAccessorState.Undefined, _State);
 
 END_CASE]]></ST>
       </Implementation>
@@ -281,7 +281,7 @@ END_CASE]]></ST>
 		EnterStateReady();
 		
 ELSE
-	AssertIsNotUndefined(_State);
+	Globals._Assert.AreNotEqualInt(TerminalCoeAccessorState.Undefined, _State);
 
 END_CASE]]></ST>
       </Implementation>
@@ -341,7 +341,7 @@ END_VAR]]></Declaration>
 		END_IF
 
 ELSE
-	AssertIsNotUndefined(_State);
+	Globals._Assert.AreNotEqualInt(TerminalCoeAccessorState.Undefined, _State);
 
 END_CASE]]></ST>
       </Implementation>
@@ -405,7 +405,7 @@ END_VAR]]></Declaration>
 		END_IF
 
 ELSE
-	AssertIsNotUndefined(_State);
+	Globals._Assert.AreNotEqualInt(TerminalCoeAccessorState.Undefined, _State);
 
 END_CASE]]></ST>
       </Implementation>

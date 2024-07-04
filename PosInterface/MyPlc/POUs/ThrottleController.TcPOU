@@ -125,7 +125,7 @@ CASE State OF
 		END_IF
 		
 		IF _TerminalCoeAccessor.State = TerminalCoeAccessorState.Done AND GoEvent.Q THEN
-			Assert(TRUE, _TerminalCoeAccessor.BufferUint = ReducedCurrent);
+			Assert_old(TRUE, _TerminalCoeAccessor.BufferUint = ReducedCurrent);
 			_TerminalCoeAccessor.Reset();
 			IF _TerminalCoeAccessor.State = TerminalCoeAccessorState.Ready THEN
 				State := ENABLE_STEPPER;
@@ -142,7 +142,7 @@ CASE State OF
 		IF _Enabler.State = StepperTerminalEnablerState.Enabled THEN
 			State := CALIBRATE_STEPPER;
 		ELSIF _Enabler.State = StepperTerminalEnablerState.Error THEN
-			Assert(TRUE, FALSE);
+			Assert_old(TRUE, FALSE);
 		END_IF
 		
 	CALIBRATE_STEPPER:

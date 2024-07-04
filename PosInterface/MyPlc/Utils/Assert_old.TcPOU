@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="Assert" Id="{2f5e4d7b-61bc-0730-110d-005673ff16cc}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION Assert : BOOL
+  <POU Name="Assert_old" Id="{2f5e4d7b-61bc-0730-110d-005673ff16cc}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION Assert_old : BOOL
 
 VAR_INPUT
 	Enable : BOOL;
@@ -18,7 +18,7 @@ END_VAR
 	DivisionByZero := Zero / Zero;
 END_IF
 
-Assert := Condition;]]></ST>
+Assert_old := Condition;]]></ST>
     </Implementation>
   </POU>
 </TcPlcObject>

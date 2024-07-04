@@ -8,7 +8,7 @@ VAR_INPUT
 END_VAR
 ]]></Declaration>
     <Implementation>
-      <ST><![CDATA[Assert(Enable := TRUE, Condition := State <> 0);]]></ST>
+      <ST><![CDATA[Assert_old(Enable := TRUE, Condition := State <> 0);]]></ST>
     </Implementation>
   </POU>
 </TcPlcObject>

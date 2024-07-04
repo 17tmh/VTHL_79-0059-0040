@@ -161,10 +161,10 @@ END_CASE]]></ST>
         <ST><![CDATA[CASE _State OF
 	
 	StepperTerminalTravelCommanderState.Idle:
-		
+		;
 		
 	StepperTerminalTravelCommanderState.BusySetCalibration:
-
+		;
 
 ELSE
 	AssertIsNotUndefined(_State);

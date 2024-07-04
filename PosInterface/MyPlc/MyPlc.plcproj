@@ -123,6 +123,7 @@
     <Folder Include="StepperTerminal\StepperTerminalEnabler" />
     <Folder Include="Utils" />
     <Folder Include="Utils\Blinky" />
+    <Folder Include="Utils\BinarySignalGenerator" />
     <Folder Include="Utils\TerminalCoeAccessor" />
     <Folder Include="VISUs" />
     <Folder Include="POUs" />

@@ -4,10 +4,13 @@
     <Declaration><![CDATA[FUNCTION_BLOCK TimeoutTimer
 
 VAR
-	_Timer : TON;
+	_Timer : TON := (PT := DefaultTimeToTimeout);
 	_IsRunning : BOOL := FALSE;
 END_VAR
-]]></Declaration>
+
+VAR CONSTANT
+	DefaultTimeToTimeout : TIME := T#1000MS;
+END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>

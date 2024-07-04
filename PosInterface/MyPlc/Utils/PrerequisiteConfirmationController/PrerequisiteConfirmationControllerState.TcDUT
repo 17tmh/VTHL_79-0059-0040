@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="PrerequisiteConfirmationControllerState" Id="{87906354-519d-0a0f-00cd-646cd836d7d8}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE PrerequisiteConfirmationControllerState :
+(
+	Idle,
+	PrerequisiteFulfilled,
+	ConfirmationReceived,
+	TimeoutPrerequisite,
+	TimeoutConfirmation
+);
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

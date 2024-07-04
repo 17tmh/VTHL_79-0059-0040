@@ -187,7 +187,7 @@ CASE State OF
 	CONTROLABS:
 		IF ChangeDirectionOnce THEN
 			IF PosIndex = 1 THEN
-				IF _StepperTerminal.ActualPosition > Position/2 THEN
+				IF _StepperTerminal.VirtualAxisPosition > Position/2 THEN
 					PosIndex := 0;
 					Position := PosValues[PosIndex];
 					ChangeDirectionOnce := FALSE;
@@ -283,8 +283,8 @@ StepperTerminalIsBusy := _StepperTerminal.IsBusy;
 StepperTerminalIsReadyToExecute := _StepperTerminal.IsReadyToExecute;
 StepperTerminalIsReady := _StepperTerminal.IsReady;
 
-StepperTerminalVirtualAxisPosition := _StepperTerminal.ActualPosition;
-StepperTerminalVirtualAxisVelocity := _StepperTerminal.ActualVelocity;
+StepperTerminalVirtualAxisPosition := _StepperTerminal.VirtualAxisPosition;
+StepperTerminalVirtualAxisVelocity := _StepperTerminal.VirtualAxisVelocity;
 
 StepperTerminalCounter := _StepperTerminal.CounterValue;
 

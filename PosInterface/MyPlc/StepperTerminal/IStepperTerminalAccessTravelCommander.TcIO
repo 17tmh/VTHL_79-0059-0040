@@ -12,12 +12,6 @@
         <Declaration><![CDATA[]]></Declaration>
       </Set>
     </Property>
-    <Property Name="ActualPosition" Id="{ee1a4dbb-2a49-0301-2f2d-b6a4456e228a}">
-      <Declaration><![CDATA[PROPERTY ActualPosition : UDINT]]></Declaration>
-      <Get Name="Get" Id="{eb4eb5ce-384f-005c-351e-447ed00f811b}">
-        <Declaration><![CDATA[]]></Declaration>
-      </Get>
-    </Property>
     <Property Name="Deceleration" Id="{92a1d158-3a68-01a4-3822-3ad470f69a66}">
       <Declaration><![CDATA[PROPERTY Deceleration : UINT]]></Declaration>
       <Get Name="Get" Id="{f4dbdafd-ff01-0279-0649-631c4184a7ad}">
@@ -83,6 +77,12 @@
       <Set Name="Set" Id="{d195fa77-94f4-098d-1e3b-8f1e61d35d5d}">
         <Declaration><![CDATA[]]></Declaration>
       </Set>
+    </Property>
+    <Property Name="VirtualAxisPosition" Id="{ee1a4dbb-2a49-0301-2f2d-b6a4456e228a}">
+      <Declaration><![CDATA[PROPERTY VirtualAxisPosition : UDINT]]></Declaration>
+      <Get Name="Get" Id="{eb4eb5ce-384f-005c-351e-447ed00f811b}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
     </Property>
   </Itf>
 </TcPlcObject>

@@ -25,24 +25,6 @@ END_VAR
         </Implementation>
       </Set>
     </Property>
-    <Property Name="ActualPosition" Id="{6e16fd3e-dab1-0656-273d-539208e6f38a}">
-      <Declaration><![CDATA[PROPERTY ActualPosition : UDINT]]></Declaration>
-      <Get Name="Get" Id="{8ff8a8e4-812f-06d4-0fe3-fccb34a962b9}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[ActualPosition := Data.MDP5001_511_703_704_Input.MDP5001_704_POS_Status_Actual_position;]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
-    <Property Name="ActualVelocity" Id="{ffea2d53-fa59-044d-3ae1-afb10880cc51}">
-      <Declaration><![CDATA[PROPERTY PUBLIC ActualVelocity : INT]]></Declaration>
-      <Get Name="Get" Id="{c465576a-2657-0839-0e4c-bbd0ef0b74c1}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[ActualVelocity := Data.MDP5001_511_703_704_Input.MDP5001_704_POS_Status_Actual_velocity;]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
     <Property Name="CounterValue" Id="{470d1a6a-3388-01e7-36c0-b1fda187e1a5}">
       <Declaration><![CDATA[PROPERTY PUBLIC CounterValue : UDINT]]></Declaration>
       <Get Name="Get" Id="{7ba381bc-b9de-0711-1559-0112928d7b32}">
@@ -231,6 +213,24 @@ END_VAR
           <ST><![CDATA[Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Velocity := Velocity;]]></ST>
         </Implementation>
       </Set>
+    </Property>
+    <Property Name="VirtualAxisPosition" Id="{6e16fd3e-dab1-0656-273d-539208e6f38a}">
+      <Declaration><![CDATA[PROPERTY VirtualAxisPosition : UDINT]]></Declaration>
+      <Get Name="Get" Id="{8ff8a8e4-812f-06d4-0fe3-fccb34a962b9}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[VirtualAxisPosition := Data.MDP5001_511_703_704_Input.MDP5001_704_POS_Status_Actual_position;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="VirtualAxisVelocity" Id="{ffea2d53-fa59-044d-3ae1-afb10880cc51}">
+      <Declaration><![CDATA[PROPERTY PUBLIC VirtualAxisVelocity : INT]]></Declaration>
+      <Get Name="Get" Id="{c465576a-2657-0839-0e4c-bbd0ef0b74c1}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[VirtualAxisVelocity := Data.MDP5001_511_703_704_Input.MDP5001_704_POS_Status_Actual_velocity;]]></ST>
+        </Implementation>
+      </Get>
     </Property>
     <Property Name="Warning" Id="{0ba9da6f-6d85-0769-28ac-8e6342a91cea}">
       <Declaration><![CDATA[PROPERTY Warning : BOOL]]></Declaration>

@@ -12,18 +12,6 @@
         <Declaration><![CDATA[]]></Declaration>
       </Set>
     </Property>
-    <Property Name="ActualPosition" Id="{1e972e7a-0d16-0e6c-3517-ffbba47ce022}">
-      <Declaration><![CDATA[PROPERTY ActualPosition : UDINT]]></Declaration>
-      <Get Name="Get" Id="{ee2971f0-0eda-0eba-109e-0e465dc69d68}">
-        <Declaration><![CDATA[]]></Declaration>
-      </Get>
-    </Property>
-    <Property Name="ActualVelocity" Id="{f6b401dc-74ad-0917-3fe1-3226549a945f}">
-      <Declaration><![CDATA[PROPERTY ActualVelocity : INT]]></Declaration>
-      <Get Name="Get" Id="{8c4de15b-cf21-0023-33b1-7f5abf734cfa}">
-        <Declaration><![CDATA[]]></Declaration>
-      </Get>
-    </Property>
     <Method Name="ControlMovement" Id="{50570cca-4b95-09ba-275d-fd6bab4a8deb}">
       <Declaration><![CDATA[METHOD PUBLIC ControlMovement : BOOL
 
@@ -151,6 +139,18 @@ END_VAR
       <Set Name="Set" Id="{ab1d19f9-dffa-0ae3-3a3a-4f8eb908c424}">
         <Declaration><![CDATA[]]></Declaration>
       </Set>
+    </Property>
+    <Property Name="VirtualAxisPosition" Id="{1e972e7a-0d16-0e6c-3517-ffbba47ce022}">
+      <Declaration><![CDATA[PROPERTY VirtualAxisPosition : UDINT]]></Declaration>
+      <Get Name="Get" Id="{ee2971f0-0eda-0eba-109e-0e465dc69d68}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+    <Property Name="VirtualAxisVelocity" Id="{f6b401dc-74ad-0917-3fe1-3226549a945f}">
+      <Declaration><![CDATA[PROPERTY VirtualAxisVelocity : INT]]></Declaration>
+      <Get Name="Get" Id="{8c4de15b-cf21-0023-33b1-7f5abf734cfa}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
     </Property>
     <Property Name="Warning" Id="{35e80bd2-9f63-09e8-21d0-dbbd69e1d29f}">
       <Declaration><![CDATA[PROPERTY Warning : BOOL]]></Declaration>

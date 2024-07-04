@@ -27,28 +27,6 @@ END_VAR
         </Implementation>
       </Set>
     </Property>
-    <Property Name="ActualPosition" Id="{ebc652cb-b040-0bd7-0ae1-8a18bee57c22}">
-      <Declaration><![CDATA[PROPERTY ABSTRACT ActualPosition : UDINT]]></Declaration>
-      <Get Name="Get" Id="{86c0003f-2d93-0d28-1c3f-7c166fa68c58}">
-        <Declaration><![CDATA[VAR
-END_VAR
-]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
-    <Property Name="ActualVelocity" Id="{50cace91-2fe3-0f3a-1723-22fade09dc9f}">
-      <Declaration><![CDATA[PROPERTY ABSTRACT ActualVelocity : INT]]></Declaration>
-      <Get Name="Get" Id="{b126ce3a-880a-0247-19c6-820f3e00a567}">
-        <Declaration><![CDATA[VAR
-END_VAR
-]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
     <Method Name="ControlMovement" Id="{ae9b71ff-b4dc-0c73-113d-61a99cf2daf4}">
       <Declaration><![CDATA[METHOD ControlMovement : BOOL
 
@@ -404,6 +382,28 @@ END_VAR
           <ST><![CDATA[]]></ST>
         </Implementation>
       </Set>
+    </Property>
+    <Property Name="VirtualAxisPosition" Id="{ebc652cb-b040-0bd7-0ae1-8a18bee57c22}">
+      <Declaration><![CDATA[PROPERTY ABSTRACT VirtualAxisPosition : UDINT]]></Declaration>
+      <Get Name="Get" Id="{86c0003f-2d93-0d28-1c3f-7c166fa68c58}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="VirtualAxisVelocity" Id="{50cace91-2fe3-0f3a-1723-22fade09dc9f}">
+      <Declaration><![CDATA[PROPERTY ABSTRACT VirtualAxisVelocity : INT]]></Declaration>
+      <Get Name="Get" Id="{b126ce3a-880a-0247-19c6-820f3e00a567}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Get>
     </Property>
     <Property Name="Warning" Id="{038e4703-08b3-0844-00be-f2e30f6918bb}">
       <Declaration><![CDATA[PROPERTY Warning : BOOL]]></Declaration>

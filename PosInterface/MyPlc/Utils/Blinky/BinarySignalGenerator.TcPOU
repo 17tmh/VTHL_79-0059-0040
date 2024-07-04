@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="Blinky" Id="{a1f113c7-6ab3-01a8-1d79-a84192be0276}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK Blinky
+  <POU Name="BinarySignalGenerator" Id="{a1f113c7-6ab3-01a8-1d79-a84192be0276}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK BinarySignalGenerator
 
 VAR
 	_Signal : BOOL;

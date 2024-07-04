@@ -4,8 +4,8 @@
   <element>
     <id>UMLSpecialState</id>
     <coordinates>
-      <x>160</x>
-      <y>240</y>
+      <x>150</x>
+      <y>230</y>
       <w>20</w>
       <h>20</h>
     </coordinates>
@@ -15,8 +15,8 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>170</x>
-      <y>230</y>
+      <x>160</x>
+      <y>220</y>
       <w>140</w>
       <h>40</h>
     </coordinates>
@@ -27,8 +27,8 @@ Init()</panel_attributes>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>520</x>
-      <y>150</y>
+      <x>510</x>
+      <y>140</y>
       <w>80</w>
       <h>180</h>
     </coordinates>
@@ -43,8 +43,8 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>590</x>
-      <y>190</y>
+      <x>580</x>
+      <y>180</y>
       <w>160</w>
       <h>60</h>
     </coordinates>
@@ -57,8 +57,8 @@ Run() [Loop]
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>730</x>
-      <y>150</y>
+      <x>720</x>
+      <y>140</y>
       <w>80</w>
       <h>180</h>
     </coordinates>
@@ -73,8 +73,8 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>370</x>
-      <y>250</y>
+      <x>360</x>
+      <y>240</y>
       <w>130</w>
       <h>50</h>
     </coordinates>
@@ -87,20 +87,20 @@ fg=blue</panel_attributes>
   <element>
     <id>UMLNote</id>
     <coordinates>
-      <x>80</x>
-      <y>50</y>
+      <x>70</x>
+      <y>40</y>
       <w>190</w>
       <h>40</h>
     </coordinates>
-    <panel_attributes>Blinky
+    <panel_attributes>BinarySignalGenerator
 bg=green</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>590</x>
-      <y>250</y>
+      <x>580</x>
+      <y>240</y>
       <w>160</w>
       <h>60</h>
     </coordinates>
@@ -113,8 +113,8 @@ Run() [Loop]
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>290</x>
-      <y>150</y>
+      <x>280</x>
+      <y>140</y>
       <w>90</w>
       <h>190</h>
     </coordinates>
@@ -129,8 +129,8 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>370</x>
-      <y>190</y>
+      <x>360</x>
+      <y>180</y>
       <w>170</w>
       <h>60</h>
     </coordinates>
@@ -143,8 +143,8 @@ Run()
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>480</x>
-      <y>130</y>
+      <x>470</x>
+      <y>120</y>
       <w>360</w>
       <h>230</h>
     </coordinates>

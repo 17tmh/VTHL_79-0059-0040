@@ -5,7 +5,7 @@
 
 VAR
 	Output AT %Q*: BOOL;
-	_Blinky : Blinky;
+	_Blinky : BinarySignalGenerator;
 	IsFirstCycle: BOOL := TRUE;
 END_VAR
 

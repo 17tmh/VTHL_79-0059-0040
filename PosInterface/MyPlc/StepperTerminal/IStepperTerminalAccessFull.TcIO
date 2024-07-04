@@ -75,11 +75,6 @@ END_VAR
         <Declaration><![CDATA[]]></Declaration>
       </Get>
     </Property>
-    <Method Name="SetCalibrated" Id="{4f56570e-e316-03a4-195f-9d0ce2926b32}">
-      <Declaration><![CDATA[METHOD SetCalibrated : BOOL
-
-]]></Declaration>
-    </Method>
     <Method Name="SetCounter" Id="{46a85006-d7e2-06c8-1094-26ab64f914da}">
       <Declaration><![CDATA[METHOD SetCounter : BOOL
 

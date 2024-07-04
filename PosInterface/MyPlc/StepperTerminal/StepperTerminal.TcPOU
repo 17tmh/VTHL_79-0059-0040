@@ -214,34 +214,6 @@ END_VAR
         </Implementation>
       </Get>
     </Property>
-    <Method Name="SetCalibrated" Id="{a2b26ee3-a038-0366-103f-2be1e3ba0e7b}">
-      <Declaration><![CDATA[METHOD SetCalibrated : BOOL
-
-VAR_INST
-	State: INT := 0;
-END_VAR]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[SetCalibrated := FALSE;
-
-CASE State OF
-	0:
-		IF IsReadyToExecute THEN
-			StartType := EL70x1_PositioningInterfaceStartType.SET_CALIBRATION;
-			Execute := TRUE;
-			Next(State);
-		END_IF
-	1:
-		IF IsCalibrated THEN 
-			// Counter will now be at value of 8020:08 = Calibration position
-			StartType:= EL70x1_PositioningInterfaceStartType.IDLE;
-			Execute := FALSE;
-			SetCalibrated := TRUE;
-			First(State);
-		END_IF
-
-END_CASE]]></ST>
-      </Implementation>
-    </Method>
     <Method Name="SetCounter" Id="{828c18a8-6133-0ce0-0024-322b45637a5d}">
       <Declaration><![CDATA[METHOD SetCounter : BOOL
 

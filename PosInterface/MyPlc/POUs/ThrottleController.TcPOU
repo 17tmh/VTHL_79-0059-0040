@@ -41,6 +41,14 @@ VAR
 	Wait: TON := (PT := T#2S);
 	
 	_TerminalCoeAccessor : TerminalCoeAccessor;
+	
+	_Pcc : PrerequisiteConfirmationController;
+	
+	Pre : BOOL;
+	Con : BOOL;
+	
+	IsFirstRun : BOOL := TRUE;
+	
 END_VAR
 
 VAR_OUTPUT
@@ -61,7 +69,15 @@ VAR_OUTPUT
 	StepperTerminalTargetPosition : UDINT;
 END_VAR]]></Declaration>
     <Implementation>
-      <ST><![CDATA[Wait(IN := State = CHECK);
+      <ST><![CDATA[IF IsFirstRun THEN
+	IsFirstRun := FALSE;
+	
+	_Pcc.Reset();
+	_Pcc.TimeToTimeoutPrerequisite := T#5S;
+	_Pcc.TimeToTimeoutConfirmation := T#5S;
+END_IF
+
+Wait(IN := State = CHECK);
 
 GoEvent(CLK := Go);
 
@@ -70,6 +86,8 @@ _StepperTerminal.Acceleration := Acceleration;
 _StepperTerminal.Deceleration := Acceleration;
 
 _Enabler.TimeToTimeoutReady := BusyTimeout;
+
+_Pcc.Run(Pre, Con);
 
 CASE State OF
 	

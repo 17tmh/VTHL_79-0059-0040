@@ -12,6 +12,12 @@ VAR
 	_TimerPrerequisite : TimeoutTimer;
 	_TimerConfirmation : TimeoutTimer;
 END_VAR
+
+VAR CONSTANT
+	ResultYes : INT := 0;
+	ResultWaiting : INT := 1;
+	ResultTimeout : INT := 2;
+END_VAR
 ]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
@@ -30,7 +36,7 @@ _State := PrerequisiteConfirmationControllerState.Idle;]]></ST>
       </Implementation>
     </Method>
     <Method Name="IsTrueBeforeTimeout" Id="{e0133d85-9b06-0c9f-100d-68d7e5f2f757}">
-      <Declaration><![CDATA[METHOD PRIVATE IsTrueBeforeTimeout : BOOL
+      <Declaration><![CDATA[METHOD PRIVATE IsTrueBeforeTimeout : INT
 VAR_INPUT
 	Condition : BOOL;
 	Timer : REFERENCE TO TimeoutTimer;
@@ -39,18 +45,23 @@ END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF Condition THEN
-	IsTrueBeforeTimeout := TRUE;
+	IsTrueBeforeTimeout := ResultYes;
+	RETURN;
 ELSE
-	IF IsWaiting THEN
-		Timer.Run();
-		IF Timer.HasTimeout THEN
-			IsTrueBeforeTimeout := FALSE; 
-		END_IF
-	ELSE
+	IF NOT IsWaiting THEN
 		Timer.Start();
 		IsWaiting := TRUE;
+	ELSE
+		Timer.Run();
+		IF Timer.HasTimeout THEN
+			IsTrueBeforeTimeout := ResultTimeout;
+			RETURN;
+		END_IF
 	END_IF
-END_IF	]]></ST>
+END_IF
+
+IsTrueBeforeTimeout := ResultWaiting;
+RETURN;]]></ST>
       </Implementation>
     </Method>
     <Method Name="Reset" Id="{ec4477b7-5e31-06cf-1d62-39a02bf27dfe}">
@@ -80,43 +91,39 @@ VAR_INPUT
 	Prerequisite : BOOL;
 	Confirmation : BOOL;
 END_VAR
+
+VAR
+	Result : INT;
+END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF 
 	
 	PrerequisiteConfirmationControllerState.Idle:
-		IF IsTrueBeforeTimeout(Prerequisite, _TimerPrerequisite, _IsWaitingForPrerequisite) THEN
-			_State := PrerequisiteConfirmationControllerState.PrerequisiteFulfilled;
-		ELSE
-			_State := PrerequisiteConfirmationControllerState.TimeoutPrerequisite;
-		END_IF
+		
+		Result := IsTrueBeforeTimeout(Prerequisite, _TimerPrerequisite, _IsWaitingForPrerequisite);
+		CASE Result OF
+			ResultYes:
+				_State := PrerequisiteConfirmationControllerState.PrerequisiteFulfilled;
+			ResultTimeout:
+				_State := PrerequisiteConfirmationControllerState.TimeoutPrerequisite;		
+		END_CASE
 
 	PrerequisiteConfirmationControllerState.PrerequisiteFulfilled:
-		IF IsTrueBeforeTimeout(Confirmation, _TimerConfirmation, _IsWaitingForConfirmation) THEN
-			_State := PrerequisiteConfirmationControllerState.ConfirmationReceived;
-		ELSE
-			_State := PrerequisiteConfirmationControllerState.TimeoutConfirmation;
-		END_IF
+	
+		Result := IsTrueBeforeTimeout(Confirmation, _TimerConfirmation, _IsWaitingForConfirmation);
+		CASE Result OF
+			ResultYes:
+				_State := PrerequisiteConfirmationControllerState.ConfirmationReceived;
+			ResultTimeout:
+				_State := PrerequisiteConfirmationControllerState.TimeoutConfirmation;		
+		END_CASE
 		
 ELSE
 	;
 
 END_CASE
-
-
-//		IF Prerequisite THEN
-//			_State := PrerequisiteConfirmationControllerState.PrerequisiteFulfilled;
-//		ELSE
-//			IF _IsWaitingForPrerequisite THEN
-//				_TimerPrerequisite.Run();
-//				IF _TimerPrerequisite.HasTimeout THEN
-//					_State := PrerequisiteConfirmationControllerState.TimeoutPrerequisite;
-//				END_IF
-//			ELSE
-//				_TimerPrerequisite.Start();
-//				_IsWaitingForPrerequisite := TRUE;
-//			END_IF
-//		END_IF	]]></ST>
+]]></ST>
       </Implementation>
     </Method>
     <Property Name="State" Id="{b7fe9b83-4ece-02f9-3cf6-532b6e90dd1d}">

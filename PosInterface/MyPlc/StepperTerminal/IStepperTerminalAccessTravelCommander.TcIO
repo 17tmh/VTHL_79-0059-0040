@@ -54,12 +54,6 @@
         <Declaration><![CDATA[]]></Declaration>
       </Get>
     </Property>
-    <Property Name="IsMoving" Id="{142df895-c6d3-0d04-1de3-efbabbdeb79f}">
-      <Declaration><![CDATA[PROPERTY IsMoving : BOOL]]></Declaration>
-      <Get Name="Get" Id="{5e63689d-074e-06d2-3789-1add445e4efc}">
-        <Declaration><![CDATA[]]></Declaration>
-      </Get>
-    </Property>
     <Property Name="IsReadyToExecute" Id="{ef7b9d1d-7b0a-07be-08d7-24339a39a541}">
       <Declaration><![CDATA[PROPERTY IsReadyToExecute : BOOL]]></Declaration>
       <Get Name="Get" Id="{375e9fe0-b016-09e1-328e-b67897fac5f2}">

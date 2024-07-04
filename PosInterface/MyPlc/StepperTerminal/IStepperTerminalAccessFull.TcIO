@@ -81,12 +81,6 @@ END_VAR
         <Declaration><![CDATA[]]></Declaration>
       </Get>
     </Property>
-    <Property Name="IsMoving" Id="{fa610913-46b2-0e71-3ac3-80bde0df7a0e}">
-      <Declaration><![CDATA[PROPERTY IsMoving : BOOL]]></Declaration>
-      <Get Name="Get" Id="{188c4465-8bbb-05a3-22f7-92f13dca7369}">
-        <Declaration><![CDATA[]]></Declaration>
-      </Get>
-    </Property>
     <Property Name="IsReadyToExecute" Id="{3dc5dcf8-405b-0995-0b94-67f173d54c91}">
       <Declaration><![CDATA[PROPERTY IsReadyToExecute : BOOL]]></Declaration>
       <Get Name="Get" Id="{d026d977-32ab-05ff-099f-7e46e93c0f40}">

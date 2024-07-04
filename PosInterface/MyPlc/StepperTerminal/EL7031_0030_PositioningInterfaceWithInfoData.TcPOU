@@ -137,16 +137,6 @@ END_VAR
         </Implementation>
       </Get>
     </Property>
-    <Property Name="IsMoving" Id="{edd7e87e-9757-0520-2464-78d119416f83}">
-      <Declaration><![CDATA[PROPERTY IsMoving : BOOL]]></Declaration>
-      <Get Name="Get" Id="{59b138b2-0961-0a44-0e05-9d6f254a3503}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[IsMoving :=    Data.MDP5001_300_511_703_704_Input.MDP5001_703_STM_Status_Moving_positive
-            OR Data.MDP5001_300_511_703_704_Input.MDP5001_703_STM_Status_Moving_negative;]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
     <Property Name="IsReady" Id="{263eecd3-8d66-0d89-2d54-f9c0b0ff2f8d}">
       <Declaration><![CDATA[PROPERTY PUBLIC IsReady : BOOL]]></Declaration>
       <Get Name="Get" Id="{3f2cba80-24a3-0495-2a5f-4101e8900b9d}">

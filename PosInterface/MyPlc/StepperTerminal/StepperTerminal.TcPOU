@@ -203,17 +203,6 @@ END_VAR
         </Implementation>
       </Get>
     </Property>
-    <Property Name="IsMoving" Id="{cd6d2a2c-0dae-0fbd-3648-8b21779942f6}">
-      <Declaration><![CDATA[PROPERTY ABSTRACT IsMoving : BOOL]]></Declaration>
-      <Get Name="Get" Id="{4629b571-22bc-0479-23af-2ab778085c43}">
-        <Declaration><![CDATA[VAR
-END_VAR
-]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
     <Property Name="IsReady" Id="{98cb365e-83f2-07b9-39eb-33df4a084bc5}">
       <Declaration><![CDATA[PROPERTY ABSTRACT IsReady : BOOL]]></Declaration>
       <Get Name="Get" Id="{77e87dc6-06c3-0d71-02ce-6bc194d308b1}">

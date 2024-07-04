@@ -136,16 +136,6 @@ END_CASE
 ]]></ST>
       </Implementation>
     </Method>
-    <Method Name="MovingParametersHaveChanged" Id="{32dce8ca-8cde-0584-1ac2-a696a93b79da}">
-      <Declaration><![CDATA[METHOD PRIVATE MovingParametersHaveChanged : BOOL
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[MovingParametersHaveChanged :=    (_TargetPosition <> _StepperTerminal.TargetPosition)
-							   OR (_Velocity <> _StepperTerminal.Velocity)
-							   OR (_Acceleration <> _StepperTerminal.Acceleration)
-							   OR (_Deceleration <> _StepperTerminal.Deceleration);]]></ST>
-      </Implementation>
-    </Method>
     <Method Name="Reset" Id="{19d9343c-fb4e-0c9a-266b-abe1116e045f}">
       <Declaration><![CDATA[METHOD Reset
 ]]></Declaration>
@@ -180,6 +170,16 @@ ELSE
 	Globals._Assert.AreNotEqualInt(StepperTerminalTravelCommanderState.Undefined, _State);
 
 END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="RunningParametersHaveChanged" Id="{32dce8ca-8cde-0584-1ac2-a696a93b79da}">
+      <Declaration><![CDATA[METHOD PRIVATE RunningParametersHaveChanged : BOOL
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[RunningParametersHaveChanged :=    (_TargetPosition <> _StepperTerminal.TargetPosition)
+							   OR (_Velocity <> _StepperTerminal.Velocity)
+							   OR (_Acceleration <> _StepperTerminal.Acceleration)
+							   OR (_Deceleration <> _StepperTerminal.Deceleration);]]></ST>
       </Implementation>
     </Method>
     <Method Name="SetCalibrated" Id="{647a4164-a5ec-0dfb-257a-e99b3001a93f}">

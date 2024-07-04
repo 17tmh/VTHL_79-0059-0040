@@ -5,6 +5,7 @@
 
 VAR
 	_Timer : TON;
+	_IsRunning : BOOL := FALSE;
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -23,16 +24,30 @@ END_VAR
       <Declaration><![CDATA[METHOD Reset
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_Timer(IN := FALSE);
-]]></ST>
+        <ST><![CDATA[_IsRunning := FALSE;
+_Timer(IN := FALSE);]]></ST>
       </Implementation>
     </Method>
     <Method Name="Run" Id="{c9147410-2423-0eab-1ca7-1f05c323038f}">
       <Declaration><![CDATA[METHOD Run
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_Timer(IN := TRUE);
+        <ST><![CDATA[Globals._Assert.IsTrue(_IsRunning);
+
+_Timer(IN := TRUE);
 ]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Start" Id="{21c0dc33-e369-0db7-29f6-af43cceb6810}">
+      <Declaration><![CDATA[METHOD Start
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[Globals._Assert.IsFalse(_IsRunning);
+
+_IsRunning := TRUE;
+_Timer(IN := TRUE);
+
+	]]></ST>
       </Implementation>
     </Method>
     <Property Name="TimeToTimeout" Id="{8460d895-24ac-06cd-11d8-2c33270820ea}">

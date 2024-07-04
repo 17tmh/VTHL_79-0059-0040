@@ -99,7 +99,7 @@ END_CASE]]></ST>
 	StepperTerminalEnablerState.Disabled:
 		IF _StepperTerminal.IsReadyToEnable THEN
 			_Timer.Reset();
-			_Timer.Run();
+			_Timer.Start();
 			_StepperTerminal.EnableBit := TRUE;
 			_State := StepperTerminalEnablerState.Busy;
 		END_IF

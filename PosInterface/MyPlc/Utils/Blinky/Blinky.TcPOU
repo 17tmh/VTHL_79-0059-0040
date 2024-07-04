@@ -83,14 +83,14 @@ END_CASE]]></ST>
         <ST><![CDATA[CASE _State OF
 	
 	BlinkyState.Idle:
-		_TimerOn.Run();
+		_TimerOn.Start();
 		EnterStateOn();
 		
 	BlinkyState.On:
 		_TimerOn.Run();
 		IF _TimerOn.HasTimeout THEN
 			_TimerOn.Reset();
-			_TimerOff.Run();
+			_TimerOff.Start();
 			EnterStateOff();
 		END_IF
 		
@@ -98,7 +98,7 @@ END_CASE]]></ST>
 		_TimerOff.Run();
 		IF _TimerOff.HasTimeout THEN
 			_TimerOff.Reset();
-			_TimerOn.Run();
+			_TimerOn.Start();
 			EnterStateOn();
 		END_IF
 	

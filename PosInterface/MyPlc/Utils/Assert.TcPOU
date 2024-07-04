@@ -80,7 +80,7 @@ VAR_INPUT
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[IF Condition = FALSE THEN
+        <ST><![CDATA[IF Condition THEN
 	ThrowDivideByZeroException();
 END_IF]]></ST>
       </Implementation>
@@ -92,7 +92,7 @@ VAR_INPUT
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[IF NOT Condition = TRUE THEN
+        <ST><![CDATA[IF NOT Condition THEN
 	ThrowDivideByZeroException();
 END_IF]]></ST>
       </Implementation>

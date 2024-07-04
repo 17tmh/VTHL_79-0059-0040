@@ -18,7 +18,7 @@ END_VAR
 
 VAR CONSTANT
 	ErrorParameterChangedWhileBusy : ErrorStruct := (Id := 1, Text := 'Paremter was changed while busy');
-	ErrorCoESdoWriterReaderError : ErrorStruct := (Id := 2, Text := 'Internal access function block has error');
+	ErrorCoESdoWriterReaderError : ErrorStruct := (Id := 2, Text := 'Check CoESdoWriterReaderErrorId for error of internal function block');
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>

@@ -65,11 +65,21 @@ END_VAR]]></Declaration>
         </Implementation>
       </Set>
     </Property>
+    <Method Name="EnterStateBusySetCalibration" Id="{541b8561-b7bd-00b5-3c9b-3a2c697c5f88}">
+      <Declaration><![CDATA[METHOD PRIVATE EnterStateBusySetCalibration
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.SET_CALIBRATION;
+_StepperTerminal.Execute := TRUE;
+_State := StepperTerminalTravelCommanderState.BusySetCalibration;]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="EnterStateDoneSetCalibration" Id="{930e49d5-d8d0-0502-153b-7a9c16f95bd8}">
       <Declaration><![CDATA[METHOD PRIVATE EnterStateDoneSetCalibration
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_State := StepperTerminalTravelCommanderState.DoneSetCalibration;]]></ST>
+        <ST><![CDATA[_StepperTerminal.Execute := FALSE;
+_State := StepperTerminalTravelCommanderState.DoneSetCalibration;]]></ST>
       </Implementation>
     </Method>
     <Method Name="EnterStateError" Id="{475caccf-832d-0d42-23c8-e4f2d4dacdc2}">
@@ -88,8 +98,8 @@ _State := StepperTerminalTravelCommanderState.Error;]]></ST>
       <Declaration><![CDATA[METHOD PRIVATE EnterStateIdle
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_StepperTerminal.StartType:= EL70x1_PositioningInterfaceStartType.IDLE;
-_StepperTerminal.Execute := FALSE;
+        <ST><![CDATA[_StepperTerminal.Execute := FALSE;
+_StepperTerminal.StartType:= EL70x1_PositioningInterfaceStartType.IDLE;
 
 _ErrorHelper.ClearError();
 _State := StepperTerminalTravelCommanderState.Idle;]]></ST>
@@ -181,10 +191,8 @@ END_CASE]]></ST>
 	StepperTerminalTravelCommanderState.Idle:
 		IF _StepperTerminal.IsReadyToExecute THEN
 			_Timer.Reset();
-			_Timer.Run();
-			_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.SET_CALIBRATION;
-			_StepperTerminal.Execute := TRUE;
-			_State := StepperTerminalTravelCommanderState.BusySetCalibration;
+			_Timer.Start();
+			EnterStateBusySetCalibration();
 		ELSE
 			EnterStateError(ErrorNotReadyToExecute);
 		END_IF

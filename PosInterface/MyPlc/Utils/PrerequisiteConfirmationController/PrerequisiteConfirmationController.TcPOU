@@ -41,7 +41,7 @@ END_VAR
 	IsTrueBeforeTimeout := ResultYes;
 	RETURN;
 ELSE
-	IF Timer.IsRunning THEN
+	IF Timer.WasStarted THEN
 		Timer.Run();
 		IF Timer.HasTimeout THEN
 			IsTrueBeforeTimeout := ResultTimeout;

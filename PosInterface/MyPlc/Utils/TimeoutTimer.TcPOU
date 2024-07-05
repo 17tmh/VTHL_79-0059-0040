@@ -5,7 +5,7 @@
 
 VAR
 	_Timer : TON := (PT := DefaultTimeToTimeout);
-	_IsRunning : BOOL := FALSE;
+	_WasStarted : BOOL := FALSE;
 END_VAR
 
 VAR CONSTANT
@@ -23,20 +23,11 @@ END_VAR]]></Declaration>
         </Implementation>
       </Get>
     </Property>
-    <Property Name="IsRunning" Id="{ef2a6006-cb37-05ed-3d97-dd6a80e9a768}">
-      <Declaration><![CDATA[PROPERTY IsRunning : BOOL]]></Declaration>
-      <Get Name="Get" Id="{3d2da618-5628-0e13-1e27-a9285197be48}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[IsRunning := _IsRunning;]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
     <Method Name="Reset" Id="{cc5918a1-a016-0697-025a-96c73c933bf3}">
       <Declaration><![CDATA[METHOD Reset
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_IsRunning := FALSE;
+        <ST><![CDATA[_WasStarted := FALSE;
 _Timer(IN := FALSE);]]></ST>
       </Implementation>
     </Method>
@@ -44,7 +35,7 @@ _Timer(IN := FALSE);]]></ST>
       <Declaration><![CDATA[METHOD Run
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(_IsRunning);
+        <ST><![CDATA[Globals._Assert.IsTrue(_WasStarted);
 
 _Timer(IN := TRUE);
 ]]></ST>
@@ -54,9 +45,9 @@ _Timer(IN := TRUE);
       <Declaration><![CDATA[METHOD Start
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsFalse(_IsRunning);
+        <ST><![CDATA[Globals._Assert.IsFalse(_WasStarted);
 
-_IsRunning := TRUE;
+_WasStarted := TRUE;
 _Timer(IN := TRUE);
 
 	]]></ST>
@@ -76,6 +67,15 @@ _Timer(IN := TRUE);
           <ST><![CDATA[_Timer.PT := TimeToTimeout;]]></ST>
         </Implementation>
       </Set>
+    </Property>
+    <Property Name="WasStarted" Id="{ef2a6006-cb37-05ed-3d97-dd6a80e9a768}">
+      <Declaration><![CDATA[PROPERTY WasStarted : BOOL]]></Declaration>
+      <Get Name="Get" Id="{3d2da618-5628-0e13-1e27-a9285197be48}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[WasStarted := _WasStarted;]]></ST>
+        </Implementation>
+      </Get>
     </Property>
   </POU>
 </TcPlcObject>

@@ -31,7 +31,7 @@ VAR_INPUT
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[ScaledCounterValueHelper.Init(
+        <ST><![CDATA[ScaledCounterValueHelper.Update(
 	SupportPoint1_x := Point1_Encoder,
     SupportPoint1_y := Point1_Scaled,
     SupportPoint2_x := Point2_Encoder,

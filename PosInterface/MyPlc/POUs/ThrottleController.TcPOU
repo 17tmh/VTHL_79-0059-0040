@@ -52,6 +52,7 @@ VAR
 END_VAR
 
 VAR_OUTPUT
+	StepperTerminalEnable : BOOL;
 	StepperTerminalExecute : BOOL;	
 
 	StepperTerminalError : BOOL;
@@ -292,7 +293,8 @@ END_IF]]></ST>
       <Declaration><![CDATA[METHOD UpdateOutput
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[StepperTerminalExecute := _StepperTerminal.Execute;
+        <ST><![CDATA[StepperTerminalEnable := _StepperTerminal.EnableBit;
+StepperTerminalExecute := _StepperTerminal.Execute;
 
 StepperTerminalError := _StepperTerminal.Error;
 StepperTerminalWarning := _StepperTerminal.Warning;

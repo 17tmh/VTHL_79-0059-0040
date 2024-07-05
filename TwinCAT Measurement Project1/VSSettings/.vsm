@@ -26,6 +26,12 @@
               <Children />
             </Node>
             <Node>
+              <Title>StepperTerminalEnable</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+            <Node>
               <Title>StepperTerminalExecute</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
@@ -167,6 +173,12 @@
                 </Node>
                 <Node>
                   <Title>StepperTerminalExecute</Title>
+                  <Expanded>False</Expanded>
+                  <FileName></FileName>
+                  <Children />
+                </Node>
+                <Node>
+                  <Title>StepperTerminalEnable</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />

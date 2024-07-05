@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <Itf Name="IEmpty" Id="{a36f64c0-a80f-0561-1063-f8e8713bdcab}">
+    <Declaration><![CDATA[INTERFACE IEmpty
+]]></Declaration>
+  </Itf>
+</TcPlcObject>

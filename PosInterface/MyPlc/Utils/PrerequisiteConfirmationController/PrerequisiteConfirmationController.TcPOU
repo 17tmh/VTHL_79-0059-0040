@@ -37,7 +37,9 @@ VAR_INPUT
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[IF Condition THEN
+        <ST><![CDATA[Globals._Assert.IsTrue(__ISVALIDREF(Timer));
+
+IF Condition THEN
 	IsTrueBeforeTimeout := ResultYes;
 	RETURN;
 ELSE

@@ -232,7 +232,8 @@ VAR_INPUT
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_StepperTerminal := StepperTerminal;
+        <ST><![CDATA[Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
+_StepperTerminal := StepperTerminal;
 
 _TerminalCoeAccessor.Init(EthercatMasterNetId := '5.88.77.194.2.1', EthercatSlaveAddress := 1005);
 

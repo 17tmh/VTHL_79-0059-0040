@@ -124,6 +124,7 @@ END_VAR
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	StepperTerminalTravelCommanderState.Undefined:
+		Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
 		_StepperTerminal := StepperTerminal;
 		_Timer.TimeToTimeout := DefaultTimeToTimeoutCalibrated;
 		

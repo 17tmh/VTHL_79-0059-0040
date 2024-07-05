@@ -76,6 +76,9 @@
       <SubType>Code</SubType>
       <LinkAlways>true</LinkAlways>
     </Compile>
+    <Compile Include="Utils\IEmpty.TcIO">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Utils\Next.TcPOU">
       <SubType>Code</SubType>
     </Compile>

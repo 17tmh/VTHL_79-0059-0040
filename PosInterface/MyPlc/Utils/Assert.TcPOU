@@ -97,6 +97,18 @@ END_VAR
 END_IF]]></ST>
       </Implementation>
     </Method>
+    <Method Name="IsValidInterfaceVariable" Id="{6d64c07d-c648-0471-12ac-f1136d5deb41}">
+      <Declaration><![CDATA[METHOD IsValidInterfaceVariable
+VAR_INPUT
+	InterfaceVariable : IEmpty;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF InterfaceVariable = 0 THEN
+	ThrowDivideByZeroException();
+END_IF]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="ThrowDivideByZeroException" Id="{4c80861c-2227-07bb-1815-dcd5cd77e926}">
       <Declaration><![CDATA[METHOD PRIVATE ThrowDivideByZeroException : INT
 

@@ -6,8 +6,8 @@
 VAR
 	_Signal : BOOL;
 	_State : (Idle, On, Off) := Idle;
-	_TimerOn : TimeoutTimer;
-	_TimerOff : TimeoutTimer;
+	_TimerOn : TimeoutTimer(_TimeOnDefault);
+	_TimerOff : TimeoutTimer(_TimeOffDefault);
 END_VAR
 
 VAR CONSTANT
@@ -52,10 +52,7 @@ _State := On;]]></ST>
 
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_TimerOn.TimeToTimeout := _TimeOnDefault;
-_TimerOff.TimeToTimeout := _TimeOffDefault;
-
-EnterStateIdle();]]></ST>
+        <ST><![CDATA[EnterStateIdle();]]></ST>
       </Implementation>
     </Method>
     <Method Name="Reset" Id="{1fbb65bf-e884-0251-00ea-415e7f3f9e6b}">

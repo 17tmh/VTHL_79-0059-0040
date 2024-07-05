@@ -7,15 +7,15 @@ FUNCTION_BLOCK StepperTerminalEnabler
 VAR
 	_StepperTerminal : IStepperTerminalAccessEnabler;
 	_State : StepperTerminalEnablerState;
-	_Timer : TimeoutTimer;
+	_Timer : TimeoutTimer(_TimeToTimeoutReadyDefault);
 	_ErrorHelper : ErrorHelper;
 END_VAR
 
 VAR CONSTANT
-	DefaultTimeToTimeoutReady : TIME := T#1000MS;
+	_TimeToTimeoutReadyDefault : TIME := T#1000MS;
 
-	ErrorReadyTimeout : ErrorStruct := (Id := 1, Text := 'Ready timeout when enabling');
-	ErrorReadyLost : ErrorStruct := (Id := 2, Text := 'Ready lost while enabled');
+	_ErrorReadyTimeout : ErrorStruct := (Id := 1, Text := 'Ready timeout when enabling');
+	_ErrorReadyLost : ErrorStruct := (Id := 2, Text := 'Ready lost while enabled');
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -66,7 +66,7 @@ END_VAR
 
 	StepperTerminalEnablerState.Enabled:
 		IF NOT _StepperTerminal.IsReady THEN
-			EnterStateError(ErrorReadyLost);
+			EnterStateError(_ErrorReadyLost);
 		END_IF
 
 ELSE
@@ -109,7 +109,7 @@ END_CASE]]></ST>
 		IF _StepperTerminal.IsReady THEN
 			EnterStateEnabled();
 		ELSIF _Timer.HasTimeout THEN
-			EnterStateError(ErrorReadyTimeout);
+			EnterStateError(_ErrorReadyTimeout);
 		END_IF
 
 ELSE
@@ -170,7 +170,7 @@ END_VAR
 	StepperTerminalEnablerState.Undefined:
 		Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
 		_StepperTerminal := StepperTerminal;
-		_Timer.TimeToTimeout := DefaultTimeToTimeoutReady;
+		_Timer.TimeToTimeout := _TimeToTimeoutReadyDefault;
 		
 		EnterStateDisabled();
 	

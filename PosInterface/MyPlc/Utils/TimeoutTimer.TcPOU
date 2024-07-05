@@ -4,16 +4,24 @@
     <Declaration><![CDATA[FUNCTION_BLOCK TimeoutTimer
 
 VAR
-	_Timer : TON := (PT := DefaultTimeToTimeout);
+	_Timer : TON;
 	_WasStarted : BOOL := FALSE;
-END_VAR
-
-VAR CONSTANT
-	DefaultTimeToTimeout : TIME := T#1000MS;
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
+    <Method Name="FB_init" Id="{b00b7add-17c2-030d-3e4a-cb557bbb9e48}">
+      <Declaration><![CDATA[METHOD FB_init : BOOL
+VAR_INPUT
+	bInitRetains : BOOL; // if TRUE, the retain variables are initialized (warm start / cold start)
+	bInCopyCode : BOOL;  // if TRUE, the instance afterwards gets moved into the copy code (online change)
+	TimeToTimeout : TIME;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_Timer.PT := TimeToTimeout;]]></ST>
+      </Implementation>
+    </Method>
     <Property Name="HasTimeout" Id="{4e25416a-21a6-01b9-26d9-53b22222220c}">
       <Declaration><![CDATA[PROPERTY HasTimeout : BOOL]]></Declaration>
       <Get Name="Get" Id="{a96bd909-2704-0d4e-1748-d7ffdeebc4b8}">

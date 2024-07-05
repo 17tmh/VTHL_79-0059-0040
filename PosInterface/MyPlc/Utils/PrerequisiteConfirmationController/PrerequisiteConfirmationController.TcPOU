@@ -6,14 +6,16 @@
 VAR
 	_State : PrerequisiteConfirmationControllerState;
 	
-	_TimerPrerequisite : TimeoutTimer;
-	_TimerConfirmation : TimeoutTimer;
+	_TimerPrerequisite : TimeoutTimer(_TimeoutDefault);
+	_TimerConfirmation : TimeoutTimer(_TimeoutDefault);
 END_VAR
 
 VAR CONSTANT
-	ResultYes : INT := 0;
-	ResultNo : INT := 1;
-	ResultWaiting : INT := 2;
+	_TimeoutDefault : TIME := T#5000MS;
+
+	_ResultYes : INT := 0;
+	_ResultNo : INT := 1;
+	_ResultWaiting : INT := 2;
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -40,7 +42,7 @@ END_VAR
         <ST><![CDATA[Globals._Assert.IsTrue(__ISVALIDREF(Timer));
 
 IF Condition THEN
-	IsTrueBeforeTimeout := ResultYes;
+	IsTrueBeforeTimeout := _ResultYes;
 	RETURN;
 ELSE
 	
@@ -51,13 +53,13 @@ ELSE
 	END_IF
 	
 	IF Timer.HasTimeout THEN
-		IsTrueBeforeTimeout := ResultNo;
+		IsTrueBeforeTimeout := _ResultNo;
 		RETURN;
 	END_IF
 	
 END_IF
 
-IsTrueBeforeTimeout := ResultWaiting;
+IsTrueBeforeTimeout := _ResultWaiting;
 ]]></ST>
       </Implementation>
     </Method>
@@ -102,9 +104,9 @@ END_VAR
 		
 		Result := IsTrueBeforeTimeout(Prerequisite, _TimerPrerequisite);
 		CASE Result OF
-			ResultYes:
+			_ResultYes:
 				_State := PrerequisiteConfirmationControllerState.PrerequisiteFulfilled;
-			ResultNo:
+			_ResultNo:
 				_State := PrerequisiteConfirmationControllerState.PrerequisiteTimeout;		
 		END_CASE
 
@@ -112,9 +114,9 @@ END_VAR
 	
 		Result := IsTrueBeforeTimeout(Confirmation, _TimerConfirmation);
 		CASE Result OF
-			ResultYes:
+			_ResultYes:
 				_State := PrerequisiteConfirmationControllerState.ConfirmationReceived;
-			ResultNo:
+			_ResultNo:
 				_State := PrerequisiteConfirmationControllerState.ConfirmationTimeout;		
 		END_CASE
 

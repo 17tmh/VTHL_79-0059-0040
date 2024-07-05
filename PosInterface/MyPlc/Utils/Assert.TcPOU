@@ -22,6 +22,19 @@ END_VAR
 END_IF]]></ST>
       </Implementation>
     </Method>
+    <Method Name="AreEqualLreal" Id="{8aebc3ab-31ba-029a-2437-751569bc2aba}">
+      <Declaration><![CDATA[METHOD AreEqualLreal
+VAR_INPUT
+	Expected : LREAL;
+	Actual : LREAL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF Actual <> Expected THEN
+	ThrowDivideByZeroException();
+END_IF]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="AreEqualUint" Id="{2e869a93-2622-00d9-05ab-05b82722de53}">
       <Declaration><![CDATA[METHOD AreEqualUint
 VAR_INPUT
@@ -40,6 +53,19 @@ END_IF]]></ST>
 VAR_INPUT
 	NotExpected : INT;
 	Actual : INT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF Actual = NotExpected THEN
+	ThrowDivideByZeroException();
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="AreNotEqualLreal" Id="{b01e4487-206d-0579-262e-c14970d8487a}">
+      <Declaration><![CDATA[METHOD AreNotEqualLreal
+VAR_INPUT
+	NotExpected : LREAL;
+	Actual : LREAL;
 END_VAR
 ]]></Declaration>
       <Implementation>

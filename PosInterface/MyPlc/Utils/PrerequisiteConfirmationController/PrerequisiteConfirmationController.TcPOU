@@ -12,8 +12,8 @@ END_VAR
 
 VAR CONSTANT
 	ResultYes : INT := 0;
-	ResultWaiting : INT := 1;
-	ResultTimeout : INT := 2;
+	ResultNo : INT := 1;
+	ResultWaiting : INT := 2;
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -41,15 +41,18 @@ END_VAR
 	IsTrueBeforeTimeout := ResultYes;
 	RETURN;
 ELSE
+	
 	IF Timer.WasStarted THEN
 		Timer.Run();
-		IF Timer.HasTimeout THEN
-			IsTrueBeforeTimeout := ResultTimeout;
-			RETURN;
-		END_IF
 	ELSE
 		Timer.Start();
 	END_IF
+	
+	IF Timer.HasTimeout THEN
+		IsTrueBeforeTimeout := ResultNo;
+		RETURN;
+	END_IF
+	
 END_IF
 
 IsTrueBeforeTimeout := ResultWaiting;
@@ -99,7 +102,7 @@ END_VAR
 		CASE Result OF
 			ResultYes:
 				_State := PrerequisiteConfirmationControllerState.PrerequisiteFulfilled;
-			ResultTimeout:
+			ResultNo:
 				_State := PrerequisiteConfirmationControllerState.PrerequisiteTimeout;		
 		END_CASE
 
@@ -109,7 +112,7 @@ END_VAR
 		CASE Result OF
 			ResultYes:
 				_State := PrerequisiteConfirmationControllerState.ConfirmationReceived;
-			ResultTimeout:
+			ResultNo:
 				_State := PrerequisiteConfirmationControllerState.ConfirmationTimeout;		
 		END_CASE
 

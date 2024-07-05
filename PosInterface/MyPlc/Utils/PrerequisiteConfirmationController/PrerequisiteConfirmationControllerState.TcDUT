@@ -7,9 +7,9 @@ TYPE PrerequisiteConfirmationControllerState :
 (
 	Idle,
 	PrerequisiteFulfilled,
+	PrerequisiteTimeout,
 	ConfirmationReceived,
-	TimeoutPrerequisite,
-	TimeoutConfirmation
+	ConfirmationTimeout
 );
 END_TYPE
 ]]></Declaration>

@@ -59,7 +59,7 @@ bg=green</panel_attributes>
       <w>200</w>
       <h>60</h>
     </coordinates>
-    <panel_attributes>TimeoutPrerequisite
+    <panel_attributes>PrerequisiteTimeout
 -
 
 
@@ -103,7 +103,7 @@ Run() [Loop]</panel_attributes>
       <w>200</w>
       <h>60</h>
     </coordinates>
-    <panel_attributes>TimeoutConfirmation
+    <panel_attributes>ConfirmationTimeout
 -
 
 

@@ -23,6 +23,15 @@ END_VAR]]></Declaration>
         </Implementation>
       </Get>
     </Property>
+    <Property Name="IsRunning" Id="{ef2a6006-cb37-05ed-3d97-dd6a80e9a768}">
+      <Declaration><![CDATA[PROPERTY IsRunning : BOOL]]></Declaration>
+      <Get Name="Get" Id="{3d2da618-5628-0e13-1e27-a9285197be48}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[IsRunning := _IsRunning;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Method Name="Reset" Id="{cc5918a1-a016-0697-025a-96c73c933bf3}">
       <Declaration><![CDATA[METHOD Reset
 ]]></Declaration>

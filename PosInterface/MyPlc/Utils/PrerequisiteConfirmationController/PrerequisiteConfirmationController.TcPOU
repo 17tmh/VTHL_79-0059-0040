@@ -131,29 +131,29 @@ END_CASE
         </Implementation>
       </Get>
     </Property>
-    <Property Name="TimeToTimeoutConfirmation" Id="{c7e0d690-c7d0-0ffa-25b4-21d214387301}">
-      <Declaration><![CDATA[PROPERTY TimeToTimeoutConfirmation : TIME]]></Declaration>
+    <Property Name="TimeoutConfirmation" Id="{c7e0d690-c7d0-0ffa-25b4-21d214387301}">
+      <Declaration><![CDATA[PROPERTY TimeoutConfirmation : TIME]]></Declaration>
       <Get Name="Get" Id="{ee2c1ea9-d569-0192-222e-6f9d7ac8debb}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeToTimeoutConfirmation := _TimerConfirmation.TimeToTimeout;]]></ST>
+          <ST><![CDATA[TimeoutConfirmation := _TimerConfirmation.Timeout;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{19a98fdc-2f93-0d4d-23a1-e7a2771b0743}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_TimerConfirmation.TimeToTimeout := TimeToTimeoutConfirmation;]]></ST>
+          <ST><![CDATA[_TimerConfirmation.Timeout := TimeoutConfirmation;]]></ST>
         </Implementation>
       </Set>
     </Property>
-    <Property Name="TimeToTimeoutPrerequisite" Id="{7827ba71-8ef3-0b44-08d9-f163dba9111a}">
-      <Declaration><![CDATA[PROPERTY TimeToTimeoutPrerequisite : TIME]]></Declaration>
+    <Property Name="TimeoutPrerequisite" Id="{7827ba71-8ef3-0b44-08d9-f163dba9111a}">
+      <Declaration><![CDATA[PROPERTY TimeoutPrerequisite : TIME]]></Declaration>
       <Get Name="Get" Id="{b6ecb550-c3d1-05fe-38b1-500975065b88}">
         <Declaration><![CDATA[VAR
 END_VAR
 ]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeToTimeoutPrerequisite := _TimerPrerequisite.TimeToTimeout;]]></ST>
+          <ST><![CDATA[TimeoutPrerequisite := _TimerPrerequisite.Timeout;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{d958e3ac-46be-09d3-3a00-24c1ccff1c26}">
@@ -161,7 +161,7 @@ END_VAR
 END_VAR
 ]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_TimerPrerequisite.TimeToTimeout := TimeToTimeoutPrerequisite;]]></ST>
+          <ST><![CDATA[_TimerPrerequisite.Timeout := TimeoutPrerequisite;]]></ST>
         </Implementation>
       </Set>
     </Property>

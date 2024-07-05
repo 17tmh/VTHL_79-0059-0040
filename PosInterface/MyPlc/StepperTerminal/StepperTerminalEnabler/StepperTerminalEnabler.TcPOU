@@ -12,7 +12,7 @@ VAR
 END_VAR
 
 VAR CONSTANT
-	_TimeToTimeoutReadyDefault : TIME := T#1000MS;
+	_TimeoutReadyDefault : TIME := T#1000MS;
 
 	_ErrorNotReadyToEnable : ErrorStruct := (Id := 1, Text := 'Not ready to enable');
 	_ErrorReadyTimeout : ErrorStruct := (Id := 2, Text := 'Ready timeout when enabling');
@@ -175,8 +175,8 @@ END_VAR
 		Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
 		_StepperTerminal := StepperTerminal;
 		
-		_Pcc.TimeToTimeoutPrerequisite := Globals.TimeZero;
-		_Pcc.TimeToTimeoutConfirmation := _TimeToTimeoutReadyDefault;
+		_Pcc.TimeoutPrerequisite := Globals.TimeZero;
+		_Pcc.TimeoutConfirmation := _TimeoutReadyDefault;
 		
 		EnterStateDisabled();
 ELSE
@@ -216,13 +216,13 @@ END_CASE]]></ST>
       <Get Name="Get" Id="{7d69e315-8de1-00cf-18cc-3284610e981f}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeToTimeoutReady := _Pcc.TimeToTimeoutConfirmation;]]></ST>
+          <ST><![CDATA[TimeToTimeoutReady := _Pcc.TimeoutConfirmation;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{47fb61dc-b5bd-0948-1f34-8c42b41607d7}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_Pcc.TimeToTimeoutConfirmation := TimeToTimeoutReady;]]></ST>
+          <ST><![CDATA[_Pcc.TimeoutConfirmation := TimeToTimeoutReady;]]></ST>
         </Implementation>
       </Set>
     </Property>

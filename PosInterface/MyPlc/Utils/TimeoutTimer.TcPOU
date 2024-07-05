@@ -61,18 +61,18 @@ _Timer(IN := TRUE);
 	]]></ST>
       </Implementation>
     </Method>
-    <Property Name="TimeToTimeout" Id="{8460d895-24ac-06cd-11d8-2c33270820ea}">
-      <Declaration><![CDATA[PROPERTY TimeToTimeout : TIME]]></Declaration>
+    <Property Name="Timeout" Id="{8460d895-24ac-06cd-11d8-2c33270820ea}">
+      <Declaration><![CDATA[PROPERTY Timeout : TIME]]></Declaration>
       <Get Name="Get" Id="{880fb3e2-7aa7-08c9-3708-2efbbe263df7}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeToTimeout := _Timer.PT;]]></ST>
+          <ST><![CDATA[Timeout := _Timer.PT;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{7d797c8f-cfd4-0b7d-196a-cdc838eadcb3}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_Timer.PT := TimeToTimeout;]]></ST>
+          <ST><![CDATA[_Timer.PT := Timeout;]]></ST>
         </Implementation>
       </Set>
     </Property>

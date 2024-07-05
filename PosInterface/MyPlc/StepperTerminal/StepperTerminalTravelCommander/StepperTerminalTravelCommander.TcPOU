@@ -7,7 +7,7 @@ FUNCTION_BLOCK StepperTerminalTravelCommander
 VAR
 	_StepperTerminal : IStepperTerminalAccessTravelCommander;
 	_State : StepperTerminalTravelCommanderState;
-	_Timer : TimeoutTimer(_TimeToTimeoutCalibratedDefault);
+	_Timer : TimeoutTimer(_TimeoutCalibratedDefault);
 	_ErrorHelper : ErrorHelper;
 	
 	_TargetPosition : UDINT;
@@ -17,7 +17,7 @@ VAR
 END_VAR
 
 VAR CONSTANT
-	_TimeToTimeoutCalibratedDefault : TIME := T#1000MS;	
+	_TimeoutCalibratedDefault : TIME := T#1000MS;	
 
 	_ErrorNotReadyToExecute : ErrorStruct  := (Id := 1, Text := 'Terminal not ready to execute travel command');
 	_ErrorFailedToSetCalibrated : ErrorStruct  := (Id := 1, Text := 'Failed to set the calibrated bit');
@@ -126,7 +126,7 @@ END_VAR
 	StepperTerminalTravelCommanderState.Undefined:
 		Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
 		_StepperTerminal := StepperTerminal;
-		_Timer.TimeToTimeout := _TimeToTimeoutCalibratedDefault;
+		_Timer.Timeout := _TimeoutCalibratedDefault;
 		
 		EnterStateIdle();
 	
@@ -242,13 +242,13 @@ END_CASE]]></ST>
       <Get Name="Get" Id="{6f388c07-e436-0778-2dbd-e155b3069f08}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeToTimeoutCalibrated := _Timer.TimeToTimeout;]]></ST>
+          <ST><![CDATA[TimeToTimeoutCalibrated := _Timer.Timeout;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{43d16000-738e-0b97-3d69-f1c09440e72a}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_Timer.TimeToTimeout := TimeToTimeoutCalibrated;]]></ST>
+          <ST><![CDATA[_Timer.Timeout := TimeToTimeoutCalibrated;]]></ST>
         </Implementation>
       </Set>
     </Property>

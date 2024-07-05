@@ -116,13 +116,13 @@ END_CASE]]></ST>
       <Get Name="Get" Id="{40f96e33-ec2c-012c-1762-271189599d76}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeOff := _TimerOff.TimeToTimeout;]]></ST>
+          <ST><![CDATA[TimeOff := _TimerOff.Timeout;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{f16f9119-0d18-06f1-1185-86b23f89cc20}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_TimerOff.TimeToTimeout := TimeOff;]]></ST>
+          <ST><![CDATA[_TimerOff.Timeout := TimeOff;]]></ST>
         </Implementation>
       </Set>
     </Property>
@@ -131,13 +131,13 @@ END_CASE]]></ST>
       <Get Name="Get" Id="{78c172d8-069e-043d-326f-01ff38944a75}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeOn := _TimerOn.TimeToTimeout;]]></ST>
+          <ST><![CDATA[TimeOn := _TimerOn.Timeout;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{4eaae945-c305-0879-0595-dcfe69d8e15e}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_TimerOn.TimeToTimeout := TimeOn;]]></ST>
+          <ST><![CDATA[_TimerOn.Timeout := TimeOn;]]></ST>
         </Implementation>
       </Set>
     </Property>

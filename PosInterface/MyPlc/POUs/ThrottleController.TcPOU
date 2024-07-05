@@ -74,8 +74,8 @@ END_VAR]]></Declaration>
 	IsFirstRun := FALSE;
 	
 	_Pcc.Reset();
-	_Pcc.TimeToTimeoutPrerequisite := T#5S;
-	_Pcc.TimeToTimeoutConfirmation := T#5S;
+	_Pcc.TimeoutPrerequisite := T#5S;
+	_Pcc.TimeoutConfirmation := T#5S;
 END_IF
 
 Wait(IN := State = CHECK);

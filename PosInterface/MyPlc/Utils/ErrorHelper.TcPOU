@@ -4,7 +4,7 @@
     <Declaration><![CDATA[FUNCTION_BLOCK ErrorHelper
 
 VAR
-	_Error : ErrorStruct;
+	_Error : ErrorStruct := ErrorNone;
 END_VAR
 
 VAR CONSTANT

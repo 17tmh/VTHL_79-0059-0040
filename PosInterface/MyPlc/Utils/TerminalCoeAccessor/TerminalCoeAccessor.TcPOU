@@ -17,8 +17,8 @@ VAR
 END_VAR
 
 VAR CONSTANT
-	ErrorParameterChangedWhileBusy : ErrorStruct := (Id := 1, Text := 'Paremter was changed while busy');
-	ErrorCoESdoWriterReaderError : ErrorStruct := (Id := 2, Text := 'Check CoESdoWriterReaderErrorId for error of internal function block');
+	_ErrorParameterChangedWhileBusy : ErrorStruct := (Id := 1, Text := 'Paremter was changed while busy');
+	_ErrorCoESdoWriterReaderError : ErrorStruct := (Id := 2, Text := 'Check CoESdoWriterReaderErrorId for error of internal function block');
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
@@ -187,7 +187,7 @@ END_VAR]]></Declaration>
 		IF _CoESdoReader.bBusy THEN
 			
 			IF ReadInputHasChanged(Index, SubIndex) THEN
-				EnterStateError(ErrorParameterChangedWhileBusy);
+				EnterStateError(_ErrorParameterChangedWhileBusy);
 			ELSE
 				_CoESdoReader(bExecute := TRUE);
 			END_IF
@@ -196,7 +196,7 @@ END_VAR]]></Declaration>
 			
 			IF _CoESdoReader.bError THEN
 				_CoESdoWriterReaderErrorId := _CoESdoReader.nErrId;
-				EnterStateError(ErrorCoESdoWriterReaderError);
+				EnterStateError(_ErrorCoESdoWriterReaderError);
 			ELSE
 				EnterStateDone();
 			END_IF
@@ -246,7 +246,7 @@ END_VAR]]></Declaration>
 		IF _CoESdoReader.bBusy THEN
 			
 			IF ReadInputHasChanged(Index, SubIndex) THEN
-				EnterStateError(ErrorParameterChangedWhileBusy);
+				EnterStateError(_ErrorParameterChangedWhileBusy);
 			ELSE
 				_CoESdoReader(bExecute := TRUE);
 			END_IF
@@ -255,7 +255,7 @@ END_VAR]]></Declaration>
 			
 			IF _CoESdoReader.bError THEN
 				_CoESdoWriterReaderErrorId := _CoESdoReader.nErrId;
-				EnterStateError(ErrorCoESdoWriterReaderError);
+				EnterStateError(_ErrorCoESdoWriterReaderError);
 			ELSE
 				EnterStateDone();
 			END_IF
@@ -324,7 +324,7 @@ END_VAR]]></Declaration>
 		IF _CoESdoWriter.bBusy THEN
 			
 			IF WriteBoolInputHasChanged(Index, SubIndex, Value) THEN
-				EnterStateError(ErrorParameterChangedWhileBusy);
+				EnterStateError(_ErrorParameterChangedWhileBusy);
 			ELSE
 				_CoESdoWriter(bExecute := TRUE);
 			END_IF
@@ -333,7 +333,7 @@ END_VAR]]></Declaration>
 			
 			IF _CoESdoWriter.bError THEN
 				_CoESdoWriterReaderErrorId := _CoESdoWriter.nErrId;
-				EnterStateError(ErrorCoESdoWriterReaderError);
+				EnterStateError(_ErrorCoESdoWriterReaderError);
 			ELSE
 				EnterStateDone();
 			END_IF
@@ -388,7 +388,7 @@ END_VAR]]></Declaration>
 		IF _CoESdoWriter.bBusy THEN
 			
 			IF WriteUintInputHasChanged(Index, SubIndex, Value) THEN
-				EnterStateError(ErrorParameterChangedWhileBusy);
+				EnterStateError(_ErrorParameterChangedWhileBusy);
 			ELSE
 				_CoESdoWriter(bExecute := TRUE);
 			END_IF
@@ -397,7 +397,7 @@ END_VAR]]></Declaration>
 			
 			IF _CoESdoWriter.bError THEN
 				_CoESdoWriterReaderErrorId := _CoESdoWriter.nErrId;
-				EnterStateError(ErrorCoESdoWriterReaderError);
+				EnterStateError(_ErrorCoESdoWriterReaderError);
 			ELSE
 				EnterStateDone();
 			END_IF

@@ -44,19 +44,17 @@ END_VAR
 IF Condition THEN
 	IsTrueBeforeTimeout := _ResultYes;
 	RETURN;
+END_IF
+	
+IF Timer.WasStarted THEN
+	Timer.Run();
 ELSE
+	Timer.Start();
+END_IF
 	
-	IF Timer.WasStarted THEN
-		Timer.Run();
-	ELSE
-		Timer.Start();
-	END_IF
-	
-	IF Timer.HasTimeout THEN
-		IsTrueBeforeTimeout := _ResultNo;
-		RETURN;
-	END_IF
-	
+IF Timer.HasTimeout THEN
+	IsTrueBeforeTimeout := _ResultNo;
+	RETURN;
 END_IF
 
 IsTrueBeforeTimeout := _ResultWaiting;

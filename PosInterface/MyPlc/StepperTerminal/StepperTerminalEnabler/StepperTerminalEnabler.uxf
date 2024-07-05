@@ -29,7 +29,7 @@
       <x>400</x>
       <y>130</y>
       <w>150</w>
-      <h>170</h>
+      <h>160</h>
     </coordinates>
     <panel_attributes>Disabled
 -
@@ -43,7 +43,7 @@ valign=top
     <id>Relation</id>
     <coordinates>
       <x>540</x>
-      <y>230</y>
+      <y>170</y>
       <w>170</w>
       <h>40</h>
     </coordinates>
@@ -99,12 +99,12 @@ Init()</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>540</x>
-      <y>170</y>
+      <y>220</y>
       <w>170</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-Disable() [Loop]</panel_attributes>
+Disable()</panel_attributes>
     <additional_attributes>150.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
@@ -150,13 +150,13 @@ In case of error</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>460</x>
-      <y>290</y>
+      <y>280</y>
       <w>70</w>
-      <h>120</h>
+      <h>130</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Reset()</panel_attributes>
-    <additional_attributes>10.0;100.0;10.0;10.0</additional_attributes>
+    <additional_attributes>10.0;110.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLNote</id>

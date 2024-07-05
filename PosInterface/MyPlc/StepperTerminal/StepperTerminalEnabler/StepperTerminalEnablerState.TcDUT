@@ -8,8 +8,9 @@ TYPE StepperTerminalEnablerState :
 	Undefined := 0,
 	Disabled,
 	Enabled,
-	Error, 	
-	Busy
+	Error
+//	Error, 	
+//	Busy
 )INT := Undefined;
 END_TYPE
 ]]></Declaration>

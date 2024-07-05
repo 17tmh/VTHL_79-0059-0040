@@ -7,15 +7,16 @@ FUNCTION_BLOCK StepperTerminalEnabler
 VAR
 	_StepperTerminal : IStepperTerminalAccessEnabler;
 	_State : StepperTerminalEnablerState;
-	_Timer : TimeoutTimer(_TimeToTimeoutReadyDefault);
+	_Pcc : PrerequisiteConfirmationController;
 	_ErrorHelper : ErrorHelper;
 END_VAR
 
 VAR CONSTANT
 	_TimeToTimeoutReadyDefault : TIME := T#1000MS;
 
-	_ErrorReadyTimeout : ErrorStruct := (Id := 1, Text := 'Ready timeout when enabling');
-	_ErrorReadyLost : ErrorStruct := (Id := 2, Text := 'Ready lost while enabled');
+	_ErrorNotReadyToEnable : ErrorStruct := (Id := 1, Text := 'Not ready to enable');
+	_ErrorReadyTimeout : ErrorStruct := (Id := 2, Text := 'Ready timeout when enabling');
+	_ErrorReadyLost : ErrorStruct := (Id := 3, Text := 'Ready lost while enabled');
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -44,8 +45,10 @@ END_VAR
       <Get Name="Get" Id="{7ecbca05-f46a-01e9-003e-39dcb9d7650d}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[CanEnable := 	(_State = StepperTerminalEnablerState.Disabled)
-			 OR (_State = StepperTerminalEnablerState.Busy);]]></ST>
+          <ST><![CDATA[//CanEnable := 	(_State = StepperTerminalEnablerState.Disabled)
+//			 OR (_State = StepperTerminalEnablerState.Busy);
+
+CanEnable := State = StepperTerminalEnablerState.Disabled;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -97,20 +100,18 @@ END_CASE]]></ST>
         <ST><![CDATA[CASE _State OF
 
 	StepperTerminalEnablerState.Disabled:
-		IF _StepperTerminal.IsReadyToEnable THEN
-			_Timer.Reset();
-			_Timer.Start();
-			_StepperTerminal.EnableBit := TRUE;
-			_State := StepperTerminalEnablerState.Busy;
-		END_IF
+		_Pcc.Run(_StepperTerminal.IsReadyToEnable, _StepperTerminal.IsReady);
 		
-	StepperTerminalEnablerState.Busy:
-		_Timer.Run();
-		IF _StepperTerminal.IsReady THEN
-			EnterStateEnabled();
-		ELSIF _Timer.HasTimeout THEN
-			EnterStateError(_ErrorReadyTimeout);
-		END_IF
+		CASE _Pcc.State OF
+			PrerequisiteConfirmationControllerState.PrerequisiteFulfilled:
+				_StepperTerminal.EnableBit := TRUE;
+			PrerequisiteConfirmationControllerState.PrerequisiteTimeout:
+				Globals._Assert.IsTrue(FALSE);
+			PrerequisiteConfirmationControllerState.ConfirmationReceived:
+				EnterStateEnabled();
+			PrerequisiteConfirmationControllerState.ConfirmationTimeout:
+				EnterStateError(_ErrorReadyTimeout);
+		END_CASE
 
 ELSE
 	Globals._Assert.AreNotEqualInt(StepperTerminalEnablerState.Undefined, _State);
@@ -123,6 +124,8 @@ END_CASE]]></ST>
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_StepperTerminal.EnableBit := FALSE;
+
+_Pcc.Reset();
 
 _ErrorHelper.ClearError();
 _State := StepperTerminalEnablerState.Disabled;]]></ST>
@@ -168,12 +171,14 @@ END_VAR
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	StepperTerminalEnablerState.Undefined:
+	
 		Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
 		_StepperTerminal := StepperTerminal;
-		_Timer.TimeToTimeout := _TimeToTimeoutReadyDefault;
+		
+		_Pcc.TimeToTimeoutPrerequisite := Globals.TimeZero;
+		_Pcc.TimeToTimeoutConfirmation := _TimeToTimeoutReadyDefault;
 		
 		EnterStateDisabled();
-	
 ELSE
 	;
 		
@@ -211,13 +216,13 @@ END_CASE]]></ST>
       <Get Name="Get" Id="{7d69e315-8de1-00cf-18cc-3284610e981f}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeToTimeoutReady := _Timer.TimeToTimeout;]]></ST>
+          <ST><![CDATA[TimeToTimeoutReady := _Pcc.TimeToTimeoutConfirmation;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{47fb61dc-b5bd-0948-1f34-8c42b41607d7}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_Timer.TimeToTimeout := TimeToTimeoutReady;]]></ST>
+          <ST><![CDATA[_Pcc.TimeToTimeoutConfirmation := TimeToTimeoutReady;]]></ST>
         </Implementation>
       </Set>
     </Property>

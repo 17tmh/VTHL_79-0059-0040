@@ -4,6 +4,10 @@
     <Declaration><![CDATA[{attribute 'qualified_only'}
 VAR_GLOBAL
 	_Assert : Assert(Enable := TRUE);
+END_VAR
+
+VAR_GLOBAL CONSTANT
+	TimeZero : TIME := T#0MS;
 END_VAR]]></Declaration>
   </GVL>
 </TcPlcObject>

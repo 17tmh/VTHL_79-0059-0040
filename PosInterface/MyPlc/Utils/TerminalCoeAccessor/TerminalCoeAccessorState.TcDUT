@@ -6,7 +6,7 @@
 TYPE TerminalCoeAccessorState :
 (
 	Undefined := 0,
-	Ready,
+	Idle,
 	Done,
 	Error,
 	BusyWriteBool,

@@ -134,7 +134,7 @@ CASE State OF
 	
 		IF _TerminalCoeAccessor.State = TerminalCoeAccessorState.Done AND GoEvent.Q THEN
 			_TerminalCoeAccessor.Reset();
-			IF _TerminalCoeAccessor.State = TerminalCoeAccessorState.Ready THEN
+			IF _TerminalCoeAccessor.State = TerminalCoeAccessorState.Idle THEN
 				State := READ_CURRENT;
 			END_IF
 		END_IF
@@ -148,7 +148,7 @@ CASE State OF
 		IF _TerminalCoeAccessor.State = TerminalCoeAccessorState.Done AND GoEvent.Q THEN
 			Globals._Assert.AreEqualUint(ReducedCurrent, _TerminalCoeAccessor.BufferUint);
 			_TerminalCoeAccessor.Reset();
-			IF _TerminalCoeAccessor.State = TerminalCoeAccessorState.Ready THEN
+			IF _TerminalCoeAccessor.State = TerminalCoeAccessorState.Idle THEN
 				State := ENABLE_STEPPER;
 			END_IF
 		END_IF

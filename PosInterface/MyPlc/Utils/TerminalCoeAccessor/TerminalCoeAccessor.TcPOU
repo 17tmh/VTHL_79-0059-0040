@@ -46,7 +46,7 @@ END_VAR]]></Declaration>
       <Get Name="Get" Id="{e26077f0-67d8-017a-225c-b92bd8a52993}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[CanReadBool :=    (_State = TerminalCoeAccessorState.Ready)
+          <ST><![CDATA[CanReadBool :=    (_State = TerminalCoeAccessorState.Idle)
 			   OR (_State = TerminalCoeAccessorState.BusyReadBool);]]></ST>
         </Implementation>
       </Get>
@@ -56,7 +56,7 @@ END_VAR]]></Declaration>
       <Get Name="Get" Id="{9588680d-2602-09b8-1fca-bb299685f7af}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[CanReadUint :=    (_State = TerminalCoeAccessorState.Ready)
+          <ST><![CDATA[CanReadUint :=    (_State = TerminalCoeAccessorState.Idle)
 			   OR (_State = TerminalCoeAccessorState.BusyReadUint);]]></ST>
         </Implementation>
       </Get>
@@ -66,7 +66,7 @@ END_VAR]]></Declaration>
       <Get Name="Get" Id="{6fad8415-be53-07be-2a47-fb744b817732}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[CanWriteBool :=    (_State = TerminalCoeAccessorState.Ready)
+          <ST><![CDATA[CanWriteBool :=    (_State = TerminalCoeAccessorState.Idle)
 			    OR (_State = TerminalCoeAccessorState.BusyWriteBool);]]></ST>
         </Implementation>
       </Get>
@@ -76,7 +76,7 @@ END_VAR]]></Declaration>
       <Get Name="Get" Id="{99c5dd69-475d-0c87-2871-a370d6a5055f}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[CanWriteUint :=    (_State = TerminalCoeAccessorState.Ready)
+          <ST><![CDATA[CanWriteUint :=    (_State = TerminalCoeAccessorState.Idle)
 			    OR (_State = TerminalCoeAccessorState.BusyWriteUint);]]></ST>
         </Implementation>
       </Get>
@@ -114,8 +114,8 @@ _ErrorHelper.Error := InputError;
 _State := TerminalCoeAccessorState.Error;]]></ST>
       </Implementation>
     </Method>
-    <Method Name="EnterStateReady" Id="{42306fe1-6913-0b55-2528-003027a6dacd}">
-      <Declaration><![CDATA[METHOD PRIVATE EnterStateReady
+    <Method Name="EnterStateIdle" Id="{42306fe1-6913-0b55-2528-003027a6dacd}">
+      <Declaration><![CDATA[METHOD PRIVATE EnterStateIdle
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_CoESdoWriterReaderErrorId := 0;
@@ -124,7 +124,7 @@ _BufferBool := FALSE;
 _BufferUint := 0;
 
 _ErrorHelper.ClearError();
-_State := TerminalCoeAccessorState.Ready;]]></ST>
+_State := TerminalCoeAccessorState.Idle;]]></ST>
       </Implementation>
     </Method>
     <Property Name="Error" Id="{1969a8ed-e582-0e6f-05a9-a42b2c458842}">
@@ -152,7 +152,7 @@ END_VAR
 		_CoESdoReader.sNetId := EthercatMasterNetId;
 		_CoESdoReader.nSlaveAddr := EthercatSlaveAddress;
 		
-		EnterStateReady();
+		EnterStateIdle();
 		
 ELSE
 	;		
@@ -171,7 +171,7 @@ END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
-	TerminalCoeAccessorState.Ready:
+	TerminalCoeAccessorState.Idle:
 	
 		_CoESdoReader.nIndex := Index;
 		_CoESdoReader.nSubIndex := SubIndex;
@@ -230,7 +230,7 @@ END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
-	TerminalCoeAccessorState.Ready:
+	TerminalCoeAccessorState.Idle:
 	
 		_CoESdoReader.nIndex := Index;
 		_CoESdoReader.nSubIndex := SubIndex;
@@ -275,10 +275,10 @@ END_CASE]]></ST>
         <ST><![CDATA[CASE _State OF
 	
 	TerminalCoeAccessorState.Done:
-		EnterStateReady();
+		EnterStateIdle();
 		
 	TerminalCoeAccessorState.Error:
-		EnterStateReady();
+		EnterStateIdle();
 		
 ELSE
 	Globals._Assert.AreNotEqualInt(TerminalCoeAccessorState.Undefined, _State);
@@ -306,7 +306,7 @@ END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
-	TerminalCoeAccessorState.Ready:
+	TerminalCoeAccessorState.Idle:
 	
 		_BufferBool := Value;
 	
@@ -370,7 +370,7 @@ END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
-	TerminalCoeAccessorState.Ready:
+	TerminalCoeAccessorState.Idle:
 	
 		_BufferUint := Value;
 	

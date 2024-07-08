@@ -180,7 +180,7 @@ END_VAR]]></Declaration>
 		
 	TerminalCoeAccessorState.BusyReadBool:
 		
-		ReadBusy(Index, SubIndex);
+		Reading(Index, SubIndex);
 
 ELSE
 	Globals._Assert.AreNotEqualInt(TerminalCoeAccessorState.Undefined, _State);
@@ -188,8 +188,8 @@ ELSE
 END_CASE]]></ST>
       </Implementation>
     </Method>
-    <Method Name="ReadBusy" Id="{8178135e-da56-003f-05b5-4554ccf6f286}">
-      <Declaration><![CDATA[METHOD PRIVATE ReadBusy : INT
+    <Method Name="Reading" Id="{8178135e-da56-003f-05b5-4554ccf6f286}">
+      <Declaration><![CDATA[METHOD PRIVATE Reading : INT
 
 VAR_INPUT
 	Index : WORD;
@@ -262,7 +262,7 @@ END_VAR]]></Declaration>
 		
 	TerminalCoeAccessorState.BusyReadUint:
 		
-		ReadBusy(Index, SubIndex);
+		Reading(Index, SubIndex);
 
 ELSE
 	Globals._Assert.AreNotEqualInt(TerminalCoeAccessorState.Undefined, _State);

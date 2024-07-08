@@ -104,7 +104,7 @@ Init()</panel_attributes>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-Disable()</panel_attributes>
+Disable() [Loop]</panel_attributes>
     <additional_attributes>150.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>

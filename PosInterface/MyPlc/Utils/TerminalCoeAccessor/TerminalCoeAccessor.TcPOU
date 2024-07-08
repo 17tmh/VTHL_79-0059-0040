@@ -189,7 +189,7 @@ END_CASE]]></ST>
       </Implementation>
     </Method>
     <Method Name="Reading" Id="{8178135e-da56-003f-05b5-4554ccf6f286}">
-      <Declaration><![CDATA[METHOD PRIVATE Reading : INT
+      <Declaration><![CDATA[METHOD PRIVATE Reading
 
 VAR_INPUT
 	Index : WORD;
@@ -427,6 +427,23 @@ END_VAR
         <ST><![CDATA[WriteUintInputHasChanged :=    (Index <> _CoESdoWriter.nIndex)
 							OR (SubIndex <> _CoESdoWriter.nSubIndex)
                           	OR (Value <> _BufferUint);]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Writing" Id="{004b43d6-6407-05f1-0ab2-c5d3f94b3fda}">
+      <Declaration><![CDATA[METHOD PRIVATE Writing : INT
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_CoESdoWriter(bExecute := TRUE);
+	
+IF NOT _CoESdoWriter.bBusy THEN
+	IF _CoESdoWriter.bError THEN
+		_CoESdoWriterReaderErrorId := _CoESdoReader.nErrId;
+		EnterStateError(_ErrorCoESdoWriterReaderError);
+	ELSE
+		EnterStateDone();
+	END_IF
+END_IF
+]]></ST>
       </Implementation>
     </Method>
   </POU>

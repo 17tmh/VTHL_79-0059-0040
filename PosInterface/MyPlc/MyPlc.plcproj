@@ -100,6 +100,9 @@
     <Compile Include="POUs\ThrottleController.TcPOU">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Utils\NoOp.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Utils\PrerequisiteConfirmationController\PrerequisiteConfirmationController.TcPOU">
       <SubType>Code</SubType>
     </Compile>

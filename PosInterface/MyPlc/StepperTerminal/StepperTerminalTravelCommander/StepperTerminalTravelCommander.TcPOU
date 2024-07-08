@@ -8,7 +8,7 @@ VAR
 	_StepperTerminal : IStepperTerminalAccessTravelCommander;
 	_State : StepperTerminalTravelCommanderState;
 	
-	_PccSetCalibrated : PrerequisiteConfirmationController;
+	_SetCalibratedProcess : FourStepProcess;
 
 	_ErrorHelper : ErrorHelper;
 	
@@ -87,7 +87,7 @@ _State := StepperTerminalTravelCommanderState.Error;]]></ST>
         <ST><![CDATA[_StepperTerminal.Execute := FALSE;
 _StepperTerminal.StartType:= EL70x1_PositioningInterfaceStartType.IDLE;
 
-_PccSetCalibrated.Reset();
+_SetCalibratedProcess.Reset();
 
 _ErrorHelper.ClearError();
 _State := StepperTerminalTravelCommanderState.Idle;]]></ST>
@@ -115,8 +115,10 @@ END_VAR
 		Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
 		_StepperTerminal := StepperTerminal;
 		
-		_PccSetCalibrated.TimeoutPrerequisite := _TimeoutNotReadyToExecuteDefault;
-		_PccSetCalibrated.TimeoutConfirmation := _TimeoutCalibratedDefault;
+		_SetCalibratedProcess.TimeoutStep1 := _TimeoutNotReadyToExecuteDefault;
+		_SetCalibratedProcess.TimeoutStep2 := _TimeoutCalibratedDefault;
+		_SetCalibratedProcess.TimeoutStep3 := _TimeoutCalibratedDefault;
+		_SetCalibratedProcess.TimeoutStep4 := _TimeoutCalibratedDefault;
 		
 		EnterStateIdle();
 	
@@ -184,19 +186,31 @@ END_CASE]]></ST>
 
 	StepperTerminalTravelCommanderState.BusySetCalibrated:
 		
-		_PccSetCalibrated.Run(_StepperTerminal.IsReadyToExecute, NOT _StepperTerminal.IsBusy AND _StepperTerminal.IsCalibrated);
+		_SetCalibratedProcess.Run(_StepperTerminal.IsReadyToExecute,
+								  _StepperTerminal.IsBusy,
+								  NOT _StepperTerminal.IsBusy,
+								  _StepperTerminal.IsCalibrated);
 		
-		CASE _PccSetCalibrated.State OF
-			PrerequisiteConfirmationControllerState.PrerequisiteFulfilled:
+		CASE _SetCalibratedProcess.State OF
+			MultiStepProcessState.Step1Okay:
 				_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.SET_CALIBRATION;
 				_StepperTerminal.Execute := TRUE;
-			PrerequisiteConfirmationControllerState.PrerequisiteTimeout:
-				EnterStateError(_ErrorNotReadyToExecute);
-			PrerequisiteConfirmationControllerState.ConfirmationReceived:
+			MultiStepProcessState.Step2Okay:
+				NoOp();
+			MultiStepProcessState.Step3Okay:
+				NoOp();
+			MultiStepProcessState.Step4Okay:
 				_StepperTerminal.Execute := FALSE;
 				_State := StepperTerminalTravelCommanderState.DoneSetCalibrated;
-			PrerequisiteConfirmationControllerState.ConfirmationTimeout:
+			
+			MultiStepProcessState.Step1Timeout:
+				EnterStateError(_ErrorNotReadyToExecute);
+			MultiStepProcessState.Step2Timeout:
 				EnterStateError(_ErrorFailedToSetCalibrated);
+			MultiStepProcessState.Step3Timeout:
+				EnterStateError(_ErrorFailedToSetCalibrated);
+			MultiStepProcessState.Step4Timeout:
+				EnterStateError(_ErrorFailedToSetCalibrated);				
 		END_CASE
 
 ELSE
@@ -235,13 +249,15 @@ END_CASE]]></ST>
       <Get Name="Get" Id="{6f388c07-e436-0778-2dbd-e155b3069f08}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeoutCalibrated := _PccSetCalibrated.TimeoutConfirmation;]]></ST>
+          <ST><![CDATA[TimeoutCalibrated := _SetCalibratedProcess.TimeoutStep2;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{43d16000-738e-0b97-3d69-f1c09440e72a}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_PccSetCalibrated.TimeoutConfirmation := TimeoutCalibrated;]]></ST>
+          <ST><![CDATA[_SetCalibratedProcess.TimeoutStep2 := TimeoutCalibrated;
+_SetCalibratedProcess.TimeoutStep3 := TimeoutCalibrated;
+_SetCalibratedProcess.TimeoutStep4 := TimeoutCalibrated;]]></ST>
         </Implementation>
       </Set>
     </Property>

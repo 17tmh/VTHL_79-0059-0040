@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="NoOp" Id="{d4fd8928-4401-0b53-2101-fb0e217cc65b}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION NoOp : INT
+
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[NoOp := 0;]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

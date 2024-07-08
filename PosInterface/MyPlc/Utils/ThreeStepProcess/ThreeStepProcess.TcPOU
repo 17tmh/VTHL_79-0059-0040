@@ -4,7 +4,7 @@
     <Declaration><![CDATA[FUNCTION_BLOCK ThreeStepProcess
 
 VAR
-	_State : ThreeStepProcessState;
+	_State : MultiStepProcessState;
 	
 	_TimerStep1 : TimeoutTimer(_TimeoutDefault);
 	_TimerStep2 : TimeoutTimer(_TimeoutDefault);
@@ -38,7 +38,7 @@ _CyclesWaitingForStep1 := 0;
 _CyclesWaitingForStep2 := 0;
 _CyclesWaitingForStep3 := 0;
 
-_State := ThreeStepProcessState.Idle;]]></ST>
+_State := MultiStepProcessState.Idle;]]></ST>
       </Implementation>
     </Method>
     <Method Name="IsTrueBeforeTimeout" Id="{72233106-623c-00ef-2093-4cf8ac1982dd}">
@@ -95,38 +95,38 @@ END_VAR
       <Implementation>
         <ST><![CDATA[CASE _State OF 
 	
-	ThreeStepProcessState.Idle:
+	MultiStepProcessState.Idle:
 		
 		Result := IsTrueBeforeTimeout(Step1Requirement, _TimerStep1);
 		CASE Result OF
 			_Yes:
-				_State := ThreeStepProcessState.Step1Okay;
+				_State := MultiStepProcessState.Step1Okay;
 			_No:
-				_State := ThreeStepProcessState.Step1Timeout;
+				_State := MultiStepProcessState.Step1Timeout;
 			_Waiting:
 				_CyclesWaitingForStep1 := _CyclesWaitingForStep1 + 1;		
 		END_CASE
 
-	ThreeStepProcessState.Step1Okay:
+	MultiStepProcessState.Step1Okay:
 	
 		Result := IsTrueBeforeTimeout(Step2Requirement, _TimerStep2);
 		CASE Result OF
 			_Yes:
-				_State := ThreeStepProcessState.Step2Okay;
+				_State := MultiStepProcessState.Step2Okay;
 			_No:
-				_State := ThreeStepProcessState.Step2Timeout;
+				_State := MultiStepProcessState.Step2Timeout;
 			_Waiting:
 				_CyclesWaitingForStep2 := _CyclesWaitingForStep2 + 1;		
 		END_CASE
 	
-	ThreeStepProcessState.Step2Okay:
+	MultiStepProcessState.Step2Okay:
 		
 		Result := IsTrueBeforeTimeout(Step3Requirement, _TimerStep3);
 		CASE Result OF
 			_Yes:
-				_State := ThreeStepProcessState.Step3Okay;
+				_State := MultiStepProcessState.Step3Okay;
 			_No:
-				_State := ThreeStepProcessState.Step3Timeout;
+				_State := MultiStepProcessState.Step3Timeout;
 			_Waiting:
 				_CyclesWaitingForStep3 := _CyclesWaitingForStep3 + 1;		
 		END_CASE
@@ -136,7 +136,7 @@ END_CASE
       </Implementation>
     </Method>
     <Property Name="State" Id="{628c83aa-0e65-0607-0b35-b5851557b483}">
-      <Declaration><![CDATA[PROPERTY State : ThreeStepProcessState]]></Declaration>
+      <Declaration><![CDATA[PROPERTY State : MultiStepProcessState]]></Declaration>
       <Get Name="Get" Id="{17b10907-f2ad-02e3-03a1-cfd66015de7b}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>

@@ -1,17 +1,19 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <DUT Name="ThreeStepProcessState" Id="{bed7a7f6-8623-0263-395f-dbf0f02a99dd}">
+  <DUT Name="MultiStepProcessState" Id="{bed7a7f6-8623-0263-395f-dbf0f02a99dd}">
     <Declaration><![CDATA[{attribute 'qualified_only'}
 {attribute 'strict'}
-TYPE ThreeStepProcessState :
+TYPE MultiStepProcessState :
 (
 	Idle,
 	Step1Okay,
 	Step2Okay,
 	Step3Okay,
+	Step4Okay,
 	Step1Timeout,
 	Step2Timeout,
-	Step3Timeout
+	Step3Timeout,
+	Step4Timeout
 );
 END_TYPE
 ]]></Declaration>

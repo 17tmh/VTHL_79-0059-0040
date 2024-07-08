@@ -47,10 +47,13 @@ VAR
 	Pre : BOOL;
 	Con : BOOL;
 	
+	_TwoStep : TwoStepProcess;
 	_ThreeStep : ThreeStepProcess;
+	_FourStep : FourStepProcess;
 	Step1: BOOL;
 	Step2: BOOL;
 	Step3: BOOL;
+	Step4: BOOL;
 	
 	IsFirstRun : BOOL := TRUE;
 	
@@ -79,7 +82,10 @@ END_VAR]]></Declaration>
 	IsFirstRun := FALSE;
 	
 	_Pcc.Reset();
+	
+	_TwoStep.Reset();
 	_ThreeStep.Reset();
+	_FourStep.Reset();
 	
 END_IF
 
@@ -94,7 +100,10 @@ _StepperTerminal.Deceleration := Acceleration;
 _Enabler.TimeoutReady := BusyTimeout;
 
 _Pcc.Run(Pre, Con);
+
+_TwoStep.Run(Step1, Step2);
 _ThreeStep.Run(Step1, Step2, Step3);
+_FourStep.Run(Step1, Step2, Step3, Step4);
 
 CASE State OF
 	

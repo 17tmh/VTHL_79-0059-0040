@@ -109,10 +109,16 @@
     <Compile Include="Utils\TerminalCoeAccessor\TerminalCoeAccessorState.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\ThreeStepProcess\ThreeStepProcessState.TcDUT">
+    <Compile Include="Utils\ThreeStepProcess\MultiStepProcessState.TcDUT">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\ThreeStepProcess\ThreeStepProcess.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Utils\ThreeStepProcess\TwoStepProcess.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Utils\ThreeStepProcess\FourStepProcess.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\TimeoutTimer.TcPOU">

@@ -17,6 +17,8 @@ VAR
 END_VAR
 
 VAR CONSTANT
+	_ReadInputHasChanged : INT := 1;	
+
 	_ErrorParameterChangedWhileBusy : ErrorStruct := (Id := 1, Text := 'Paremter was changed while busy');
 	_ErrorCoESdoWriterReaderError : ErrorStruct := (Id := 2, Text := 'Check CoESdoWriterReaderErrorId for error of internal function block');
 END_VAR]]></Declaration>
@@ -173,40 +175,61 @@ END_VAR]]></Declaration>
 	
 	TerminalCoeAccessorState.Idle:
 	
-		_CoESdoReader.nIndex := Index;
-		_CoESdoReader.nSubIndex := SubIndex;
-		_CoESdoReader.pDstBuf := ADR(_BufferBool);
-		_CoESdoReader.cbBufLen := SIZEOF(_BufferBool);
-		
-		_CoESdoReader(bExecute := TRUE);
-		
+		ReadInit(Index, SubIndex, ADR(_BufferBool), SIZEOF(_BufferBool));	
 		_State := TerminalCoeAccessorState.BusyReadBool;
 		
 	TerminalCoeAccessorState.BusyReadBool:
 		
-		IF _CoESdoReader.bBusy THEN
-			
-			IF ReadInputHasChanged(Index, SubIndex) THEN
-				EnterStateError(_ErrorParameterChangedWhileBusy);
-			ELSE
-				_CoESdoReader(bExecute := TRUE);
-			END_IF
-		
-		ELSE
-			
-			IF _CoESdoReader.bError THEN
-				_CoESdoWriterReaderErrorId := _CoESdoReader.nErrId;
-				EnterStateError(_ErrorCoESdoWriterReaderError);
-			ELSE
-				EnterStateDone();
-			END_IF
-		
-		END_IF
+		ReadBusy(Index, SubIndex);
 
 ELSE
 	Globals._Assert.AreNotEqualInt(TerminalCoeAccessorState.Undefined, _State);
 
 END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ReadBusy" Id="{8178135e-da56-003f-05b5-4554ccf6f286}">
+      <Declaration><![CDATA[METHOD ReadBusy : INT
+VAR_INPUT
+	Index : WORD;
+	SubIndex : BYTE;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF ReadInputHasChanged(Index, SubIndex) THEN
+	
+	EnterStateError(_ErrorParameterChangedWhileBusy);
+		
+ELSE
+	
+	_CoESdoReader(bExecute := TRUE);
+	
+	IF NOT _CoESdoReader.bBusy THEN
+		IF _CoESdoReader.bError THEN
+			_CoESdoWriterReaderErrorId := _CoESdoReader.nErrId;
+			EnterStateError(_ErrorCoESdoWriterReaderError);
+		ELSE
+			EnterStateDone();
+		END_IF
+	END_IF
+	
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ReadInit" Id="{38217f0f-892d-0078-0a2f-11e40a532ad0}">
+      <Declaration><![CDATA[METHOD ReadInit
+VAR_INPUT
+	Index : WORD;
+	SubIndex : BYTE;
+	BufferPointer : PVOID;
+	BufferSize : UDINT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_CoESdoReader.nIndex := Index;
+_CoESdoReader.nSubIndex := SubIndex;
+_CoESdoReader.pDstBuf := BufferPointer;
+_CoESdoReader.cbBufLen := BufferSize;
+
+_CoESdoReader(bExecute := TRUE);]]></ST>
       </Implementation>
     </Method>
     <Method Name="ReadInputHasChanged" Id="{26c03923-93d6-09c5-11d0-75c10d46c22f}">
@@ -232,35 +255,12 @@ END_VAR]]></Declaration>
 	
 	TerminalCoeAccessorState.Idle:
 	
-		_CoESdoReader.nIndex := Index;
-		_CoESdoReader.nSubIndex := SubIndex;
-		_CoESdoReader.pDstBuf := ADR(_BufferUint);
-		_CoESdoReader.cbBufLen := SIZEOF(_BufferUint);
-		
-		_CoESdoReader(bExecute := TRUE);
-		
+		ReadInit(Index, SubIndex, ADR(_BufferUint), SIZEOF(_BufferUint));			
 		_State := TerminalCoeAccessorState.BusyReadUint;
 		
 	TerminalCoeAccessorState.BusyReadUint:
 		
-		IF _CoESdoReader.bBusy THEN
-			
-			IF ReadInputHasChanged(Index, SubIndex) THEN
-				EnterStateError(_ErrorParameterChangedWhileBusy);
-			ELSE
-				_CoESdoReader(bExecute := TRUE);
-			END_IF
-		
-		ELSE
-			
-			IF _CoESdoReader.bError THEN
-				_CoESdoWriterReaderErrorId := _CoESdoReader.nErrId;
-				EnterStateError(_ErrorCoESdoWriterReaderError);
-			ELSE
-				EnterStateDone();
-			END_IF
-		
-		END_IF
+		ReadBusy(Index, SubIndex);
 
 ELSE
 	Globals._Assert.AreNotEqualInt(TerminalCoeAccessorState.Undefined, _State);

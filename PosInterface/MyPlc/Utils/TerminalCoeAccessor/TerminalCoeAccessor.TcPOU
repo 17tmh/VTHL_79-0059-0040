@@ -316,23 +316,10 @@ END_VAR]]></Declaration>
 		
 	TerminalCoeAccessorState.BusyWriteBool:
 		
-		IF _CoESdoWriter.bBusy THEN
-			
-			IF WriteBoolInputHasChanged(Index, SubIndex, Value) THEN
-				EnterStateError(_ErrorParameterChangedWhileBusy);
-			ELSE
-				_CoESdoWriter(bExecute := TRUE);
-			END_IF
-		
+		IF WriteBoolInputHasChanged(Index, SubIndex, Value) THEN
+			EnterStateError(_ErrorParameterChangedWhileBusy);
 		ELSE
-			
-			IF _CoESdoWriter.bError THEN
-				_CoESdoWriterReaderErrorId := _CoESdoWriter.nErrId;
-				EnterStateError(_ErrorCoESdoWriterReaderError);
-			ELSE
-				EnterStateDone();
-			END_IF
-		
+			Writing();
 		END_IF
 
 ELSE

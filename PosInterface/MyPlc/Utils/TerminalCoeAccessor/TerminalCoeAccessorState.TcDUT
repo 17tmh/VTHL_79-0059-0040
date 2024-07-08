@@ -9,10 +9,7 @@ TYPE TerminalCoeAccessorState :
 	Idle,
 	Done,
 	Error,
-	BusyWriteBool,
-	BusyWriteUint,
-//	BusyReadUint,
-//	BusyReadBool,
+	BusyWriting,
 	BusyReading
 )INT := Undefined;
 END_TYPE

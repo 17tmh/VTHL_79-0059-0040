@@ -128,7 +128,7 @@ CASE State OF
 	
 	SET_CURRENT:
 	
-		IF _TerminalCoeAccessor.CanWriteUint THEN
+		IF _TerminalCoeAccessor.CanWrite THEN
 			_TerminalCoeAccessor.WriteUint(16#8010, 16#02, ReducedCurrent);
 		END_IF
 	

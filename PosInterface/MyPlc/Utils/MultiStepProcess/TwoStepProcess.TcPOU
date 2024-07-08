@@ -1,31 +1,20 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <POU Name="TwoStepProcess" Id="{20ed1d65-70c0-0465-381b-cf1c8c3ac339}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK TwoStepProcess
+    <Declaration><![CDATA[FUNCTION_BLOCK TwoStepProcess EXTENDS MultiStepProcess
 
 VAR
-	_State : MultiStepProcessState;
-	
 	_TimerStep1 : TimeoutTimer(_TimeoutDefault);
 	_TimerStep2 : TimeoutTimer(_TimeoutDefault);
 	
 	_CyclesWaitingForStep1 : INT := 0;
 	_CyclesWaitingForStep2 : INT := 0;
-END_VAR
-
-VAR CONSTANT
-	_TimeoutDefault : TIME := T#5000MS;
-
-	_Yes : INT := 0;
-	_No : INT := 1;
-	_Waiting : INT := 2;
-END_VAR
-]]></Declaration>
+END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
     <Method Name="EnterStateIdle" Id="{c98501c8-9eab-0020-0c6f-bd965791b54f}">
-      <Declaration><![CDATA[METHOD PRIVATE EnterStateIdle
+      <Declaration><![CDATA[METHOD PROTECTED EnterStateIdle
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_TimerStep1.Reset();
@@ -34,45 +23,7 @@ _TimerStep2.Reset();
 _CyclesWaitingForStep1 := 0;
 _CyclesWaitingForStep2 := 0;
 
-_State := MultiStepProcessState.Idle;]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="IsTrueBeforeTimeout" Id="{262e3b81-c747-0c79-1048-cadfc0f0fd70}">
-      <Declaration><![CDATA[METHOD PRIVATE IsTrueBeforeTimeout : INT
-VAR_INPUT
-	Condition : BOOL;
-	Timer : REFERENCE TO TimeoutTimer;
-END_VAR
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(__ISVALIDREF(Timer));
-
-IF Condition THEN
-	IsTrueBeforeTimeout := _Yes;
-	RETURN;
-END_IF
-	
-IF Timer.WasStarted THEN
-	Timer.Run();
-ELSE
-	Timer.Start();
-END_IF
-	
-IF Timer.HasTimeout THEN
-	IsTrueBeforeTimeout := _No;
-	RETURN;
-END_IF
-
-IsTrueBeforeTimeout := _Waiting;
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="Reset" Id="{d5d175d0-9771-0846-2dc3-333cee111535}">
-      <Declaration><![CDATA[METHOD Reset
-
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[EnterStateIdle();]]></ST>
+SUPER^.EnterStateIdle();]]></ST>
       </Implementation>
     </Method>
     <Method Name="Run" Id="{64839dd6-d136-0be3-0546-268663e3c0cb}">
@@ -118,15 +69,6 @@ END_CASE
 ]]></ST>
       </Implementation>
     </Method>
-    <Property Name="State" Id="{19fd1a37-3bdc-02a2-28fa-7979b3aa65dd}">
-      <Declaration><![CDATA[PROPERTY State : MultiStepProcessState]]></Declaration>
-      <Get Name="Get" Id="{2718c872-587a-0cef-1f10-6a5134d9d7a6}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[State := _State;]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
     <Property Name="TimeoutStep1" Id="{4c535b0c-2ae3-086e-2867-a24a8e7e623d}">
       <Declaration><![CDATA[PROPERTY TimeoutStep1 : TIME]]></Declaration>
       <Get Name="Get" Id="{152a9a88-c356-0dd1-221d-b00f17dd2268}">

@@ -17,15 +17,15 @@ END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
-    <Method Name="EnterStateIdle" Id="{599293ed-c8ba-0ccf-0263-177ebd4feed0}">
-      <Declaration><![CDATA[METHOD PROTECTED ABSTRACT EnterStateIdle
+    <Method Name="EnterStateIdle" Id="{951788c1-c977-0dc4-2ef4-c8828978041b}">
+      <Declaration><![CDATA[METHOD PROTECTED EnterStateIdle
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_State := MultiStepProcessState.Idle;]]></ST>
       </Implementation>
     </Method>
     <Method Name="IsTrueBeforeTimeout" Id="{12da8f7f-433f-0236-291d-f164517c4ef0}">
-      <Declaration><![CDATA[METHOD PRIVATE IsTrueBeforeTimeout : INT
+      <Declaration><![CDATA[METHOD PROTECTED IsTrueBeforeTimeout : INT
 VAR_INPUT
 	Condition : BOOL;
 	Timer : REFERENCE TO TimeoutTimer;

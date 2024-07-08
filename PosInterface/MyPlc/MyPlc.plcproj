@@ -109,16 +109,16 @@
     <Compile Include="Utils\TerminalCoeAccessor\TerminalCoeAccessorState.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\ThreeStepProcess\MultiStepProcessState.TcDUT">
+    <Compile Include="Utils\MultiStepProcess\MultiStepProcessState.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\ThreeStepProcess\ThreeStepProcess.TcPOU">
+    <Compile Include="Utils\MultiStepProcess\ThreeStepProcess.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\ThreeStepProcess\TwoStepProcess.TcPOU">
+    <Compile Include="Utils\MultiStepProcess\TwoStepProcess.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\ThreeStepProcess\FourStepProcess.TcPOU">
+    <Compile Include="Utils\MultiStepProcess\FourStepProcess.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\TimeoutTimer.TcPOU">
@@ -141,7 +141,7 @@
     <Folder Include="StepperTerminal\StepperTerminalEnabler" />
     <Folder Include="Utils" />
     <Folder Include="Utils\BinarySignalGenerator" />
-    <Folder Include="Utils\ThreeStepProcess" />
+    <Folder Include="Utils\MultiStepProcess" />
     <Folder Include="Utils\PrerequisiteConfirmationController" />
     <Folder Include="Utils\TerminalCoeAccessor" />
     <Folder Include="VISUs" />

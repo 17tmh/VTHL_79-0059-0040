@@ -4,7 +4,8 @@
     <Declaration><![CDATA[FUNCTION_BLOCK Assert
 
 VAR
-	_Enable : BOOL;
+	_AllowException : BOOL;
+	_AssertionFailed : BOOL := FALSE;
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
@@ -18,7 +19,7 @@ END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF Actual <> Expected THEN
-	ThrowDivideByZeroException();
+	OnFailedAssertion();
 END_IF]]></ST>
       </Implementation>
     </Method>
@@ -31,7 +32,7 @@ END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF Actual <> Expected THEN
-	ThrowDivideByZeroException();
+	OnFailedAssertion();
 END_IF]]></ST>
       </Implementation>
     </Method>
@@ -44,7 +45,7 @@ END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF Actual <> Expected THEN
-	ThrowDivideByZeroException();
+	OnFailedAssertion();
 END_IF]]></ST>
       </Implementation>
     </Method>
@@ -57,7 +58,7 @@ END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF Actual = NotExpected THEN
-	ThrowDivideByZeroException();
+	OnFailedAssertion();
 END_IF]]></ST>
       </Implementation>
     </Method>
@@ -70,7 +71,7 @@ END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF Actual = NotExpected THEN
-	ThrowDivideByZeroException();
+	OnFailedAssertion();
 END_IF]]></ST>
       </Implementation>
     </Method>
@@ -83,20 +84,29 @@ END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF Actual = NotExpected THEN
-	ThrowDivideByZeroException();
+	OnFailedAssertion();
 END_IF]]></ST>
       </Implementation>
     </Method>
+    <Property Name="AssertionFailed" Id="{bf2a6344-e9ea-06e9-3e78-df9b1cd655bd}">
+      <Declaration><![CDATA[PROPERTY AssertionFailed : BOOL]]></Declaration>
+      <Get Name="Get" Id="{ba208612-cfaa-0349-1057-186ed56f1ef0}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[AssertionFailed := _AssertionFailed;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Method Name="FB_init" Id="{e2a2333e-d4fc-073e-2c6e-f175dfe3d826}">
       <Declaration><![CDATA[METHOD FB_init : BOOL
 VAR_INPUT
 	bInitRetains : BOOL; // if TRUE, the retain variables are initialized (warm start / cold start)
 	bInCopyCode : BOOL;  // if TRUE, the instance afterwards gets moved into the copy code (online change)
-	Enable : BOOL;
+	AllowException : BOOL;
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_Enable := Enable;]]></ST>
+        <ST><![CDATA[_AllowException := AllowException;]]></ST>
       </Implementation>
     </Method>
     <Method Name="IsFalse" Id="{631e27ca-c7e6-0513-0375-2d2ef0800622}">
@@ -107,7 +117,7 @@ END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF Condition THEN
-	ThrowDivideByZeroException();
+	OnFailedAssertion();
 END_IF]]></ST>
       </Implementation>
     </Method>
@@ -119,7 +129,7 @@ END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF NOT Condition THEN
-	ThrowDivideByZeroException();
+	OnFailedAssertion();
 END_IF]]></ST>
       </Implementation>
     </Method>
@@ -131,8 +141,20 @@ END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF InterfaceVariable = 0 THEN
-	ThrowDivideByZeroException();
+	OnFailedAssertion();
 END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="OnFailedAssertion" Id="{76406ed9-f03c-0d38-2130-5bf52419cc7f}">
+      <Declaration><![CDATA[METHOD OnFailedAssertion
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_AssertionFailed := TRUE;
+
+IF _AllowException THEN
+	ThrowDivideByZeroException();	
+END_IF
+]]></ST>
       </Implementation>
     </Method>
     <Method Name="ThrowDivideByZeroException" Id="{4c80861c-2227-07bb-1815-dcd5cd77e926}">
@@ -143,9 +165,7 @@ VAR
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[IF _Enable THEN
-	ThrowDivideByZeroException := 1 / Zero;
-END_IF
+        <ST><![CDATA[ThrowDivideByZeroException := 1 / Zero;
 ]]></ST>
       </Implementation>
     </Method>

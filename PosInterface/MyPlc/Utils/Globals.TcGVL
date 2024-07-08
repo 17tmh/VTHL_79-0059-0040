@@ -3,7 +3,7 @@
   <GVL Name="Globals" Id="{268d7725-b30f-002f-34dd-0811540e7378}">
     <Declaration><![CDATA[{attribute 'qualified_only'}
 VAR_GLOBAL
-	_Assert : Assert(Enable := TRUE);
+	_Assert : Assert(AllowException := TRUE);
 END_VAR
 
 VAR_GLOBAL CONSTANT

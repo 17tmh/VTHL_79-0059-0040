@@ -42,10 +42,10 @@ VAR
 	
 	_TerminalCoeAccessor : TerminalCoeAccessor;
 	
-	_Pcc : PrerequisiteConfirmationController;
+//	_Pcc : PrerequisiteConfirmationController;
 	
-	Pre : BOOL;
-	Con : BOOL;
+//	Pre : BOOL;
+//	Con : BOOL;
 	
 	_TwoStep : TwoStepProcess;
 	_ThreeStep : ThreeStepProcess;
@@ -81,7 +81,7 @@ END_VAR]]></Declaration>
       <ST><![CDATA[IF IsFirstRun THEN
 	IsFirstRun := FALSE;
 	
-	_Pcc.Reset();
+//	_Pcc.Reset();
 	
 	_TwoStep.Reset();
 	_ThreeStep.Reset();
@@ -99,7 +99,7 @@ _StepperTerminal.Deceleration := Acceleration;
 
 _Enabler.TimeoutReady := BusyTimeout;
 
-_Pcc.Run(Pre, Con);
+//_Pcc.Run(Pre, Con);
 
 _TwoStep.Run(Step1, Step2);
 _ThreeStep.Run(Step1, Step2, Step3);

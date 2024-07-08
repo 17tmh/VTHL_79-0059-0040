@@ -7,7 +7,7 @@ FUNCTION_BLOCK StepperTerminalEnabler
 VAR
 	_StepperTerminal : IStepperTerminalAccessEnabler;
 	_State : StepperTerminalEnablerState;
-	_Pcc : PrerequisiteConfirmationController;
+	_EnableProcess : TwoStepProcess;
 	_ErrorHelper : ErrorHelper;
 END_VAR
 
@@ -97,16 +97,16 @@ END_CASE]]></ST>
         <ST><![CDATA[CASE _State OF
 
 	StepperTerminalEnablerState.Disabled:
-		_Pcc.Run(_StepperTerminal.IsReadyToEnable, _StepperTerminal.IsReady);
+		_EnableProcess.Run(_StepperTerminal.IsReadyToEnable, _StepperTerminal.IsReady);
 		
-		CASE _Pcc.State OF
-			PrerequisiteConfirmationControllerState.PrerequisiteFulfilled:
+		CASE _EnableProcess.State OF
+			MultiStepProcessState.Step1Okay:
 				_StepperTerminal.EnableBit := TRUE;
-			PrerequisiteConfirmationControllerState.PrerequisiteTimeout:
+			MultiStepProcessState.Step1Timeout:
 				Globals._Assert.IsTrue(FALSE);
-			PrerequisiteConfirmationControllerState.ConfirmationReceived:
+			MultiStepProcessState.Step2Okay:
 				EnterStateEnabled();
-			PrerequisiteConfirmationControllerState.ConfirmationTimeout:
+			MultiStepProcessState.Step2Timeout:
 				EnterStateError(_ErrorReadyTimeout);
 		END_CASE
 
@@ -122,7 +122,7 @@ END_CASE]]></ST>
       <Implementation>
         <ST><![CDATA[_StepperTerminal.EnableBit := FALSE;
 
-_Pcc.Reset();
+_EnableProcess.Reset();
 
 _ErrorHelper.ClearError();
 
@@ -175,8 +175,8 @@ END_VAR
 		Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
 		_StepperTerminal := StepperTerminal;
 		
-		_Pcc.TimeoutPrerequisite := Globals.TimeZero;
-		_Pcc.TimeoutConfirmation := _TimeoutReadyDefault;
+		_EnableProcess.TimeoutStep1 := Globals.TimeZero;
+		_EnableProcess.TimeoutStep2 := _TimeoutReadyDefault;
 		
 		EnterStateDisabled();
 
@@ -214,13 +214,13 @@ END_CASE]]></ST>
       <Get Name="Get" Id="{7d69e315-8de1-00cf-18cc-3284610e981f}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeoutReady := _Pcc.TimeoutConfirmation;]]></ST>
+          <ST><![CDATA[TimeoutReady := _EnableProcess.TimeoutStep2;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{47fb61dc-b5bd-0948-1f34-8c42b41607d7}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_Pcc.TimeoutConfirmation := TimeoutReady;]]></ST>
+          <ST><![CDATA[_EnableProcess.TimeoutStep2 := TimeoutReady;]]></ST>
         </Implementation>
       </Set>
     </Property>

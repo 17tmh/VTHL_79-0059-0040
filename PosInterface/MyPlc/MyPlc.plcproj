@@ -103,12 +103,6 @@
     <Compile Include="Utils\NoOp.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\PrerequisiteConfirmationController\PrerequisiteConfirmationController.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Utils\PrerequisiteConfirmationController\PrerequisiteConfirmationControllerState.TcDUT">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="Utils\TerminalCoeAccessor\TerminalCoeAccessor.TcPOU">
       <SubType>Code</SubType>
     </Compile>
@@ -148,7 +142,6 @@
     <Folder Include="Utils" />
     <Folder Include="Utils\BinarySignalGenerator" />
     <Folder Include="Utils\MultiStepProcess" />
-    <Folder Include="Utils\PrerequisiteConfirmationController" />
     <Folder Include="Utils\TerminalCoeAccessor" />
     <Folder Include="VISUs" />
     <Folder Include="POUs" />

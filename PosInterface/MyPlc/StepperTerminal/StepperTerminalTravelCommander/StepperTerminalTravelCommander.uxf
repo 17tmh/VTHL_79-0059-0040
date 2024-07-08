@@ -133,19 +133,19 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>890</x>
+      <x>870</x>
       <y>180</y>
-      <w>230</w>
+      <w>210</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 SetCalibrated() [Loop]</panel_attributes>
-    <additional_attributes>10.0;20.0;210.0;20.0</additional_attributes>
+    <additional_attributes>10.0;20.0;190.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>1100</x>
+      <x>1060</x>
       <y>170</y>
       <w>150</w>
       <h>110</h>
@@ -163,12 +163,12 @@ valign=top
     <coordinates>
       <x>510</x>
       <y>230</y>
-      <w>610</w>
+      <w>570</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Reset()</panel_attributes>
-    <additional_attributes>590.0;20.0;10.0;20.0</additional_attributes>
+    <additional_attributes>550.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>
@@ -229,7 +229,7 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>750</x>
+      <x>730</x>
       <y>170</y>
       <w>150</w>
       <h>50</h>
@@ -247,11 +247,11 @@ valign=top
     <coordinates>
       <x>510</x>
       <y>180</y>
-      <w>260</w>
+      <w>240</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 SetCalibrated()</panel_attributes>
-    <additional_attributes>10.0;20.0;240.0;20.0</additional_attributes>
+    <additional_attributes>10.0;20.0;220.0;20.0</additional_attributes>
   </element>
 </diagram>

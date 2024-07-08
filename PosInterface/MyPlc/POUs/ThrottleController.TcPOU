@@ -169,7 +169,7 @@ CASE State OF
 	CALIBRATE_STEPPER:
 		IF _TravelCommander.CanSetCalibrated THEN
 			_TravelCommander.SetCalibrated();
-		ELSIF _TravelCommander.State = StepperTerminalTravelCommanderState.DoneSetCalibration THEN
+		ELSIF _TravelCommander.State = StepperTerminalTravelCommanderState.DoneSetCalibrated THEN
 			_TravelCommander.Reset();
 			State := SETCOUNTER_STEPPER;
 		END_IF

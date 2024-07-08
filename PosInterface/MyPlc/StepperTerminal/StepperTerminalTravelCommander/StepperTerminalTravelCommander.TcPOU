@@ -7,7 +7,9 @@ FUNCTION_BLOCK StepperTerminalTravelCommander
 VAR
 	_StepperTerminal : IStepperTerminalAccessTravelCommander;
 	_State : StepperTerminalTravelCommanderState;
-	_Timer : TimeoutTimer(_TimeoutCalibratedDefault);
+	
+	_PccSetCalibrated : PrerequisiteConfirmationController;
+
 	_ErrorHelper : ErrorHelper;
 	
 	_TargetPosition : UDINT;
@@ -17,6 +19,7 @@ VAR
 END_VAR
 
 VAR CONSTANT
+	_TimeoutNotReadyToExecuteDefault : TIME := T#500MS;
 	_TimeoutCalibratedDefault : TIME := T#1000MS;	
 
 	_ErrorNotReadyToExecute : ErrorStruct  := (Id := 1, Text := 'Terminal not ready to execute travel command');
@@ -46,7 +49,7 @@ END_VAR]]></Declaration>
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
           <ST><![CDATA[CanSetCalibrated := 	(_State = StepperTerminalTravelCommanderState.Idle)
-			         OR (_State = StepperTerminalTravelCommanderState.BusySetCalibration);]]></ST>
+			         OR (_State = StepperTerminalTravelCommanderState.BusySetCalibrated);]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -65,23 +68,6 @@ END_VAR]]></Declaration>
         </Implementation>
       </Set>
     </Property>
-    <Method Name="EnterStateBusySetCalibration" Id="{541b8561-b7bd-00b5-3c9b-3a2c697c5f88}">
-      <Declaration><![CDATA[METHOD PRIVATE EnterStateBusySetCalibration
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.SET_CALIBRATION;
-_StepperTerminal.Execute := TRUE;
-_State := StepperTerminalTravelCommanderState.BusySetCalibration;]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="EnterStateDoneSetCalibration" Id="{930e49d5-d8d0-0502-153b-7a9c16f95bd8}">
-      <Declaration><![CDATA[METHOD PRIVATE EnterStateDoneSetCalibration
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[_StepperTerminal.Execute := FALSE;
-_State := StepperTerminalTravelCommanderState.DoneSetCalibration;]]></ST>
-      </Implementation>
-    </Method>
     <Method Name="EnterStateError" Id="{475caccf-832d-0d42-23c8-e4f2d4dacdc2}">
       <Declaration><![CDATA[METHOD PRIVATE EnterStateError
 VAR_INPUT
@@ -100,6 +86,8 @@ _State := StepperTerminalTravelCommanderState.Error;]]></ST>
       <Implementation>
         <ST><![CDATA[_StepperTerminal.Execute := FALSE;
 _StepperTerminal.StartType:= EL70x1_PositioningInterfaceStartType.IDLE;
+
+_PccSetCalibrated.Reset();
 
 _ErrorHelper.ClearError();
 _State := StepperTerminalTravelCommanderState.Idle;]]></ST>
@@ -126,7 +114,9 @@ END_VAR
 	StepperTerminalTravelCommanderState.Undefined:
 		Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
 		_StepperTerminal := StepperTerminal;
-		_Timer.Timeout := _TimeoutCalibratedDefault;
+		
+		_PccSetCalibrated.TimeoutPrerequisite := _TimeoutNotReadyToExecuteDefault;
+		_PccSetCalibrated.TimeoutConfirmation := _TimeoutCalibratedDefault;
 		
 		EnterStateIdle();
 	
@@ -143,7 +133,7 @@ END_CASE
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
-	StepperTerminalTravelCommanderState.DoneSetCalibration:
+	StepperTerminalTravelCommanderState.DoneSetCalibrated:
 		EnterStateIdle();
 
 	StepperTerminalTravelCommanderState.Error:
@@ -164,7 +154,7 @@ END_CASE]]></ST>
 	StepperTerminalTravelCommanderState.Idle:
 		;
 		
-	StepperTerminalTravelCommanderState.BusySetCalibration:
+	StepperTerminalTravelCommanderState.BusySetCalibrated:
 		;
 
 ELSE
@@ -190,21 +180,24 @@ END_CASE]]></ST>
         <ST><![CDATA[CASE _State OF
 	
 	StepperTerminalTravelCommanderState.Idle:
-		IF _StepperTerminal.IsReadyToExecute THEN
-			_Timer.Reset();
-			_Timer.Start();
-			EnterStateBusySetCalibration();
-		ELSE
-			EnterStateError(_ErrorNotReadyToExecute);
-		END_IF
+		_State := StepperTerminalTravelCommanderState.BusySetCalibrated;
+
+	StepperTerminalTravelCommanderState.BusySetCalibrated:
 		
-	StepperTerminalTravelCommanderState.BusySetCalibration:
-		_Timer.Run();
-		IF _StepperTerminal.IsCalibrated AND NOT _StepperTerminal.IsBusy THEN
-			EnterStateDoneSetCalibration();
-		ELSIF _Timer.HasTimeout THEN
-			EnterStateError(_ErrorFailedToSetCalibrated);	
-		END_IF
+		_PccSetCalibrated.Run(_StepperTerminal.IsReadyToExecute, NOT _StepperTerminal.IsBusy AND _StepperTerminal.IsCalibrated);
+		
+		CASE _PccSetCalibrated.State OF
+			PrerequisiteConfirmationControllerState.PrerequisiteFulfilled:
+				_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.SET_CALIBRATION;
+				_StepperTerminal.Execute := TRUE;
+			PrerequisiteConfirmationControllerState.PrerequisiteTimeout:
+				EnterStateError(_ErrorNotReadyToExecute);
+			PrerequisiteConfirmationControllerState.ConfirmationReceived:
+				_StepperTerminal.Execute := FALSE;
+				_State := StepperTerminalTravelCommanderState.DoneSetCalibrated;
+			PrerequisiteConfirmationControllerState.ConfirmationTimeout:
+				EnterStateError(_ErrorFailedToSetCalibrated);
+		END_CASE
 
 ELSE
 	Globals._Assert.AreNotEqualInt(StepperTerminalTravelCommanderState.Undefined, _State);
@@ -242,13 +235,13 @@ END_CASE]]></ST>
       <Get Name="Get" Id="{6f388c07-e436-0778-2dbd-e155b3069f08}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeoutCalibrated := _Timer.Timeout;]]></ST>
+          <ST><![CDATA[TimeoutCalibrated := _PccSetCalibrated.TimeoutConfirmation;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{43d16000-738e-0b97-3d69-f1c09440e72a}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_Timer.Timeout := TimeoutCalibrated;]]></ST>
+          <ST><![CDATA[_PccSetCalibrated.TimeoutConfirmation := TimeoutCalibrated;]]></ST>
         </Implementation>
       </Set>
     </Property>

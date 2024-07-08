@@ -8,6 +8,9 @@ VAR
 	
 	_TimerPrerequisite : TimeoutTimer(_TimeoutDefault);
 	_TimerConfirmation : TimeoutTimer(_TimeoutDefault);
+	
+	_CyclesWaitingForPrerequisite : INT := 0;
+	_CyclesWaitingForConfirmation : INT := 0;
 END_VAR
 
 VAR CONSTANT
@@ -27,6 +30,9 @@ END_VAR
       <Implementation>
         <ST><![CDATA[_TimerPrerequisite.Reset();
 _TimerConfirmation.Reset();
+
+_CyclesWaitingForPrerequisite := 0;
+_CyclesWaitingForConfirmation := 0;
 
 _State := PrerequisiteConfirmationControllerState.Idle;]]></ST>
       </Implementation>
@@ -105,7 +111,9 @@ END_VAR
 			_Yes:
 				_State := PrerequisiteConfirmationControllerState.PrerequisiteFulfilled;
 			_No:
-				_State := PrerequisiteConfirmationControllerState.PrerequisiteTimeout;		
+				_State := PrerequisiteConfirmationControllerState.PrerequisiteTimeout;
+			_Waiting:
+				_CyclesWaitingForPrerequisite := _CyclesWaitingForPrerequisite + 1;		
 		END_CASE
 
 	PrerequisiteConfirmationControllerState.PrerequisiteFulfilled:
@@ -115,7 +123,9 @@ END_VAR
 			_Yes:
 				_State := PrerequisiteConfirmationControllerState.ConfirmationReceived;
 			_No:
-				_State := PrerequisiteConfirmationControllerState.ConfirmationTimeout;		
+				_State := PrerequisiteConfirmationControllerState.ConfirmationTimeout;
+			_Waiting:
+				_CyclesWaitingForConfirmation := _CyclesWaitingForConfirmation + 1;	
 		END_CASE
 
 END_CASE

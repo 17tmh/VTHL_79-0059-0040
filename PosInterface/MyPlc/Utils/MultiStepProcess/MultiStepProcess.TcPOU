@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="MultiStepProcess" Id="{f3663a56-e50c-056b-2eab-35be3286ff4c}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK ABSTRACT MultiStepProcess
+
+VAR
+	_State : MultiStepProcessState;
+END_VAR
+
+VAR CONSTANT
+	_TimeoutDefault : TIME := T#5000MS;
+
+	_Yes : INT := 0;
+	_No : INT := 1;
+	_Waiting : INT := 2;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="EnterStateIdle" Id="{599293ed-c8ba-0ccf-0263-177ebd4feed0}">
+      <Declaration><![CDATA[METHOD PROTECTED ABSTRACT EnterStateIdle
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_State := MultiStepProcessState.Idle;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="IsTrueBeforeTimeout" Id="{12da8f7f-433f-0236-291d-f164517c4ef0}">
+      <Declaration><![CDATA[METHOD PRIVATE IsTrueBeforeTimeout : INT
+VAR_INPUT
+	Condition : BOOL;
+	Timer : REFERENCE TO TimeoutTimer;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[Globals._Assert.IsTrue(__ISVALIDREF(Timer));
+
+IF Condition THEN
+	IsTrueBeforeTimeout := _Yes;
+	RETURN;
+END_IF
+	
+IF Timer.WasStarted THEN
+	Timer.Run();
+ELSE
+	Timer.Start();
+END_IF
+	
+IF Timer.HasTimeout THEN
+	IsTrueBeforeTimeout := _No;
+	RETURN;
+END_IF
+
+IsTrueBeforeTimeout := _Waiting;
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Reset" Id="{7bc26377-e106-088e-2a9c-2e4f5a02ce23}">
+      <Declaration><![CDATA[METHOD Reset
+
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[EnterStateIdle();]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="State" Id="{029b4917-5910-01d4-1c27-d59ec849ae10}">
+      <Declaration><![CDATA[PROPERTY State : MultiStepProcessState]]></Declaration>
+      <Get Name="Get" Id="{391cf2c2-0d1f-0ce6-09fa-b6c4b95820b0}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[State := _State;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+  </POU>
+</TcPlcObject>

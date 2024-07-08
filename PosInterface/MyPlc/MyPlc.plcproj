@@ -79,6 +79,9 @@
     <Compile Include="Utils\IEmpty.TcIO">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Utils\MultiStepProcess\MultiStepProcess.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Utils\Next.TcPOU">
       <SubType>Code</SubType>
     </Compile>

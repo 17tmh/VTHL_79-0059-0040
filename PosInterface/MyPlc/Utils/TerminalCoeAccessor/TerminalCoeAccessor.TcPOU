@@ -142,7 +142,7 @@ END_CASE
       </Implementation>
     </Method>
     <Method Name="Read" Id="{9395f580-7e84-06bd-0c07-fe146120ca63}">
-      <Declaration><![CDATA[METHOD Read
+      <Declaration><![CDATA[METHOD PRIVATE Read
 
 VAR_INPUT
 	Index : WORD;
@@ -233,7 +233,7 @@ END_CASE]]></ST>
       </Get>
     </Property>
     <Method Name="Write" Id="{b95478f6-1e79-075d-1dbb-8be196749b3f}">
-      <Declaration><![CDATA[METHOD Write
+      <Declaration><![CDATA[METHOD PRIVATE Write
 VAR_INPUT
 	Index : WORD;
 	SubIndex : BYTE;
@@ -257,7 +257,6 @@ END_VAR]]></Declaration>
 	TerminalCoeAccessorState.BusyWriting:
 		
 		_CoESdoWriter(bExecute := TRUE);
-	
 		IF NOT _CoESdoWriter.bBusy THEN
 			IF _CoESdoWriter.bError THEN
 				_CoESdoWriterReaderErrorId := _CoESdoReader.nErrId;

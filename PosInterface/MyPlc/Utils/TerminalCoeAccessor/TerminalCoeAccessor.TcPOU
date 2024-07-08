@@ -189,7 +189,8 @@ END_CASE]]></ST>
       </Implementation>
     </Method>
     <Method Name="ReadBusy" Id="{8178135e-da56-003f-05b5-4554ccf6f286}">
-      <Declaration><![CDATA[METHOD ReadBusy : INT
+      <Declaration><![CDATA[METHOD PRIVATE ReadBusy : INT
+
 VAR_INPUT
 	Index : WORD;
 	SubIndex : BYTE;
@@ -216,7 +217,8 @@ END_IF]]></ST>
       </Implementation>
     </Method>
     <Method Name="ReadInit" Id="{38217f0f-892d-0078-0a2f-11e40a532ad0}">
-      <Declaration><![CDATA[METHOD ReadInit
+      <Declaration><![CDATA[METHOD PRIVATE ReadInit
+
 VAR_INPUT
 	Index : WORD;
 	SubIndex : BYTE;
@@ -309,14 +311,7 @@ END_VAR]]></Declaration>
 	TerminalCoeAccessorState.Idle:
 	
 		_BufferBool := Value;
-	
-		_CoESdoWriter.nIndex := Index;
-		_CoESdoWriter.nSubIndex := SubIndex;
-		_CoESdoWriter.pSrcBuf := ADR(_BufferBool);
-		_CoESdoWriter.cbBufLen := SIZEOF(_BufferBool);
-		
-		_CoESdoWriter(bExecute := TRUE);
-		
+		WriteInit(Index, SubIndex, ADR(_BufferBool), SIZEOF(_BufferBool));
 		_State := TerminalCoeAccessorState.BusyWriteBool;
 		
 	TerminalCoeAccessorState.BusyWriteBool:
@@ -360,6 +355,23 @@ END_VAR
                           	OR (Value <> _BufferBool);]]></ST>
       </Implementation>
     </Method>
+    <Method Name="WriteInit" Id="{f42341ce-0aa5-0e83-37c1-f85abe5a1225}">
+      <Declaration><![CDATA[METHOD PRIVATE WriteInit
+VAR_INPUT
+	Index : WORD;
+	SubIndex : BYTE;
+	BufferPointer : PVOID;
+	BufferSize : UDINT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_CoESdoWriter.nIndex := Index;
+_CoESdoWriter.nSubIndex := SubIndex;
+_CoESdoWriter.pSrcBuf := BufferPointer;
+_CoESdoWriter.cbBufLen := BufferSize;
+		
+_CoESdoWriter(bExecute := TRUE);]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="WriteUint" Id="{0b261bd8-52c5-0b38-0bfd-b74c2f9f0986}">
       <Declaration><![CDATA[METHOD WriteUint
 VAR_INPUT
@@ -373,14 +385,7 @@ END_VAR]]></Declaration>
 	TerminalCoeAccessorState.Idle:
 	
 		_BufferUint := Value;
-	
-		_CoESdoWriter.nIndex := Index;
-		_CoESdoWriter.nSubIndex := SubIndex;
-		_CoESdoWriter.pSrcBuf := ADR(_BufferUint);
-		_CoESdoWriter.cbBufLen := SIZEOF(_BufferUint);
-		
-		_CoESdoWriter(bExecute := TRUE);
-		
+		WriteInit(Index, SubIndex, ADR(_BufferUint), SIZEOF(_BufferUint));
 		_State := TerminalCoeAccessorState.BusyWriteUint;
 		
 	TerminalCoeAccessorState.BusyWriteUint:

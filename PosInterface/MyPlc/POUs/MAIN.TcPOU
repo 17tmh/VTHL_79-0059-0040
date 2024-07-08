@@ -49,7 +49,7 @@ END_VAR]]></Declaration>
 END_IF
 
 _Blinky.Run();
-Output := _Blinky.Signal;
+Output := _Blinky.SignalWhenOn;
 
 IF ResetEncoder THEN
 	IF EncoderTerminal.SetCounter(EncoderCalibrationValue) = TRUE THEN

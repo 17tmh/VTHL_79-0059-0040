@@ -4,7 +4,6 @@
     <Declaration><![CDATA[FUNCTION_BLOCK BinarySignalGenerator
 
 VAR
-	_Signal : BOOL;
 	_State : (Idle, On, Off) := Idle;
 	_TimerOn : TimeoutTimer(_TimeOnDefault);
 	_TimerOff : TimeoutTimer(_TimeOffDefault);
@@ -21,9 +20,7 @@ END_VAR]]></Declaration>
       <Declaration><![CDATA[METHOD PRIVATE EnterStateIdle : BOOL
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_Signal := FALSE;
-
-_TimerOn.Reset();
+        <ST><![CDATA[_TimerOn.Reset();
 _TimerOff.Reset();
 
 _State := Idle;]]></ST>
@@ -33,18 +30,14 @@ _State := Idle;]]></ST>
       <Declaration><![CDATA[METHOD PRIVATE EnterStateOff : BOOL
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_Signal := FALSE;
-
-_State := Off;]]></ST>
+        <ST><![CDATA[_State := Off;]]></ST>
       </Implementation>
     </Method>
     <Method Name="EnterStateOn" Id="{1ff233fc-659d-0f6c-1581-3c948a4ed7ed}">
       <Declaration><![CDATA[METHOD PRIVATE EnterStateOn : BOOL
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_Signal := TRUE;
-
-_State := On;]]></ST>
+        <ST><![CDATA[_State := On;]]></ST>
       </Implementation>
     </Method>
     <Method Name="Init" Id="{a3112419-b00a-0089-3734-471ad9b45de7}">
@@ -102,12 +95,21 @@ END_CASE]]></ST>
 END_CASE]]></ST>
       </Implementation>
     </Method>
-    <Property Name="Signal" Id="{e5f7a0e2-8803-07bc-3c0b-8ab3bb664b34}">
-      <Declaration><![CDATA[PROPERTY Signal : BOOL]]></Declaration>
+    <Property Name="SignalWhenOff" Id="{17f60360-07e5-0ffe-2cd0-248d309e4659}">
+      <Declaration><![CDATA[PROPERTY SignalWhenOff : BOOL]]></Declaration>
+      <Get Name="Get" Id="{15ffe699-71cd-03b2-1e01-b4e45a9eae6d}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[SignalWhenOff := _State = Off;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="SignalWhenOn" Id="{e5f7a0e2-8803-07bc-3c0b-8ab3bb664b34}">
+      <Declaration><![CDATA[PROPERTY SignalWhenOn : BOOL]]></Declaration>
       <Get Name="Get" Id="{1eb89f66-eb09-0084-0ca7-62b3d92558b7}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[Signal := _Signal;]]></ST>
+          <ST><![CDATA[SignalWhenOn := _State = On;]]></ST>
         </Implementation>
       </Get>
     </Property>

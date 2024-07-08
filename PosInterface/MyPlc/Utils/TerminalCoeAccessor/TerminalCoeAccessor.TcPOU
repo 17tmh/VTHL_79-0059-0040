@@ -17,8 +17,6 @@ VAR
 END_VAR
 
 VAR CONSTANT
-	_ReadInputHasChanged : INT := 1;	
-
 	_ErrorParameterChangedWhileBusy : ErrorStruct := (Id := 1, Text := 'Paremter was changed while busy');
 	_ErrorCoESdoWriterReaderError : ErrorStruct := (Id := 2, Text := 'Check CoESdoWriterReaderErrorId for error of internal function block');
 END_VAR]]></Declaration>
@@ -175,7 +173,7 @@ END_VAR]]></Declaration>
 	
 	TerminalCoeAccessorState.Idle:
 	
-		ReadInit(Index, SubIndex, ADR(_BufferBool), SIZEOF(_BufferBool));	
+		StartRead(Index, SubIndex, ADR(_BufferBool), SIZEOF(_BufferBool));	
 		_State := TerminalCoeAccessorState.BusyReadBool;
 		
 	TerminalCoeAccessorState.BusyReadBool:
@@ -216,24 +214,6 @@ ELSE
 END_IF]]></ST>
       </Implementation>
     </Method>
-    <Method Name="ReadInit" Id="{38217f0f-892d-0078-0a2f-11e40a532ad0}">
-      <Declaration><![CDATA[METHOD PRIVATE ReadInit
-
-VAR_INPUT
-	Index : WORD;
-	SubIndex : BYTE;
-	BufferPointer : PVOID;
-	BufferSize : UDINT;
-END_VAR]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[_CoESdoReader.nIndex := Index;
-_CoESdoReader.nSubIndex := SubIndex;
-_CoESdoReader.pDstBuf := BufferPointer;
-_CoESdoReader.cbBufLen := BufferSize;
-
-_CoESdoReader(bExecute := TRUE);]]></ST>
-      </Implementation>
-    </Method>
     <Method Name="ReadInputHasChanged" Id="{26c03923-93d6-09c5-11d0-75c10d46c22f}">
       <Declaration><![CDATA[METHOD PRIVATE ReadInputHasChanged : BOOL
 VAR_INPUT
@@ -257,7 +237,7 @@ END_VAR]]></Declaration>
 	
 	TerminalCoeAccessorState.Idle:
 	
-		ReadInit(Index, SubIndex, ADR(_BufferUint), SIZEOF(_BufferUint));			
+		StartRead(Index, SubIndex, ADR(_BufferUint), SIZEOF(_BufferUint));			
 		_State := TerminalCoeAccessorState.BusyReadUint;
 		
 	TerminalCoeAccessorState.BusyReadUint:
@@ -288,6 +268,41 @@ ELSE
 END_CASE]]></ST>
       </Implementation>
     </Method>
+    <Method Name="StartRead" Id="{38217f0f-892d-0078-0a2f-11e40a532ad0}">
+      <Declaration><![CDATA[METHOD PRIVATE StartRead
+
+VAR_INPUT
+	Index : WORD;
+	SubIndex : BYTE;
+	BufferPointer : PVOID;
+	BufferSize : UDINT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_CoESdoReader.nIndex := Index;
+_CoESdoReader.nSubIndex := SubIndex;
+_CoESdoReader.pDstBuf := BufferPointer;
+_CoESdoReader.cbBufLen := BufferSize;
+
+_CoESdoReader(bExecute := TRUE);]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="StartWrite" Id="{f42341ce-0aa5-0e83-37c1-f85abe5a1225}">
+      <Declaration><![CDATA[METHOD PRIVATE StartWrite
+VAR_INPUT
+	Index : WORD;
+	SubIndex : BYTE;
+	BufferPointer : PVOID;
+	BufferSize : UDINT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_CoESdoWriter.nIndex := Index;
+_CoESdoWriter.nSubIndex := SubIndex;
+_CoESdoWriter.pSrcBuf := BufferPointer;
+_CoESdoWriter.cbBufLen := BufferSize;
+		
+_CoESdoWriter(bExecute := TRUE);]]></ST>
+      </Implementation>
+    </Method>
     <Property Name="State" Id="{c552eec6-afaa-0c31-15cc-228afeaf8fcd}">
       <Declaration><![CDATA[PROPERTY State : TerminalCoeAccessorState]]></Declaration>
       <Get Name="Get" Id="{f7618cc1-f1f6-07e9-10d8-d5ebed7a7144}">
@@ -311,7 +326,7 @@ END_VAR]]></Declaration>
 	TerminalCoeAccessorState.Idle:
 	
 		_BufferBool := Value;
-		WriteInit(Index, SubIndex, ADR(_BufferBool), SIZEOF(_BufferBool));
+		StartWrite(Index, SubIndex, ADR(_BufferBool), SIZEOF(_BufferBool));
 		_State := TerminalCoeAccessorState.BusyWriteBool;
 		
 	TerminalCoeAccessorState.BusyWriteBool:
@@ -342,23 +357,6 @@ END_VAR
                           	OR (Value <> _BufferBool);]]></ST>
       </Implementation>
     </Method>
-    <Method Name="WriteInit" Id="{f42341ce-0aa5-0e83-37c1-f85abe5a1225}">
-      <Declaration><![CDATA[METHOD PRIVATE WriteInit
-VAR_INPUT
-	Index : WORD;
-	SubIndex : BYTE;
-	BufferPointer : PVOID;
-	BufferSize : UDINT;
-END_VAR]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[_CoESdoWriter.nIndex := Index;
-_CoESdoWriter.nSubIndex := SubIndex;
-_CoESdoWriter.pSrcBuf := BufferPointer;
-_CoESdoWriter.cbBufLen := BufferSize;
-		
-_CoESdoWriter(bExecute := TRUE);]]></ST>
-      </Implementation>
-    </Method>
     <Method Name="WriteUint" Id="{0b261bd8-52c5-0b38-0bfd-b74c2f9f0986}">
       <Declaration><![CDATA[METHOD WriteUint
 VAR_INPUT
@@ -372,28 +370,15 @@ END_VAR]]></Declaration>
 	TerminalCoeAccessorState.Idle:
 	
 		_BufferUint := Value;
-		WriteInit(Index, SubIndex, ADR(_BufferUint), SIZEOF(_BufferUint));
+		StartWrite(Index, SubIndex, ADR(_BufferUint), SIZEOF(_BufferUint));
 		_State := TerminalCoeAccessorState.BusyWriteUint;
 		
 	TerminalCoeAccessorState.BusyWriteUint:
 		
-		IF _CoESdoWriter.bBusy THEN
-			
-			IF WriteUintInputHasChanged(Index, SubIndex, Value) THEN
-				EnterStateError(_ErrorParameterChangedWhileBusy);
-			ELSE
-				_CoESdoWriter(bExecute := TRUE);
-			END_IF
-		
+		IF WriteUintInputHasChanged(Index, SubIndex, Value) THEN
+			EnterStateError(_ErrorParameterChangedWhileBusy);
 		ELSE
-			
-			IF _CoESdoWriter.bError THEN
-				_CoESdoWriterReaderErrorId := _CoESdoWriter.nErrId;
-				EnterStateError(_ErrorCoESdoWriterReaderError);
-			ELSE
-				EnterStateDone();
-			END_IF
-		
+			Writing();
 		END_IF
 
 ELSE

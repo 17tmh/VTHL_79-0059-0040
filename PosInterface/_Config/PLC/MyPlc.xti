@@ -889,7 +889,7 @@
 		</DataType>
 	</DataTypes>
 	<Project GUID="{BFCF4CC2-E790-405A-8405-8B4B46865037}" Name="MyPlc" PrjFilePath="..\..\MyPlc\MyPlc.plcproj" TmcFilePath="..\..\MyPlc\MyPlc.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" SymbolicMapping="true">
-		<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="MyPlc\MyPlc.tmc" TmcHash="{537A286B-97D4-6C1C-6106-953404E4854E}">
+		<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="MyPlc\MyPlc.tmc" TmcHash="{72B61149-2B40-A634-79F9-3473A4057811}">
 			<Name>MyPlc Instance</Name>
 			<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
 			<Vars VarGrpType="1">
@@ -922,12 +922,12 @@
 					<Type GUID="{BFD54A10-D62F-0354-B0BB-8F1BC969D0CD}">MDP5001_511_703_704_O_6ADE4E58</Type>
 				</Var>
 				<Var>
-					<Name>MAIN.Controller.Brake</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
 					<Name>MAIN.EncoderTerminal.Data.MDP5001_511_Output</Name>
 					<Type GUID="{C850E594-E2F6-2786-DB8F-E5CE3CBD1019}">MDP5001_511_O_38233583</Type>
+				</Var>
+				<Var>
+					<Name>MAIN.Controller.Brake</Name>
+					<Type>BOOL</Type>
 				</Var>
 			</Vars>
 			<Contexts>

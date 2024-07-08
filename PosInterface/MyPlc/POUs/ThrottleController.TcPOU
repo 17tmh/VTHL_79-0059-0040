@@ -86,7 +86,7 @@ _StepperTerminal.Velocity := Velocity;
 _StepperTerminal.Acceleration := Acceleration;
 _StepperTerminal.Deceleration := Acceleration;
 
-_Enabler.TimeToTimeoutReady := BusyTimeout;
+_Enabler.TimeoutReady := BusyTimeout;
 
 _Pcc.Run(Pre, Con);
 

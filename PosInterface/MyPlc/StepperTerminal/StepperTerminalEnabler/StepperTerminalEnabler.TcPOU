@@ -45,10 +45,7 @@ END_VAR
       <Get Name="Get" Id="{7ecbca05-f46a-01e9-003e-39dcb9d7650d}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[//CanEnable := 	(_State = StepperTerminalEnablerState.Disabled)
-//			 OR (_State = StepperTerminalEnablerState.Busy);
-
-CanEnable := State = StepperTerminalEnablerState.Disabled;]]></ST>
+          <ST><![CDATA[CanEnable := State = StepperTerminalEnablerState.Disabled;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -128,6 +125,7 @@ END_CASE]]></ST>
 _Pcc.Reset();
 
 _ErrorHelper.ClearError();
+
 _State := StepperTerminalEnablerState.Disabled;]]></ST>
       </Implementation>
     </Method>
@@ -149,6 +147,7 @@ END_VAR]]></Declaration>
         <ST><![CDATA[_StepperTerminal.EnableBit := FALSE;
 
 _ErrorHelper.Error := InputError;
+
 _State := StepperTerminalEnablerState.Error;]]></ST>
       </Implementation>
     </Method>
@@ -170,6 +169,7 @@ END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF
+	
 	StepperTerminalEnablerState.Undefined:
 	
 		Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
@@ -179,9 +179,7 @@ END_VAR
 		_Pcc.TimeoutConfirmation := _TimeoutReadyDefault;
 		
 		EnterStateDisabled();
-ELSE
-	;
-		
+
 END_CASE
 ]]></ST>
       </Implementation>
@@ -211,18 +209,18 @@ END_CASE]]></ST>
         </Implementation>
       </Get>
     </Property>
-    <Property Name="TimeToTimeoutReady" Id="{f3167d18-236e-0d39-1265-b4da7e07ebd5}">
-      <Declaration><![CDATA[PROPERTY TimeToTimeoutReady : TIME]]></Declaration>
+    <Property Name="TimeoutReady" Id="{f3167d18-236e-0d39-1265-b4da7e07ebd5}">
+      <Declaration><![CDATA[PROPERTY TimeoutReady : TIME]]></Declaration>
       <Get Name="Get" Id="{7d69e315-8de1-00cf-18cc-3284610e981f}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeToTimeoutReady := _Pcc.TimeoutConfirmation;]]></ST>
+          <ST><![CDATA[TimeoutReady := _Pcc.TimeoutConfirmation;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{47fb61dc-b5bd-0948-1f34-8c42b41607d7}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_Pcc.TimeoutConfirmation := TimeToTimeoutReady;]]></ST>
+          <ST><![CDATA[_Pcc.TimeoutConfirmation := TimeoutReady;]]></ST>
         </Implementation>
       </Set>
     </Property>

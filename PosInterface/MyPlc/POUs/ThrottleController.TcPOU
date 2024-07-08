@@ -141,7 +141,7 @@ CASE State OF
 		
 		
 	READ_CURRENT:
-		IF _TerminalCoeAccessor.CanReadUint THEN
+		IF _TerminalCoeAccessor.CanRead THEN
 			_TerminalCoeAccessor.ReadUint(16#8010, 16#02);
 		END_IF
 		

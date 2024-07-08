@@ -237,18 +237,18 @@ END_CASE]]></ST>
         </Implementation>
       </Set>
     </Property>
-    <Property Name="TimeToTimeoutCalibrated" Id="{79925cec-fa43-0fe4-3524-dd3d7e744520}">
-      <Declaration><![CDATA[PROPERTY TimeToTimeoutCalibrated : TIME]]></Declaration>
+    <Property Name="TimeoutCalibrated" Id="{79925cec-fa43-0fe4-3524-dd3d7e744520}">
+      <Declaration><![CDATA[PROPERTY TimeoutCalibrated : TIME]]></Declaration>
       <Get Name="Get" Id="{6f388c07-e436-0778-2dbd-e155b3069f08}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeToTimeoutCalibrated := _Timer.Timeout;]]></ST>
+          <ST><![CDATA[TimeoutCalibrated := _Timer.Timeout;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{43d16000-738e-0b97-3d69-f1c09440e72a}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_Timer.Timeout := TimeToTimeoutCalibrated;]]></ST>
+          <ST><![CDATA[_Timer.Timeout := TimeoutCalibrated;]]></ST>
         </Implementation>
       </Set>
     </Property>

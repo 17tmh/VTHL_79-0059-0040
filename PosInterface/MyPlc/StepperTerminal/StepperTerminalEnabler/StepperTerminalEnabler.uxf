@@ -182,4 +182,20 @@ bg=green</panel_attributes>
 CheckInput()</panel_attributes>
     <additional_attributes>10.0;10.0;50.0;10.0;50.0;60.0;10.0;60.0</additional_attributes>
   </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates>
+      <x>60</x>
+      <y>430</y>
+      <w>320</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>The states
+- Diabled
+- Enabled
+represent the corresponding
+state of the stepper terminal itself.
+bg=orange</panel_attributes>
+    <additional_attributes/>
+  </element>
 </diagram>

@@ -47,6 +47,11 @@ VAR
 	Pre : BOOL;
 	Con : BOOL;
 	
+	_ThreeStep : ThreeStepProcess;
+	Step1: BOOL;
+	Step2: BOOL;
+	Step3: BOOL;
+	
 	IsFirstRun : BOOL := TRUE;
 	
 END_VAR
@@ -74,8 +79,8 @@ END_VAR]]></Declaration>
 	IsFirstRun := FALSE;
 	
 	_Pcc.Reset();
-	_Pcc.TimeoutPrerequisite := T#5S;
-	_Pcc.TimeoutConfirmation := T#5S;
+	_ThreeStep.Reset();
+	
 END_IF
 
 Wait(IN := State = CHECK);
@@ -89,6 +94,7 @@ _StepperTerminal.Deceleration := Acceleration;
 _Enabler.TimeoutReady := BusyTimeout;
 
 _Pcc.Run(Pre, Con);
+_ThreeStep.Run(Step1, Step2, Step3);
 
 CASE State OF
 	

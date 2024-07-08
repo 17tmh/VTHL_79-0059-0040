@@ -109,6 +109,12 @@
     <Compile Include="Utils\TerminalCoeAccessor\TerminalCoeAccessorState.TcDUT">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Utils\ThreeStepProcess\ThreeStepProcessState.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Utils\ThreeStepProcess\ThreeStepProcess.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Utils\TimeoutTimer.TcPOU">
       <SubType>Code</SubType>
     </Compile>
@@ -129,6 +135,7 @@
     <Folder Include="StepperTerminal\StepperTerminalEnabler" />
     <Folder Include="Utils" />
     <Folder Include="Utils\BinarySignalGenerator" />
+    <Folder Include="Utils\ThreeStepProcess" />
     <Folder Include="Utils\PrerequisiteConfirmationController" />
     <Folder Include="Utils\TerminalCoeAccessor" />
     <Folder Include="VISUs" />

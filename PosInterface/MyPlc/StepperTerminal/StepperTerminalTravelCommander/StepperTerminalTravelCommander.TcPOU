@@ -140,8 +140,6 @@ END_VAR
 		
 		_ClearCalibratedProcess.TimeoutStep1 := _TimeoutDefault;
 		_ClearCalibratedProcess.TimeoutStep2 := _TimeoutDefault;
-//		_ClearCalibratedProcess.TimeoutStep3 := _TimeoutDefault;
-//		_ClearCalibratedProcess.TimeoutStep4 := _TimeoutDefault;
 		
 		EnterStateIdle();
 	
@@ -352,8 +350,6 @@ END_CASE]]></ST>
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
           <ST><![CDATA[Globals._Assert.AreEqualTime(_ClearCalibratedProcess.TimeoutStep1, _ClearCalibratedProcess.TimeoutStep2);
-//Globals._Assert.AreEqualTime(_ClearCalibratedProcess.TimeoutStep2, _ClearCalibratedProcess.TimeoutStep3);
-//Globals._Assert.AreEqualTime(_ClearCalibratedProcess.TimeoutStep4, _ClearCalibratedProcess.TimeoutStep4);
 
 TimeoutClearCalibrated := _ClearCalibratedProcess.TimeoutStep1;]]></ST>
         </Implementation>
@@ -362,9 +358,7 @@ TimeoutClearCalibrated := _ClearCalibratedProcess.TimeoutStep1;]]></ST>
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
           <ST><![CDATA[_ClearCalibratedProcess.TimeoutStep1 := TimeoutClearCalibrated;
-_ClearCalibratedProcess.TimeoutStep2 := TimeoutClearCalibrated;
-//_ClearCalibratedProcess.TimeoutStep3 := TimeoutClearCalibrated;
-//_ClearCalibratedProcess.TimeoutStep4 := TimeoutClearCalibrated;]]></ST>
+_ClearCalibratedProcess.TimeoutStep2 := TimeoutClearCalibrated;]]></ST>
         </Implementation>
       </Set>
     </Property>

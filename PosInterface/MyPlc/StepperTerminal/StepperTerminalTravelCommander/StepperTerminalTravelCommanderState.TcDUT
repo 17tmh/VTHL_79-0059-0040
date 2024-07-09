@@ -11,7 +11,8 @@ TYPE StepperTerminalTravelCommanderState :
 	BusySetCalibrated,
 	DoneSetCalibrated,
 	BusyClearCalibrated,
-	DoneClearCalibrated
+	DoneClearCalibrated,
+	Running
 )INT := Undefined;
 END_TYPE
 ]]></Declaration>

@@ -9,7 +9,7 @@ VAR
 	_State : StepperTerminalTravelCommanderState;
 	
 	_SetCalibratedProcess : FourStepProcess;
-	_ClearCalibratedProcess : FourStepProcess;
+	_ClearCalibratedProcess : TwoStepProcess;
 	_RunProcess : FourStepProcess;
 	
 	_RunningIsStarting : BOOL;
@@ -59,20 +59,13 @@ END_VAR]]></Declaration>
 
 	StepperTerminalTravelCommanderState.BusyClearCalibrated:
 		
-		_ClearCalibratedProcess.Run(_StepperTerminal.IsReadyToExecute,
-								  _StepperTerminal.IsBusy,
-								  NOT _StepperTerminal.IsBusy,
-								  NOT _StepperTerminal.IsCalibrated);
+		_ClearCalibratedProcess.Run(_StepperTerminal.IsReadyToExecute, NOT _StepperTerminal.IsCalibrated);
 		
 		CASE _ClearCalibratedProcess.State OF
 			MultiStepProcessState.Step1Okay:
 				_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.CLEAR_CALIBRATION;
 				_StepperTerminal.Execute := TRUE;
 			MultiStepProcessState.Step2Okay:
-				NoOp();
-			MultiStepProcessState.Step3Okay:
-				NoOp();
-			MultiStepProcessState.Step4Okay:
 				_StepperTerminal.Execute := FALSE;
 				_State := StepperTerminalTravelCommanderState.DoneClearCalibrated;
 			
@@ -80,10 +73,10 @@ END_VAR]]></Declaration>
 				EnterStateError(_ErrorNotReadyToExecute);
 			MultiStepProcessState.Step2Timeout:
 				EnterStateError(_ErrorFailedToClearCalibrated);
-			MultiStepProcessState.Step3Timeout:
-				EnterStateError(_ErrorFailedToClearCalibrated);
-			MultiStepProcessState.Step4Timeout:
-				EnterStateError(_ErrorFailedToClearCalibrated);				
+//			MultiStepProcessState.Step3Timeout:
+//				EnterStateError(_ErrorFailedToClearCalibrated);
+//			MultiStepProcessState.Step4Timeout:
+//				EnterStateError(_ErrorFailedToClearCalibrated);				
 		END_CASE
 
 ELSE
@@ -147,8 +140,8 @@ END_VAR
 		
 		_ClearCalibratedProcess.TimeoutStep1 := _TimeoutDefault;
 		_ClearCalibratedProcess.TimeoutStep2 := _TimeoutDefault;
-		_ClearCalibratedProcess.TimeoutStep3 := _TimeoutDefault;
-		_ClearCalibratedProcess.TimeoutStep4 := _TimeoutDefault;
+//		_ClearCalibratedProcess.TimeoutStep3 := _TimeoutDefault;
+//		_ClearCalibratedProcess.TimeoutStep4 := _TimeoutDefault;
 		
 		EnterStateIdle();
 	
@@ -166,6 +159,9 @@ END_CASE
         <ST><![CDATA[CASE _State OF
 	
 	StepperTerminalTravelCommanderState.DoneSetCalibrated:
+		EnterStateIdle();
+
+	StepperTerminalTravelCommanderState.DoneClearCalibrated:
 		EnterStateIdle();
 
 	StepperTerminalTravelCommanderState.Error:
@@ -358,8 +354,8 @@ END_CASE]]></ST>
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
           <ST><![CDATA[Globals._Assert.AreEqualTime(_ClearCalibratedProcess.TimeoutStep1, _ClearCalibratedProcess.TimeoutStep2);
-Globals._Assert.AreEqualTime(_ClearCalibratedProcess.TimeoutStep2, _ClearCalibratedProcess.TimeoutStep3);
-Globals._Assert.AreEqualTime(_ClearCalibratedProcess.TimeoutStep4, _ClearCalibratedProcess.TimeoutStep4);
+//Globals._Assert.AreEqualTime(_ClearCalibratedProcess.TimeoutStep2, _ClearCalibratedProcess.TimeoutStep3);
+//Globals._Assert.AreEqualTime(_ClearCalibratedProcess.TimeoutStep4, _ClearCalibratedProcess.TimeoutStep4);
 
 TimeoutClearCalibrated := _ClearCalibratedProcess.TimeoutStep1;]]></ST>
         </Implementation>
@@ -369,8 +365,8 @@ TimeoutClearCalibrated := _ClearCalibratedProcess.TimeoutStep1;]]></ST>
         <Implementation>
           <ST><![CDATA[_ClearCalibratedProcess.TimeoutStep1 := TimeoutClearCalibrated;
 _ClearCalibratedProcess.TimeoutStep2 := TimeoutClearCalibrated;
-_ClearCalibratedProcess.TimeoutStep3 := TimeoutClearCalibrated;
-_ClearCalibratedProcess.TimeoutStep4 := TimeoutClearCalibrated;]]></ST>
+//_ClearCalibratedProcess.TimeoutStep3 := TimeoutClearCalibrated;
+//_ClearCalibratedProcess.TimeoutStep4 := TimeoutClearCalibrated;]]></ST>
         </Implementation>
       </Set>
     </Property>

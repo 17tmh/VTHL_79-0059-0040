@@ -11,6 +11,9 @@ VAR
 	_SetCalibratedProcess : FourStepProcess;
 	_ClearCalibratedProcess : FourStepProcess;
 	_RunProcess : FourStepProcess;
+	
+	_RunningIsStarting : BOOL;
+	_RunningIsActive : BOOL;
 
 	_ErrorHelper : ErrorHelper;
 END_VAR
@@ -182,42 +185,59 @@ VAR_INPUT
 	Velocity : INT;
 	Acceleration : UINT;
 END_VAR
-]]></Declaration>
+
+VAR
+	HasParameterUpdate : BOOL;
+END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[IF _State = StepperTerminalTravelCommanderState.Idle THEN
-	_State := StepperTerminalTravelCommanderState.Running;
-END_IF
-
-IF _State = StepperTerminalTravelCommanderState.Running THEN
-	_RunProcess.Run(_StepperTerminal.IsReadyToExecute,
-					_StepperTerminal.IsBusy,
-					NOT _StepperTerminal.IsBusy,
-					_StepperTerminal.IsInTarget);
+        <ST><![CDATA[CASE _State OF
+	
+	StepperTerminalTravelCommanderState.Running:
+		
+		HasParameterUpdate := RunParametersHaveChanged(TargetPosition, Velocity, Acceleration);
+		IF _RunningIsStarting OR _RunningIsActive OR HasParameterUpdate THEN
+			
+			_RunningIsStarting := FALSE;
+			_RunningIsActive := TRUE;
+		
+			_RunProcess.Run(_StepperTerminal.IsReadyToExecute,
+			    		    _StepperTerminal.IsBusy,
+				    	    NOT _StepperTerminal.IsBusy,
+					        _StepperTerminal.IsInTarget);
 					
-	CASE _RunProcess.State OF
-		MultiStepProcessState.Step1Okay:
-			_StepperTerminal.TargetPosition := TargetPosition;
-			_StepperTerminal.Velocity := Velocity;
-			_StepperTerminal.Acceleration := Acceleration;
-			_StepperTerminal.Deceleration := Acceleration;
-			_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE;
-			_StepperTerminal.Execute := TRUE;
-		MultiStepProcessState.Step2Okay:
-			NoOp();
-		MultiStepProcessState.Step3Okay:
-			NoOp();
-		MultiStepProcessState.Step4Okay:
-			EnterStateIdle();
-	END_CASE
+			CASE _RunProcess.State OF
+				MultiStepProcessState.Step1Okay:
+					SetRunParameters(TargetPosition, Velocity, Acceleration);
+					_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE;
+					_StepperTerminal.Execute := TRUE;
+				MultiStepProcessState.Step2Okay:
+					NoOp();
+				MultiStepProcessState.Step3Okay:
+					NoOp();
+				MultiStepProcessState.Step3Waiting:
+					IF HasParameterUpdate THEN
+						; // handle update
+					END_IF
+				MultiStepProcessState.Step4Okay:
+					_RunningIsActive := FALSE;
+					_StepperTerminal.Execute := FALSE;
+					_RunProcess.Reset();
+			
+			ELSE
+				Globals._Assert.IsTrue(FALSE);
+			
+			END_CASE
+		END_IF
 
+		
 ELSE
 	Globals._Assert.AreNotEqualInt(StepperTerminalTravelCommanderState.Undefined, _State);
-END_IF
+END_CASE
 ]]></ST>
       </Implementation>
     </Method>
-    <Method Name="RunningParametersHaveChanged" Id="{32dce8ca-8cde-0584-1ac2-a696a93b79da}">
-      <Declaration><![CDATA[METHOD PRIVATE RunningParametersHaveChanged : BOOL
+    <Method Name="RunParametersHaveChanged" Id="{32dce8ca-8cde-0584-1ac2-a696a93b79da}">
+      <Declaration><![CDATA[METHOD PRIVATE RunParametersHaveChanged : BOOL
 
 VAR_INPUT
 	TargetPosition : UDINT;
@@ -225,7 +245,7 @@ VAR_INPUT
 	Acceleration : UINT;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[RunningParametersHaveChanged :=   (TargetPosition <> _StepperTerminal.TargetPosition)
+        <ST><![CDATA[RunParametersHaveChanged :=   (TargetPosition <> _StepperTerminal.TargetPosition)
 							   OR (Velocity <> _StepperTerminal.Velocity)
 							   OR (Acceleration <> _StepperTerminal.Acceleration)
 							   OR (Acceleration <> _StepperTerminal.Deceleration);]]></ST>
@@ -275,6 +295,38 @@ ELSE
 END_CASE]]></ST>
       </Implementation>
     </Method>
+    <Method Name="SetRunParameters" Id="{9d1eb74a-2c96-0f1c-3f12-0934752021df}">
+      <Declaration><![CDATA[METHOD SetRunParameters
+
+VAR_INPUT
+	TargetPosition : UDINT;
+	Velocity : INT;
+	Acceleration : UINT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_StepperTerminal.TargetPosition := TargetPosition;
+_StepperTerminal.Velocity := Velocity;
+_StepperTerminal.Acceleration := Acceleration;
+_StepperTerminal.Deceleration := Acceleration;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Start" Id="{3c7a4a33-3d70-008e-1796-a084427c2d44}">
+      <Declaration><![CDATA[METHOD Start
+
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE _State OF
+	
+	StepperTerminalTravelCommanderState.Idle:
+		_RunningIsStarting := TRUE;
+		_RunningIsActive := FALSE;
+		_State := StepperTerminalTravelCommanderState.Running;
+		
+ELSE
+	Globals._Assert.AreNotEqualInt(StepperTerminalTravelCommanderState.Undefined, _State);
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
     <Property Name="State" Id="{1f4e5f40-5758-0e54-162d-02c8b4df9820}">
       <Declaration><![CDATA[PROPERTY State : StepperTerminalTravelCommanderState]]></Declaration>
       <Get Name="Get" Id="{cf5d6ce5-a2a7-0df8-3f34-177f0d1db4be}">
@@ -285,6 +337,21 @@ END_CASE]]></ST>
         </Implementation>
       </Get>
     </Property>
+    <Method Name="Stop" Id="{efc93646-24c5-0374-0959-09a68db44128}">
+      <Declaration><![CDATA[METHOD Stop
+
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE _State OF
+	
+	StepperTerminalTravelCommanderState.Running:
+		;
+		
+ELSE
+	Globals._Assert.AreNotEqualInt(StepperTerminalTravelCommanderState.Undefined, _State);
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
     <Property Name="TimeoutClearCalibrated" Id="{2a883dd7-2370-0fda-1b1c-bf6fca85bbe4}">
       <Declaration><![CDATA[PROPERTY TimeoutClearCalibrated : TIME]]></Declaration>
       <Get Name="Get" Id="{67fb52e6-5f11-037f-016d-c9a59dfc3b21}">

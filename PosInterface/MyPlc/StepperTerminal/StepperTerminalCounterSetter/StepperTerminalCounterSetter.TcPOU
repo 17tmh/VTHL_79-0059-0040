@@ -9,7 +9,7 @@ VAR
 	_SetCounterProcess : TwoStepProcess;
 	_ErrorHelper : ErrorHelper;
 	
-	_SetCounterValue : UDINT;
+	_SetCounterValueStored : UDINT;
 END_VAR
 
 VAR CONSTANT
@@ -22,6 +22,15 @@ END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
+    <Property Name="CanSetCounter" Id="{11368dc8-8b1c-033e-212c-cf791e8f2a22}">
+      <Declaration><![CDATA[PROPERTY CanSetCounter : BOOL]]></Declaration>
+      <Get Name="Get" Id="{e8e4aae0-35ca-0620-2e3f-39a619e1a36b}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanSetCounter := _State = StepperTerminalCounterSetterState.Idle;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Method Name="EnterStateError" Id="{28039cda-ad80-0119-2c54-576981007e3b}">
       <Declaration><![CDATA[METHOD PRIVATE EnterStateError
 VAR_INPUT
@@ -37,14 +46,26 @@ _State := StepperTerminalCounterSetterState.Error;]]></ST>
       <Declaration><![CDATA[METHOD PRIVATE EnterStateIdle
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_SetCounterProcess.Reset();
-_SetCounterValue := 0;
+        <ST><![CDATA[_StepperTerminal.SetCounterValue := 0;
+_StepperTerminal.SetCounterBit := FALSE;
+
+_SetCounterProcess.Reset();
+_SetCounterValueStored := 0;
 
 _ErrorHelper.ClearError();
 
 _State := StepperTerminalCounterSetterState.Idle;]]></ST>
       </Implementation>
     </Method>
+    <Property Name="Error" Id="{5b417f0d-391d-01cf-295a-04bb2ab87006}">
+      <Declaration><![CDATA[PROPERTY Error : ErrorStruct]]></Declaration>
+      <Get Name="Get" Id="{47292f34-f731-08b4-3460-96eeaa03d8b7}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Error := _ErrorHelper.Error;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Method Name="Init" Id="{0fb039fc-9348-031b-1cba-15a2bfb56399}">
       <Declaration><![CDATA[METHOD Init
 
@@ -69,6 +90,24 @@ END_CASE
 ]]></ST>
       </Implementation>
     </Method>
+    <Method Name="Reset" Id="{e27f193e-4835-0629-1545-e456866dbce2}">
+      <Declaration><![CDATA[METHOD Reset
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE _State OF
+	
+	StepperTerminalCounterSetterState.DoneSetCounter:
+		EnterStateIdle();
+
+	StepperTerminalCounterSetterState.Error:
+		EnterStateIdle();
+
+ELSE
+	Globals._Assert.AreNotEqualInt(StepperTerminalEnablerState.Undefined, _State);
+
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="SetCounter" Id="{a3e11c70-072c-0763-0bd7-2ff99f19c502}">
       <Declaration><![CDATA[METHOD PUBLIC SetCounter
 
@@ -79,27 +118,27 @@ END_VAR]]></Declaration>
         <ST><![CDATA[CASE _State OF
 
 	StepperTerminalCounterSetterState.Idle:
-		_SetCounterValue := SetCounterValue;
+		_SetCounterValueStored := SetCounterValue;
 
 	StepperTerminalCounterSetterState.BusySetCounter:
-		IF(SetCounterValue <> _SetCounterValue) THEN
+		IF(SetCounterValue <> _SetCounterValueStored) THEN
 			EnterStateError(_ErrorSetCounterValueChanged);
 			RETURN;
 		END_IF
 	
-		_SetCounterProcess.Run(_StepperTerminal.IsReady, _StepperTerminal.CounterValue = _SetCounterValue);
+		_SetCounterProcess.Run(_StepperTerminal.IsReady, _StepperTerminal.CounterValue = _SetCounterValueStored);
 		
-//		CASE _SetCounterProcess.State OF
-//			MultiStepProcessState.Step1Okay:
-//				_StepperTerminal.SetCounterValue := _SetCounterValue;
-//				_StepperTerminal.SetCounterBit := TRUE;
-//			MultiStepProcessState.Step1Timeout:
-//				Globals._Assert.IsTrue(FALSE);
-//			MultiStepProcessState.Step2Okay:
-//				EnterStateEnabled();
-//			MultiStepProcessState.Step2Timeout:
-//				EnterStateError(_ErrorReadyTimeout);
-//		END_CASE
+		CASE _SetCounterProcess.State OF
+			MultiStepProcessState.Step1Okay:
+				_StepperTerminal.SetCounterValue := _SetCounterValueStored;
+				_StepperTerminal.SetCounterBit := TRUE;
+			MultiStepProcessState.Step1Timeout:
+				EnterStateError(_ErrorNotReadye);
+			MultiStepProcessState.Step2Okay:
+				_State := StepperTerminalCounterSetterState.DoneSetCounter;
+			MultiStepProcessState.Step2Timeout:
+				EnterStateError(_ErrorFailedSettingCounter);
+		END_CASE
 
 ELSE
 	Globals._Assert.AreNotEqualInt(StepperTerminalCounterSetterState.Undefined, _State);
@@ -107,5 +146,15 @@ ELSE
 END_CASE]]></ST>
       </Implementation>
     </Method>
+    <Property Name="State" Id="{4846b094-b2ab-0887-1389-1e47963a1ab1}">
+      <Declaration><![CDATA[PROPERTY State : StepperTerminalCounterSetterState]]></Declaration>
+      <Get Name="Get" Id="{a4888002-2279-0c0c-0788-09caddbdb668}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[State := _State;
+]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
   </POU>
 </TcPlcObject>

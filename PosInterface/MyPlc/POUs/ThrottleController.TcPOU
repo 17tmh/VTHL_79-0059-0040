@@ -172,10 +172,6 @@ CASE State OF
 			_CounterSetter.Reset();
 			State := GETNEXTPOS;
 		END_IF
-	
-//		IF _StepperTerminal.SetCounter(StepperTerminalCalibrationValue) THEN
-//			State := GETNEXTPOS;
-//		END_IF
 			
 	GETNEXTPOS:
 		PosIndex := PosIndex +1;

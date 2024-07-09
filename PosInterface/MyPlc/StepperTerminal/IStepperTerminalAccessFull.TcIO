@@ -78,15 +78,6 @@ END_VAR
         <Declaration><![CDATA[]]></Declaration>
       </Get>
     </Property>
-    <Method Name="SetCounter" Id="{46a85006-d7e2-06c8-1094-26ab64f914da}">
-      <Declaration><![CDATA[METHOD SetCounter : BOOL
-
-VAR_INPUT
-	CounterValue : UDINT;
-END_VAR
-
-]]></Declaration>
-    </Method>
     <Property Name="SetCounterBit" Id="{c2909416-b72b-04e9-05fd-2ed7756b6c9e}">
       <Declaration><![CDATA[PROPERTY SetCounterBit : BOOL]]></Declaration>
       <Get Name="Get" Id="{b78b9340-dac8-08ee-0770-ae05168445c0}">

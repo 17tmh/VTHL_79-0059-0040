@@ -50,9 +50,10 @@ END_VAR
 			_No:
 				_State := MultiStepProcessState.Step1Timeout;
 			_Waiting:
+				_State := MultiStepProcessState.Step1Waiting;
 				IncInt(_CyclesWaitingForStep1);			
 		END_CASE
-
+			
 	MultiStepProcessState.Step1Okay:
 	
 		Result := IsTrueBeforeTimeout(Step2Requirement, _TimerStep2);
@@ -62,9 +63,10 @@ END_VAR
 			_No:
 				_State := MultiStepProcessState.Step2Timeout;
 			_Waiting:
+				_State := MultiStepProcessState.Step2Waiting;
 				IncInt(_CyclesWaitingForStep2);			
 		END_CASE
-
+		
 END_CASE
 ]]></ST>
       </Implementation>

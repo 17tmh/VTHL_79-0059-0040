@@ -6,13 +6,21 @@
 TYPE MultiStepProcessState :
 (
 	Idle,
+	
 	Step1Okay,
-	Step2Okay,
-	Step3Okay,
-	Step4Okay,
+	Step1Waiting,
 	Step1Timeout,
+	
+	Step2Okay,
+	Step2Waiting,
 	Step2Timeout,
+	
+	Step3Okay,
+	Step3Waiting,
 	Step3Timeout,
+	
+	Step4Okay,
+	Step4Waiting,
 	Step4Timeout
 );
 END_TYPE

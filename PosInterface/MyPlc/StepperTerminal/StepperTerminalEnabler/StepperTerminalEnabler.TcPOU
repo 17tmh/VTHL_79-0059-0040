@@ -103,7 +103,7 @@ END_CASE]]></ST>
 			MultiStepProcessState.Step1Okay:
 				_StepperTerminal.EnableBit := TRUE;
 			MultiStepProcessState.Step1Timeout:
-				Globals._Assert.IsTrue(FALSE);
+				EnterStateError(_ErrorNotReadyToEnable);
 			MultiStepProcessState.Step2Okay:
 				EnterStateEnabled();
 			MultiStepProcessState.Step2Timeout:

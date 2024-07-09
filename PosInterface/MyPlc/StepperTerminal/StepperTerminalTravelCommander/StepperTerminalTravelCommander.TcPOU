@@ -19,7 +19,7 @@ VAR
 END_VAR
 
 VAR CONSTANT
-	_TimeoutDefault : TIME := T#500MS;	
+	_TimeoutDefault : TIME := T#500MS;
 
 	_ErrorNotReadyToExecute : ErrorStruct  := (Id := 1, Text := 'Terminal not ready to execute travel command');
 	_ErrorFailedToSetCalibrated : ErrorStruct  := (Id := 2, Text := 'Failed to set the calibrated bit');

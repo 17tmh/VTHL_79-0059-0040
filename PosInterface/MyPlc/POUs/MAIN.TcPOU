@@ -18,11 +18,14 @@ VAR
 END_VAR
 
 VAR
+	Brake AT %Q*: BOOL := TRUE;	
+
 	Stepper2800 : EL7031_0030_PositioningInterfaceWithInfoData;
 	Stepper4000: EL7041_PositioningInterfaceWithInfoData;
 	
 	_StepperTerminal : IStepperTerminalAccessFull := Stepper2800;
-	Controller : OldThrottleController;
+	OldController : OldThrottleController;
+	Controller : ThrottleController;
 END_VAR
 
 VAR
@@ -59,7 +62,9 @@ END_VAR]]></Declaration>
 	
 	_Blinky.Init();
 	
-	Controller.StepperTerminalCalibrationValue := StepperTerminalCalibrationValue;
+	OldController.StepperTerminalCalibrationValue := StepperTerminalCalibrationValue;
+	OldController.Init(StepperTerminal := _StepperTerminal);
+	
 	Controller.Init(StepperTerminal := _StepperTerminal);
 	
 	EncoderTerminal.InitScaledCounterValue(
@@ -78,6 +83,8 @@ IF ResetEncoder THEN
 		ResetEncoder := FALSE;
 	END_IF
 END_IF
+
+OldController();
 
 Controller();
 

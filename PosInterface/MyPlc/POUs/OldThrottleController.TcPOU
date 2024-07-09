@@ -8,9 +8,7 @@ VAR_INPUT
 	StepperTerminalCalibrationValue : UDINT;
 END_VAR
 
-VAR
-	Brake AT %Q*: BOOL := TRUE; 
-	
+VAR	
 	_StepperTerminal : IStepperTerminalAccessFull;
 	_Enabler : StepperTerminalEnabler;
 	_TravelCommander : StepperTerminalTravelCommander;

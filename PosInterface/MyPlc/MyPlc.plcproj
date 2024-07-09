@@ -27,6 +27,9 @@
     <Compile Include="POUs\EL5101_Standard16Bit.TcPOU">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="POUs\ThrottleController.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="StepperTerminal\EL7031_0030_PositioningInterfaceWithInfoData.TcPOU">
       <SubType>Code</SubType>
     </Compile>

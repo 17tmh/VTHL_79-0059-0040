@@ -140,6 +140,8 @@ END_VAR
 		_ClearCalibratedProcess.TimeoutStep1 := Globals.Time1S;
 		_ClearCalibratedProcess.TimeoutStep2 := Globals.Time1S;
 		
+		_RunProcess.TimeoutStep3IsEnabled := FALSE;
+		
 		EnterStateIdle();
 	
 ELSE

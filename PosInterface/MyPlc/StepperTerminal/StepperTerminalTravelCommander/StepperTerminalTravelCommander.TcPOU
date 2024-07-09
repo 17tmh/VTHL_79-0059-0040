@@ -212,15 +212,13 @@ END_VAR]]></Declaration>
 					NoOp();
 				MultiStepProcessState.Step3Waiting:
 					IF HasParameterUpdate THEN
-						; // handle update
+						Globals._Assert.IsTrue(FALSE); // handle update later
 					END_IF
 				MultiStepProcessState.Step4Okay:
 					_RunningIsActive := FALSE;
 					_StepperTerminal.Execute := FALSE;
 					_RunProcess.Reset();
 			
-			ELSE
-				Globals._Assert.IsTrue(FALSE);
 			
 			END_CASE
 		END_IF

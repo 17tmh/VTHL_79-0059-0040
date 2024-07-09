@@ -36,14 +36,14 @@ END_VAR
 VAR
 	Run : BOOL;
 	TargetPosition : UINT;
-	PositionTimer: TON := (PT := T#500MS);
-	Positions : ARRAY[PositionIndexMin..PositionIndexMax] OF UINT := [100, 200, 300, 400, 500, 600, 700, 800, 900];
+	PositionTimer: TON := (PT := T#200MS);
+	Positions : ARRAY[PositionIndexMin..PositionIndexMax] OF UINT := [1000, 2000, 3000, 4000, 5000, 4000, 3000, 2000];
 	PositionIndex : INT := PositionIndexMin;
 END_VAR
 
 VAR CONSTANT
 	PositionIndexMin : INT  := 0;
-	PositionIndexMax : INT  := 8;
+	PositionIndexMax : INT  := 7;
 END_VAR
 
 VAR_OUTPUT
@@ -110,7 +110,7 @@ IF Run THEN
 	END_IF
 END_IF
 
-Controller();
+Controller(Pos := TargetPosition);
 
 UpdateOutput();
 ]]></ST>

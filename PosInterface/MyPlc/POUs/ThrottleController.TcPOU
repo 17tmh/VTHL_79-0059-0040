@@ -6,9 +6,9 @@ VAR_INPUT
 	Enable : BOOL;
 	SetCalibrated : BOOL;	
 	ClearCalibrated : BOOL;
-END_VAR
-
-VAR_OUTPUT
+	Run : BOOL;
+	
+	Pos : UDINT;
 END_VAR
 
 VAR
@@ -16,6 +16,8 @@ VAR
 	_Enabler : StepperTerminalEnabler;
 	_TravelCommander : StepperTerminalTravelCommander;
 	_CounterSetter : StepperTerminalCounterSetter;
+	
+	_RunTrigger : R_TRIG;
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -45,7 +47,18 @@ IF ClearCalibrated THEN
 		_TravelCommander.Reset();
 		ClearCalibrated := FALSE;
 	END_IF
-END_IF]]></ST>
+END_IF
+
+_RunTrigger(CLK := Run);
+IF _RunTrigger.Q THEN
+	_TravelCommander.Start();
+END_IF
+
+IF Run THEN
+	_TravelCommander.Run(Pos, 1000, 50);
+END_IF
+
+]]></ST>
     </Implementation>
     <Method Name="Init" Id="{7a22a1ba-4d34-0b6f-12b2-26a15563ae11}">
       <Declaration><![CDATA[METHOD Init

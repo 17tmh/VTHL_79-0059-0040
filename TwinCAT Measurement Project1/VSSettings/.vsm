@@ -31,6 +31,12 @@
               <FileName></FileName>
               <Children />
             </Node>
+            <Node>
+              <Title>StepperTerminalVirtualAxisPosition</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
           </Children>
         </Node>
         <Node>
@@ -43,6 +49,12 @@
               <Expanded>True</Expanded>
               <FileName></FileName>
               <Children>
+                <Node>
+                  <Title>StepperTerminalVirtualAxisPosition</Title>
+                  <Expanded>False</Expanded>
+                  <FileName></FileName>
+                  <Children />
+                </Node>
                 <Node>
                   <Title>Time Marker</Title>
                   <Expanded>False</Expanded>

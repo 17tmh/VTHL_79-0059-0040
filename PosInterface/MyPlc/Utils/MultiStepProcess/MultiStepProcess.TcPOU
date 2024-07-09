@@ -54,6 +54,40 @@ IsTrueBeforeTimeout := _Waiting;
 ]]></ST>
       </Implementation>
     </Method>
+    <Method Name="IsTrueBeforeTimeout_" Id="{58033dce-41b9-05c2-0c7b-9fe0547f407a}">
+      <Declaration><![CDATA[METHOD PROTECTED IsTrueBeforeTimeout_ : INT
+VAR_INPUT
+	Condition : BOOL;
+	Timer : REFERENCE TO TimeoutTimer;
+	TimoutIsEnabled : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[Globals._Assert.IsTrue(__ISVALIDREF(Timer));
+
+IF Condition THEN
+	IsTrueBeforeTimeout_ := _Yes;
+	RETURN;
+ELSIF NOT TimoutIsEnabled THEN
+	IsTrueBeforeTimeout_ := _Waiting;
+	RETURN;
+END_IF
+	
+IF Timer.WasStarted THEN
+	Timer.Run();
+ELSE
+	Timer.Start();
+END_IF
+	
+IF Timer.HasTimeout THEN
+	IsTrueBeforeTimeout_ := _No;
+	RETURN;
+END_IF
+
+IsTrueBeforeTimeout_ := _Waiting;
+]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="Reset" Id="{7bc26377-e106-088e-2a9c-2e4f5a02ce23}">
       <Declaration><![CDATA[METHOD Reset
 

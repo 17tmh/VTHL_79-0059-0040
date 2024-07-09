@@ -24,6 +24,7 @@ VAR CONSTANT
 
 	_ErrorNotReadyToExecute : ErrorStruct  := (Id := 1, Text := 'Terminal not ready to execute travel command');
 	_ErrorFailedToSetCalibrated : ErrorStruct  := (Id := 1, Text := 'Failed to set the calibrated bit');
+	_ErrorFailedToClearCalibrated : ErrorStruct  := (Id := 1, Text := 'Failed to clear the calibrated bit');
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
@@ -94,11 +95,11 @@ END_VAR]]></Declaration>
 			MultiStepProcessState.Step1Timeout:
 				EnterStateError(_ErrorNotReadyToExecute);
 			MultiStepProcessState.Step2Timeout:
-				EnterStateError(_ErrorFailedToSetCalibrated);
+				EnterStateError(_ErrorFailedToClearCalibrated);
 			MultiStepProcessState.Step3Timeout:
-				EnterStateError(_ErrorFailedToSetCalibrated);
+				EnterStateError(_ErrorFailedToClearCalibrated);
 			MultiStepProcessState.Step4Timeout:
-				EnterStateError(_ErrorFailedToSetCalibrated);				
+				EnterStateError(_ErrorFailedToClearCalibrated);				
 		END_CASE
 
 ELSE

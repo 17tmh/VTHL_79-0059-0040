@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="ThrottleController" Id="{c92b8c13-ba69-0b14-0bb2-1a34f2726f80}" SpecialFunc="None">
+  <POU Name="OldThrottleController" Id="{c92b8c13-ba69-0b14-0bb2-1a34f2726f80}" SpecialFunc="None">
     <Declaration><![CDATA[{attribute 'no_assign'}
-FUNCTION_BLOCK ThrottleController
+FUNCTION_BLOCK OldThrottleController
 
 VAR_INPUT
 	StepperTerminalCalibrationValue : UDINT;

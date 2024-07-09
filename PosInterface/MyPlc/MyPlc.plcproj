@@ -106,7 +106,7 @@
     <Compile Include="POUs\MAIN.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="POUs\ThrottleController.TcPOU">
+    <Compile Include="POUs\OldThrottleController.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\NoOp.TcPOU">

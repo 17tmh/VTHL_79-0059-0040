@@ -22,7 +22,7 @@ VAR
 	Stepper4000: EL7041_PositioningInterfaceWithInfoData;
 	
 	_StepperTerminal : IStepperTerminalAccessFull := Stepper2800;
-	Controller : ThrottleController;
+	Controller : OldThrottleController;
 END_VAR
 
 VAR

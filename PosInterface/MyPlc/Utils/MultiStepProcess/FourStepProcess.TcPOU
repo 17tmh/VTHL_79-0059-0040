@@ -60,7 +60,7 @@ END_VAR
 			_No:
 				_State := MultiStepProcessState.Step1Timeout;
 			_Waiting:
-				_CyclesWaitingForStep1 := _CyclesWaitingForStep1 + 1;		
+				IncInt(_CyclesWaitingForStep1);		
 		END_CASE
 
 	MultiStepProcessState.Step1Okay:
@@ -72,7 +72,7 @@ END_VAR
 			_No:
 				_State := MultiStepProcessState.Step2Timeout;
 			_Waiting:
-				_CyclesWaitingForStep2 := _CyclesWaitingForStep2 + 1;		
+				IncInt(_CyclesWaitingForStep2);		
 		END_CASE
 	
 	MultiStepProcessState.Step2Okay:
@@ -84,7 +84,7 @@ END_VAR
 			_No:
 				_State := MultiStepProcessState.Step3Timeout;
 			_Waiting:
-				_CyclesWaitingForStep3 := _CyclesWaitingForStep3 + 1;		
+				IncInt(_CyclesWaitingForStep3);		
 		END_CASE
 		
 	MultiStepProcessState.Step3Okay:
@@ -96,7 +96,7 @@ END_VAR
 			_No:
 				_State := MultiStepProcessState.Step4Timeout;
 			_Waiting:
-				_CyclesWaitingForStep4 := _CyclesWaitingForStep4 + 1;		
+				IncInt(_CyclesWaitingForStep4);			
 		END_CASE
 
 END_CASE

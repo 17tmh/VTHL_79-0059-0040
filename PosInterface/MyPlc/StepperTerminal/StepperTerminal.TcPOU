@@ -231,7 +231,7 @@ CASE state OF
 	0:
 		SetCounterValue := CounterValue;
 		SetCounterBit := TRUE;
-		Next(State);
+		IncInt(State);
 	1:
 		SetCounterBit := FALSE;
 		SetCounter := TRUE;
@@ -296,7 +296,7 @@ CASE State OF
 			StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE;
 			TargetPosition := Position;
 			Execute := TRUE;
-			Next(State);
+			IncInt(State);
 		END_IF
 	1: 
 		IF 	IsBusy THEN

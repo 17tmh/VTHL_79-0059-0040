@@ -82,7 +82,7 @@
     <Compile Include="Utils\MultiStepProcess\MultiStepProcess.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\Next.TcPOU">
+    <Compile Include="Utils\IncInt.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\LinearEquation.TcPOU">

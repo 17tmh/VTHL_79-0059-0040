@@ -45,48 +45,40 @@ VAR
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE _State OF 
-	
-	MultiStepProcessState.Idle:
-		
-		Result := IsTrueBeforeTimeout(Step1Requirement, _TimerStep1);
-		CASE Result OF
-			_Yes:
-				_State := MultiStepProcessState.Step1Okay;
-			_No:
-				_State := MultiStepProcessState.Step1Timeout;
-			_Waiting:
-				_State := MultiStepProcessState.Step1Waiting;
-				IncInt(_CyclesWaitingForStep1);			
-		END_CASE
-
-	MultiStepProcessState.Step1Okay:
-	
-		Result := IsTrueBeforeTimeout(Step2Requirement, _TimerStep2);
-		CASE Result OF
-			_Yes:
-				_State := MultiStepProcessState.Step2Okay;
-			_No:
-				_State := MultiStepProcessState.Step2Timeout;
-			_Waiting:
-				_State := MultiStepProcessState.Step2Waiting;
-				IncInt(_CyclesWaitingForStep2);			
-		END_CASE
-	
-	MultiStepProcessState.Step2Okay:
-		
-		Result := IsTrueBeforeTimeout(Step3Requirement, _TimerStep3);
-		CASE Result OF
-			_Yes:
-				_State := MultiStepProcessState.Step3Okay;
-			_No:
-				_State := MultiStepProcessState.Step3Timeout;
-			_Waiting:
-				_State := MultiStepProcessState.Step3Waiting;
-				IncInt(_CyclesWaitingForStep3);			
-		END_CASE
-
-END_CASE
+        <ST><![CDATA[IF (_State = MultiStepProcessState.Idle) OR (_State = MultiStepProcessState.Step1Waiting) THEN
+	Result := IsTrueBeforeTimeout(Step1Requirement, _TimerStep1);
+	CASE Result OF
+		_Yes:
+			_State := MultiStepProcessState.Step1Okay;
+		_No:
+			_State := MultiStepProcessState.Step1Timeout;
+		_Waiting:
+			_State := MultiStepProcessState.Step1Waiting;
+			IncInt(_CyclesWaitingForStep1);			
+	END_CASE
+ELSIF (_State = MultiStepProcessState.Step1Okay) OR (_State = MultiStepProcessState.Step2Waiting) THEN
+	Result := IsTrueBeforeTimeout(Step2Requirement, _TimerStep2);
+	CASE Result OF
+		_Yes:
+			_State := MultiStepProcessState.Step2Okay;
+		_No:
+			_State := MultiStepProcessState.Step2Timeout;
+		_Waiting:
+			_State := MultiStepProcessState.Step2Waiting;
+			IncInt(_CyclesWaitingForStep2);			
+	END_CASE
+ELSIF (_State = MultiStepProcessState.Step2Okay) OR (_State = MultiStepProcessState.Step3Waiting) THEN
+	Result := IsTrueBeforeTimeout(Step3Requirement, _TimerStep3);
+	CASE Result OF
+		_Yes:
+			_State := MultiStepProcessState.Step3Okay;
+		_No:
+			_State := MultiStepProcessState.Step3Timeout;
+		_Waiting:
+			_State := MultiStepProcessState.Step3Waiting;
+			IncInt(_CyclesWaitingForStep3);			
+	END_CASE
+END_IF
 ]]></ST>
       </Implementation>
     </Method>

@@ -4,15 +4,10 @@
     <Declaration><![CDATA[FUNCTION_BLOCK FourStepProcess EXTENDS MultiStepProcess
 
 VAR
-	_TimerStep1 : TimeoutTimer(_TimeoutDefault);
-	_TimerStep2 : TimeoutTimer(_TimeoutDefault);
-	_TimerStep3 : TimeoutTimer(_TimeoutDefault);
-	_TimerStep4 : TimeoutTimer(_TimeoutDefault);
-	
-	_CyclesWaitingForStep1 : INT := 0;
-	_CyclesWaitingForStep2 : INT := 0;
-	_CyclesWaitingForStep3 : INT := 0;
-	_CyclesWaitingForStep4 : INT := 0;
+	_Step1 : ProcessStep;
+	_Step2 : ProcessStep;
+	_Step3 : ProcessStep;
+	_Step4 : ProcessStep;
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
@@ -21,15 +16,15 @@ END_VAR]]></Declaration>
       <Declaration><![CDATA[METHOD PROTECTED EnterStateIdle
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_TimerStep1.Reset();
-_TimerStep2.Reset();
-_TimerStep3.Reset();
-_TimerStep4.Reset();
+        <ST><![CDATA[_Step1.Timer.Reset();
+_Step2.Timer.Reset();
+_Step3.Timer.Reset();
+_Step4.Timer.Reset();
 
-_CyclesWaitingForStep1 := 0;
-_CyclesWaitingForStep2 := 0;
-_CyclesWaitingForStep3 := 0;
-_CyclesWaitingForStep4 := 0;
+_Step1.CyclesWaiting := 0;
+_Step2.CyclesWaiting := 0;
+_Step3.CyclesWaiting := 0;
+_Step4.CyclesWaiting := 0;
 
 SUPER^.EnterStateIdle();]]></ST>
       </Implementation>
@@ -50,110 +45,166 @@ END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF (_State = MultiStepProcessState.Idle) OR (_State = MultiStepProcessState.Step1Waiting) THEN
-	Result := IsTrueBeforeTimeout(Step1Requirement, _TimerStep1);
+	Result := IsTrueBeforeTimeout_(Step1Requirement, _Step1);
 	CASE Result OF
 		_Yes:
 			_State := MultiStepProcessState.Step1Okay;
 		_No:
 			_State := MultiStepProcessState.Step1Timeout;
 		_Waiting:
-			_State := MultiStepProcessState.Step1Waiting;
-			IncInt(_CyclesWaitingForStep1);			
+			_State := MultiStepProcessState.Step1Waiting;		
 	END_CASE
 ELSIF (_State = MultiStepProcessState.Step1Okay) OR (_State = MultiStepProcessState.Step2Waiting) THEN
-	Result := IsTrueBeforeTimeout(Step2Requirement, _TimerStep2);
+	Result := IsTrueBeforeTimeout_(Step2Requirement, _Step2);
 	CASE Result OF
 		_Yes:
 			_State := MultiStepProcessState.Step2Okay;
 		_No:
 			_State := MultiStepProcessState.Step2Timeout;
 		_Waiting:
-			_State := MultiStepProcessState.Step2Waiting;
-			IncInt(_CyclesWaitingForStep2);			
+			_State := MultiStepProcessState.Step2Waiting;		
 	END_CASE
 ELSIF (_State = MultiStepProcessState.Step2Okay) OR (_State = MultiStepProcessState.Step3Waiting) THEN
-	Result := IsTrueBeforeTimeout(Step3Requirement, _TimerStep3);
+	Result := IsTrueBeforeTimeout_(Step3Requirement, _Step3);
 	CASE Result OF
 		_Yes:
 			_State := MultiStepProcessState.Step3Okay;
 		_No:
 			_State := MultiStepProcessState.Step3Timeout;
 		_Waiting:
-			_State := MultiStepProcessState.Step3Waiting;
-			IncInt(_CyclesWaitingForStep3);			
+			_State := MultiStepProcessState.Step3Waiting;		
 	END_CASE
 ELSIF (_State = MultiStepProcessState.Step3Okay) OR (_State = MultiStepProcessState.Step4Waiting) THEN
-	Result := IsTrueBeforeTimeout(Step4Requirement, _TimerStep4);
+	Result := IsTrueBeforeTimeout_(Step4Requirement, _Step4);
 	CASE Result OF
 		_Yes:
 			_State := MultiStepProcessState.Step4Okay;
 		_No:
 			_State := MultiStepProcessState.Step4Timeout;
 		_Waiting:
-			_State := MultiStepProcessState.Step4Waiting;
-			IncInt(_CyclesWaitingForStep4);			
+			_State := MultiStepProcessState.Step4Waiting;		
 	END_CASE
 END_IF
 ]]></ST>
       </Implementation>
     </Method>
-    <Property Name="TimeoutStep1" Id="{52dc797e-abfb-05f3-3b86-d91da938ee5a}">
+    <Property Name="TimeoutStep1" Id="{6764f9d1-465e-0b7b-221b-2321bc61ca5c}">
       <Declaration><![CDATA[PROPERTY TimeoutStep1 : TIME]]></Declaration>
-      <Get Name="Get" Id="{a49e8874-395a-04a2-2c94-bb3fee11a980}">
+      <Get Name="Get" Id="{41a66414-a85b-03ae-2cff-aaf368ab3470}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeoutStep1 := _TimerStep1.Timeout;]]></ST>
+          <ST><![CDATA[TimeoutStep1 := _Step1.Timer.Timeout;]]></ST>
         </Implementation>
       </Get>
-      <Set Name="Set" Id="{84fc9234-d1d9-0979-28dc-71096a292742}">
+      <Set Name="Set" Id="{023be904-43ba-0d4e-1762-74e61ff4328e}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_TimerStep1.Timeout := TimeoutStep1;]]></ST>
+          <ST><![CDATA[_Step1.Timer.Timeout := TimeoutStep1;]]></ST>
         </Implementation>
       </Set>
     </Property>
-    <Property Name="TimeoutStep2" Id="{011a804a-0c92-0ca6-2c21-d9a555ceb4db}">
+    <Property Name="TimeoutStep1IsEnabled" Id="{a317de4c-69f3-0355-2797-91ed1544adcc}">
+      <Declaration><![CDATA[PROPERTY TimeoutStep1IsEnabled : BOOL]]></Declaration>
+      <Get Name="Get" Id="{6c72308b-29ad-0420-11aa-f93a48b02b27}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[TimeoutStep1IsEnabled := _Step1.TimeoutEnabled;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{57abebf3-5d9c-041b-0cb9-1ab405e5d7ac}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_Step1.TimeoutEnabled := TimeoutStep1IsEnabled;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="TimeoutStep2" Id="{9a035f0e-e502-0efa-2fa4-7a2d3d3d1f85}">
       <Declaration><![CDATA[PROPERTY TimeoutStep2 : TIME]]></Declaration>
-      <Get Name="Get" Id="{364b7667-5e08-05c8-01ae-ff18ad6bedec}">
+      <Get Name="Get" Id="{f0479f2b-733f-0376-0e9a-b525bf0f337f}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeoutStep2 := _TimerStep2.Timeout;]]></ST>
+          <ST><![CDATA[TimeoutStep2 := _Step2.Timer.Timeout;]]></ST>
         </Implementation>
       </Get>
-      <Set Name="Set" Id="{4f68a2ed-43dc-036e-1e62-f329ee7427e5}">
+      <Set Name="Set" Id="{e176f847-6a4b-0903-2cc7-93b8625da128}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_TimerStep2.Timeout := TimeoutStep2;]]></ST>
+          <ST><![CDATA[_Step2.Timer.Timeout := TimeoutStep2;]]></ST>
         </Implementation>
       </Set>
     </Property>
-    <Property Name="TimeoutStep3" Id="{955ef923-a70a-0bd5-3846-a36104cb7c3c}">
+    <Property Name="TimeoutStep2IsEnabled" Id="{219045af-686d-0d6d-2bef-453f7f202f1f}">
+      <Declaration><![CDATA[PROPERTY TimeoutStep2IsEnabled : BOOL]]></Declaration>
+      <Get Name="Get" Id="{576a8ab2-9dbc-0b50-25c2-472b458afc00}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[TimeoutStep2IsEnabled := _Step2.TimeoutEnabled;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{580ea7ea-5ae9-0f42-37e5-50593f958558}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_Step2.TimeoutEnabled := TimeoutStep2IsEnabled;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="TimeoutStep3" Id="{eadcd2af-2c00-055e-3c16-632ffef5b7ed}">
       <Declaration><![CDATA[PROPERTY TimeoutStep3 : TIME]]></Declaration>
-      <Get Name="Get" Id="{14b91a3f-125f-0333-3337-5fd3904e0099}">
+      <Get Name="Get" Id="{e5d12db1-fa89-0668-15af-d7b3528ccbbe}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeoutStep3 := _TimerStep3.Timeout;]]></ST>
+          <ST><![CDATA[TimeoutStep3 := _Step3.Timer.Timeout;]]></ST>
         </Implementation>
       </Get>
-      <Set Name="Set" Id="{d58e9b5b-3b4e-06ba-2572-885eb23ed219}">
+      <Set Name="Set" Id="{201b1fdf-7ee8-00c3-3b86-7d582e31c509}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_TimerStep3.Timeout := TimeoutStep3;]]></ST>
+          <ST><![CDATA[_Step3.Timer.Timeout := TimeoutStep3;]]></ST>
         </Implementation>
       </Set>
     </Property>
-    <Property Name="TimeoutStep4" Id="{6fd21a6a-78ea-08f0-1f01-1c2b7bfc4a5d}">
-      <Declaration><![CDATA[PROPERTY TimeoutStep4 : TIME]]></Declaration>
-      <Get Name="Get" Id="{6a4f7e61-9653-0fe8-3a3d-93ceb5b42756}">
+    <Property Name="TimeoutStep3IsEnabled" Id="{b5f8e4af-ccab-0d37-2871-24eb9c6d3955}">
+      <Declaration><![CDATA[PROPERTY TimeoutStep3IsEnabled : BOOL]]></Declaration>
+      <Get Name="Get" Id="{8e345ffc-dcbe-0514-3539-e1e2a6040d47}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeoutStep4 := _TimerStep4.Timeout;]]></ST>
+          <ST><![CDATA[TimeoutStep3IsEnabled := _Step3.TimeoutEnabled;]]></ST>
         </Implementation>
       </Get>
-      <Set Name="Set" Id="{b1a8068f-d074-054c-2b52-81d1d08fc977}">
+      <Set Name="Set" Id="{e7a82818-4f82-0fde-3a2b-e242daae34b5}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_TimerStep4.Timeout := TimeoutStep4;]]></ST>
+          <ST><![CDATA[_Step3.TimeoutEnabled := TimeoutStep3IsEnabled;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="TimeoutStep4" Id="{6970f30f-d1db-0dec-023e-7b713de24d61}">
+      <Declaration><![CDATA[PROPERTY TimeoutStep4 : TIME]]></Declaration>
+      <Get Name="Get" Id="{22d5d441-547b-033f-1bd3-3f79422b8d07}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[TimeoutStep4 := _Step4.Timer.Timeout;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{1a6ee4b4-4b19-0c22-0a22-d219bdc5ac9c}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_Step4.Timer.Timeout := TimeoutStep4;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="TimeoutStep4IsEnabled" Id="{95408e80-bdf5-01bd-37c6-130c87504385}">
+      <Declaration><![CDATA[PROPERTY TimeoutStep4IsEnabled : BOOL]]></Declaration>
+      <Get Name="Get" Id="{b0f9c9c7-ea77-0e47-1656-86833af6ce95}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[TimeoutStep4IsEnabled := _Step4.TimeoutEnabled;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{e20e8ea8-68f0-078d-1b14-4f99922679e0}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_Step4.TimeoutEnabled := TimeoutStep4IsEnabled;]]></ST>
         </Implementation>
       </Set>
     </Property>

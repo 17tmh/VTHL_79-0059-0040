@@ -9,6 +9,10 @@ VAR_INPUT
 END_VAR
 
 VAR
+	IsFirstRun : BOOL := TRUE;
+END_VAR
+
+VAR
 	Brake AT %Q*: BOOL := TRUE; 
 	
 	_StepperTerminal : IStepperTerminalAccessFull;
@@ -25,7 +29,6 @@ VAR
 
 	Go : BOOL;
 	GoEvent : R_TRIG;
-	BusyTimeout : TIME := T#500MS;
 	
 	PosIndex : INT := 0;
 	MaxIndex : INT := 1;
@@ -35,28 +38,11 @@ VAR
 	ChangeDirectionOnce : BOOL;
 	ChangeDirectionAlways : BOOL;
 
+	_TerminalCoeAccessor : TerminalCoeAccessor;
 	SetReducedCurrent : BOOL;
-	ReducedCurrent : UINT := 2800; (* variable to be written to the CoE Object *)
+	ReducedCurrent : UINT := 2800;
 	
 	Wait: TON := (PT := T#2S);
-	
-	_TerminalCoeAccessor : TerminalCoeAccessor;
-	
-//	_Pcc : PrerequisiteConfirmationController;
-	
-//	Pre : BOOL;
-//	Con : BOOL;
-	
-	_TwoStep : TwoStepProcess;
-	_ThreeStep : ThreeStepProcess;
-	_FourStep : FourStepProcess;
-	Step1: BOOL;
-	Step2: BOOL;
-	Step3: BOOL;
-	Step4: BOOL;
-	
-	IsFirstRun : BOOL := TRUE;
-	
 END_VAR
 
 VAR_OUTPUT
@@ -80,26 +66,17 @@ END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[IF IsFirstRun THEN
 	IsFirstRun := FALSE;
-	
-	_TwoStep.Reset();
-	_ThreeStep.Reset();
-	_FourStep.Reset();
-	
 END_IF
 
 Wait(IN := State = CHECK);
 
 GoEvent(CLK := Go);
 
-_StepperTerminal.Velocity := Velocity;
-_StepperTerminal.Acceleration := Acceleration;
-_StepperTerminal.Deceleration := Acceleration;
-
-_Enabler.TimeoutReady := BusyTimeout;
-
-_TwoStep.Run(Step1, Step2);
-_ThreeStep.Run(Step1, Step2, Step3);
-_FourStep.Run(Step1, Step2, Step3, Step4);
+IF State <> IDLE THEN
+	_StepperTerminal.Velocity := Velocity;
+	_StepperTerminal.Acceleration := Acceleration;
+	_StepperTerminal.Deceleration := Acceleration;
+END_IF
 
 CASE State OF
 	
@@ -246,59 +223,10 @@ END_VAR
         <ST><![CDATA[Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
 _StepperTerminal := StepperTerminal;
 
-_TerminalCoeAccessor.Init(EthercatMasterNetId := '5.88.77.194.2.1', EthercatSlaveAddress := 1005);
-
 _Enabler.Init(StepperTerminal := _StepperTerminal);
 _TravelCommander.Init(StepperTerminal := _StepperTerminal);
 
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="SetCurrent" Id="{b31623de-f223-011a-18d5-1b2032f4f1cc}">
-      <Declaration><![CDATA[METHOD SetCurrent : BOOL
-
-VAR_INPUT
-	sNetId     : T_AmsNetId; (* NetId of EtherCAT Master *)
-    nSlaveAddr : UINT; (* Port Number of EtherCAT Slave *)
-	bExecute : BOOL; (* rising edge starts writing to the CoE Object *)
-END_VAR
-
-VAR_INST
-	fbSdoWrite : FB_EcCoESdoWrite;
-    nIndex     : WORD := 16#8010; (* CoE Object Index *)
-    nSubIndex  : BYTE := 2; (* Subindex of CoE Object *)
-    bError     : BOOL;
-    nErrId     : UDINT;
-END_VAR]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[SetCurrent := FALSE;
-
-fbSdoWrite(
-    sNetId     := sNetId,
-    nSlaveAddr := nSlaveAddr,
-    nIndex     := nIndex,
-    nSubIndex  := nSubIndex,
-    pSrcBuf    := ADR(ReducedCurrent),
-    cbBufLen   := SIZEOF(ReducedCurrent),
-    bExecute   := bExecute
-);
-
-
-IF NOT fbSdoWrite.bBusy THEN
-    IF NOT fbSdoWrite.bError THEN 
-        (* write successful *)
-        bError := FALSE;
-        nErrId := 0;
-    ELSE 
-        (* write failed *)
-        bError := fbSdoWrite.bError;
-        nErrId := fbSdoWrite.nErrId;
-    END_IF
-
-    fbSdoWrite(bExecute := FALSE);
-	
-	SetCurrent := TRUE;
-END_IF]]></ST>
+_TerminalCoeAccessor.Init(EthercatMasterNetId := '5.88.77.194.2.1', EthercatSlaveAddress := 1005);]]></ST>
       </Implementation>
     </Method>
     <Method Name="UpdateOutput" Id="{52e3495f-70da-0889-08ee-193403ef90a5}">

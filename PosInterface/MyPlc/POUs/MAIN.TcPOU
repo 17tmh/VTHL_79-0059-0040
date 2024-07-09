@@ -7,6 +7,15 @@ VAR
 	Output AT %Q*: BOOL;
 	_Blinky : BinarySignalGenerator;
 	IsFirstCycle: BOOL := TRUE;
+	
+	_TwoStep : TwoStepProcess;
+	_ThreeStep : ThreeStepProcess;
+	_FourStep : FourStepProcess;
+	
+	Step1: BOOL;
+	Step2: BOOL;
+	Step3: BOOL;
+	Step4: BOOL;
 END_VAR
 
 VAR
@@ -46,10 +55,18 @@ END_VAR]]></Declaration>
 		Point2_Scaled := UDINT_TO_LREAL(StepperTerminalCalibrationValue + StepperTerimanlStepsPerRotation));
 		
 	_Blinky.Init();
+	
+	_TwoStep.Reset();
+	_ThreeStep.Reset();
+	_FourStep.Reset();
 END_IF
 
 _Blinky.Run();
 Output := _Blinky.SignalWhenOn;
+
+_TwoStep.Run(Step1, Step2);
+_ThreeStep.Run(Step1, Step2, Step3);
+_FourStep.Run(Step1, Step2, Step3, Step4);
 
 IF ResetEncoder THEN
 	IF EncoderTerminal.SetCounter(EncoderCalibrationValue) = TRUE THEN

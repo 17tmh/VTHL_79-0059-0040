@@ -149,7 +149,7 @@ Run() [Loop]</panel_attributes>
 
 
 valign=top
-</panel_attributes>
+bg=red</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
@@ -231,7 +231,7 @@ Run() [Loop]</panel_attributes>
 
 
 valign=top
-</panel_attributes>
+bg=red</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
@@ -296,8 +296,8 @@ Run()</panel_attributes>
     <coordinates>
       <x>340</x>
       <y>190</y>
-      <w>890</w>
-      <h>320</h>
+      <w>960</w>
+      <h>330</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes/>
@@ -313,5 +313,20 @@ Run()</panel_attributes>
     <panel_attributes>lt=-&gt;
 Reset()</panel_attributes>
     <additional_attributes>130.0;80.0;10.0;80.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates>
+      <x>460</x>
+      <y>580</y>
+      <w>270</w>
+      <h>80</h>
+    </coordinates>
+    <panel_attributes>Timeout-states are only reached
+if corresponding timeouts are activated.
+This is the case by default.
+
+bg=red</panel_attributes>
+    <additional_attributes/>
   </element>
 </diagram>

@@ -81,8 +81,6 @@ END_VAR]]></Declaration>
       <ST><![CDATA[IF IsFirstRun THEN
 	IsFirstRun := FALSE;
 	
-//	_Pcc.Reset();
-	
 	_TwoStep.Reset();
 	_ThreeStep.Reset();
 	_FourStep.Reset();
@@ -98,8 +96,6 @@ _StepperTerminal.Acceleration := Acceleration;
 _StepperTerminal.Deceleration := Acceleration;
 
 _Enabler.TimeoutReady := BusyTimeout;
-
-//_Pcc.Run(Pre, Con);
 
 _TwoStep.Run(Step1, Step2);
 _ThreeStep.Run(Step1, Step2, Step3);

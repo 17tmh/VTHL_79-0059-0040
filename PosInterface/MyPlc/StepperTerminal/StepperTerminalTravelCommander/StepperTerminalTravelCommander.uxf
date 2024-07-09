@@ -150,7 +150,7 @@ SetCalibrated() [Loop]</panel_attributes>
       <w>150</w>
       <h>110</h>
     </coordinates>
-    <panel_attributes>DoneSetCalibration
+    <panel_attributes>DoneSetCalibrated
 -
 
 
@@ -234,7 +234,7 @@ valign=top
       <w>150</w>
       <h>50</h>
     </coordinates>
-    <panel_attributes>BusySetCalibration
+    <panel_attributes>BusySetCalibrated
 -
 
 
@@ -253,5 +253,73 @@ valign=top
     <panel_attributes>lt=-&gt;
 SetCalibrated()</panel_attributes>
     <additional_attributes>10.0;20.0;220.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLState</id>
+    <coordinates>
+      <x>730</x>
+      <y>300</y>
+      <w>150</w>
+      <h>50</h>
+    </coordinates>
+    <panel_attributes>BusyClearCalibrated
+-
+
+
+valign=top
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLState</id>
+    <coordinates>
+      <x>1060</x>
+      <y>300</y>
+      <w>150</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>DoneClearCalibrated
+-
+
+
+valign=top
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>510</x>
+      <y>310</y>
+      <w>240</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+ClearCalibrated()</panel_attributes>
+    <additional_attributes>10.0;20.0;220.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>870</x>
+      <y>310</y>
+      <w>210</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+ClearCalibrated() [Loop]</panel_attributes>
+    <additional_attributes>10.0;20.0;190.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>510</x>
+      <y>360</y>
+      <w>570</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Reset()</panel_attributes>
+    <additional_attributes>550.0;20.0;10.0;20.0</additional_attributes>
   </element>
 </diagram>

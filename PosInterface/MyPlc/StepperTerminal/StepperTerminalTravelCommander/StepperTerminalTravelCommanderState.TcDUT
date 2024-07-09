@@ -9,7 +9,9 @@ TYPE StepperTerminalTravelCommanderState :
 	Error,
 	Idle,
 	BusySetCalibrated,
-	DoneSetCalibrated
+	DoneSetCalibrated,
+	BusyClearCalibrated,
+	DoneClearCalibrated
 )INT := Undefined;
 END_TYPE
 ]]></Declaration>

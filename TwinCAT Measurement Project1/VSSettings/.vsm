@@ -5,7 +5,7 @@
   <Children>
     <Node>
       <Title>Scope Project1</Title>
-      <Expanded>True</Expanded>
+      <Expanded>False</Expanded>
       <FileName>C:\Users\haschkt\home_local\projects\RIMU\tc\PosInterface\TwinCAT Measurement Project1\Scope Project1.tcscopex</FileName>
       <Children>
         <Node>
@@ -13,6 +13,12 @@
           <Expanded>True</Expanded>
           <FileName></FileName>
           <Children>
+            <Node>
+              <Title>StepperTerminalCounter</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
             <Node>
               <Title>StepperTerminalIsBusy</Title>
               <Expanded>False</Expanded>
@@ -27,6 +33,12 @@
             </Node>
             <Node>
               <Title>StepperTerminalIsReadyToExecute</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+            <Node>
+              <Title>StepperTerminalTargetPosition</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
               <Children />
@@ -51,6 +63,18 @@
               <Children>
                 <Node>
                   <Title>StepperTerminalVirtualAxisPosition</Title>
+                  <Expanded>False</Expanded>
+                  <FileName></FileName>
+                  <Children />
+                </Node>
+                <Node>
+                  <Title>StepperTerminalCounter</Title>
+                  <Expanded>False</Expanded>
+                  <FileName></FileName>
+                  <Children />
+                </Node>
+                <Node>
+                  <Title>StepperTerminalTargetPosition</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />

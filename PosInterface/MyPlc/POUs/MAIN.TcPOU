@@ -36,8 +36,8 @@ END_VAR
 VAR
 	Run : BOOL;
 	TargetPosition : UINT;
-	PositionTimer: TON := (PT := T#200MS);
-	Positions : ARRAY[PositionIndexMin..PositionIndexMax] OF UINT := [1000, 2000, 3000, 4000, 5000, 4000, 3000, 2000];
+	PositionTimer: TON := (PT := T#500MS);
+	Positions : ARRAY[PositionIndexMin..PositionIndexMax] OF UINT := [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000];
 	PositionIndex : INT := PositionIndexMin;
 END_VAR
 
@@ -67,6 +67,7 @@ VAR_OUTPUT
 	
 	StepperTerminalCounter : UDINT;
 	
+	StepperTerminalStartType : INT;
 	StepperTerminalTargetPosition : UDINT;
 END_VAR]]></Declaration>
     <Implementation>
@@ -139,7 +140,6 @@ StepperTerminalVirtualAxisVelocity := _StepperTerminal.VirtualAxisVelocity;
 StepperTerminalCounter := _StepperTerminal.CounterValue;
 
 StepperTerminalTargetPosition := _StepperTerminal.TargetPosition;
-	
 
 	
 

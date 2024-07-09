@@ -14,7 +14,8 @@ VAR
 	
 	_RunningIsStarting : BOOL;
 	_RunningIsActive : BOOL;
-
+	_DidUpdate : BOOL;
+	
 	_ErrorHelper : ErrorHelper;
 END_VAR
 
@@ -181,15 +182,15 @@ VAR_INPUT
 END_VAR
 
 VAR
-	HasParameterUpdate : BOOL;
+	_HasParameterUpdate : BOOL;
 END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
 	StepperTerminalTravelCommanderState.Running:
 		
-		HasParameterUpdate := RunParametersHaveChanged(TargetPosition, Velocity, Acceleration);
-		IF _RunningIsStarting OR _RunningIsActive OR HasParameterUpdate THEN
+		_HasParameterUpdate := RunParametersHaveChanged(TargetPosition, Velocity, Acceleration);
+		IF _RunningIsStarting OR _RunningIsActive OR _HasParameterUpdate THEN
 			
 			_RunningIsStarting := FALSE;
 			_RunningIsActive := TRUE;
@@ -209,8 +210,13 @@ END_VAR]]></Declaration>
 				MultiStepProcessState.Step3Okay:
 					NoOp();
 				MultiStepProcessState.Step3Waiting:
-					IF HasParameterUpdate THEN
-						Globals._Assert.IsTrue(FALSE); // handle update later
+					IF _DidUpdate THEN
+						_DidUpdate := FALSE;
+						_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE;
+					ELSIF _HasParameterUpdate THEN
+						SetRunParameters(TargetPosition, Velocity, Acceleration);
+						_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE_CHANGE;
+						_DidUpdate := TRUE;
 					END_IF
 				MultiStepProcessState.Step4Okay:
 					_RunningIsActive := FALSE;
@@ -312,6 +318,7 @@ _StepperTerminal.Deceleration := Acceleration;]]></ST>
 	StepperTerminalTravelCommanderState.Idle:
 		_RunningIsStarting := TRUE;
 		_RunningIsActive := FALSE;
+		_DidUpdate := FALSE;
 		_State := StepperTerminalTravelCommanderState.Running;
 		
 ELSE

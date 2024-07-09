@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="ProcessStep" Id="{582ba702-25aa-0d3d-142d-53d56cc709f9}">
+    <Declaration><![CDATA[TYPE ProcessStep :
+STRUCT
+	Timer : TimeoutTimer(Globals.Time5S);
+	TimeoutEnabled : BOOL := TRUE;
+	CyclesWaiting : INT := 0;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

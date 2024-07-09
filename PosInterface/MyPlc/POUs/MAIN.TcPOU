@@ -7,6 +7,10 @@ VAR
 	Output AT %Q*: BOOL;
 	_Blinky : BinarySignalGenerator;
 	IsFirstCycle: BOOL := TRUE;
+	
+	_TwoStep : TwoStepProcess;
+	Step1 : BOOL;
+	Step2 : BOOL;
 END_VAR
 
 VAR
@@ -88,7 +92,11 @@ END_VAR]]></Declaration>
 		Point2_Scaled := UDINT_TO_LREAL(StepperTerminalCalibrationValue + StepperTerimanlStepsPerRotation));
 
 	TargetPosition := Positions[PositionIndex];
+	
+	_TwoStep.Reset();
 END_IF
+
+_TwoStep.Run(Step1, Step2);
 
 _Blinky.Run();
 Output := _Blinky.SignalWhenOn;

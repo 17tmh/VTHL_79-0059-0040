@@ -58,32 +58,32 @@ IsTrueBeforeTimeout := _Waiting;
       <Declaration><![CDATA[METHOD PROTECTED IsTrueBeforeTimeout_ : INT
 VAR_INPUT
 	Condition : BOOL;
-	Timer : REFERENCE TO TimeoutTimer;
-	TimoutIsEnabled : BOOL;
+	Step : REFERENCE TO ProcessStep;
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(__ISVALIDREF(Timer));
+        <ST><![CDATA[Globals._Assert.IsTrue(__ISVALIDREF(Step));
 
 IF Condition THEN
 	IsTrueBeforeTimeout_ := _Yes;
 	RETURN;
-ELSIF NOT TimoutIsEnabled THEN
+ELSIF NOT Step.TimeoutEnabled THEN
 	IsTrueBeforeTimeout_ := _Waiting;
 	RETURN;
 END_IF
 	
-IF Timer.WasStarted THEN
-	Timer.Run();
+IF Step.Timer.WasStarted THEN
+	Step.Timer.Run();
 ELSE
-	Timer.Start();
+	Step.Timer.Start();
 END_IF
 	
-IF Timer.HasTimeout THEN
+IF Step.Timer.HasTimeout THEN
 	IsTrueBeforeTimeout_ := _No;
 	RETURN;
 END_IF
 
+Step.CyclesWaiting := Step.CyclesWaiting + 1;
 IsTrueBeforeTimeout_ := _Waiting;
 ]]></ST>
       </Implementation>

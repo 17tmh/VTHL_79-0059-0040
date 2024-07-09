@@ -112,6 +112,9 @@
     <Compile Include="POUs\OldThrottleController.TcPOU">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Utils\MultiStepProcess\ProcessStep.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Utils\NoOp.TcPOU">
       <SubType>Code</SubType>
     </Compile>
@@ -122,9 +125,6 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\MultiStepProcess\MultiStepProcessState.TcDUT">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Utils\MultiStepProcess\ThreeStepProcess.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\MultiStepProcess\TwoStepProcess.TcPOU">

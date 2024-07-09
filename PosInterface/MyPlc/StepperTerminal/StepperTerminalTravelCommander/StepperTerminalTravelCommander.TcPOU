@@ -20,8 +20,6 @@ VAR
 END_VAR
 
 VAR CONSTANT
-	_TimeoutDefault : TIME := T#500MS;
-
 	_ErrorNotReadyToExecute : ErrorStruct  := (Id := 1, Text := 'Terminal not ready to execute travel command');
 	_ErrorFailedToSetCalibrated : ErrorStruct  := (Id := 2, Text := 'Failed to set the calibrated bit');
 	_ErrorFailedToClearCalibrated : ErrorStruct  := (Id := 3, Text := 'Failed to clear the calibrated bit');
@@ -134,13 +132,13 @@ END_VAR
 		Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
 		_StepperTerminal := StepperTerminal;
 		
-		_SetCalibratedProcess.TimeoutStep1 := _TimeoutDefault;
-		_SetCalibratedProcess.TimeoutStep2 := _TimeoutDefault;
-		_SetCalibratedProcess.TimeoutStep3 := _TimeoutDefault;
-		_SetCalibratedProcess.TimeoutStep4 := _TimeoutDefault;
+		_SetCalibratedProcess.TimeoutStep1 := Globals.Time1S;
+		_SetCalibratedProcess.TimeoutStep2 := Globals.Time1S;
+		_SetCalibratedProcess.TimeoutStep3 := Globals.Time1S;
+		_SetCalibratedProcess.TimeoutStep4 := Globals.Time1S;
 		
-		_ClearCalibratedProcess.TimeoutStep1 := _TimeoutDefault;
-		_ClearCalibratedProcess.TimeoutStep2 := _TimeoutDefault;
+		_ClearCalibratedProcess.TimeoutStep1 := Globals.Time1S;
+		_ClearCalibratedProcess.TimeoutStep2 := Globals.Time1S;
 		
 		EnterStateIdle();
 	

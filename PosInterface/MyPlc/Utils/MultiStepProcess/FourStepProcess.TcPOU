@@ -45,7 +45,7 @@ END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF (_State = MultiStepProcessState.Idle) OR (_State = MultiStepProcessState.Step1Waiting) THEN
-	Result := IsTrueBeforeTimeout_(Step1Requirement, _Step1);
+	Result := IsTrueBeforeTimeout(Step1Requirement, _Step1);
 	CASE Result OF
 		_Yes:
 			_State := MultiStepProcessState.Step1Okay;
@@ -55,7 +55,7 @@ END_VAR
 			_State := MultiStepProcessState.Step1Waiting;		
 	END_CASE
 ELSIF (_State = MultiStepProcessState.Step1Okay) OR (_State = MultiStepProcessState.Step2Waiting) THEN
-	Result := IsTrueBeforeTimeout_(Step2Requirement, _Step2);
+	Result := IsTrueBeforeTimeout(Step2Requirement, _Step2);
 	CASE Result OF
 		_Yes:
 			_State := MultiStepProcessState.Step2Okay;
@@ -65,7 +65,7 @@ ELSIF (_State = MultiStepProcessState.Step1Okay) OR (_State = MultiStepProcessSt
 			_State := MultiStepProcessState.Step2Waiting;		
 	END_CASE
 ELSIF (_State = MultiStepProcessState.Step2Okay) OR (_State = MultiStepProcessState.Step3Waiting) THEN
-	Result := IsTrueBeforeTimeout_(Step3Requirement, _Step3);
+	Result := IsTrueBeforeTimeout(Step3Requirement, _Step3);
 	CASE Result OF
 		_Yes:
 			_State := MultiStepProcessState.Step3Okay;
@@ -75,7 +75,7 @@ ELSIF (_State = MultiStepProcessState.Step2Okay) OR (_State = MultiStepProcessSt
 			_State := MultiStepProcessState.Step3Waiting;		
 	END_CASE
 ELSIF (_State = MultiStepProcessState.Step3Okay) OR (_State = MultiStepProcessState.Step4Waiting) THEN
-	Result := IsTrueBeforeTimeout_(Step4Requirement, _Step4);
+	Result := IsTrueBeforeTimeout(Step4Requirement, _Step4);
 	CASE Result OF
 		_Yes:
 			_State := MultiStepProcessState.Step4Okay;

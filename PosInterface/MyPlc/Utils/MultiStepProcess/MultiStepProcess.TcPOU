@@ -24,38 +24,8 @@ END_VAR]]></Declaration>
         <ST><![CDATA[_State := MultiStepProcessState.Idle;]]></ST>
       </Implementation>
     </Method>
-    <Method Name="IsTrueBeforeTimeout" Id="{12da8f7f-433f-0236-291d-f164517c4ef0}">
+    <Method Name="IsTrueBeforeTimeout" Id="{58033dce-41b9-05c2-0c7b-9fe0547f407a}">
       <Declaration><![CDATA[METHOD PROTECTED IsTrueBeforeTimeout : INT
-VAR_INPUT
-	Condition : BOOL;
-	Timer : REFERENCE TO TimeoutTimer;
-END_VAR
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(__ISVALIDREF(Timer));
-
-IF Condition THEN
-	IsTrueBeforeTimeout := _Yes;
-	RETURN;
-END_IF
-	
-IF Timer.WasStarted THEN
-	Timer.Run();
-ELSE
-	Timer.Start();
-END_IF
-	
-IF Timer.HasTimeout THEN
-	IsTrueBeforeTimeout := _No;
-	RETURN;
-END_IF
-
-IsTrueBeforeTimeout := _Waiting;
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="IsTrueBeforeTimeout_" Id="{58033dce-41b9-05c2-0c7b-9fe0547f407a}">
-      <Declaration><![CDATA[METHOD PROTECTED IsTrueBeforeTimeout_ : INT
 VAR_INPUT
 	Condition : BOOL;
 	Step : REFERENCE TO ProcessStep;
@@ -65,10 +35,10 @@ END_VAR
         <ST><![CDATA[Globals._Assert.IsTrue(__ISVALIDREF(Step));
 
 IF Condition THEN
-	IsTrueBeforeTimeout_ := _Yes;
+	IsTrueBeforeTimeout := _Yes;
 	RETURN;
 ELSIF NOT Step.TimeoutEnabled THEN
-	IsTrueBeforeTimeout_ := _Waiting;
+	IsTrueBeforeTimeout := _Waiting;
 	RETURN;
 END_IF
 	
@@ -79,12 +49,12 @@ ELSE
 END_IF
 	
 IF Step.Timer.HasTimeout THEN
-	IsTrueBeforeTimeout_ := _No;
+	IsTrueBeforeTimeout := _No;
 	RETURN;
 END_IF
 
 Step.CyclesWaiting := Step.CyclesWaiting + 1;
-IsTrueBeforeTimeout_ := _Waiting;
+IsTrueBeforeTimeout := _Waiting;
 ]]></ST>
       </Implementation>
     </Method>

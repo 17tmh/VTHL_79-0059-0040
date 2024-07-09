@@ -33,6 +33,19 @@ VAR
 	EncoderTerminal: EL5101_Standard16Bit;
 END_VAR
 
+VAR
+	Run : BOOL;
+	TargetPosition : UINT;
+	PositionTimer: TON := (PT := T#500MS);
+	Positions : ARRAY[PositionIndexMin..PositionIndexMax] OF UINT := [100, 200, 300, 400, 500, 600, 700, 800, 900];
+	PositionIndex : INT := PositionIndexMin;
+END_VAR
+
+VAR CONSTANT
+	PositionIndexMin : INT  := 0;
+	PositionIndexMax : INT  := 8;
+END_VAR
+
 VAR_OUTPUT
 	EncoderTerminalCounter : UINT;
 	EncoderTerminalScaledCounter : DINT;
@@ -73,6 +86,7 @@ END_VAR]]></Declaration>
 		Point2_Encoder := UDINT_TO_LREAL(EncoderCalibrationValue + EncoderStepsPerRotation),
 		Point2_Scaled := UDINT_TO_LREAL(StepperTerminalCalibrationValue + StepperTerimanlStepsPerRotation));
 
+	TargetPosition := Positions[PositionIndex];
 END_IF
 
 _Blinky.Run();
@@ -85,6 +99,16 @@ IF ResetEncoder THEN
 END_IF
 
 OldController();
+
+IF Run THEN
+	PositionTimer(IN:=TRUE);
+
+	IF PositionTimer.Q THEN
+		PositionTimer(IN:=FALSE);
+		PositionTimer(IN:=TRUE);
+		UpdateTargetPosition();
+	END_IF
+END_IF
 
 Controller();
 
@@ -121,6 +145,28 @@ StepperTerminalTargetPosition := _StepperTerminal.TargetPosition;
 
 	
 ]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="UpdatePositionIndex" Id="{a5d6f9cb-c60c-09eb-2c8e-d746650ee0f3}">
+      <Declaration><![CDATA[METHOD PRIVATE UpdatePositionIndex
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[PositionIndex := PositionIndex + 1;
+
+IF PositionIndex > PositionIndexMax  THEN
+	PositionIndex := PositionIndexMin;
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="UpdateTargetPosition" Id="{0e6e2d2a-5abe-0636-2ee4-6719ea2918e7}">
+      <Declaration><![CDATA[METHOD PRIVATE UpdateTargetPosition
+
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[UpdatePositionIndex();
+
+TargetPosition := Positions[PositionIndex];]]></ST>
       </Implementation>
     </Method>
   </POU>

@@ -4,8 +4,8 @@
   <element>
     <id>UMLSpecialState</id>
     <coordinates>
-      <x>150</x>
-      <y>90</y>
+      <x>170</x>
+      <y>130</y>
       <w>20</w>
       <h>20</h>
     </coordinates>
@@ -15,8 +15,8 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>150</x>
-      <y>100</y>
+      <x>170</x>
+      <y>140</y>
       <w>30</w>
       <h>60</h>
     </coordinates>
@@ -26,8 +26,8 @@
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>90</x>
-      <y>140</y>
+      <x>110</x>
+      <y>180</y>
       <w>140</w>
       <h>60</h>
     </coordinates>
@@ -42,68 +42,24 @@ valign=top
   <element>
     <id>UMLNote</id>
     <coordinates>
-      <x>50</x>
-      <y>30</y>
+      <x>70</x>
+      <y>60</y>
       <w>260</w>
       <h>40</h>
     </coordinates>
-    <panel_attributes>PrerequisiteConfirmationController  
+    <panel_attributes>MultiStepProcess  
 bg=green</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>430</x>
-      <y>240</y>
-      <w>200</w>
-      <h>60</h>
-    </coordinates>
-    <panel_attributes>PrerequisiteTimeout
--
-
-
-valign=top
-</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
-    <id>UMLState</id>
-    <coordinates>
-      <x>420</x>
-      <y>140</y>
+      <x>450</x>
+      <y>280</y>
       <w>140</w>
       <h>60</h>
     </coordinates>
-    <panel_attributes>PrerequisiteFulfilled
--
-
-
-valign=top
-</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>220</x>
-      <y>150</y>
-      <w>220</w>
-      <h>40</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-Run() [Loop]</panel_attributes>
-    <additional_attributes>10.0;20.0;200.0;20.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLState</id>
-    <coordinates>
-      <x>730</x>
-      <y>240</y>
-      <w>200</w>
-      <h>60</h>
-    </coordinates>
-    <panel_attributes>ConfirmationTimeout
+    <panel_attributes>Step1Timeout
 -
 
 
@@ -114,12 +70,12 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>730</x>
-      <y>140</y>
-      <w>200</w>
+      <x>450</x>
+      <y>180</y>
+      <w>140</w>
       <h>60</h>
     </coordinates>
-    <panel_attributes>ConfirmationReceived
+    <panel_attributes>Step1Okay
 -
 
 
@@ -130,20 +86,64 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>550</x>
-      <y>150</y>
-      <w>200</w>
+      <x>240</x>
+      <y>190</y>
+      <w>230</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Run() [Loop]</panel_attributes>
-    <additional_attributes>10.0;20.0;180.0;20.0</additional_attributes>
+    <additional_attributes>10.0;20.0;210.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLState</id>
+    <coordinates>
+      <x>750</x>
+      <y>280</y>
+      <w>150</w>
+      <h>60</h>
+    </coordinates>
+    <panel_attributes>Step2Timeout
+-
+
+
+valign=top
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLState</id>
+    <coordinates>
+      <x>750</x>
+      <y>180</y>
+      <w>150</w>
+      <h>60</h>
+    </coordinates>
+    <panel_attributes>Step2Okay
+-
+
+
+valign=top
+</panel_attributes>
+    <additional_attributes/>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>370</x>
-      <y>160</y>
+      <x>580</x>
+      <y>190</y>
+      <w>190</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Run() [Loop]</panel_attributes>
+    <additional_attributes>10.0;20.0;170.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>390</x>
+      <y>200</y>
       <w>80</w>
       <h>130</h>
     </coordinates>
@@ -153,8 +153,8 @@ Run() [Loop]</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>670</x>
-      <y>160</y>
+      <x>690</x>
+      <y>200</y>
       <w>80</w>
       <h>130</h>
     </coordinates>
@@ -164,9 +164,9 @@ Run() [Loop]</panel_attributes>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>330</x>
-      <y>110</y>
-      <w>650</w>
+      <x>350</x>
+      <y>150</y>
+      <w>750</w>
       <h>220</h>
     </coordinates>
     <panel_attributes/>
@@ -175,8 +175,8 @@ Run() [Loop]</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>150</x>
-      <y>190</y>
+      <x>170</x>
+      <y>230</y>
       <w>200</w>
       <h>100</h>
     </coordinates>
@@ -187,15 +187,39 @@ Reset()</panel_attributes>
   <element>
     <id>UMLNote</id>
     <coordinates>
-      <x>330</x>
-      <y>390</y>
+      <x>350</x>
+      <y>430</y>
       <w>210</w>
       <h>70</h>
     </coordinates>
-    <panel_attributes>TimoutPrerequisite = T#0MS
-TimeoutConfirmation = T#0MS
+    <panel_attributes>TimeoutStep1 = T#0MS
+TimeoutStep2 = T#0MS
 ...are allowed!
 bg=orange</panel_attributes>
     <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>890</x>
+      <y>190</y>
+      <w>160</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.
+Run() [Loop]</panel_attributes>
+    <additional_attributes>140.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>970</x>
+      <y>200</y>
+      <w>80</w>
+      <h>130</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;.
+</panel_attributes>
+    <additional_attributes>60.0;110.0;10.0;110.0;10.0;10.0</additional_attributes>
   </element>
 </diagram>

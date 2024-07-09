@@ -9,10 +9,6 @@ VAR_INPUT
 END_VAR
 
 VAR
-	IsFirstRun : BOOL := TRUE;
-END_VAR
-
-VAR
 	Brake AT %Q*: BOOL := TRUE; 
 	
 	_StepperTerminal : IStepperTerminalAccessFull;
@@ -45,31 +41,9 @@ VAR
 	
 	Wait: TON := (PT := T#2S);
 END_VAR
-
-VAR_OUTPUT
-	StepperTerminalEnable : BOOL;
-	StepperTerminalExecute : BOOL;	
-
-	StepperTerminalError : BOOL;
-	StepperTerminalWarning : BOOL;
-	StepperTerminalIsBusy : BOOL;
-	StepperTerminalIsInTarget : BOOL;
-	StepperTerminalIsReadyToExecute : BOOL;
-	StepperTerminalIsReady : BOOL;
-	
-	StepperTerminalVirtualAxisPosition : UDINT;
-	StepperTerminalVirtualAxisVelocity : DINT;
-	
-	StepperTerminalCounter : UDINT;
-	
-	StepperTerminalTargetPosition : UDINT;
-END_VAR]]></Declaration>
+]]></Declaration>
     <Implementation>
-      <ST><![CDATA[IF IsFirstRun THEN
-	IsFirstRun := FALSE;
-END_IF
-
-Wait(IN := State = CHECK);
+      <ST><![CDATA[Wait(IN := State = CHECK);
 
 GoEvent(CLK := Go);
 
@@ -215,9 +189,7 @@ CASE State OF
 	LAST:
 		;
 		
-END_CASE
-
-UpdateOutput();]]></ST>
+END_CASE]]></ST>
     </Implementation>
     <Method Name="Init" Id="{a1c1a6b8-15c8-0303-272b-0cf8733bd084}">
       <Declaration><![CDATA[METHOD Init
@@ -234,34 +206,6 @@ _TravelCommander.Init(StepperTerminal := _StepperTerminal);
 _CounterSetter.Init(StepperTerminal := _StepperTerminal);
 
 _TerminalCoeAccessor.Init(EthercatMasterNetId := '5.88.77.194.2.1', EthercatSlaveAddress := 1005);]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="UpdateOutput" Id="{52e3495f-70da-0889-08ee-193403ef90a5}">
-      <Declaration><![CDATA[METHOD UpdateOutput
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[StepperTerminalEnable := _StepperTerminal.EnableBit;
-StepperTerminalExecute := _StepperTerminal.Execute;
-
-StepperTerminalError := _StepperTerminal.Error;
-StepperTerminalWarning := _StepperTerminal.Warning;
-StepperTerminalIsInTarget := _StepperTerminal.IsInTarget;
-StepperTerminalIsBusy := _StepperTerminal.IsBusy;
-StepperTerminalIsReadyToExecute := _StepperTerminal.IsReadyToExecute;
-StepperTerminalIsReady := _StepperTerminal.IsReady;
-
-StepperTerminalVirtualAxisPosition := _StepperTerminal.VirtualAxisPosition;
-StepperTerminalVirtualAxisVelocity := _StepperTerminal.VirtualAxisVelocity;
-
-StepperTerminalCounter := _StepperTerminal.CounterValue;
-
-StepperTerminalTargetPosition := _StepperTerminal.TargetPosition;
-	
-
-	
-
-	
-]]></ST>
       </Implementation>
     </Method>
   </POU>

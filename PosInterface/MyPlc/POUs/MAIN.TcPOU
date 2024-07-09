@@ -30,6 +30,7 @@ VAR
 	Stepper2800 : EL7031_0030_PositioningInterfaceWithInfoData;
 	Stepper4000: EL7041_PositioningInterfaceWithInfoData;
 	
+	_StepperTerminal : IStepperTerminalAccessFull := Stepper2800;
 	Controller : ThrottleController;
 END_VAR
 
@@ -41,12 +42,31 @@ END_VAR
 VAR_OUTPUT
 	EncoderTerminalCounter : UINT;
 	EncoderTerminalScaledCounter : DINT;
+END_VAR
+
+VAR_OUTPUT
+	StepperTerminalEnable : BOOL;
+	StepperTerminalExecute : BOOL;	
+
+	StepperTerminalError : BOOL;
+	StepperTerminalWarning : BOOL;
+	StepperTerminalIsBusy : BOOL;
+	StepperTerminalIsInTarget : BOOL;
+	StepperTerminalIsReadyToExecute : BOOL;
+	StepperTerminalIsReady : BOOL;
+	
+	StepperTerminalVirtualAxisPosition : UDINT;
+	StepperTerminalVirtualAxisVelocity : DINT;
+	
+	StepperTerminalCounter : UDINT;
+	
+	StepperTerminalTargetPosition : UDINT;
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[IF IsFirstCycle THEN
 	IsFirstCycle := FALSE;
 	
-	Controller.Init(StepperTerminal := Stepper2800);
+	Controller.Init(StepperTerminal := _StepperTerminal);
 	
 	EncoderTerminal.InitScaledCounterValue(
 		Point1_Encoder := UINT_TO_LREAL(EncoderCalibrationValue),
@@ -84,7 +104,31 @@ UpdateOutput();
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[EncoderTerminalCounter := EncoderTerminal.CounterValue;
-EncoderTerminalScaledCounter := EncoderTerminal.ScaledCounterValue;]]></ST>
+EncoderTerminalScaledCounter := EncoderTerminal.ScaledCounterValue;
+
+
+StepperTerminalEnable := _StepperTerminal.EnableBit;
+StepperTerminalExecute := _StepperTerminal.Execute;
+
+StepperTerminalError := _StepperTerminal.Error;
+StepperTerminalWarning := _StepperTerminal.Warning;
+StepperTerminalIsInTarget := _StepperTerminal.IsInTarget;
+StepperTerminalIsBusy := _StepperTerminal.IsBusy;
+StepperTerminalIsReadyToExecute := _StepperTerminal.IsReadyToExecute;
+StepperTerminalIsReady := _StepperTerminal.IsReady;
+
+StepperTerminalVirtualAxisPosition := _StepperTerminal.VirtualAxisPosition;
+StepperTerminalVirtualAxisVelocity := _StepperTerminal.VirtualAxisVelocity;
+
+StepperTerminalCounter := _StepperTerminal.CounterValue;
+
+StepperTerminalTargetPosition := _StepperTerminal.TargetPosition;
+	
+
+	
+
+	
+]]></ST>
       </Implementation>
     </Method>
   </POU>

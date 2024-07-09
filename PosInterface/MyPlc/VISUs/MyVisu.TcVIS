@@ -490,7 +490,7 @@
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">"MAIN.Controller.StepperTerminalVirtualAxisPosition"</v>
+                      <v n="Value">"MAIN.StepperTerminalVirtualAxisPosition"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -1132,7 +1132,7 @@
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"MAIN.Controller.StepperTerminalWarning"</v>
+                      <v n="Value">"MAIN.StepperTerminalWarning"</v>
                     </o>
                     <o>
                       <v n="Id">2597686782L</v>
@@ -1226,7 +1226,7 @@
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">"MAIN.Controller.StepperTerminalError"</v>
+                      <v n="Value">"MAIN.StepperTerminalError"</v>
                     </o>
                     <o>
                       <v n="Id">2597686782L</v>

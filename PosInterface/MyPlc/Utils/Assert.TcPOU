@@ -36,6 +36,19 @@ END_VAR
 END_IF]]></ST>
       </Implementation>
     </Method>
+    <Method Name="AreEqualTime" Id="{67ea922f-cf04-0b58-05bb-eb774c3064c8}">
+      <Declaration><![CDATA[METHOD AreEqualTime
+VAR_INPUT
+	Expected : TIME;
+	Actual : TIME;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF Actual <> Expected THEN
+	OnFailedAssertion();
+END_IF]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="AreEqualUint" Id="{2e869a93-2622-00d9-05ab-05b82722de53}">
       <Declaration><![CDATA[METHOD AreEqualUint
 VAR_INPUT
@@ -67,6 +80,19 @@ END_IF]]></ST>
 VAR_INPUT
 	NotExpected : LREAL;
 	Actual : LREAL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF Actual = NotExpected THEN
+	OnFailedAssertion();
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="AreNotEqualTime" Id="{3378b732-54f2-0ad2-160c-f1d83da15533}">
+      <Declaration><![CDATA[METHOD AreNotEqualTime
+VAR_INPUT
+	NotExpected : TIME;
+	Actual : TIME;
 END_VAR
 ]]></Declaration>
       <Implementation>

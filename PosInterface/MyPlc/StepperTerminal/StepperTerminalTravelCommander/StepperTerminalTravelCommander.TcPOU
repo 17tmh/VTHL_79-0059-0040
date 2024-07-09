@@ -19,8 +19,7 @@ VAR
 END_VAR
 
 VAR CONSTANT
-	_TimeoutNotReadyToExecuteDefault : TIME := T#500MS;
-	_TimeoutCalibratedDefault : TIME := T#1000MS;	
+	_TimeoutDefault : TIME := T#500MS;	
 
 	_ErrorNotReadyToExecute : ErrorStruct  := (Id := 1, Text := 'Terminal not ready to execute travel command');
 	_ErrorFailedToSetCalibrated : ErrorStruct  := (Id := 1, Text := 'Failed to set the calibrated bit');
@@ -115,10 +114,10 @@ END_VAR
 		Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
 		_StepperTerminal := StepperTerminal;
 		
-		_SetCalibratedProcess.TimeoutStep1 := _TimeoutNotReadyToExecuteDefault;
-		_SetCalibratedProcess.TimeoutStep2 := _TimeoutCalibratedDefault;
-		_SetCalibratedProcess.TimeoutStep3 := _TimeoutCalibratedDefault;
-		_SetCalibratedProcess.TimeoutStep4 := _TimeoutCalibratedDefault;
+		_SetCalibratedProcess.TimeoutStep1 := _TimeoutDefault;
+		_SetCalibratedProcess.TimeoutStep2 := _TimeoutDefault;
+		_SetCalibratedProcess.TimeoutStep3 := _TimeoutDefault;
+		_SetCalibratedProcess.TimeoutStep4 := _TimeoutDefault;
 		
 		EnterStateIdle();
 	
@@ -249,13 +248,18 @@ END_CASE]]></ST>
       <Get Name="Get" Id="{6f388c07-e436-0778-2dbd-e155b3069f08}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeoutCalibrated := _SetCalibratedProcess.TimeoutStep2;]]></ST>
+          <ST><![CDATA[Globals._Assert.AreEqualTime(_SetCalibratedProcess.TimeoutStep1, _SetCalibratedProcess.TimeoutStep2);
+Globals._Assert.AreEqualTime(_SetCalibratedProcess.TimeoutStep2, _SetCalibratedProcess.TimeoutStep3);
+Globals._Assert.AreEqualTime(_SetCalibratedProcess.TimeoutStep4, _SetCalibratedProcess.TimeoutStep4);
+
+TimeoutCalibrated := _SetCalibratedProcess.TimeoutStep1;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{43d16000-738e-0b97-3d69-f1c09440e72a}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_SetCalibratedProcess.TimeoutStep2 := TimeoutCalibrated;
+          <ST><![CDATA[_SetCalibratedProcess.TimeoutStep1 := TimeoutCalibrated;
+_SetCalibratedProcess.TimeoutStep2 := TimeoutCalibrated;
 _SetCalibratedProcess.TimeoutStep3 := TimeoutCalibrated;
 _SetCalibratedProcess.TimeoutStep4 := TimeoutCalibrated;]]></ST>
         </Implementation>

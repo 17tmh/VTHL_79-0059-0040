@@ -164,9 +164,18 @@ CASE State OF
 		END_IF
 		
 	SETCOUNTER_STEPPER:
-		IF _StepperTerminal.SetCounter(StepperTerminalCalibrationValue) THEN
+		IF _CounterSetter.CanSetCounter THEN
+			_CounterSetter.SetCounter(StepperTerminalCalibrationValue);
+		END_IF
+	
+		IF _CounterSetter.State = StepperTerminalCounterSetterState.DoneSetCounter THEN
+			_CounterSetter.Reset();
 			State := GETNEXTPOS;
 		END_IF
+	
+//		IF _StepperTerminal.SetCounter(StepperTerminalCalibrationValue) THEN
+//			State := GETNEXTPOS;
+//		END_IF
 			
 	GETNEXTPOS:
 		PosIndex := PosIndex +1;

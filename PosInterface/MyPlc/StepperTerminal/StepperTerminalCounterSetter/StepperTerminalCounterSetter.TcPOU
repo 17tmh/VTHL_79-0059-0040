@@ -27,7 +27,8 @@ END_VAR]]></Declaration>
       <Get Name="Get" Id="{e8e4aae0-35ca-0620-2e3f-39a619e1a36b}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[CanSetCounter := _State = StepperTerminalCounterSetterState.Idle;]]></ST>
+          <ST><![CDATA[CanSetCounter :=    (_State = StepperTerminalCounterSetterState.Idle)
+				 OR (_State = StepperTerminalCounterSetterState.BusySetCounter);]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -76,7 +77,7 @@ END_VAR
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
-	StepperTerminalEnablerState.Undefined:
+	StepperTerminalCounterSetterState.Undefined:
 	
 		Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
 		_StepperTerminal := StepperTerminal;
@@ -103,7 +104,7 @@ END_CASE
 		EnterStateIdle();
 
 ELSE
-	Globals._Assert.AreNotEqualInt(StepperTerminalEnablerState.Undefined, _State);
+	Globals._Assert.AreNotEqualInt(StepperTerminalCounterSetterState.Undefined, _State);
 
 END_CASE]]></ST>
       </Implementation>
@@ -119,6 +120,7 @@ END_VAR]]></Declaration>
 
 	StepperTerminalCounterSetterState.Idle:
 		_SetCounterValueStored := SetCounterValue;
+		_State := StepperTerminalCounterSetterState.BusySetCounter;
 
 	StepperTerminalCounterSetterState.BusySetCounter:
 		IF(SetCounterValue <> _SetCounterValueStored) THEN

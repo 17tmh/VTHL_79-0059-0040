@@ -39,6 +39,9 @@
     <Compile Include="StepperTerminal\IStepperTerminalAccessEnabler.TcIO">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="StepperTerminal\IStepperTerminalAccessCounterSetter.TcIO">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="StepperTerminal\IStepperTerminalAccessFull.TcIO">
       <SubType>Code</SubType>
     </Compile>
@@ -46,6 +49,12 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="StepperTerminal\StepperTerminal.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="StepperTerminal\StepperTerminalCounterSetter\StepperTerminalCounterSetter.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="StepperTerminal\StepperTerminalCounterSetter\StepperTerminalCounterSetterState.TcDUT">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="StepperTerminal\StepperTerminalEnabler\StepperTerminalEnabler.TcPOU">
@@ -137,6 +146,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="StepperTerminal" />
+    <Folder Include="StepperTerminal\StepperTerminalCounterSetter" />
     <Folder Include="StepperTerminal\StepperTerminalTravelCommander" />
     <Folder Include="StepperTerminal\StepperTerminalEnabler" />
     <Folder Include="Utils" />

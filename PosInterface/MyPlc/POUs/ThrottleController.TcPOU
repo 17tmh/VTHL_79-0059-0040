@@ -18,6 +18,7 @@ VAR
 	_StepperTerminal : IStepperTerminalAccessFull;
 	_Enabler : StepperTerminalEnabler;
 	_TravelCommander : StepperTerminalTravelCommander;
+	_CounterSetter : StepperTerminalCounterSetter;
 	
 	Velocity : INT := 8000;
 	Acceleration : UINT := 3;	
@@ -225,6 +226,7 @@ _StepperTerminal := StepperTerminal;
 
 _Enabler.Init(StepperTerminal := _StepperTerminal);
 _TravelCommander.Init(StepperTerminal := _StepperTerminal);
+_CounterSetter.Init(StepperTerminal := _StepperTerminal);
 
 _TerminalCoeAccessor.Init(EthercatMasterNetId := '5.88.77.194.2.1', EthercatSlaveAddress := 1005);]]></ST>
       </Implementation>

@@ -17,10 +17,8 @@ VAR
 	Velocity : INT := 8000;
 	Acceleration : UINT := 3;	
 	
-	State : (IDLE, SET_CURRENT,READ_CURRENT, ENABLE_STEPPER, CALIBRATE_STEPPER, SETCOUNTER_STEPPER, GETNEXTPOS,
-				CHECK, MOVEABS, CONTROLABS, LAST,
-				ENABLER_ENABLE, ENABLER_DISABLE, ENABLER_RESET				
-			) := IDLE;
+	State : (IDLE, ENABLE_STEPPER, CALIBRATE_STEPPER, SETCOUNTER_STEPPER, GETNEXTPOS,
+				CHECK, MOVEABS, CONTROLABS, LAST) := IDLE;
 
 	Go : BOOL;
 	GoEvent : R_TRIG;
@@ -55,65 +53,6 @@ CASE State OF
 	
 	IDLE:
 		;
-	
-	ENABLER_ENABLE:
-		IF _Enabler.CanEnable THEN
-			_Enabler.Enable();
-		END_IF
-		
-		IF _Enabler.State = StepperTerminalEnablerState.DoneEnable AND GoEvent.Q THEN
-			State := ENABLER_DISABLE;
-		END_IF
-		
-		IF _Enabler.State = StepperTerminalEnablerState.Error AND GoEvent.Q THEN
-			State := ENABLER_RESET;
-		END_IF
-		
-	ENABLER_DISABLE:
-		IF _Enabler.CanDisable THEN
-			_Enabler.Disable();
-		END_IF
-		
-		IF _Enabler.State = StepperTerminalEnablerState.Idle AND GoEvent.Q THEN
-			State := ENABLER_ENABLE;
-		END_IF
-		
-	ENABLER_RESET:
-		IF _Enabler.CanReset THEN
-			_Enabler.Reset();
-		END_IF
-	
-		IF _Enabler.State = StepperTerminalEnablerState.Idle AND GoEvent.Q THEN
-			State := ENABLER_DISABLE;
-		END_IF
-	
-	SET_CURRENT:
-	
-		IF _TerminalCoeAccessor.CanWrite THEN
-			_TerminalCoeAccessor.WriteUint(16#8010, 16#02, ReducedCurrent);
-		END_IF
-	
-		IF _TerminalCoeAccessor.State = TerminalCoeAccessorState.Done AND GoEvent.Q THEN
-			_TerminalCoeAccessor.Reset();
-			IF _TerminalCoeAccessor.State = TerminalCoeAccessorState.Idle THEN
-				State := READ_CURRENT;
-			END_IF
-		END_IF
-		
-		
-	READ_CURRENT:
-		IF _TerminalCoeAccessor.CanRead THEN
-			_TerminalCoeAccessor.ReadUint(16#8010, 16#02);
-		END_IF
-		
-		IF _TerminalCoeAccessor.State = TerminalCoeAccessorState.Done AND GoEvent.Q THEN
-			Globals._Assert.AreEqualUint(ReducedCurrent, _TerminalCoeAccessor.BufferUint);
-			_TerminalCoeAccessor.Reset();
-			IF _TerminalCoeAccessor.State = TerminalCoeAccessorState.Idle THEN
-				State := ENABLE_STEPPER;
-			END_IF
-		END_IF
-		
 		
 	ENABLE_STEPPER:
 	
@@ -122,6 +61,7 @@ CASE State OF
 		END_IF
 
 		IF _Enabler.State = StepperTerminalEnablerState.DoneEnable THEN
+			_Enabler.Reset();
 			State := CALIBRATE_STEPPER;
 		ELSIF _Enabler.State = StepperTerminalEnablerState.Error THEN
 			Globals._Assert.IsTrue(FALSE);
@@ -130,7 +70,9 @@ CASE State OF
 	CALIBRATE_STEPPER:
 		IF _TravelCommander.CanSetCalibrated THEN
 			_TravelCommander.SetCalibrated();
-		ELSIF _TravelCommander.State = StepperTerminalTravelCommanderState.DoneSetCalibrated THEN
+		END_IF
+
+		IF _TravelCommander.State = StepperTerminalTravelCommanderState.DoneSetCalibrated THEN
 			_TravelCommander.Reset();
 			State := SETCOUNTER_STEPPER;
 		END_IF

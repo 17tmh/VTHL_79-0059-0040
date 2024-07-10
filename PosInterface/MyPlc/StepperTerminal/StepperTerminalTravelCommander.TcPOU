@@ -247,10 +247,10 @@ VAR_INPUT
 	Acceleration : UINT;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[RunParametersHaveChanged :=   (TargetPosition <> _StepperTerminal.TargetPosition)
-							   OR (Velocity <> _StepperTerminal.Velocity)
-							   OR (Acceleration <> _StepperTerminal.Acceleration)
-							   OR (Acceleration <> _StepperTerminal.Deceleration);]]></ST>
+        <ST><![CDATA[RunParametersHaveChanged :=    (TargetPosition <> _StepperTerminal.TargetPosition)
+						    OR (Velocity <> _StepperTerminal.Velocity)
+							OR (Acceleration <> _StepperTerminal.Acceleration)
+							OR (Acceleration <> _StepperTerminal.Deceleration);]]></ST>
       </Implementation>
     </Method>
     <Method Name="SetCalibrated" Id="{647a4164-a5ec-0dfb-257a-e99b3001a93f}">

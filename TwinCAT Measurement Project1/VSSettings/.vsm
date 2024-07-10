@@ -50,6 +50,12 @@
               <Children />
             </Node>
             <Node>
+              <Title>StepperTerminalVelocity</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+            <Node>
               <Title>StepperTerminalVirtualAxisPosition</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
@@ -92,12 +98,6 @@
                   <Children />
                 </Node>
                 <Node>
-                  <Title>EncoderTerminalScaledCounter</Title>
-                  <Expanded>False</Expanded>
-                  <FileName></FileName>
-                  <Children />
-                </Node>
-                <Node>
                   <Title>Time Marker</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
@@ -116,6 +116,12 @@
               <Expanded>True</Expanded>
               <FileName></FileName>
               <Children>
+                <Node>
+                  <Title>StepperTerminalVelocity</Title>
+                  <Expanded>False</Expanded>
+                  <FileName></FileName>
+                  <Children />
+                </Node>
                 <Node>
                   <Title>StepperTerminalVirtualAxisVelocity</Title>
                   <Expanded>False</Expanded>
@@ -136,13 +142,13 @@
                   <Children />
                 </Node>
                 <Node>
-                  <Title>StepperTerminalIsReadyToExecute</Title>
+                  <Title>StepperTerminalIsInTarget</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />
                 </Node>
                 <Node>
-                  <Title>StepperTerminalIsInTarget</Title>
+                  <Title>StepperTerminalIsReadyToExecute</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />

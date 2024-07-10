@@ -2,167 +2,10 @@
 <diagram program="umlet" version="15.1">
   <zoom_level>10</zoom_level>
   <element>
-    <id>UMLSpecialState</id>
-    <coordinates>
-      <x>160</x>
-      <y>70</y>
-      <w>20</w>
-      <h>20</h>
-    </coordinates>
-    <panel_attributes>type=initial</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>160</x>
-      <y>80</y>
-      <w>30</w>
-      <h>60</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;40.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLState</id>
-    <coordinates>
-      <x>400</x>
-      <y>130</y>
-      <w>130</w>
-      <h>160</h>
-    </coordinates>
-    <panel_attributes>Disabled
--
-
-
-valign=top
-</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>520</x>
-      <y>170</y>
-      <w>190</w>
-      <h>40</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-Enable() [Loop]</panel_attributes>
-    <additional_attributes>10.0;20.0;170.0;20.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLState</id>
-    <coordinates>
-      <x>100</x>
-      <y>120</y>
-      <w>140</w>
-      <h>80</h>
-    </coordinates>
-    <panel_attributes>Undefined
--
-
-
-valign=top
-</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
-    <id>UMLState</id>
-    <coordinates>
-      <x>690</x>
-      <y>130</y>
-      <w>90</w>
-      <h>170</h>
-    </coordinates>
-    <panel_attributes>Enabled
--
-
-
-valign=top
-</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>230</x>
-      <y>150</y>
-      <w>190</w>
-      <h>40</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-Init()</panel_attributes>
-    <additional_attributes>10.0;20.0;170.0;20.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>520</x>
-      <y>220</y>
-      <w>190</w>
-      <h>40</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-Disable()</panel_attributes>
-    <additional_attributes>170.0;20.0;10.0;20.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLState</id>
-    <coordinates>
-      <x>440</x>
-      <y>390</y>
-      <w>320</w>
-      <h>80</h>
-    </coordinates>
-    <panel_attributes>Error
--
-
-
-valign=top
-</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
-    <id>UMLState</id>
-    <coordinates>
-      <x>340</x>
-      <y>100</y>
-      <w>600</w>
-      <h>220</h>
-    </coordinates>
-    <panel_attributes/>
-    <additional_attributes/>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>650</x>
-      <y>310</y>
-      <w>120</w>
-      <h>100</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-In case of error</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;80.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>460</x>
-      <y>280</y>
-      <w>70</w>
-      <h>130</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-Reset()</panel_attributes>
-    <additional_attributes>10.0;110.0;10.0;10.0</additional_attributes>
-  </element>
-  <element>
     <id>UMLNote</id>
     <coordinates>
-      <x>80</x>
-      <y>20</y>
+      <x>130</x>
+      <y>40</y>
       <w>190</w>
       <h>40</h>
     </coordinates>
@@ -171,38 +14,10 @@ bg=green</panel_attributes>
     <additional_attributes/>
   </element>
   <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>770</x>
-      <y>180</y>
-      <w>150</w>
-      <h>80</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-CheckInput()</panel_attributes>
-    <additional_attributes>10.0;10.0;50.0;10.0;50.0;60.0;10.0;60.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLNote</id>
-    <coordinates>
-      <x>60</x>
-      <y>430</y>
-      <w>320</w>
-      <h>100</h>
-    </coordinates>
-    <panel_attributes>The states
-- Diabled
-- Enabled
-represent the corresponding
-state of the stepper terminal itself.
-bg=orange</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
     <id>UMLSpecialState</id>
     <coordinates>
-      <x>880</x>
-      <y>400</y>
+      <x>150</x>
+      <y>120</y>
       <w>20</w>
       <h>20</h>
     </coordinates>
@@ -212,8 +27,8 @@ bg=orange</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>880</x>
-      <y>410</y>
+      <x>150</x>
+      <y>130</y>
       <w>30</w>
       <h>60</h>
     </coordinates>
@@ -223,10 +38,10 @@ bg=orange</panel_attributes>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>1120</x>
-      <y>460</y>
+      <x>390</x>
+      <y>180</y>
       <w>130</w>
-      <h>160</h>
+      <h>170</h>
     </coordinates>
     <panel_attributes>Idle
 -
@@ -239,8 +54,8 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1440</x>
-      <y>480</y>
+      <x>710</x>
+      <y>190</y>
       <w>140</w>
       <h>40</h>
     </coordinates>
@@ -251,8 +66,8 @@ Enable() [Loop]</panel_attributes>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>820</x>
-      <y>450</y>
+      <x>90</x>
+      <y>170</y>
       <w>140</w>
       <h>80</h>
     </coordinates>
@@ -267,8 +82,8 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>1560</x>
-      <y>460</y>
+      <x>830</x>
+      <y>180</y>
       <w>90</w>
       <h>70</h>
     </coordinates>
@@ -283,8 +98,8 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>950</x>
-      <y>480</y>
+      <x>220</x>
+      <y>200</y>
       <w>190</w>
       <h>40</h>
     </coordinates>
@@ -295,8 +110,8 @@ Init()</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1440</x>
-      <y>560</y>
+      <x>710</x>
+      <y>270</y>
       <w>140</w>
       <h>40</h>
     </coordinates>
@@ -307,8 +122,8 @@ Disable()</panel_attributes>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>1160</x>
-      <y>710</y>
+      <x>430</x>
+      <y>430</y>
       <w>320</w>
       <h>80</h>
     </coordinates>
@@ -323,8 +138,8 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>1060</x>
-      <y>430</y>
+      <x>330</x>
+      <y>150</y>
       <w>600</w>
       <h>220</h>
     </coordinates>
@@ -334,8 +149,8 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1370</x>
-      <y>640</y>
+      <x>640</x>
+      <y>360</y>
       <w>120</w>
       <h>90</h>
     </coordinates>
@@ -346,22 +161,22 @@ In case of error</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1180</x>
-      <y>610</y>
+      <x>450</x>
+      <y>340</y>
       <w>70</w>
-      <h>120</h>
+      <h>110</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Reset()</panel_attributes>
-    <additional_attributes>10.0;100.0;10.0;10.0</additional_attributes>
+    <additional_attributes>10.0;90.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>1340</x>
-      <y>460</y>
+      <x>610</x>
+      <y>180</y>
       <w>110</w>
-      <h>70</h>
+      <h>40</h>
     </coordinates>
     <panel_attributes>BusyEnable
 -
@@ -374,8 +189,8 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1240</x>
-      <y>480</y>
+      <x>510</x>
+      <y>190</y>
       <w>120</w>
       <h>40</h>
     </coordinates>
@@ -386,10 +201,10 @@ Enable()</panel_attributes>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>1340</x>
-      <y>540</y>
+      <x>610</x>
+      <y>260</y>
       <w>110</w>
-      <h>70</h>
+      <h>50</h>
     </coordinates>
     <panel_attributes>BusyDisable
 -
@@ -402,10 +217,10 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>1560</x>
-      <y>540</y>
+      <x>830</x>
+      <y>260</y>
       <w>90</w>
-      <h>70</h>
+      <h>80</h>
     </coordinates>
     <panel_attributes>Disabled
 -
@@ -418,13 +233,37 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1240</x>
-      <y>560</y>
+      <x>510</x>
+      <y>270</y>
       <w>120</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Disable()</panel_attributes>
     <additional_attributes>100.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>510</x>
+      <y>220</y>
+      <w>340</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Reset()</panel_attributes>
+    <additional_attributes>320.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>510</x>
+      <y>310</y>
+      <w>340</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Reset()</panel_attributes>
+    <additional_attributes>320.0;20.0;10.0;20.0</additional_attributes>
   </element>
 </diagram>

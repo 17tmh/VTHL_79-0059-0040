@@ -13,10 +13,8 @@ VAR
 END_VAR
 
 VAR CONSTANT
-	_TimeoutDefault : TIME := T#100MS;
-
 	_ErrorSetCounterValueChanged : ErrorStruct := (Id := 1, Text := 'Set counter value changed in process');
-	_ErrorNotReadye : ErrorStruct := (Id := 2, Text := 'Not ready');
+	_ErrorNotReady : ErrorStruct := (Id := 2, Text := 'Not ready');
 	_ErrorFailedSettingCounter : ErrorStruct := (Id := 3, Text := 'Setting counter failed');
 END_VAR]]></Declaration>
     <Implementation>
@@ -82,8 +80,8 @@ END_VAR
 		Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
 		_StepperTerminal := StepperTerminal;
 		
-		_SetCounterProcess.TimeoutStep1 := _TimeoutDefault;
-		_SetCounterProcess.TimeoutStep2 := _TimeoutDefault;
+		_SetCounterProcess.TimeoutStep1 := Globals.Time100Milliseconds;
+		_SetCounterProcess.TimeoutStep2 := Globals.Time100Milliseconds;
 		
 		EnterStateIdle();
 
@@ -134,10 +132,10 @@ END_VAR]]></Declaration>
 			MultiStepProcessState.Step1Okay:
 				_StepperTerminal.SetCounterValue := _SetCounterValueStored;
 				_StepperTerminal.SetCounterBit := TRUE;
-			MultiStepProcessState.Step1Timeout:
-				EnterStateError(_ErrorNotReadye);
 			MultiStepProcessState.Step2Okay:
 				_State := StepperTerminalCounterSetterState.DoneSetCounter;
+			MultiStepProcessState.Step1Timeout:
+				EnterStateError(_ErrorNotReady);
 			MultiStepProcessState.Step2Timeout:
 				EnterStateError(_ErrorFailedSettingCounter);
 		END_CASE

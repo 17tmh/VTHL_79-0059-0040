@@ -8,6 +8,7 @@ END_VAR
 
 VAR_GLOBAL CONSTANT
 	TimeZero : TIME := T#0MS;
+	Time100Milliseconds : TIME := T#100MS;
 	Time500Milliseconds : TIME := T#500MS;
 	Time1Second : TIME := T#1S;
 	Time5Seconds : TIME := T#5S;

@@ -60,18 +60,19 @@ END_VAR
 
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[SetCounter := FALSE;
-
-CASE State OF
+        <ST><![CDATA[CASE State OF
 	0:
 		Data.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Set_counter_value := CounterValue;
 		Data.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := TRUE;
 		IncInt(State);
 	1:
 		Data.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := FALSE;
+		State := 0;
 		SetCounter := TRUE;
-		First(State);
-END_CASE]]></ST>
+		RETURN;
+END_CASE
+
+SetCounter := FALSE;]]></ST>
       </Implementation>
     </Method>
   </POU>

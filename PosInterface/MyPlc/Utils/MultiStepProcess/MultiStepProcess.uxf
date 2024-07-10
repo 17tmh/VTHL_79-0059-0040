@@ -308,11 +308,11 @@ Run()</panel_attributes>
       <x>210</x>
       <y>280</y>
       <w>150</w>
-      <h>100</h>
+      <h>220</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Reset()</panel_attributes>
-    <additional_attributes>130.0;80.0;10.0;80.0;10.0;10.0</additional_attributes>
+    <additional_attributes>130.0;200.0;10.0;200.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLNote</id>

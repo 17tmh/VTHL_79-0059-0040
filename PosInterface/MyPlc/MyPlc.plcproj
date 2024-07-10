@@ -51,9 +51,6 @@
     <Compile Include="StepperTerminal\IStepperTerminalAccessTravelCommander.TcIO">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="StepperTerminal\StepperTerminal.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="StepperTerminal\StepperTerminalCounterHandler.TcPOU">
       <SubType>Code</SubType>
     </Compile>

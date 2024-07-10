@@ -6,15 +6,6 @@
 											 IStepperTerminalAccessTravelCommander,
 											 IStepperTerminalAccessCounterHandler
 ]]></Declaration>
-    <Method Name="ControlMovement" Id="{50570cca-4b95-09ba-275d-fd6bab4a8deb}">
-      <Declaration><![CDATA[METHOD PUBLIC ControlMovement : BOOL
-
-VAR_INPUT
-	Position : UDINT;
-END_VAR
-
-]]></Declaration>
-    </Method>
     <Property Name="HasError" Id="{284d72b0-f19a-0baa-2d20-0598b8017c83}">
       <Declaration><![CDATA[PROPERTY HasError : BOOL]]></Declaration>
       <Get Name="Get" Id="{33aebc4e-8e2d-05d7-0442-de67a876320d}">
@@ -27,15 +18,6 @@ END_VAR
         <Declaration><![CDATA[]]></Declaration>
       </Get>
     </Property>
-    <Method Name="StartMoveAbsolute" Id="{23e0c7a2-31fa-030d-3871-ab95b941799b}">
-      <Declaration><![CDATA[METHOD StartMoveAbsolute : BOOL
-
-VAR_INPUT
-	Position : UDINT;
-END_VAR
-
-]]></Declaration>
-    </Method>
     <Property Name="VirtualAxisPosition" Id="{1e972e7a-0d16-0e6c-3517-ffbba47ce022}">
       <Declaration><![CDATA[PROPERTY VirtualAxisPosition : UDINT]]></Declaration>
       <Get Name="Get" Id="{ee2971f0-0eda-0eba-109e-0e465dc69d68}">

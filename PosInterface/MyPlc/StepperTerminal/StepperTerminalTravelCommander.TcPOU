@@ -183,8 +183,8 @@ ELSE
 END_CASE]]></ST>
       </Implementation>
     </Method>
-    <Method Name="Run" Id="{0735b381-a26e-0e1b-29cb-c2dac2c35322}">
-      <Declaration><![CDATA[METHOD Run
+    <Method Name="RunPositioning" Id="{0735b381-a26e-0e1b-29cb-c2dac2c35322}">
+      <Declaration><![CDATA[METHOD RunPositioning
 
 VAR_INPUT
 	TargetPosition : UDINT;
@@ -194,7 +194,7 @@ END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
-	StepperTerminalTravelCommanderState.Running:
+	StepperTerminalTravelCommanderState.Positioning:
 		
 		IF _RunningIsStarting OR _RunningIsActive OR HasNewTargetPosition(TargetPosition) THEN
 			
@@ -296,8 +296,8 @@ _StepperTerminal.Acceleration := Acceleration;
 _StepperTerminal.Deceleration := Acceleration;]]></ST>
       </Implementation>
     </Method>
-    <Method Name="Start" Id="{3c7a4a33-3d70-008e-1796-a084427c2d44}">
-      <Declaration><![CDATA[METHOD Start
+    <Method Name="StartPositioning" Id="{3c7a4a33-3d70-008e-1796-a084427c2d44}">
+      <Declaration><![CDATA[METHOD StartPositioning
 
 ]]></Declaration>
       <Implementation>
@@ -307,7 +307,7 @@ _StepperTerminal.Deceleration := Acceleration;]]></ST>
 		_RunningIsStarting := TRUE;
 		_RunningIsActive := FALSE;
 		_DidUpdate := FALSE;
-		_State := StepperTerminalTravelCommanderState.Running;
+		_State := StepperTerminalTravelCommanderState.Positioning;
 		
 ELSE
 	Globals._Assert.AreNotEqualInt(StepperTerminalTravelCommanderState.Undefined, _State);
@@ -324,14 +324,14 @@ END_CASE]]></ST>
         </Implementation>
       </Get>
     </Property>
-    <Method Name="Stop" Id="{efc93646-24c5-0374-0959-09a68db44128}">
-      <Declaration><![CDATA[METHOD Stop
+    <Method Name="StopPositioning" Id="{efc93646-24c5-0374-0959-09a68db44128}">
+      <Declaration><![CDATA[METHOD StopPositioning
 
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
-	StepperTerminalTravelCommanderState.Running:
+	StepperTerminalTravelCommanderState.Positioning:
 		EnterStateIdle();
 		
 ELSE

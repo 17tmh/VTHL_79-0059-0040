@@ -110,11 +110,11 @@ _RunRising(CLK := Run);
 _RunFalling(CLK := Run);
 
 IF _RunRising.Q THEN
-	_TravelCommander.Start();
+	_TravelCommander.StartPositioning();
 ELSIF _RunFalling.Q THEN
-	_TravelCommander.Stop();
+	_TravelCommander.StopPositioning();
 ELSIF Run THEN
-	_TravelCommander.Run(Pos, Vel, Acc);
+	_TravelCommander.RunPositioning(Pos, Vel, Acc);
 END_IF
 
 IF ResetTravelCommander THEN

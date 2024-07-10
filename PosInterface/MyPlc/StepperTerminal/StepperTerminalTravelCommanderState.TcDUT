@@ -12,7 +12,7 @@ TYPE StepperTerminalTravelCommanderState :
 	DoneSetCalibrated,
 	BusyClearCalibrated,
 	DoneClearCalibrated,
-	Running
+	Positioning
 )INT := Undefined;
 END_TYPE
 ]]></Declaration>

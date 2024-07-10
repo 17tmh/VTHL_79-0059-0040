@@ -117,6 +117,16 @@ _State := StepperTerminalTravelCommanderState.Idle;]]></ST>
         </Implementation>
       </Get>
     </Property>
+    <Method Name="HasNewTargetPosition" Id="{32dce8ca-8cde-0584-1ac2-a696a93b79da}">
+      <Declaration><![CDATA[METHOD PRIVATE HasNewTargetPosition : BOOL
+
+VAR_INPUT
+	TargetPosition : UDINT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[HasNewTargetPosition := TargetPosition <> _StepperTerminal.TargetPosition;]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="Init" Id="{65445bc5-4ea6-0f56-1d81-18c5cba46c92}">
       <Declaration><![CDATA[METHOD Init
 
@@ -180,19 +190,13 @@ VAR_INPUT
 	TargetPosition : UDINT;
 	Velocity : INT;
 	Acceleration : UINT;
-END_VAR
-
-VAR
-	_HasParameterUpdate : BOOL;
 END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
 	StepperTerminalTravelCommanderState.Running:
 		
-		_HasParameterUpdate := RunParametersHaveChanged(TargetPosition, Velocity, Acceleration);
-		
-		IF _RunningIsStarting OR _RunningIsActive OR _HasParameterUpdate THEN
+		IF _RunningIsStarting OR _RunningIsActive OR HasNewTargetPosition(TargetPosition) THEN
 			
 			_RunningIsStarting := FALSE;
 			_RunningIsActive := TRUE;
@@ -211,7 +215,7 @@ END_VAR]]></Declaration>
 					IF _DidUpdate THEN
 						_DidUpdate := FALSE;
 						_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE;
-					ELSIF _HasParameterUpdate THEN
+					ELSIF HasNewTargetPosition(TargetPosition) THEN
 						SetRunParameters(TargetPosition, Velocity, Acceleration);
 						_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE_CHANGE;
 						_DidUpdate := TRUE;
@@ -231,26 +235,10 @@ END_VAR]]></Declaration>
 			END_CASE
 		END_IF
 
-		
 ELSE
 	Globals._Assert.AreNotEqualInt(StepperTerminalTravelCommanderState.Undefined, _State);
 END_CASE
 ]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="RunParametersHaveChanged" Id="{32dce8ca-8cde-0584-1ac2-a696a93b79da}">
-      <Declaration><![CDATA[METHOD PRIVATE RunParametersHaveChanged : BOOL
-
-VAR_INPUT
-	TargetPosition : UDINT;
-	Velocity : INT;
-	Acceleration : UINT;
-END_VAR]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[RunParametersHaveChanged :=    (TargetPosition <> _StepperTerminal.TargetPosition)
-						    OR (Velocity <> _StepperTerminal.Velocity)
-							OR (Acceleration <> _StepperTerminal.Acceleration)
-							OR (Acceleration <> _StepperTerminal.Deceleration);]]></ST>
       </Implementation>
     </Method>
     <Method Name="SetCalibrated" Id="{647a4164-a5ec-0dfb-257a-e99b3001a93f}">

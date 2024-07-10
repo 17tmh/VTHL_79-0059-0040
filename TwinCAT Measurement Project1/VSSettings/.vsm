@@ -5,7 +5,7 @@
   <Children>
     <Node>
       <Title>Scope Project1</Title>
-      <Expanded>False</Expanded>
+      <Expanded>True</Expanded>
       <FileName>C:\Users\haschkt\home_local\projects\RIMU\tc\PosInterface\TwinCAT Measurement Project1\Scope Project1.tcscopex</FileName>
       <Children>
         <Node>
@@ -14,13 +14,43 @@
           <FileName></FileName>
           <Children>
             <Node>
-              <Title>EncoderTerminalScaledCounter</Title>
+              <Title>StepperTerminalAcceleration</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
               <Children />
             </Node>
             <Node>
-              <Title>StepperTerminalCounter</Title>
+              <Title>StepperTerminalCounterValue</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+            <Node>
+              <Title>StepperTerminalDeceleration</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+            <Node>
+              <Title>StepperTerminalEnable</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+            <Node>
+              <Title>StepperTerminalExecute</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+            <Node>
+              <Title>StepperTerminalHasError</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+            <Node>
+              <Title>StepperTerminalHasWarning</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
               <Children />
@@ -32,13 +62,43 @@
               <Children />
             </Node>
             <Node>
+              <Title>StepperTerminalIsCalibrated</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+            <Node>
               <Title>StepperTerminalIsInTarget</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
               <Children />
             </Node>
             <Node>
+              <Title>StepperTerminalIsReady</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+            <Node>
+              <Title>StepperTerminalIsReadyToEnable</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+            <Node>
               <Title>StepperTerminalIsReadyToExecute</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+            <Node>
+              <Title>StepperTerminalSetCounter</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+            <Node>
+              <Title>StepperTerminalSetCounterValue</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
               <Children />
@@ -86,19 +146,13 @@
               <FileName></FileName>
               <Children>
                 <Node>
-                  <Title>StepperTerminalVirtualAxisPosition</Title>
-                  <Expanded>False</Expanded>
-                  <FileName></FileName>
-                  <Children />
-                </Node>
-                <Node>
-                  <Title>StepperTerminalCounter</Title>
-                  <Expanded>False</Expanded>
-                  <FileName></FileName>
-                  <Children />
-                </Node>
-                <Node>
                   <Title>StepperTerminalTargetPosition</Title>
+                  <Expanded>False</Expanded>
+                  <FileName></FileName>
+                  <Children />
+                </Node>
+                <Node>
+                  <Title>StepperTerminalVirtualAxisPosition</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />
@@ -160,7 +214,7 @@
                   <Children />
                 </Node>
                 <Node>
-                  <Title>Time Marker (2)</Title>
+                  <Title>StepperTerminalHasWarning</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />

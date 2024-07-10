@@ -9,11 +9,14 @@ VAR_INPUT
 	SetCalibrated : BOOL;	
 	ClearCalibrated : BOOL;
 	Run : BOOL;
+	TravelCommander : BOOL;
 	
 	SetCounter : BOOL;
 	Counter : UDINT;
 
 	Pos : UDINT;
+    Vel : INT := 1000;
+	Acc : UINT := 50;;
 END_VAR
 
 VAR
@@ -82,9 +85,13 @@ IF _RunRising.Q THEN
 ELSIF _RunFalling.Q THEN
 	_TravelCommander.Stop();
 ELSIF Run THEN
-	_TravelCommander.Run(Pos, 1000, 50);
+	_TravelCommander.Run(Pos, Vel, Acc);
 END_IF
 
+IF TravelCommander THEN
+	_TravelCommander.Reset();
+	TravelCommander := FALSE;
+END_IF
 ]]></ST>
     </Implementation>
     <Method Name="Init" Id="{7a22a1ba-4d34-0b6f-12b2-26a15563ae11}">

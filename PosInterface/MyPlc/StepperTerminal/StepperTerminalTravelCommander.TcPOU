@@ -23,6 +23,7 @@ VAR CONSTANT
 	_ErrorNotReadyToExecute : ErrorStruct  := (Id := 1, Text := 'Terminal not ready to execute travel command');
 	_ErrorFailedToSetCalibrated : ErrorStruct  := (Id := 2, Text := 'Failed to set the calibrated bit');
 	_ErrorFailedToClearCalibrated : ErrorStruct  := (Id := 3, Text := 'Failed to clear the calibrated bit');
+	_ErrorRunning : ErrorStruct  := (Id := 4, Text := 'Error while running');
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
@@ -101,6 +102,7 @@ _StepperTerminal.StartType:= EL70x1_PositioningInterfaceStartType.IDLE;
 
 _SetCalibratedProcess.Reset();
 _ClearCalibratedProcess.Reset();
+_RunProcess.Reset();
 
 _ErrorHelper.ClearError();
 _State := StepperTerminalTravelCommanderState.Idle;]]></ST>
@@ -136,7 +138,10 @@ END_VAR
 		_ClearCalibratedProcess.TimeoutStep1 := Globals.Time1Second;
 		_ClearCalibratedProcess.TimeoutStep2 := Globals.Time1Second;
 		
+		_RunProcess.TimeoutStep1 := Globals.Time100Milliseconds;
+		_RunProcess.TimeoutStep2 := Globals.Time100Milliseconds;	
 		_RunProcess.TimeoutStep3IsEnabled := FALSE;
+		_RunProcess.TimeoutStep4 := Globals.Time100Milliseconds;
 		
 		EnterStateIdle();
 	
@@ -219,7 +224,10 @@ END_VAR]]></Declaration>
 				// TODO: timeout handling
 				MultiStepProcessState.Step1Timeout:
 					EnterStateError(_ErrorNotReadyToExecute);
-			
+				MultiStepProcessState.Step2Timeout:
+					EnterStateError(_ErrorRunning);
+				MultiStepProcessState.Step4Timeout:
+					EnterStateError(_ErrorRunning);	
 			END_CASE
 		END_IF
 
@@ -336,7 +344,7 @@ END_CASE]]></ST>
         <ST><![CDATA[CASE _State OF
 	
 	StepperTerminalTravelCommanderState.Running:
-		;
+		EnterStateIdle();
 		
 ELSE
 	Globals._Assert.AreNotEqualInt(StepperTerminalTravelCommanderState.Undefined, _State);

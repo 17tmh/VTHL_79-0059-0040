@@ -91,6 +91,11 @@
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>
+              <v n="TextID">"785"</v>
+              <v n="TextDefault">"Stepper counter value"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
               <v n="TextID">"919"</v>
               <v n="TextDefault">"Stepper virtual axis position"</v>
               <l n="LanguageTexts" t="ArrayList" />

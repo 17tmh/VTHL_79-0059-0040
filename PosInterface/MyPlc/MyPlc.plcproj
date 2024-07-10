@@ -21,13 +21,16 @@
     <CompilerDefines>VISU_USEPROPERTYINFO</CompilerDefines>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="Application\EL5101_Standard16Bit.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Application\MAIN.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Application\ThrottleController.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="GlobalTextList.TcGTLO">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="POUs\EL5101_Standard16Bit.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="POUs\ThrottleController.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="StepperTerminal\EL7031_0030_PositioningInterfaceWithInfoData.TcPOU">
@@ -106,9 +109,6 @@
     <Compile Include="PlcTask.TcTTO">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="POUs\MAIN.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="Utils\MultiStepProcess\ProcessStep.TcDUT">
       <SubType>Code</SubType>
     </Compile>
@@ -152,7 +152,6 @@
     <Folder Include="Utils\MultiStepProcess" />
     <Folder Include="Utils\TerminalCoeAccessor" />
     <Folder Include="VISUs" />
-    <Folder Include="POUs" />
   </ItemGroup>
   <ItemGroup>
     <PlaceholderReference Include="System_VisuElemMeter">

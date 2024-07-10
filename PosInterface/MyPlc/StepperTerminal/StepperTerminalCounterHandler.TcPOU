@@ -20,6 +20,15 @@ END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
+    <Property Name="CanIsCounterValue" Id="{d8a49145-f4ad-0f95-1fbc-a07b3bee88cb}">
+      <Declaration><![CDATA[PROPERTY CanIsCounterValue : BOOL]]></Declaration>
+      <Get Name="Get" Id="{2258c914-cfe6-0bbc-1424-8abf83a0ca70}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanIsCounterValue := _State = StepperTerminalCounterHandlerState.Idle;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Property Name="CanSetCounter" Id="{11368dc8-8b1c-033e-212c-cf791e8f2a22}">
       <Declaration><![CDATA[PROPERTY CanSetCounter : BOOL]]></Declaration>
       <Get Name="Get" Id="{e8e4aae0-35ca-0620-2e3f-39a619e1a36b}">
@@ -80,13 +89,36 @@ END_VAR
 		Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
 		_StepperTerminal := StepperTerminal;
 		
-		_SetCounterProcess.TimeoutStep1 := Globals.Time100Milliseconds;
-		_SetCounterProcess.TimeoutStep2 := Globals.Time100Milliseconds;
+		_SetCounterProcess.TimeoutStep1 := Globals.TimeZero;
+		_SetCounterProcess.TimeoutStep2 := Globals.Time500Milliseconds;
 		
 		EnterStateIdle();
 
 END_CASE
 ]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="IsCounterValue" Id="{4b6c15bf-9464-0b15-0745-0382a43c49f4}">
+      <Declaration><![CDATA[METHOD IsCounterValue : StepperTerminalCounterHandlerIsCounterValueResult
+
+VAR_INPUT
+	CounterValue : UDINT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE _State OF
+	
+	StepperTerminalCounterHandlerState.Idle:
+		IF _StepperTerminal.CounterValue = CounterValue THEN
+			IsCounterValue := StepperTerminalCounterHandlerIsCounterValueResult.Yes;
+		ELSE
+			IsCounterValue := StepperTerminalCounterHandlerIsCounterValueResult.No;
+		END_IF
+
+ELSE
+	Globals._Assert.AreNotEqualInt(StepperTerminalCounterHandlerState.Undefined, _State);
+	IsCounterValue := StepperTerminalCounterHandlerIsCounterValueResult.Undefined;
+	
+END_CASE]]></ST>
       </Implementation>
     </Method>
     <Method Name="Reset" Id="{e27f193e-4835-0629-1545-e456866dbce2}">

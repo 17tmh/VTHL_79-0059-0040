@@ -78,8 +78,8 @@ END_VAR
         <Declaration><![CDATA[]]></Declaration>
       </Get>
     </Property>
-    <Property Name="SetCounterBit" Id="{c2909416-b72b-04e9-05fd-2ed7756b6c9e}">
-      <Declaration><![CDATA[PROPERTY SetCounterBit : BOOL]]></Declaration>
+    <Property Name="SetCounter" Id="{c2909416-b72b-04e9-05fd-2ed7756b6c9e}">
+      <Declaration><![CDATA[PROPERTY SetCounter : BOOL]]></Declaration>
       <Get Name="Get" Id="{b78b9340-dac8-08ee-0770-ae05168445c0}">
         <Declaration><![CDATA[]]></Declaration>
       </Get>

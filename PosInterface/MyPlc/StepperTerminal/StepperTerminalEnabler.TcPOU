@@ -53,7 +53,7 @@ END_VAR
         <ST><![CDATA[CASE _State OF
 	
 	StepperTerminalEnablerState.Idle:
-		_StepperTerminal.EnableBit := FALSE;
+		_StepperTerminal.Enable := FALSE;
 		EnterStateIdle();
 
 ELSE
@@ -76,7 +76,7 @@ END_CASE]]></ST>
 		
 		CASE _EnableProcess.State OF
 			MultiStepProcessState.Step1Okay:
-				_StepperTerminal.EnableBit := TRUE;
+				_StepperTerminal.Enable := TRUE;
 			MultiStepProcessState.Step1Timeout:
 				EnterStateError(_ErrorNotReadyToEnable);
 			MultiStepProcessState.Step2Okay:
@@ -97,7 +97,7 @@ VAR_INPUT
 	InputError : ErrorStruct;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_StepperTerminal.EnableBit := FALSE;
+        <ST><![CDATA[_StepperTerminal.Enable := FALSE;
 
 _ErrorHelper.Error := InputError;
 

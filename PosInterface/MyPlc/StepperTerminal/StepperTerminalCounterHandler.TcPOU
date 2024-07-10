@@ -55,7 +55,7 @@ _State := StepperTerminalCounterHandlerState.Error;]]></ST>
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_StepperTerminal.SetCounterValue := 0;
-_StepperTerminal.SetCounterBit := FALSE;
+_StepperTerminal.SetCounter := FALSE;
 
 _SetCounterProcess.Reset();
 _SetCounterValueStored := 0;
@@ -163,7 +163,7 @@ END_VAR]]></Declaration>
 		CASE _SetCounterProcess.State OF
 			MultiStepProcessState.Step1Okay:
 				_StepperTerminal.SetCounterValue := _SetCounterValueStored;
-				_StepperTerminal.SetCounterBit := TRUE;
+				_StepperTerminal.SetCounter := TRUE;
 			MultiStepProcessState.Step2Okay:
 				_State := StepperTerminalCounterHandlerState.DoneSetCounter;
 			MultiStepProcessState.Step1Timeout:

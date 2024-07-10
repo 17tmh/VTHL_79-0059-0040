@@ -15,8 +15,8 @@
         <Declaration><![CDATA[]]></Declaration>
       </Get>
     </Property>
-    <Property Name="SetCounterBit" Id="{ae04f8b1-7d39-02aa-09d8-3ebb7c2a2854}">
-      <Declaration><![CDATA[PROPERTY SetCounterBit : BOOL]]></Declaration>
+    <Property Name="SetCounter" Id="{ae04f8b1-7d39-02aa-09d8-3ebb7c2a2854}">
+      <Declaration><![CDATA[PROPERTY SetCounter : BOOL]]></Declaration>
       <Get Name="Get" Id="{1cd4f554-268c-048b-336c-f031b0e73642}">
         <Declaration><![CDATA[]]></Declaration>
       </Get>

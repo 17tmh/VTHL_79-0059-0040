@@ -135,7 +135,7 @@ _CounterHandler.Init(StepperTerminal := _StepperTerminal);]]></ST>
       <Declaration><![CDATA[METHOD UpdateOutput
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[StepperTerminalEnable := _StepperTerminal.EnableBit;
+        <ST><![CDATA[StepperTerminalEnable := _StepperTerminal.Enable;
 StepperTerminalExecute := _StepperTerminal.Execute;
 
 StepperTerminalError := _StepperTerminal.Error;

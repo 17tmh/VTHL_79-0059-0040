@@ -49,18 +49,18 @@ END_VAR
         </Implementation>
       </Set>
     </Property>
-    <Property Name="EnableBit" Id="{01ed26fb-e544-0e97-24c3-cdf8b2427516}">
-      <Declaration><![CDATA[PROPERTY PUBLIC EnableBit : BOOL]]></Declaration>
+    <Property Name="Enable" Id="{01ed26fb-e544-0e97-24c3-cdf8b2427516}">
+      <Declaration><![CDATA[PROPERTY PUBLIC Enable : BOOL]]></Declaration>
       <Get Name="Get" Id="{f3aa4e4e-341f-0e3e-23ba-5f46180c24ac}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[EnableBit := Data.MDP5001_300_511_703_704_Output.MDP5001_703_STM_Control_Enable;]]></ST>
+          <ST><![CDATA[Enable := Data.MDP5001_300_511_703_704_Output.MDP5001_703_STM_Control_Enable;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{8c8d13e8-2f0b-0228-2169-bc7988201e88}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[Data.MDP5001_300_511_703_704_Output.MDP5001_703_STM_Control_Enable := EnableBit;]]></ST>
+          <ST><![CDATA[Data.MDP5001_300_511_703_704_Output.MDP5001_703_STM_Control_Enable := Enable;]]></ST>
         </Implementation>
       </Set>
     </Property>
@@ -146,18 +146,18 @@ END_VAR
         </Implementation>
       </Get>
     </Property>
-    <Property Name="SetCounterBit" Id="{197233c5-a8ba-080a-19be-aeee987aab9e}">
-      <Declaration><![CDATA[PROPERTY PUBLIC SetCounterBit : BOOL]]></Declaration>
+    <Property Name="SetCounter" Id="{197233c5-a8ba-080a-19be-aeee987aab9e}">
+      <Declaration><![CDATA[PROPERTY PUBLIC SetCounter : BOOL]]></Declaration>
       <Get Name="Get" Id="{b93bd47f-b899-0de5-2713-c482bca550c9}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[SetCounterBit := Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter;]]></ST>
+          <ST><![CDATA[SetCounter := Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{15e163aa-4807-036e-2fc8-575bae0881f4}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := SetCounterBit;]]></ST>
+          <ST><![CDATA[Data.MDP5001_300_511_703_704_Output.MDP5001_511_ENC_Control_Set_counter := SetCounter;]]></ST>
         </Implementation>
       </Set>
     </Property>

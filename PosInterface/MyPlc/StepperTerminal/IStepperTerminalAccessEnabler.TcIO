@@ -3,8 +3,8 @@
   <Itf Name="IStepperTerminalAccessEnabler" Id="{db7e032e-36b9-0c8e-11d0-6d961d617121}">
     <Declaration><![CDATA[INTERFACE IStepperTerminalAccessEnabler EXTENDS IEmpty
 ]]></Declaration>
-    <Property Name="EnableBit" Id="{c644960b-f526-08b4-157c-c855806cc867}">
-      <Declaration><![CDATA[PROPERTY EnableBit : BOOL]]></Declaration>
+    <Property Name="Enable" Id="{c644960b-f526-08b4-157c-c855806cc867}">
+      <Declaration><![CDATA[PROPERTY Enable : BOOL]]></Declaration>
       <Get Name="Get" Id="{330c15c3-cf99-0cac-0a65-834bf695dccf}">
         <Declaration><![CDATA[]]></Declaration>
       </Get>

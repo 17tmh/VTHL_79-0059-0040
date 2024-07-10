@@ -99,8 +99,8 @@ END_VAR
         </Implementation>
       </Set>
     </Property>
-    <Property Name="EnableBit" Id="{377704f6-cc14-0243-1730-c162db640455}">
-      <Declaration><![CDATA[PROPERTY ABSTRACT EnableBit : BOOL]]></Declaration>
+    <Property Name="Enable" Id="{377704f6-cc14-0243-1730-c162db640455}">
+      <Declaration><![CDATA[PROPERTY ABSTRACT Enable : BOOL]]></Declaration>
       <Get Name="Get" Id="{81df6524-9fd1-09e8-1ba5-fc002746529a}">
         <Declaration><![CDATA[VAR
 END_VAR
@@ -214,8 +214,8 @@ END_VAR
         </Implementation>
       </Get>
     </Property>
-    <Property Name="SetCounterBit" Id="{3924d8a2-3eaf-0ec8-1102-47b464b98711}">
-      <Declaration><![CDATA[PROPERTY ABSTRACT SetCounterBit : BOOL]]></Declaration>
+    <Property Name="SetCounter" Id="{3924d8a2-3eaf-0ec8-1102-47b464b98711}">
+      <Declaration><![CDATA[PROPERTY ABSTRACT SetCounter : BOOL]]></Declaration>
       <Get Name="Get" Id="{a5049f43-a8af-099c-2c8b-2d507ea9f629}">
         <Declaration><![CDATA[VAR
 END_VAR

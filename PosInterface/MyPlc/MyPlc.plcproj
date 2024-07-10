@@ -60,10 +60,10 @@
     <Compile Include="StepperTerminal\StepperTerminalCounterSetterState.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="StepperTerminal\StepperTerminalEnabler\StepperTerminalEnabler.TcPOU">
+    <Compile Include="StepperTerminal\StepperTerminalEnabler.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="StepperTerminal\StepperTerminalEnabler\StepperTerminalEnablerState.TcDUT">
+    <Compile Include="StepperTerminal\StepperTerminalEnablerState.TcDUT">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="StepperTerminal\StepperTerminalTravelCommander\StepperTerminalTravelCommander.TcPOU">
@@ -150,7 +150,6 @@
   <ItemGroup>
     <Folder Include="StepperTerminal" />
     <Folder Include="StepperTerminal\StepperTerminalTravelCommander" />
-    <Folder Include="StepperTerminal\StepperTerminalEnabler" />
     <Folder Include="Utils" />
     <Folder Include="Utils\BinarySignalGenerator" />
     <Folder Include="Utils\MultiStepProcess" />

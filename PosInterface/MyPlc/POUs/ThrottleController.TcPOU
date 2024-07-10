@@ -5,12 +5,14 @@
 VAR_INPUT
 	Enable : BOOL;
 	Disable : BOOL;
+	
 	SetCalibrated : BOOL;	
 	ClearCalibrated : BOOL;
-	SetCounter : BOOL;
 	Run : BOOL;
 	
+	SetCounter : BOOL;
 	Counter : UDINT;
+
 	Pos : UDINT;
 END_VAR
 
@@ -20,7 +22,9 @@ VAR
 	_TravelCommander : StepperTerminalTravelCommander;
 	_CounterHandler : StepperTerminalCounterHandler;
 	
-	_RunTrigger : R_TRIG;
+	_RunRising : R_TRIG;
+	_RunFalling : F_TRIG;
+	ENLIF: INT;
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -70,12 +74,14 @@ IF ClearCalibrated THEN
 	END_IF
 END_IF
 
-_RunTrigger(CLK := Run);
-IF _RunTrigger.Q THEN
-	_TravelCommander.Start();
-END_IF
+_RunRising(CLK := Run);
+_RunFalling(CLK := Run);
 
-IF Run THEN
+IF _RunRising.Q THEN
+	_TravelCommander.Start();
+ELSIF _RunFalling.Q THEN
+	_TravelCommander.Stop();
+ELSIF Run THEN
 	_TravelCommander.Run(Pos, 1000, 50);
 END_IF
 

@@ -14,11 +14,14 @@ VAR
 	
 	_StatePositioning : (Idle, Active) := Idle;
 	_PositioningUpdatedBeforeInTarget : BOOL;
+	_TargetWindow : UINT;
 	
 	_ErrorHelper : ErrorHelper;
 END_VAR
 
 VAR CONSTANT
+	_DefaultTargetWindow : UINT := 10;	
+
 	_ErrorNotReadyToExecute : ErrorStruct  := (Id := 1, Text := 'Terminal not ready to execute travel command');
 	_ErrorFailedToSetCalibrated : ErrorStruct  := (Id := 2, Text := 'Failed to set the calibrated bit');
 	_ErrorFailedToClearCalibrated : ErrorStruct  := (Id := 3, Text := 'Failed to clear the calibrated bit');
@@ -155,6 +158,8 @@ END_VAR
 		_PositioningProcess.TimeoutStep3IsEnabled := FALSE;
 		_PositioningProcess.TimeoutStep4 := Globals.Time100Milliseconds;
 		
+		_TargetWindow := _DefaultTargetWindow;
+		
 		EnterStateIdle();
 	
 ELSE
@@ -162,6 +167,16 @@ ELSE
 		
 END_CASE
 ]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="IsReallyInTargetWindow" Id="{4f4d5b8c-c1d2-0f92-19f1-a5396f4cabf6}">
+      <Declaration><![CDATA[METHOD IsReallyInTargetWindow : BOOL
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IsReallyInTargetWindow := 
+(ABS(UDINT_TO_UINT(_StepperTerminal.TargetPosition)
+   - UDINT_TO_UINT(_StepperTerminal.CounterValue)))
+<= _TargetWindow;]]></ST>
       </Implementation>
     </Method>
     <Method Name="Reset" Id="{19d9343c-fb4e-0c9a-266b-abe1116e045f}">
@@ -207,6 +222,8 @@ END_VAR]]></Declaration>
 									_StepperTerminal.IsBusy,
 									NOT _StepperTerminal.IsBusy,
 									_StepperTerminal.IsInTarget);
+		ELSE
+			Globals._Assert.IsTrue(_PositioningProcess.State = MultiStepProcessState.Idle);
 		END_IF
 		
 		CASE _PositioningProcess.State OF
@@ -225,12 +242,15 @@ END_VAR]]></Declaration>
 					_PositioningUpdatedBeforeInTarget := TRUE;
 				END_IF
 			MultiStepProcessState.Step4Okay:
-//				Globals._Assert.
 				_StepperTerminal.Execute := FALSE;
 				_StepperTerminal.StartType:= EL70x1_PositioningInterfaceStartType.IDLE;
-				_PositioningProcess.Reset();
 				_PositioningUpdatedBeforeInTarget := FALSE;
-				_StatePositioning := Idle;
+				_PositioningProcess.Reset();
+				IF IsReallyInTargetWindow() THEN
+					_StatePositioning := Idle;
+				ELSE
+					_StatePositioning := Active;
+				END_IF
 
 			MultiStepProcessState.Step1Timeout:
 				EnterStateError(_ErrorNotReadyToExecute);
@@ -239,49 +259,6 @@ END_VAR]]></Declaration>
 			MultiStepProcessState.Step4Timeout:
 				EnterStateError(_ErrorRunning);	
 		END_CASE
-		
-		
-		
-	
-//		IF _ForcePositioning OR _PositioningIsActive OR HasNewTargetPosition(TargetPosition) THEN
-			
-//			_ForcePositioning := FALSE;
-//			_PositioningIsActive := TRUE;
-		
-//			_PositioningProcess.Run(_StepperTerminal.IsReadyToExecute,
-//			    		    _StepperTerminal.IsBusy,
-//				    	    NOT _StepperTerminal.IsBusy,
-//					        _StepperTerminal.IsInTarget);
-					
-//			CASE _PositioningProcess.State OF
-//				MultiStepProcessState.Step1Okay:
-//					SetRunParameters(TargetPosition, Velocity, Acceleration);
-//					_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE;
-//					_StepperTerminal.Execute := TRUE;
-//				MultiStepProcessState.Step3Waiting:
-//					IF _PositioningUpdatedBeforeInTarget THEN
-//						_PositioningUpdatedBeforeInTarget := FALSE;
-//						_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE;
-//					ELSIF HasNewTargetPosition(TargetPosition) THEN
-//						SetRunParameters(TargetPosition, Velocity, Acceleration);
-//						_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE_CHANGE;
-//						_PositioningUpdatedBeforeInTarget := TRUE;
-//					END_IF
-//				MultiStepProcessState.Step4Okay:
-//					_PositioningIsActive := FALSE;
-//					_StepperTerminal.Execute := FALSE;
-//					_PositioningProcess.Reset();
-
-//				// TODO: timeout handling
-//				MultiStepProcessState.Step1Timeout:
-//					EnterStateError(_ErrorNotReadyToExecute);
-//				MultiStepProcessState.Step2Timeout:
-//					EnterStateError(_ErrorRunning);
-//				MultiStepProcessState.Step4Timeout:
-//					EnterStateError(_ErrorRunning);	
-//			END_CASE
-//		END_IF
-
 ELSE
 	Globals._Assert.AreNotEqualInt(StepperTerminalTravelCommanderState.Undefined, _State);
 END_CASE
@@ -387,6 +364,21 @@ ELSE
 END_CASE]]></ST>
       </Implementation>
     </Method>
+    <Property Name="TargetWindow" Id="{68e00fcc-637e-0598-3d92-d18161429e43}">
+      <Declaration><![CDATA[PROPERTY TargetWindow : UINT]]></Declaration>
+      <Get Name="Get" Id="{66702b5e-0b8e-0994-15bf-b06cd242aee1}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[TargetWindow := _TargetWindow;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{5d38d530-ec2e-0a4d-0170-72c4890a5bc6}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_TargetWindow := TargetWindow;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
     <Property Name="TimeoutClearCalibrated" Id="{2a883dd7-2370-0fda-1b1c-bf6fca85bbe4}">
       <Declaration><![CDATA[PROPERTY TimeoutClearCalibrated : TIME]]></Declaration>
       <Get Name="Get" Id="{67fb52e6-5f11-037f-016d-c9a59dfc3b21}">

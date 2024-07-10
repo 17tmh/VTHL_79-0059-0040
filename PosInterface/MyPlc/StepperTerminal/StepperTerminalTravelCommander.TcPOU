@@ -13,9 +13,6 @@ VAR
 	_PositioningProcess : FourStepProcess;
 	
 	_StatePositioning : (Idle, Active) := Idle;
-	
-	_ForcePositioning : BOOL;
-	_PositioningIsActive : BOOL;
 	_PositioningUpdatedBeforeInTarget : BOOL;
 	
 	_ErrorHelper : ErrorHelper;
@@ -105,6 +102,9 @@ _StepperTerminal.StartType:= EL70x1_PositioningInterfaceStartType.IDLE;
 _SetCalibratedProcess.Reset();
 _ClearCalibratedProcess.Reset();
 _PositioningProcess.Reset();
+
+_StatePositioning := Idle;
+_PositioningUpdatedBeforeInTarget := FALSE;
 
 _ErrorHelper.ClearError();
 _State := StepperTerminalTravelCommanderState.Idle;]]></ST>
@@ -198,44 +198,89 @@ END_VAR]]></Declaration>
 	
 	StepperTerminalTravelCommanderState.Positioning:
 		
-		IF _ForcePositioning OR _PositioningIsActive OR HasNewTargetPosition(TargetPosition) THEN
-			
-			_ForcePositioning := FALSE;
-			_PositioningIsActive := TRUE;
-		
-			_PositioningProcess.Run(_StepperTerminal.IsReadyToExecute,
-			    		    _StepperTerminal.IsBusy,
-				    	    NOT _StepperTerminal.IsBusy,
-					        _StepperTerminal.IsInTarget);
-					
-			CASE _PositioningProcess.State OF
-				MultiStepProcessState.Step1Okay:
-					SetRunParameters(TargetPosition, Velocity, Acceleration);
-					_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE;
-					_StepperTerminal.Execute := TRUE;
-				MultiStepProcessState.Step3Waiting:
-					IF _PositioningUpdatedBeforeInTarget THEN
-						_PositioningUpdatedBeforeInTarget := FALSE;
-						_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE;
-					ELSIF HasNewTargetPosition(TargetPosition) THEN
-						SetRunParameters(TargetPosition, Velocity, Acceleration);
-						_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE_CHANGE;
-						_PositioningUpdatedBeforeInTarget := TRUE;
-					END_IF
-				MultiStepProcessState.Step4Okay:
-					_PositioningIsActive := FALSE;
-					_StepperTerminal.Execute := FALSE;
-					_PositioningProcess.Reset();
-
-				// TODO: timeout handling
-				MultiStepProcessState.Step1Timeout:
-					EnterStateError(_ErrorNotReadyToExecute);
-				MultiStepProcessState.Step2Timeout:
-					EnterStateError(_ErrorRunning);
-				MultiStepProcessState.Step4Timeout:
-					EnterStateError(_ErrorRunning);	
-			END_CASE
+		IF HasNewTargetPosition(TargetPosition) THEN
+			_StatePositioning := Active;
 		END_IF
+	
+		IF _StatePositioning = Active THEN
+			_PositioningProcess.Run(_StepperTerminal.IsReadyToExecute,
+									_StepperTerminal.IsBusy,
+									NOT _StepperTerminal.IsBusy,
+									_StepperTerminal.IsInTarget);
+		END_IF
+		
+		CASE _PositioningProcess.State OF
+			
+			MultiStepProcessState.Step1Okay:
+				SetRunParameters(TargetPosition, Velocity, Acceleration);
+				_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE;
+				_StepperTerminal.Execute := TRUE;
+			MultiStepProcessState.Step3Waiting:
+				IF _PositioningUpdatedBeforeInTarget THEN
+					_PositioningUpdatedBeforeInTarget := FALSE;
+					_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE;
+				ELSIF HasNewTargetPosition(TargetPosition) THEN
+					SetRunParameters(TargetPosition, Velocity, Acceleration);
+					_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE_CHANGE;
+					_PositioningUpdatedBeforeInTarget := TRUE;
+				END_IF
+			MultiStepProcessState.Step4Okay:
+//				Globals._Assert.
+				_StepperTerminal.Execute := FALSE;
+				_StepperTerminal.StartType:= EL70x1_PositioningInterfaceStartType.IDLE;
+				_PositioningProcess.Reset();
+				_PositioningUpdatedBeforeInTarget := FALSE;
+				_StatePositioning := Idle;
+
+			MultiStepProcessState.Step1Timeout:
+				EnterStateError(_ErrorNotReadyToExecute);
+			MultiStepProcessState.Step2Timeout:
+				EnterStateError(_ErrorRunning);
+			MultiStepProcessState.Step4Timeout:
+				EnterStateError(_ErrorRunning);	
+		END_CASE
+		
+		
+		
+	
+//		IF _ForcePositioning OR _PositioningIsActive OR HasNewTargetPosition(TargetPosition) THEN
+			
+//			_ForcePositioning := FALSE;
+//			_PositioningIsActive := TRUE;
+		
+//			_PositioningProcess.Run(_StepperTerminal.IsReadyToExecute,
+//			    		    _StepperTerminal.IsBusy,
+//				    	    NOT _StepperTerminal.IsBusy,
+//					        _StepperTerminal.IsInTarget);
+					
+//			CASE _PositioningProcess.State OF
+//				MultiStepProcessState.Step1Okay:
+//					SetRunParameters(TargetPosition, Velocity, Acceleration);
+//					_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE;
+//					_StepperTerminal.Execute := TRUE;
+//				MultiStepProcessState.Step3Waiting:
+//					IF _PositioningUpdatedBeforeInTarget THEN
+//						_PositioningUpdatedBeforeInTarget := FALSE;
+//						_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE;
+//					ELSIF HasNewTargetPosition(TargetPosition) THEN
+//						SetRunParameters(TargetPosition, Velocity, Acceleration);
+//						_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE_CHANGE;
+//						_PositioningUpdatedBeforeInTarget := TRUE;
+//					END_IF
+//				MultiStepProcessState.Step4Okay:
+//					_PositioningIsActive := FALSE;
+//					_StepperTerminal.Execute := FALSE;
+//					_PositioningProcess.Reset();
+
+//				// TODO: timeout handling
+//				MultiStepProcessState.Step1Timeout:
+//					EnterStateError(_ErrorNotReadyToExecute);
+//				MultiStepProcessState.Step2Timeout:
+//					EnterStateError(_ErrorRunning);
+//				MultiStepProcessState.Step4Timeout:
+//					EnterStateError(_ErrorRunning);	
+//			END_CASE
+//		END_IF
 
 ELSE
 	Globals._Assert.AreNotEqualInt(StepperTerminalTravelCommanderState.Undefined, _State);
@@ -306,11 +351,12 @@ _StepperTerminal.Deceleration := Acceleration;]]></ST>
         <ST><![CDATA[CASE _State OF
 	
 	StepperTerminalTravelCommanderState.Idle:
-		_ForcePositioning := TRUE;
-		_PositioningIsActive := FALSE;
-		_PositioningUpdatedBeforeInTarget := FALSE;
+//		_ForcePositioning := TRUE;
+//		_PositioningIsActive := FALSE;
+//		_PositioningUpdatedBeforeInTarget := FALSE;
+		_StatePositioning := Active;
 		_State := StepperTerminalTravelCommanderState.Positioning;
-		
+
 ELSE
 	Globals._Assert.AreNotEqualInt(StepperTerminalTravelCommanderState.Undefined, _State);
 END_CASE]]></ST>

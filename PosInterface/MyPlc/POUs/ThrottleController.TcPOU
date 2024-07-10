@@ -29,7 +29,27 @@ VAR
 	_RunFalling : F_TRIG;
 	ENLIF: INT;
 END_VAR
-]]></Declaration>
+
+VAR_OUTPUT
+	StepperTerminalEnable : BOOL;
+	StepperTerminalExecute : BOOL;	
+
+	StepperTerminalError : BOOL;
+	StepperTerminalWarning : BOOL;
+	StepperTerminalIsBusy : BOOL;
+	StepperTerminalIsInTarget : BOOL;
+	StepperTerminalIsReadyToExecute : BOOL;
+	StepperTerminalIsReady : BOOL;
+	
+	StepperTerminalVirtualAxisPosition : UDINT;
+	StepperTerminalVirtualAxisVelocity : DINT;
+	
+	StepperTerminalCounter : UDINT;
+	
+	StepperTerminalStartType : INT;
+	StepperTerminalTargetPosition : UDINT;
+	StepperTerminalVelocity : INT;
+END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[IF Enable THEN
 	IF _Enabler.CanEnable THEN
@@ -92,7 +112,8 @@ IF ResetTravelCommander THEN
 	_TravelCommander.Reset();
 	ResetTravelCommander := FALSE;
 END_IF
-]]></ST>
+
+UpdateOutput();]]></ST>
     </Implementation>
     <Method Name="Init" Id="{7a22a1ba-4d34-0b6f-12b2-26a15563ae11}">
       <Declaration><![CDATA[METHOD Init
@@ -107,6 +128,32 @@ _StepperTerminal := StepperTerminal;
 _Enabler.Init(StepperTerminal := _StepperTerminal);
 _TravelCommander.Init(StepperTerminal := _StepperTerminal);
 _CounterHandler.Init(StepperTerminal := _StepperTerminal);]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="UpdateOutput" Id="{c280e8aa-d00e-0ae8-3286-b4b78db9db6e}">
+      <Declaration><![CDATA[METHOD UpdateOutput
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[StepperTerminalEnable := _StepperTerminal.EnableBit;
+StepperTerminalExecute := _StepperTerminal.Execute;
+
+StepperTerminalError := _StepperTerminal.Error;
+StepperTerminalWarning := _StepperTerminal.Warning;
+StepperTerminalIsInTarget := _StepperTerminal.IsInTarget;
+StepperTerminalIsBusy := _StepperTerminal.IsBusy;
+StepperTerminalIsReadyToExecute := _StepperTerminal.IsReadyToExecute;
+StepperTerminalIsReady := _StepperTerminal.IsReady;
+
+StepperTerminalVirtualAxisPosition := _StepperTerminal.VirtualAxisPosition;
+StepperTerminalVirtualAxisVelocity := _StepperTerminal.VirtualAxisVelocity;
+
+StepperTerminalCounter := _StepperTerminal.CounterValue;
+
+StepperTerminalTargetPosition := _StepperTerminal.TargetPosition;
+StepperTerminalVelocity := _StepperTerminal.Velocity;
+
+	
+]]></ST>
       </Implementation>
     </Method>
   </POU>

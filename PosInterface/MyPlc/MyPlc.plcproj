@@ -145,6 +145,7 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="Application" />
     <Folder Include="StepperTerminal" />
     <Folder Include="Utils" />
     <Folder Include="Utils\BinarySignalGenerator" />

@@ -64,19 +64,6 @@ END_VAR
         </Implementation>
       </Set>
     </Property>
-    <Property Name="Error" Id="{90377f86-7b97-066e-18f5-7632c14b1352}">
-      <Declaration><![CDATA[PROPERTY Error : BOOL]]></Declaration>
-      <Get Name="Get" Id="{7f86fb86-41e7-0613-20a0-2926d95a67c3}">
-        <Declaration><![CDATA[VAR
-END_VAR
-]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[Error :=    Data.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Error
-         OR Data.MDP5001_300_511_703_704_Input.MDP5001_703_STM_Status_Error;
-]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
     <Property Name="Execute" Id="{18762d35-20c8-0ee6-2777-f70df70a763b}">
       <Declaration><![CDATA[PROPERTY PUBLIC Execute : BOOL]]></Declaration>
       <Get Name="Get" Id="{2c5808d6-a9d7-081a-2672-bdc631efa77e}">
@@ -91,6 +78,32 @@ END_VAR
           <ST><![CDATA[Data.MDP5001_300_511_703_704_Output.MDP5001_704_POS_Control_Execute := Execute;]]></ST>
         </Implementation>
       </Set>
+    </Property>
+    <Property Name="HasError" Id="{90377f86-7b97-066e-18f5-7632c14b1352}">
+      <Declaration><![CDATA[PROPERTY HasError : BOOL]]></Declaration>
+      <Get Name="Get" Id="{7f86fb86-41e7-0613-20a0-2926d95a67c3}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[HasError :=    Data.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Error
+         OR Data.MDP5001_300_511_703_704_Input.MDP5001_703_STM_Status_Error;
+]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="HasWarning" Id="{543dcca1-8a4c-0149-266b-f915304d727a}">
+      <Declaration><![CDATA[PROPERTY HasWarning : BOOL]]></Declaration>
+      <Get Name="Get" Id="{a41cd59d-54f2-0bf9-3620-01ffd134cd0b}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[HasWarning :=     Data.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Warning
+            OR Data.MDP5001_300_511_703_704_Input.MDP5001_703_STM_Status_Warning;
+]]></ST>
+        </Implementation>
+      </Get>
     </Property>
     <Property Name="IsBusy" Id="{d8137a91-67e5-0859-13e3-eb6afab4b63c}">
       <Declaration><![CDATA[PROPERTY PUBLIC IsBusy : BOOL]]></Declaration>
@@ -236,19 +249,6 @@ END_VAR
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
           <ST><![CDATA[VirtualAxisVelocity := Data.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Actual_velocity;]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
-    <Property Name="Warning" Id="{543dcca1-8a4c-0149-266b-f915304d727a}">
-      <Declaration><![CDATA[PROPERTY Warning : BOOL]]></Declaration>
-      <Get Name="Get" Id="{a41cd59d-54f2-0bf9-3620-01ffd134cd0b}">
-        <Declaration><![CDATA[VAR
-END_VAR
-]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[Warning :=     Data.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Warning
-            OR Data.MDP5001_300_511_703_704_Input.MDP5001_703_STM_Status_Warning;
-]]></ST>
         </Implementation>
       </Get>
     </Property>

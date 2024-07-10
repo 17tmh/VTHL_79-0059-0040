@@ -118,17 +118,6 @@ END_VAR
         </Implementation>
       </Set>
     </Property>
-    <Property Name="Error" Id="{6c36d534-1f2b-04c5-314b-651628ed37f2}">
-      <Declaration><![CDATA[PROPERTY ABSTRACT Error : BOOL]]></Declaration>
-      <Get Name="Get" Id="{bfbd1483-0ca8-02f0-0993-4b6ea727e9b7}">
-        <Declaration><![CDATA[VAR
-END_VAR
-]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
     <Property Name="Execute" Id="{59782ba0-dc1f-0653-1661-b30a8b76e7ef}">
       <Declaration><![CDATA[PROPERTY ABSTRACT Execute : BOOL]]></Declaration>
       <Get Name="Get" Id="{4b14f2b5-f136-0d68-1286-235ad90eac7a}">
@@ -147,6 +136,28 @@ END_VAR
           <ST><![CDATA[]]></ST>
         </Implementation>
       </Set>
+    </Property>
+    <Property Name="HasError" Id="{6c36d534-1f2b-04c5-314b-651628ed37f2}">
+      <Declaration><![CDATA[PROPERTY ABSTRACT HasError : BOOL]]></Declaration>
+      <Get Name="Get" Id="{bfbd1483-0ca8-02f0-0993-4b6ea727e9b7}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="HasWarning" Id="{038e4703-08b3-0844-00be-f2e30f6918bb}">
+      <Declaration><![CDATA[PROPERTY HasWarning : BOOL]]></Declaration>
+      <Get Name="Get" Id="{415d116f-629e-0689-2369-2df75f507fd0}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Get>
     </Property>
     <Property Name="IsBusy" Id="{27e4cb33-3882-0b06-3a5e-e357bf24b49a}">
       <Declaration><![CDATA[PROPERTY ABSTRACT IsBusy : BOOL]]></Declaration>
@@ -344,17 +355,6 @@ END_VAR
     <Property Name="VirtualAxisVelocity" Id="{50cace91-2fe3-0f3a-1723-22fade09dc9f}">
       <Declaration><![CDATA[PROPERTY ABSTRACT VirtualAxisVelocity : INT]]></Declaration>
       <Get Name="Get" Id="{b126ce3a-880a-0247-19c6-820f3e00a567}">
-        <Declaration><![CDATA[VAR
-END_VAR
-]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
-    <Property Name="Warning" Id="{038e4703-08b3-0844-00be-f2e30f6918bb}">
-      <Declaration><![CDATA[PROPERTY Warning : BOOL]]></Declaration>
-      <Get Name="Get" Id="{415d116f-629e-0689-2369-2df75f507fd0}">
         <Declaration><![CDATA[VAR
 END_VAR
 ]]></Declaration>

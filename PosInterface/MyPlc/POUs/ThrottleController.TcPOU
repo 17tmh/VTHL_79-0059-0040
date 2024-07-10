@@ -138,8 +138,8 @@ _CounterHandler.Init(StepperTerminal := _StepperTerminal);]]></ST>
         <ST><![CDATA[StepperTerminalEnable := _StepperTerminal.Enable;
 StepperTerminalExecute := _StepperTerminal.Execute;
 
-StepperTerminalError := _StepperTerminal.Error;
-StepperTerminalWarning := _StepperTerminal.Warning;
+StepperTerminalError := _StepperTerminal.HasError;
+StepperTerminalWarning := _StepperTerminal.HasWarning;
 StepperTerminalIsInTarget := _StepperTerminal.IsInTarget;
 StepperTerminalIsBusy := _StepperTerminal.IsBusy;
 StepperTerminalIsReadyToExecute := _StepperTerminal.IsReadyToExecute;

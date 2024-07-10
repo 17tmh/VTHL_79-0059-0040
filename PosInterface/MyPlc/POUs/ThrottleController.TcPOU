@@ -46,9 +46,10 @@ VAR_OUTPUT
 	
 	StepperTerminalCounter : UDINT;
 	
-	StepperTerminalStartType : INT;
+	StepperTerminalStartType : EL70x1_PositioningInterfaceStartType;
 	StepperTerminalTargetPosition : UDINT;
 	StepperTerminalVelocity : INT;
+	
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[IF Enable THEN
@@ -152,6 +153,7 @@ StepperTerminalCounter := _StepperTerminal.CounterValue;
 StepperTerminalTargetPosition := _StepperTerminal.TargetPosition;
 StepperTerminalVelocity := _StepperTerminal.Velocity;
 
+StepperTerminalStartType := _StepperTerminal.StartType;
 	
 ]]></ST>
       </Implementation>

@@ -177,6 +177,12 @@ END_VAR
     </Property>
     <Property Name="StartType" Id="{b8813bc5-e6c6-0273-281f-6e1aa32e240e}">
       <Declaration><![CDATA[PROPERTY StartType : EL70x1_PositioningInterfaceStartType]]></Declaration>
+      <Get Name="Get" Id="{55460fd5-fb35-0524-359b-5b635335e1d3}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[StartType := Data.MDP5001_511_703_704_Output.MDP5001_704_POS_Control_Start_type;]]></ST>
+        </Implementation>
+      </Get>
       <Set Name="Set" Id="{9b2b4286-b3d7-0355-0fa7-758caa2b0e7e}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>

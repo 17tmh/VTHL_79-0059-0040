@@ -2,7 +2,7 @@
 <TcPlcObject Version="1.1.0.1">
   <DUT Name="EL70x1_PositioningInterfaceStartType" Id="{73981c3f-5b8a-0358-2fc8-c3473659ef14}">
     <Declaration><![CDATA[{attribute 'qualified_only'}
-{attribute 'strict'}
+//{attribute 'strict'}
 TYPE EL70x1_PositioningInterfaceStartType :
 (
 	IDLE := 16#0000,

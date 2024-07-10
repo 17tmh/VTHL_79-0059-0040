@@ -105,12 +105,6 @@ END_VAR
 
 ]]></Declaration>
     </Method>
-    <Property Name="StartType" Id="{176a7ef7-eb2f-05af-1690-a4f80c3a9a84}">
-      <Declaration><![CDATA[PROPERTY StartType : EL70x1_PositioningInterfaceStartType]]></Declaration>
-      <Set Name="Set" Id="{025bd977-ad0b-072d-2b4a-da19e919e66e}">
-        <Declaration><![CDATA[]]></Declaration>
-      </Set>
-    </Property>
     <Property Name="TargetPosition" Id="{e42f88d1-0882-028b-38cb-d1e60f3ccf17}">
       <Declaration><![CDATA[PROPERTY TargetPosition : UDINT]]></Declaration>
       <Get Name="Get" Id="{217ad5d9-90aa-0796-3898-d9c879faff81}">

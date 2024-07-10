@@ -57,6 +57,11 @@
     </Property>
     <Property Name="StartType" Id="{c65af1b1-ee39-00af-1bfb-3dc55a515d07}">
       <Declaration><![CDATA[PROPERTY StartType : EL70x1_PositioningInterfaceStartType]]></Declaration>
+      <Get Name="Get" Id="{4650a248-5df9-0e48-0479-e81b5f9145fa}">
+        <Declaration><![CDATA[VAR
+END_VAR
+]]></Declaration>
+      </Get>
       <Set Name="Set" Id="{7e66f642-c073-0b25-3129-96d565abf52b}">
         <Declaration><![CDATA[]]></Declaration>
       </Set>

@@ -84,11 +84,5 @@ END_VAR
         <Declaration><![CDATA[]]></Declaration>
       </Set>
     </Property>
-    <Property Name="VirtualAxisPosition" Id="{ee1a4dbb-2a49-0301-2f2d-b6a4456e228a}">
-      <Declaration><![CDATA[PROPERTY VirtualAxisPosition : UDINT]]></Declaration>
-      <Get Name="Get" Id="{eb4eb5ce-384f-005c-351e-447ed00f811b}">
-        <Declaration><![CDATA[]]></Declaration>
-      </Get>
-    </Property>
   </Itf>
 </TcPlcObject>

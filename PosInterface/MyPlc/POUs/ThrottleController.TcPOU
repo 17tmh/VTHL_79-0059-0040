@@ -4,6 +4,7 @@
     <Declaration><![CDATA[FUNCTION_BLOCK ThrottleController
 VAR_INPUT
 	Enable : BOOL;
+	Disable : BOOL;
 	SetCalibrated : BOOL;	
 	ClearCalibrated : BOOL;
 	Run : BOOL;
@@ -26,12 +27,14 @@ END_VAR
 		_Enabler.Enable();
 	ELSIF _Enabler.State = StepperTerminalEnablerState.DoneEnable THEN
 		_Enabler.Reset();
+		Enable := FALSE;
 	END_IF
 END_IF
 		
-IF NOT Enable THEN
+IF Disable THEN
 	IF _Enabler.CanDisable THEN
 		_Enabler.Disable();
+		DISABLE := FALSE;
 	END_IF
 END_IF
 

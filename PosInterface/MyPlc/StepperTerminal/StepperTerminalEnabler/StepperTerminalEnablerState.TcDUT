@@ -6,8 +6,9 @@
 TYPE StepperTerminalEnablerState :
 (
 	Undefined := 0,
-	Disabled,
-	Enabled,
+	Idle,
+	BusyEnable,
+	DoneEnable,
 	Error
 )INT := Undefined;
 END_TYPE

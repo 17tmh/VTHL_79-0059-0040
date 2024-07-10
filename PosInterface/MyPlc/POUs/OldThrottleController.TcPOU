@@ -61,7 +61,7 @@ CASE State OF
 			_Enabler.Enable();
 		END_IF
 		
-		IF _Enabler.State = StepperTerminalEnablerState.Enabled AND GoEvent.Q THEN
+		IF _Enabler.State = StepperTerminalEnablerState.DoneEnable AND GoEvent.Q THEN
 			State := ENABLER_DISABLE;
 		END_IF
 		
@@ -74,7 +74,7 @@ CASE State OF
 			_Enabler.Disable();
 		END_IF
 		
-		IF _Enabler.State = StepperTerminalEnablerState.Disabled AND GoEvent.Q THEN
+		IF _Enabler.State = StepperTerminalEnablerState.Idle AND GoEvent.Q THEN
 			State := ENABLER_ENABLE;
 		END_IF
 		
@@ -83,7 +83,7 @@ CASE State OF
 			_Enabler.Reset();
 		END_IF
 	
-		IF _Enabler.State = StepperTerminalEnablerState.Disabled AND GoEvent.Q THEN
+		IF _Enabler.State = StepperTerminalEnablerState.Idle AND GoEvent.Q THEN
 			State := ENABLER_DISABLE;
 		END_IF
 	
@@ -121,7 +121,7 @@ CASE State OF
 			_Enabler.Enable();
 		END_IF
 
-		IF _Enabler.State = StepperTerminalEnablerState.Enabled THEN
+		IF _Enabler.State = StepperTerminalEnablerState.DoneEnable THEN
 			State := CALIBRATE_STEPPER;
 		ELSIF _Enabler.State = StepperTerminalEnablerState.Error THEN
 			Globals._Assert.IsTrue(FALSE);

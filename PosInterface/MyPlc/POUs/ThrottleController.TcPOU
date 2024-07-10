@@ -24,8 +24,12 @@ END_VAR
       <ST><![CDATA[IF Enable THEN
 	IF _Enabler.CanEnable THEN
 		_Enabler.Enable();
+	ELSIF _Enabler.State = StepperTerminalEnablerState.DoneEnable THEN
+		_Enabler.Reset();
 	END_IF
-ELSE	
+END_IF
+		
+IF NOT Enable THEN
 	IF _Enabler.CanDisable THEN
 		_Enabler.Disable();
 	END_IF

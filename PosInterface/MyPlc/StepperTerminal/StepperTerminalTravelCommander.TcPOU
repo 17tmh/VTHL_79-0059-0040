@@ -12,9 +12,9 @@ VAR
 	_ClearCalibratedProcess : TwoStepProcess;
 	_RunProcess : FourStepProcess;
 	
-	_RunningIsStarting : BOOL;
-	_RunningIsActive : BOOL;
-	_DidUpdate : BOOL;
+	_PositioningJustStarted : BOOL;
+	_PositioningIsActive : BOOL;
+	_PositioningUpdatedBeforeInTarget : BOOL;
 	
 	_ErrorHelper : ErrorHelper;
 END_VAR
@@ -196,10 +196,10 @@ END_VAR]]></Declaration>
 	
 	StepperTerminalTravelCommanderState.Positioning:
 		
-		IF _RunningIsStarting OR _RunningIsActive OR HasNewTargetPosition(TargetPosition) THEN
+		IF _PositioningJustStarted OR _PositioningIsActive OR HasNewTargetPosition(TargetPosition) THEN
 			
-			_RunningIsStarting := FALSE;
-			_RunningIsActive := TRUE;
+			_PositioningJustStarted := FALSE;
+			_PositioningIsActive := TRUE;
 		
 			_RunProcess.Run(_StepperTerminal.IsReadyToExecute,
 			    		    _StepperTerminal.IsBusy,
@@ -212,16 +212,16 @@ END_VAR]]></Declaration>
 					_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE;
 					_StepperTerminal.Execute := TRUE;
 				MultiStepProcessState.Step3Waiting:
-					IF _DidUpdate THEN
-						_DidUpdate := FALSE;
+					IF _PositioningUpdatedBeforeInTarget THEN
+						_PositioningUpdatedBeforeInTarget := FALSE;
 						_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE;
 					ELSIF HasNewTargetPosition(TargetPosition) THEN
 						SetRunParameters(TargetPosition, Velocity, Acceleration);
 						_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE_CHANGE;
-						_DidUpdate := TRUE;
+						_PositioningUpdatedBeforeInTarget := TRUE;
 					END_IF
 				MultiStepProcessState.Step4Okay:
-					_RunningIsActive := FALSE;
+					_PositioningIsActive := FALSE;
 					_StepperTerminal.Execute := FALSE;
 					_RunProcess.Reset();
 
@@ -304,9 +304,9 @@ _StepperTerminal.Deceleration := Acceleration;]]></ST>
         <ST><![CDATA[CASE _State OF
 	
 	StepperTerminalTravelCommanderState.Idle:
-		_RunningIsStarting := TRUE;
-		_RunningIsActive := FALSE;
-		_DidUpdate := FALSE;
+		_PositioningJustStarted := TRUE;
+		_PositioningIsActive := FALSE;
+		_PositioningUpdatedBeforeInTarget := FALSE;
 		_State := StepperTerminalTravelCommanderState.Positioning;
 		
 ELSE

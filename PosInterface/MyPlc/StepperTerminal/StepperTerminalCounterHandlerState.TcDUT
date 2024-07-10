@@ -1,9 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <DUT Name="StepperTerminalCounterSetterState" Id="{91e04f02-3507-0a01-383e-602a320da9bb}">
+  <DUT Name="StepperTerminalCounterHandlerState" Id="{91e04f02-3507-0a01-383e-602a320da9bb}">
     <Declaration><![CDATA[{attribute 'qualified_only'}
 {attribute 'strict'}
-TYPE StepperTerminalCounterSetterState :
+TYPE StepperTerminalCounterHandlerState :
 (
 	Undefined := 0,
 	Idle,

@@ -57,7 +57,7 @@
     <Compile Include="StepperTerminal\StepperTerminalCounterHandler.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="StepperTerminal\StepperTerminalCounterSetterState.TcDUT">
+    <Compile Include="StepperTerminal\StepperTerminalCounterHandlerState.TcDUT">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="StepperTerminal\StepperTerminalEnabler.TcPOU">

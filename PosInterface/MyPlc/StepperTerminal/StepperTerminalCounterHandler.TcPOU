@@ -5,7 +5,7 @@
 
 VAR
 	_StepperTerminal : IStepperTerminalAccessCounterSetter;
-	_State : StepperTerminalCounterSetterState;
+	_State : StepperTerminalCounterHandlerState;
 	_SetCounterProcess : TwoStepProcess;
 	_ErrorHelper : ErrorHelper;
 	
@@ -25,8 +25,8 @@ END_VAR]]></Declaration>
       <Get Name="Get" Id="{e8e4aae0-35ca-0620-2e3f-39a619e1a36b}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[CanSetCounter :=    (_State = StepperTerminalCounterSetterState.Idle)
-				 OR (_State = StepperTerminalCounterSetterState.BusySetCounter);]]></ST>
+          <ST><![CDATA[CanSetCounter :=    (_State = StepperTerminalCounterHandlerState.Idle)
+				 OR (_State = StepperTerminalCounterHandlerState.BusySetCounter);]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -38,7 +38,7 @@ END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[_ErrorHelper.Error := InputError;
 
-_State := StepperTerminalCounterSetterState.Error;]]></ST>
+_State := StepperTerminalCounterHandlerState.Error;]]></ST>
       </Implementation>
     </Method>
     <Method Name="EnterStateIdle" Id="{721101d3-25d4-0b2e-05e6-0fabbb881316}">
@@ -53,7 +53,7 @@ _SetCounterValueStored := 0;
 
 _ErrorHelper.ClearError();
 
-_State := StepperTerminalCounterSetterState.Idle;]]></ST>
+_State := StepperTerminalCounterHandlerState.Idle;]]></ST>
       </Implementation>
     </Method>
     <Property Name="Error" Id="{5b417f0d-391d-01cf-295a-04bb2ab87006}">
@@ -75,7 +75,7 @@ END_VAR
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
-	StepperTerminalCounterSetterState.Undefined:
+	StepperTerminalCounterHandlerState.Undefined:
 	
 		Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
 		_StepperTerminal := StepperTerminal;
@@ -95,14 +95,14 @@ END_CASE
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
-	StepperTerminalCounterSetterState.DoneSetCounter:
+	StepperTerminalCounterHandlerState.DoneSetCounter:
 		EnterStateIdle();
 
-	StepperTerminalCounterSetterState.Error:
+	StepperTerminalCounterHandlerState.Error:
 		EnterStateIdle();
 
 ELSE
-	Globals._Assert.AreNotEqualInt(StepperTerminalCounterSetterState.Undefined, _State);
+	Globals._Assert.AreNotEqualInt(StepperTerminalCounterHandlerState.Undefined, _State);
 
 END_CASE]]></ST>
       </Implementation>
@@ -116,11 +116,11 @@ END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF
 
-	StepperTerminalCounterSetterState.Idle:
+	StepperTerminalCounterHandlerState.Idle:
 		_SetCounterValueStored := SetCounterValue;
-		_State := StepperTerminalCounterSetterState.BusySetCounter;
+		_State := StepperTerminalCounterHandlerState.BusySetCounter;
 
-	StepperTerminalCounterSetterState.BusySetCounter:
+	StepperTerminalCounterHandlerState.BusySetCounter:
 		IF(SetCounterValue <> _SetCounterValueStored) THEN
 			EnterStateError(_ErrorSetCounterValueChanged);
 			RETURN;
@@ -133,7 +133,7 @@ END_VAR]]></Declaration>
 				_StepperTerminal.SetCounterValue := _SetCounterValueStored;
 				_StepperTerminal.SetCounterBit := TRUE;
 			MultiStepProcessState.Step2Okay:
-				_State := StepperTerminalCounterSetterState.DoneSetCounter;
+				_State := StepperTerminalCounterHandlerState.DoneSetCounter;
 			MultiStepProcessState.Step1Timeout:
 				EnterStateError(_ErrorNotReady);
 			MultiStepProcessState.Step2Timeout:
@@ -141,13 +141,13 @@ END_VAR]]></Declaration>
 		END_CASE
 
 ELSE
-	Globals._Assert.AreNotEqualInt(StepperTerminalCounterSetterState.Undefined, _State);
+	Globals._Assert.AreNotEqualInt(StepperTerminalCounterHandlerState.Undefined, _State);
 	
 END_CASE]]></ST>
       </Implementation>
     </Method>
     <Property Name="State" Id="{4846b094-b2ab-0887-1389-1e47963a1ab1}">
-      <Declaration><![CDATA[PROPERTY State : StepperTerminalCounterSetterState]]></Declaration>
+      <Declaration><![CDATA[PROPERTY State : StepperTerminalCounterHandlerState]]></Declaration>
       <Get Name="Get" Id="{a4888002-2279-0c0c-0788-09caddbdb668}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>

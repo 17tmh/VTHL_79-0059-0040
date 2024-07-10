@@ -140,7 +140,7 @@ CASE State OF
 			_CounterSetter.SetCounter(StepperTerminalCalibrationValue);
 		END_IF
 	
-		IF _CounterSetter.State = StepperTerminalCounterSetterState.DoneSetCounter THEN
+		IF _CounterSetter.State = StepperTerminalCounterHandlerState.DoneSetCounter THEN
 			_CounterSetter.Reset();
 			State := GETNEXTPOS;
 		END_IF

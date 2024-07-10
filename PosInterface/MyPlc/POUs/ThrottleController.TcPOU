@@ -45,7 +45,7 @@ IF SetCounter THEN
 		_CounterSetter.SetCounter(Counter);
 	END_IF
 	
-	IF _CounterSetter.State = StepperTerminalCounterSetterState.DoneSetCounter THEN
+	IF _CounterSetter.State = StepperTerminalCounterHandlerState.DoneSetCounter THEN
 		_CounterSetter.Reset();
 		SetCounter := FALSE;
 	END_IF

@@ -12,8 +12,6 @@ VAR
 END_VAR
 
 VAR CONSTANT
-	_TimeoutReadyDefault : TIME := T#1000MS;
-
 	_ErrorNotReadyToEnable : ErrorStruct := (Id := 1, Text := 'Not ready to enable');
 	_ErrorReadyTimeout : ErrorStruct := (Id := 2, Text := 'Ready timeout when enabling');
 	_ErrorReadyLost : ErrorStruct := (Id := 3, Text := 'Ready lost while enabled');
@@ -176,7 +174,7 @@ END_VAR
 		_StepperTerminal := StepperTerminal;
 		
 		_EnableProcess.TimeoutStep1 := Globals.TimeZero;
-		_EnableProcess.TimeoutStep2 := _TimeoutReadyDefault;
+		_EnableProcess.TimeoutStep2 := Globals.Time1Second;
 		
 		EnterStateDisabled();
 

@@ -8,9 +8,9 @@ END_VAR
 
 VAR_GLOBAL CONSTANT
 	TimeZero : TIME := T#0MS;
-	Time500Ms : TIME := T#500MS;
-	Time1S : TIME := T#1S;
-	Time5S : TIME := T#5S;
+	Time500Milliseconds : TIME := T#500MS;
+	Time1Second : TIME := T#1S;
+	Time5Seconds : TIME := T#5S;
 END_VAR]]></Declaration>
   </GVL>
 </TcPlcObject>

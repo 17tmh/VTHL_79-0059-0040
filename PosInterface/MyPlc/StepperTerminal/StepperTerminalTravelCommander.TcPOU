@@ -8,7 +8,7 @@ VAR
 	_StepperTerminal : IStepperTerminalAccessTravelCommander;
 	_State : StepperTerminalTravelCommanderState;
 	
-	_SetCalibratedProcess : FourStepProcess;
+	_SetCalibratedProcess : TwoStepProcess;
 	_ClearCalibratedProcess : TwoStepProcess;
 	_PositioningProcess : FourStepProcess;
 	
@@ -147,8 +147,6 @@ END_VAR
 		
 		_SetCalibratedProcess.TimeoutStep1 := Globals.Time1Second;
 		_SetCalibratedProcess.TimeoutStep2 := Globals.Time1Second;
-		_SetCalibratedProcess.TimeoutStep3 := Globals.Time1Second;
-		_SetCalibratedProcess.TimeoutStep4 := Globals.Time1Second;
 		
 		_ClearCalibratedProcess.TimeoutStep1 := Globals.Time1Second;
 		_ClearCalibratedProcess.TimeoutStep2 := Globals.Time1Second;
@@ -277,26 +275,20 @@ END_CASE
 	StepperTerminalTravelCommanderState.BusySetCalibrated:
 		
 		_SetCalibratedProcess.Run(_StepperTerminal.IsReadyToExecute,
-								  _StepperTerminal.IsBusy,
-								  NOT _StepperTerminal.IsBusy,
 								  _StepperTerminal.IsCalibrated);
 		
 		CASE _SetCalibratedProcess.State OF
 			MultiStepProcessState.Step1Okay:
 				_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.SET_CALIBRATION;
 				_StepperTerminal.Execute := TRUE;
-			MultiStepProcessState.Step4Okay:
+			MultiStepProcessState.Step2Okay:
 				_StepperTerminal.Execute := FALSE;
 				_State := StepperTerminalTravelCommanderState.DoneSetCalibrated;
 			
 			MultiStepProcessState.Step1Timeout:
 				EnterStateError(_ErrorNotReadyToExecute);
 			MultiStepProcessState.Step2Timeout:
-				EnterStateError(_ErrorFailedToSetCalibrated);
-			MultiStepProcessState.Step3Timeout:
-				EnterStateError(_ErrorFailedToSetCalibrated);
-			MultiStepProcessState.Step4Timeout:
-				EnterStateError(_ErrorFailedToSetCalibrated);				
+				EnterStateError(_ErrorFailedToSetCalibrated);		
 		END_CASE
 
 ELSE
@@ -400,8 +392,6 @@ _ClearCalibratedProcess.TimeoutStep2 := TimeoutClearCalibrated;]]></ST>
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
           <ST><![CDATA[Globals._Assert.AreEqualTime(_SetCalibratedProcess.TimeoutStep1, _SetCalibratedProcess.TimeoutStep2);
-Globals._Assert.AreEqualTime(_SetCalibratedProcess.TimeoutStep2, _SetCalibratedProcess.TimeoutStep3);
-Globals._Assert.AreEqualTime(_SetCalibratedProcess.TimeoutStep4, _SetCalibratedProcess.TimeoutStep4);
 
 TimeoutSetCalibrated := _SetCalibratedProcess.TimeoutStep1;]]></ST>
         </Implementation>
@@ -410,9 +400,7 @@ TimeoutSetCalibrated := _SetCalibratedProcess.TimeoutStep1;]]></ST>
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
           <ST><![CDATA[_SetCalibratedProcess.TimeoutStep1 := TimeoutSetCalibrated;
-_SetCalibratedProcess.TimeoutStep2 := TimeoutSetCalibrated;
-_SetCalibratedProcess.TimeoutStep3 := TimeoutSetCalibrated;
-_SetCalibratedProcess.TimeoutStep4 := TimeoutSetCalibrated;]]></ST>
+_SetCalibratedProcess.TimeoutStep2 := TimeoutSetCalibrated;]]></ST>
         </Implementation>
       </Set>
     </Property>

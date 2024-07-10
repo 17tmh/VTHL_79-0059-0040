@@ -7,8 +7,10 @@ VAR_INPUT
 	Disable : BOOL;
 	SetCalibrated : BOOL;	
 	ClearCalibrated : BOOL;
+	SetCounter : BOOL;
 	Run : BOOL;
 	
+	Counter : UDINT;
 	Pos : UDINT;
 END_VAR
 
@@ -36,6 +38,18 @@ IF Disable THEN
 		_Enabler.Disable();
 		DISABLE := FALSE;
 	END_IF
+END_IF
+
+IF SetCounter THEN
+	IF _CounterSetter.CanSetCounter THEN
+		_CounterSetter.SetCounter(Counter);
+	END_IF
+	
+	IF _CounterSetter.State = StepperTerminalCounterSetterState.DoneSetCounter THEN
+		_CounterSetter.Reset();
+		SetCounter := FALSE;
+	END_IF
+	
 END_IF
 
 IF SetCalibrated THEN

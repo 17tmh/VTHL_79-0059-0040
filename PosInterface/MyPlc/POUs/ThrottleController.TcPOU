@@ -18,7 +18,7 @@ VAR
 	_StepperTerminal : IStepperTerminalAccessFull;
 	_Enabler : StepperTerminalEnabler;
 	_TravelCommander : StepperTerminalTravelCommander;
-	_CounterSetter : StepperTerminalCounterSetter;
+	_CounterSetter : StepperTerminalCounterHandler;
 	
 	_RunTrigger : R_TRIG;
 END_VAR

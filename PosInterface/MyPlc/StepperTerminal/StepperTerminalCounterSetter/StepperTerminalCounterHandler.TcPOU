@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="StepperTerminalCounterSetter" Id="{cce1f842-e315-01b5-1f4b-262d9281c3e3}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK StepperTerminalCounterSetter
+  <POU Name="StepperTerminalCounterHandler" Id="{cce1f842-e315-01b5-1f4b-262d9281c3e3}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK StepperTerminalCounterHandler
 
 VAR
 	_StepperTerminal : IStepperTerminalAccessCounterSetter;

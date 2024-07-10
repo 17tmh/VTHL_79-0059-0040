@@ -12,7 +12,7 @@ VAR
 	_StepperTerminal : IStepperTerminalAccessFull;
 	_Enabler : StepperTerminalEnabler;
 	_TravelCommander : StepperTerminalTravelCommander;
-	_CounterSetter : StepperTerminalCounterSetter;
+	_CounterSetter : StepperTerminalCounterHandler;
 	
 	Velocity : INT := 8000;
 	Acceleration : UINT := 3;	

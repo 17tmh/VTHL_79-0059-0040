@@ -12,7 +12,7 @@ VAR
 	_ClearCalibratedProcess : TwoStepProcess;
 	_RunProcess : FourStepProcess;
 	
-	_PositioningJustStarted : BOOL;
+	_ForcePositioning : BOOL;
 	_PositioningIsActive : BOOL;
 	_PositioningUpdatedBeforeInTarget : BOOL;
 	
@@ -196,9 +196,9 @@ END_VAR]]></Declaration>
 	
 	StepperTerminalTravelCommanderState.Positioning:
 		
-		IF _PositioningJustStarted OR _PositioningIsActive OR HasNewTargetPosition(TargetPosition) THEN
+		IF _ForcePositioning OR _PositioningIsActive OR HasNewTargetPosition(TargetPosition) THEN
 			
-			_PositioningJustStarted := FALSE;
+			_ForcePositioning := FALSE;
 			_PositioningIsActive := TRUE;
 		
 			_RunProcess.Run(_StepperTerminal.IsReadyToExecute,
@@ -304,7 +304,7 @@ _StepperTerminal.Deceleration := Acceleration;]]></ST>
         <ST><![CDATA[CASE _State OF
 	
 	StepperTerminalTravelCommanderState.Idle:
-		_PositioningJustStarted := TRUE;
+		_ForcePositioning := TRUE;
 		_PositioningIsActive := FALSE;
 		_PositioningUpdatedBeforeInTarget := FALSE;
 		_State := StepperTerminalTravelCommanderState.Positioning;

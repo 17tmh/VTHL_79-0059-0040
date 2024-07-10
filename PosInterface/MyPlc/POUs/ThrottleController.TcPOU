@@ -34,21 +34,29 @@ VAR_OUTPUT
 	StepperTerminalEnable : BOOL;
 	StepperTerminalExecute : BOOL;	
 
-	StepperTerminalError : BOOL;
-	StepperTerminalWarning : BOOL;
+	StepperTerminalHasError : BOOL;
+	StepperTerminalHasWarning : BOOL;
 	StepperTerminalIsBusy : BOOL;
 	StepperTerminalIsInTarget : BOOL;
 	StepperTerminalIsReadyToExecute : BOOL;
 	StepperTerminalIsReady : BOOL;
 	
+	StepperTerminalIsCalibrated : BOOL;
+	StepperTerminalIsReadyToEnable : BOOL;
+	
 	StepperTerminalVirtualAxisPosition : UDINT;
 	StepperTerminalVirtualAxisVelocity : DINT;
 	
-	StepperTerminalCounter : UDINT;
+	StepperTerminalCounterValue : UDINT;
 	
 	StepperTerminalStartType : EL70x1_PositioningInterfaceStartType;
 	StepperTerminalTargetPosition : UDINT;
 	StepperTerminalVelocity : INT;
+	StepperTerminalAcceleration : UINT;
+	StepperTerminalDeceleration : UINT;
+	
+	StepperTerminalSetCounter : BOOL;
+	StepperTerminalSetCounterValue : UDINT;
 	
 END_VAR]]></Declaration>
     <Implementation>
@@ -138,8 +146,8 @@ _CounterHandler.Init(StepperTerminal := _StepperTerminal);]]></ST>
         <ST><![CDATA[StepperTerminalEnable := _StepperTerminal.Enable;
 StepperTerminalExecute := _StepperTerminal.Execute;
 
-StepperTerminalError := _StepperTerminal.HasError;
-StepperTerminalWarning := _StepperTerminal.HasWarning;
+StepperTerminalHasError := _StepperTerminal.HasError;
+StepperTerminalHasWarning := _StepperTerminal.HasWarning;
 StepperTerminalIsInTarget := _StepperTerminal.IsInTarget;
 StepperTerminalIsBusy := _StepperTerminal.IsBusy;
 StepperTerminalIsReadyToExecute := _StepperTerminal.IsReadyToExecute;
@@ -148,14 +156,21 @@ StepperTerminalIsReady := _StepperTerminal.IsReady;
 StepperTerminalVirtualAxisPosition := _StepperTerminal.VirtualAxisPosition;
 StepperTerminalVirtualAxisVelocity := _StepperTerminal.VirtualAxisVelocity;
 
-StepperTerminalCounter := _StepperTerminal.CounterValue;
+StepperTerminalCounterValue := _StepperTerminal.CounterValue;
 
 StepperTerminalTargetPosition := _StepperTerminal.TargetPosition;
 StepperTerminalVelocity := _StepperTerminal.Velocity;
 
 StepperTerminalStartType := _StepperTerminal.StartType;
+
+StepperTerminalAcceleration := _StepperTerminal.Acceleration;
+StepperTerminalDeceleration := _StepperTerminal.Deceleration;
 	
-]]></ST>
+StepperTerminalIsCalibrated := _StepperTerminal.IsCalibrated;
+StepperTerminalIsReadyToEnable := _StepperTerminal.IsReadyToEnable;
+
+StepperTerminalSetCounter := _StepperTerminal.SetCounter;
+StepperTerminalSetCounterValue := _StepperTerminal.SetCounterValue;]]></ST>
       </Implementation>
     </Method>
   </POU>

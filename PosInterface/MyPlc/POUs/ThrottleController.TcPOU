@@ -18,7 +18,7 @@ VAR
 	_StepperTerminal : IStepperTerminalAccessFull;
 	_Enabler : StepperTerminalEnabler;
 	_TravelCommander : StepperTerminalTravelCommander;
-	_CounterSetter : StepperTerminalCounterHandler;
+	_CounterHandler : StepperTerminalCounterHandler;
 	
 	_RunTrigger : R_TRIG;
 END_VAR
@@ -41,12 +41,12 @@ IF Disable THEN
 END_IF
 
 IF SetCounter THEN
-	IF _CounterSetter.CanSetCounter THEN
-		_CounterSetter.SetCounter(Counter);
+	IF _CounterHandler.CanSetCounter THEN
+		_CounterHandler.SetCounter(Counter);
 	END_IF
 	
-	IF _CounterSetter.State = StepperTerminalCounterHandlerState.DoneSetCounter THEN
-		_CounterSetter.Reset();
+	IF _CounterHandler.State = StepperTerminalCounterHandlerState.DoneSetCounter THEN
+		_CounterHandler.Reset();
 		SetCounter := FALSE;
 	END_IF
 	
@@ -93,7 +93,7 @@ _StepperTerminal := StepperTerminal;
 
 _Enabler.Init(StepperTerminal := _StepperTerminal);
 _TravelCommander.Init(StepperTerminal := _StepperTerminal);
-_CounterSetter.Init(StepperTerminal := _StepperTerminal);]]></ST>
+_CounterHandler.Init(StepperTerminal := _StepperTerminal);]]></ST>
       </Implementation>
     </Method>
   </POU>

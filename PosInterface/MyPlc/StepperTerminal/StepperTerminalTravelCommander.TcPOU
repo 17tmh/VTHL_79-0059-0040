@@ -71,11 +71,7 @@ END_VAR]]></Declaration>
 			MultiStepProcessState.Step1Timeout:
 				EnterStateError(_ErrorNotReadyToExecute);
 			MultiStepProcessState.Step2Timeout:
-				EnterStateError(_ErrorFailedToClearCalibrated);
-//			MultiStepProcessState.Step3Timeout:
-//				EnterStateError(_ErrorFailedToClearCalibrated);
-//			MultiStepProcessState.Step4Timeout:
-//				EnterStateError(_ErrorFailedToClearCalibrated);				
+				EnterStateError(_ErrorFailedToClearCalibrated);			
 		END_CASE
 
 ELSE
@@ -190,6 +186,7 @@ END_VAR]]></Declaration>
 	StepperTerminalTravelCommanderState.Running:
 		
 		_HasParameterUpdate := RunParametersHaveChanged(TargetPosition, Velocity, Acceleration);
+		
 		IF _RunningIsStarting OR _RunningIsActive OR _HasParameterUpdate THEN
 			
 			_RunningIsStarting := FALSE;
@@ -205,10 +202,6 @@ END_VAR]]></Declaration>
 					SetRunParameters(TargetPosition, Velocity, Acceleration);
 					_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE;
 					_StepperTerminal.Execute := TRUE;
-				MultiStepProcessState.Step2Okay:
-					NoOp();
-				MultiStepProcessState.Step3Okay:
-					NoOp();
 				MultiStepProcessState.Step3Waiting:
 					IF _DidUpdate THEN
 						_DidUpdate := FALSE;
@@ -222,7 +215,10 @@ END_VAR]]></Declaration>
 					_RunningIsActive := FALSE;
 					_StepperTerminal.Execute := FALSE;
 					_RunProcess.Reset();
-			
+
+				// TODO: timeout handling
+				MultiStepProcessState.Step1Timeout:
+					EnterStateError(_ErrorNotReadyToExecute);
 			
 			END_CASE
 		END_IF
@@ -269,10 +265,6 @@ END_VAR]]></Declaration>
 			MultiStepProcessState.Step1Okay:
 				_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.SET_CALIBRATION;
 				_StepperTerminal.Execute := TRUE;
-			MultiStepProcessState.Step2Okay:
-				NoOp();
-			MultiStepProcessState.Step3Okay:
-				NoOp();
 			MultiStepProcessState.Step4Okay:
 				_StepperTerminal.Execute := FALSE;
 				_State := StepperTerminalTravelCommanderState.DoneSetCalibrated;

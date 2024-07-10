@@ -42,7 +42,7 @@
     <Compile Include="StepperTerminal\IStepperTerminalAccessEnabler.TcIO">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="StepperTerminal\IStepperTerminalAccessCounterSetter.TcIO">
+    <Compile Include="StepperTerminal\IStepperTerminalAccessCounterHandler.TcIO">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="StepperTerminal\IStepperTerminalAccessFull.TcIO">

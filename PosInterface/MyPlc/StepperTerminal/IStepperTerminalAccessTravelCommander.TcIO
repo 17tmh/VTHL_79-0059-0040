@@ -13,6 +13,12 @@
         <Declaration><![CDATA[]]></Declaration>
       </Set>
     </Property>
+    <Property Name="CounterValue" Id="{14675542-403c-01f9-156b-64fdc337bcb9}">
+      <Declaration><![CDATA[PROPERTY CounterValue : UDINT]]></Declaration>
+      <Get Name="Get" Id="{5ea9c5a1-a0d5-0870-345c-6b2fb7362d3c}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
     <Property Name="Deceleration" Id="{92a1d158-3a68-01a4-3822-3ad470f69a66}">
       <Declaration><![CDATA[PROPERTY Deceleration : UINT]]></Declaration>
       <Get Name="Get" Id="{f4dbdafd-ff01-0279-0649-631c4184a7ad}">

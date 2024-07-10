@@ -4,7 +4,7 @@
     <Declaration><![CDATA[FUNCTION_BLOCK StepperTerminalCounterHandler
 
 VAR
-	_StepperTerminal : IStepperTerminalAccessCounterSetter;
+	_StepperTerminal : IStepperTerminalAccessCounterHandler;
 	_State : StepperTerminalCounterHandlerState;
 	_SetCounterProcess : TwoStepProcess;
 	_ErrorHelper : ErrorHelper;
@@ -78,7 +78,7 @@ _State := StepperTerminalCounterHandlerState.Idle;]]></ST>
       <Declaration><![CDATA[METHOD Init
 
 VAR_INPUT
-	StepperTerminal : IStepperTerminalAccessCounterSetter;
+	StepperTerminal : IStepperTerminalAccessCounterHandler;
 END_VAR
 ]]></Declaration>
       <Implementation>

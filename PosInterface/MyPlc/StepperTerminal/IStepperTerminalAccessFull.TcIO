@@ -4,7 +4,7 @@
     <Declaration><![CDATA[INTERFACE IStepperTerminalAccessFull EXTENDS IEmpty,
 											 IStepperTerminalAccessEnabler,
 											 IStepperTerminalAccessTravelCommander,
-											 IStepperTerminalAccessCounterSetter
+											 IStepperTerminalAccessCounterHandler
 ]]></Declaration>
     <Method Name="ControlMovement" Id="{50570cca-4b95-09ba-275d-fd6bab4a8deb}">
       <Declaration><![CDATA[METHOD PUBLIC ControlMovement : BOOL

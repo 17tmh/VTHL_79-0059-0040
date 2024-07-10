@@ -10,7 +10,9 @@ VAR
 	
 	_SetCalibratedProcess : FourStepProcess;
 	_ClearCalibratedProcess : TwoStepProcess;
-	_RunProcess : FourStepProcess;
+	_PositioningProcess : FourStepProcess;
+	
+	_StatePositioning : (Idle, Active) := Idle;
 	
 	_ForcePositioning : BOOL;
 	_PositioningIsActive : BOOL;
@@ -102,7 +104,7 @@ _StepperTerminal.StartType:= EL70x1_PositioningInterfaceStartType.IDLE;
 
 _SetCalibratedProcess.Reset();
 _ClearCalibratedProcess.Reset();
-_RunProcess.Reset();
+_PositioningProcess.Reset();
 
 _ErrorHelper.ClearError();
 _State := StepperTerminalTravelCommanderState.Idle;]]></ST>
@@ -148,10 +150,10 @@ END_VAR
 		_ClearCalibratedProcess.TimeoutStep1 := Globals.Time1Second;
 		_ClearCalibratedProcess.TimeoutStep2 := Globals.Time1Second;
 		
-		_RunProcess.TimeoutStep1 := Globals.Time100Milliseconds;
-		_RunProcess.TimeoutStep2 := Globals.Time100Milliseconds;	
-		_RunProcess.TimeoutStep3IsEnabled := FALSE;
-		_RunProcess.TimeoutStep4 := Globals.Time100Milliseconds;
+		_PositioningProcess.TimeoutStep1 := Globals.Time100Milliseconds;
+		_PositioningProcess.TimeoutStep2 := Globals.Time100Milliseconds;	
+		_PositioningProcess.TimeoutStep3IsEnabled := FALSE;
+		_PositioningProcess.TimeoutStep4 := Globals.Time100Milliseconds;
 		
 		EnterStateIdle();
 	
@@ -201,12 +203,12 @@ END_VAR]]></Declaration>
 			_ForcePositioning := FALSE;
 			_PositioningIsActive := TRUE;
 		
-			_RunProcess.Run(_StepperTerminal.IsReadyToExecute,
+			_PositioningProcess.Run(_StepperTerminal.IsReadyToExecute,
 			    		    _StepperTerminal.IsBusy,
 				    	    NOT _StepperTerminal.IsBusy,
 					        _StepperTerminal.IsInTarget);
 					
-			CASE _RunProcess.State OF
+			CASE _PositioningProcess.State OF
 				MultiStepProcessState.Step1Okay:
 					SetRunParameters(TargetPosition, Velocity, Acceleration);
 					_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE;
@@ -223,7 +225,7 @@ END_VAR]]></Declaration>
 				MultiStepProcessState.Step4Okay:
 					_PositioningIsActive := FALSE;
 					_StepperTerminal.Execute := FALSE;
-					_RunProcess.Reset();
+					_PositioningProcess.Reset();
 
 				// TODO: timeout handling
 				MultiStepProcessState.Step1Timeout:

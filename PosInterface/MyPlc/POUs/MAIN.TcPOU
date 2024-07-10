@@ -27,8 +27,6 @@ VAR
 	Stepper2800 : EL7031_0030_PositioningInterfaceWithInfoData;
 	Stepper4000: EL7041_PositioningInterfaceWithInfoData;
 	
-	_StepperTerminal : IStepperTerminalAccessFull := Stepper2800;
-	OldController : OldThrottleController;
 	Controller : ThrottleController;
 END_VAR
 
@@ -62,10 +60,7 @@ END_VAR
 	
 	_Blinky.Init();
 	
-	OldController.StepperTerminalCalibrationValue := StepperTerminalCalibrationValue;
-	OldController.Init(StepperTerminal := _StepperTerminal);
-	
-	Controller.Init(StepperTerminal := _StepperTerminal);
+	Controller.Init(StepperTerminal := Stepper2800);
 	
 	EncoderTerminal.InitScaledCounterValue(
 		Point1_Encoder := UINT_TO_LREAL(EncoderCalibrationValue),
@@ -88,8 +83,6 @@ IF ResetEncoder THEN
 		ResetEncoder := FALSE;
 	END_IF
 END_IF
-
-OldController();
 
 IF Run THEN
 	PositionTimer(IN:=TRUE);

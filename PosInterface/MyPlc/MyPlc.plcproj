@@ -112,9 +112,6 @@
     <Compile Include="POUs\MAIN.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="POUs\OldThrottleController.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="Utils\MultiStepProcess\ProcessStep.TcDUT">
       <SubType>Code</SubType>
     </Compile>

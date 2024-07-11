@@ -94,9 +94,6 @@
     <Compile Include="ThrottleController\StepperTerminal\StepperTerminalTravelCommander.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ThrottleController\StepperTerminal\StepperTerminalTravelCommanderState.TcDUT">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="ThrottleController\ThrottleController.TcPOU">
       <SubType>Code</SubType>
     </Compile>

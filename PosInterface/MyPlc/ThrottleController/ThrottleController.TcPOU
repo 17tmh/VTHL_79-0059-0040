@@ -133,7 +133,7 @@ END_IF
 IF SetCalibrated THEN
 	IF _TravelCommander.CanSetCalibrated THEN
 		_TravelCommander.SetCalibrated();
-	ELSIF _TravelCommander.State = StepperTerminalTravelCommanderState.DoneSetCalibrated THEN
+	ELSIF _TravelCommander.State = StepperTerminalState.DoneSetCalibrated THEN
 		_TravelCommander.Reset();
 		SetCalibrated := FALSE;
 	END_IF
@@ -142,7 +142,7 @@ END_IF
 IF ClearCalibrated THEN
 	IF _TravelCommander.CanClearCalibrated THEN
 		_TravelCommander.ClearCalibrated();
-	ELSIF _TravelCommander.State = StepperTerminalTravelCommanderState.DoneClearCalibrated THEN
+	ELSIF _TravelCommander.State = StepperTerminalState.DoneClearCalibrated THEN
 		_TravelCommander.Reset();
 		ClearCalibrated := FALSE;
 	END_IF

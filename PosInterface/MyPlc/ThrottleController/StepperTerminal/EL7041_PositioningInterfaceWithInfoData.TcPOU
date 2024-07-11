@@ -158,6 +158,21 @@ END_VAR
         </Implementation>
       </Get>
     </Property>
+    <Property Name="Reset" Id="{6e410602-7054-075d-00c9-7a5f30752695}">
+      <Declaration><![CDATA[PROPERTY Reset : BOOL]]></Declaration>
+      <Get Name="Get" Id="{17eb792b-4546-0052-2c5f-0f3aa5aea912}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Reset := Data.MDP5001_511_703_704_Output.MDP5001_703_STM_Control_Control.Reset;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{a45e8659-8bcd-0d91-09b1-4538238caa99}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Data.MDP5001_511_703_704_Output.MDP5001_703_STM_Control_Control.Reset := Reset;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
     <Property Name="SetCounter" Id="{7a953540-69c0-09f2-2159-bda44095d892}">
       <Declaration><![CDATA[PROPERTY PUBLIC SetCounter : BOOL]]></Declaration>
       <Get Name="Get" Id="{43a63d3c-3f2e-035e-0777-e8e8a08d4b0c}">

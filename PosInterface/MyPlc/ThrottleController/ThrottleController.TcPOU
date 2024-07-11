@@ -123,7 +123,7 @@ IF SetCounter THEN
 		_CounterHandler.SetCounter(Counter);
 	END_IF
 	
-	IF _CounterHandler.State = StepperTerminalCounterHandlerState.DoneSetCounter THEN
+	IF _CounterHandler.State = StepperTerminalState.DoneSetCounter THEN
 		_CounterHandler.Reset();
 		SetCounter := FALSE;
 	END_IF

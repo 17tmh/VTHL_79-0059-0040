@@ -96,6 +96,7 @@ END_CASE
 		EnterStateIdle();
 
 ELSE
+	
 	Globals._Assert.IsTrue(_State <> StepperTerminalResetterState.Undefined);
 
 END_CASE]]></ST>
@@ -125,6 +126,7 @@ END_CASE]]></ST>
 		END_CASE
 
 ELSE
+	
 	Globals._Assert.IsTrue(_State <> StepperTerminalResetterState.Undefined);
 
 END_CASE]]></ST>

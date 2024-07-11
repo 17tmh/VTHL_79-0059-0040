@@ -5,7 +5,7 @@
 {attribute 'strict'}
 TYPE StepperTerminalTravelCommanderState :
 (
-	Undefined := 0,
+	Undefined,
 	Error,
 	Idle,
 	BusySetCalibrated,
@@ -13,7 +13,7 @@ TYPE StepperTerminalTravelCommanderState :
 	BusyClearCalibrated,
 	DoneClearCalibrated,
 	Positioning
-)INT := Undefined;
+);
 END_TYPE
 ]]></Declaration>
   </DUT>

@@ -105,7 +105,8 @@ END_VAR]]></Declaration>
 		END_CASE
 
 ELSE
-	Globals._Assert.AreNotEqualInt(StepperTerminalTravelCommanderState.Undefined, _State);
+	
+	Globals._Assert.IsTrue(_State <> StepperTerminalTravelCommanderState.Undefined);
 
 END_CASE]]></ST>
       </Implementation>
@@ -168,6 +169,7 @@ END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF
+	
 	StepperTerminalTravelCommanderState.Undefined:
 		Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
 		_StepperTerminal := StepperTerminal;
@@ -186,16 +188,13 @@ END_VAR
 		_TargetWindow := _DefaultTargetWindow;
 		
 		EnterStateIdle();
-	
-ELSE
-	;
 		
 END_CASE
 ]]></ST>
       </Implementation>
     </Method>
     <Method Name="IsReallyInTargetWindow" Id="{4f4d5b8c-c1d2-0f92-19f1-a5396f4cabf6}">
-      <Declaration><![CDATA[METHOD IsReallyInTargetWindow : BOOL
+      <Declaration><![CDATA[METHOD PRIVATE IsReallyInTargetWindow : BOOL
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IsReallyInTargetWindow := 
@@ -220,7 +219,8 @@ END_CASE
 		EnterStateIdle();
 
 ELSE
-	Globals._Assert.AreNotEqualInt(StepperTerminalTravelCommanderState.Undefined, _State);
+	
+	Globals._Assert.IsTrue(_State <> StepperTerminalTravelCommanderState.Undefined);
 
 END_CASE]]></ST>
       </Implementation>
@@ -285,7 +285,9 @@ END_VAR]]></Declaration>
 				EnterStateError(_ErrorRunning);	
 		END_CASE
 ELSE
-	Globals._Assert.AreNotEqualInt(StepperTerminalTravelCommanderState.Undefined, _State);
+	
+	Globals._Assert.IsTrue(_State <> StepperTerminalTravelCommanderState.Undefined);
+
 END_CASE
 ]]></ST>
       </Implementation>
@@ -319,13 +321,14 @@ END_CASE
 		END_CASE
 
 ELSE
-	Globals._Assert.AreNotEqualInt(StepperTerminalTravelCommanderState.Undefined, _State);
+	
+	Globals._Assert.IsTrue(_State <> StepperTerminalTravelCommanderState.Undefined);
 
 END_CASE]]></ST>
       </Implementation>
     </Method>
     <Method Name="SetRunParameters" Id="{9d1eb74a-2c96-0f1c-3f12-0934752021df}">
-      <Declaration><![CDATA[METHOD SetRunParameters
+      <Declaration><![CDATA[METHOD PRIVATE SetRunParameters
 
 VAR_INPUT
 	TargetPosition : UDINT;
@@ -351,7 +354,9 @@ _StepperTerminal.Deceleration := Acceleration;]]></ST>
 		_State := StepperTerminalTravelCommanderState.Positioning;
 
 ELSE
-	Globals._Assert.AreNotEqualInt(StepperTerminalTravelCommanderState.Undefined, _State);
+	
+	Globals._Assert.IsTrue(_State <> StepperTerminalTravelCommanderState.Undefined);
+	
 END_CASE]]></ST>
       </Implementation>
     </Method>
@@ -376,7 +381,9 @@ END_CASE]]></ST>
 		EnterStateIdle();
 		
 ELSE
-	Globals._Assert.AreNotEqualInt(StepperTerminalTravelCommanderState.Undefined, _State);
+
+	Globals._Assert.IsTrue(_State <> StepperTerminalTravelCommanderState.Undefined);	
+
 END_CASE]]></ST>
       </Implementation>
     </Method>

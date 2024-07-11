@@ -5,10 +5,10 @@
 {attribute 'strict'}
 TYPE StepperTerminalCounterHandlerIsCounterValueResult :
 (
-	Undefined := 0,
+	Undefined,
 	Yes,
 	No
-)INT := Undefined;
+);
 END_TYPE
 ]]></Declaration>
   </DUT>

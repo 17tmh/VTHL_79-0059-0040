@@ -57,7 +57,8 @@ END_VAR
 		EnterStateIdle();
 
 ELSE
-	Globals._Assert.AreNotEqualInt(StepperTerminalEnablerState.Undefined, _State);
+	
+	Globals._Assert.IsTrue(_State <> StepperTerminalEnablerState.Undefined);
 
 END_CASE]]></ST>
       </Implementation>
@@ -86,7 +87,8 @@ END_CASE]]></ST>
 		END_CASE
 
 ELSE
-	Globals._Assert.AreNotEqualInt(StepperTerminalEnablerState.Undefined, _State);
+	
+	Globals._Assert.IsTrue(_State <> StepperTerminalEnablerState.Undefined);
 	
 END_CASE]]></ST>
       </Implementation>
@@ -161,7 +163,8 @@ END_CASE
 		EnterStateIdle();
 
 ELSE
-	Globals._Assert.AreNotEqualInt(StepperTerminalEnablerState.Undefined, _State);
+	
+	Globals._Assert.IsTrue(_State <> StepperTerminalEnablerState.Undefined);
 
 END_CASE]]></ST>
       </Implementation>

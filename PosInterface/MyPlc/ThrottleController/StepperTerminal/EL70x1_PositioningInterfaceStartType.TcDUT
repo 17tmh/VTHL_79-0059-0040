@@ -10,8 +10,7 @@ TYPE EL70x1_PositioningInterfaceStartType :
 	ABSOLUTE_CHANGE := 16#1001,
 	SET_CALIBRATION := 16#6E00,
 	CLEAR_CALIBRATION := 16#6F00
-)UINT := IDLE
-;
+)UINT := IDLE;
 END_TYPE
 ]]></Declaration>
   </DUT>

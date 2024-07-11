@@ -38,6 +38,13 @@ _State := StepperTerminalControllerState.Idle;]]></ST>
         </Implementation>
       </Get>
     </Property>
+    <Method Name="IsInitialized" Id="{692d8441-66d7-055f-0517-5292e5941065}">
+      <Declaration><![CDATA[METHOD PROTECTED IsInitialized : BOOL
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IsInitialized := _State <> StepperTerminalControllerState.Undefined;]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="Reset" Id="{d2377afe-d09e-0d2d-3b81-bac6aa783db8}">
       <Declaration><![CDATA[METHOD ABSTRACT Reset
 ]]></Declaration>

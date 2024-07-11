@@ -55,7 +55,7 @@ END_VAR
 
 ELSE
 	
-	Globals._Assert.IsTrue(_State <> StepperTerminalControllerState.Undefined);
+	Globals._Assert.IsTrue(IsInitialized());
 
 END_CASE]]></ST>
       </Implementation>
@@ -85,7 +85,7 @@ END_CASE]]></ST>
 
 ELSE
 	
-	Globals._Assert.IsTrue(_State <> StepperTerminalControllerState.Undefined);
+	Globals._Assert.IsTrue(IsInitialized());
 	
 END_CASE]]></ST>
       </Implementation>
@@ -149,7 +149,7 @@ END_CASE
 
 ELSE
 	
-	Globals._Assert.IsTrue(_State <> StepperTerminalControllerState.Undefined);
+	Globals._Assert.IsTrue(IsInitialized());
 
 END_CASE]]></ST>
       </Implementation>

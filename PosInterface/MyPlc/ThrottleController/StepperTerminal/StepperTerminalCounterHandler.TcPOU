@@ -101,7 +101,7 @@ END_VAR]]></Declaration>
 
 ELSE
 	
-	Globals._Assert.IsTrue(_State <> StepperTerminalControllerState.Undefined);
+	Globals._Assert.IsTrue(IsInitialized());
 	IsCounterValue := StepperTerminalCounterHandlerIsCounterValueResult.Undefined;
 	
 END_CASE]]></ST>
@@ -121,7 +121,7 @@ END_CASE]]></ST>
 
 ELSE
 	
-	Globals._Assert.IsTrue(_State <> StepperTerminalControllerState.Undefined);
+	Globals._Assert.IsTrue(IsInitialized());
 
 END_CASE]]></ST>
       </Implementation>
@@ -161,7 +161,7 @@ END_VAR]]></Declaration>
 
 ELSE
 	
-	Globals._Assert.IsTrue(_State <> StepperTerminalControllerState.Undefined);
+	Globals._Assert.IsTrue(IsInitialized());
 	
 END_CASE]]></ST>
       </Implementation>

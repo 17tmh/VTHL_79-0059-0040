@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="StepperTerminalState" Id="{1f2182ee-3a77-0a3e-1e6f-e1beeb58ce4c}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE StepperTerminalState :
+(
+	Undefined,
+	Error,
+	Idle,
+	
+	BusySetCounter,
+	DoneSetCounter,
+	
+	BusyEnable,
+	DoneEnable,
+	
+	BusyResetTerminal,
+	DoneResetTerminal,
+	
+	BusySetCalibrated,
+	DoneSetCalibrated,
+	BusyClearCalibrated,
+	DoneClearCalibrated,
+	Positioning
+);
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

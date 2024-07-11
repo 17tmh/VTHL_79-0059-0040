@@ -146,6 +146,9 @@
     <Compile Include="Utils\MultiStepProcess\FourStepProcess.TcPOU">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Utils\TerminalCoeAccessor.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Utils\TerminalCoeAccessorState.TcDUT">
       <SubType>Code</SubType>
     </Compile>

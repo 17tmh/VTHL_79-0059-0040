@@ -5,13 +5,13 @@
 {attribute 'strict'}
 TYPE TerminalCoeAccessorState :
 (
-	Undefined := 0,
+	Undefined,
 	Idle,
 	Done,
 	Error,
 	BusyWriting,
 	BusyReading
-)INT := Undefined;
+);
 END_TYPE
 ]]></Declaration>
   </DUT>

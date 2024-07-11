@@ -28,6 +28,8 @@ VAR
 	_CounterHandler : StepperTerminalCounterHandler;
 	_Resetter : StepperTerminalResetter;
 	
+	_TerminalCoeAccessor : TerminalCoeAccessor;
+	
 	_RunRising : R_TRIG;
 	_RunFalling : F_TRIG;
 	ENLIF: INT;

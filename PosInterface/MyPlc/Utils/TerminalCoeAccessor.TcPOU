@@ -177,7 +177,8 @@ END_VAR]]></Declaration>
 		END_IF	
 		
 ELSE
-	Globals._Assert.AreNotEqualInt(TerminalCoeAccessorState.Undefined, _State);
+
+	Globals._Assert.IsTrue(_State <> TerminalCoeAccessorState.Undefined);
 
 END_CASE]]></ST>
       </Implementation>
@@ -217,7 +218,8 @@ END_VAR]]></Declaration>
 		EnterStateIdle();
 		
 ELSE
-	Globals._Assert.AreNotEqualInt(TerminalCoeAccessorState.Undefined, _State);
+	
+	Globals._Assert.IsTrue(_State <> TerminalCoeAccessorState.Undefined);
 
 END_CASE]]></ST>
       </Implementation>
@@ -267,7 +269,8 @@ END_VAR]]></Declaration>
 		END_IF
 
 ELSE
-	Globals._Assert.AreNotEqualInt(TerminalCoeAccessorState.Undefined, _State);
+
+	Globals._Assert.IsTrue(_State <> TerminalCoeAccessorState.Undefined);
 
 END_CASE]]></ST>
       </Implementation>

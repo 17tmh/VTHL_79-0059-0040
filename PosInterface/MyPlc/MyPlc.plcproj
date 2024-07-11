@@ -39,6 +39,9 @@
     <Compile Include="EncoderController\EncoderTerminal\IEncoderTerminal.TcIO">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Globals.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="GlobalTextList.TcGTLO">
       <SubType>Code</SubType>
     </Compile>
@@ -98,10 +101,6 @@
     </Compile>
     <Compile Include="Utils\ErrorStruct.TcDUT">
       <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Utils\Globals.TcGVL">
-      <SubType>Code</SubType>
-      <LinkAlways>true</LinkAlways>
     </Compile>
     <Compile Include="Utils\IEmpty.TcIO">
       <SubType>Code</SubType>

@@ -139,7 +139,7 @@ bg=green</panel_attributes>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-DoReset()</panel_attributes>
+ResetTerminal()</panel_attributes>
     <additional_attributes>10.0;20.0;220.0;20.0</additional_attributes>
   </element>
   <element>
@@ -150,7 +150,7 @@ DoReset()</panel_attributes>
       <w>150</w>
       <h>50</h>
     </coordinates>
-    <panel_attributes>BusySetCounter
+    <panel_attributes>BusyResetTerminal
 -
 
 
@@ -167,7 +167,7 @@ valign=top
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-DoReset() [Loop]</panel_attributes>
+ResetTerminal() [Loop]</panel_attributes>
     <additional_attributes>10.0;20.0;180.0;20.0</additional_attributes>
   </element>
   <element>
@@ -176,9 +176,9 @@ DoReset() [Loop]</panel_attributes>
       <x>1070</x>
       <y>150</y>
       <w>150</w>
-      <h>90</h>
+      <h>120</h>
     </coordinates>
-    <panel_attributes>DoneSetCounter
+    <panel_attributes>DoneResetTerminal
 -
 
 
@@ -190,7 +190,7 @@ valign=top
     <id>Relation</id>
     <coordinates>
       <x>530</x>
-      <y>200</y>
+      <y>220</y>
       <w>560</w>
       <h>40</h>
     </coordinates>

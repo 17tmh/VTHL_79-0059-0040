@@ -3,6 +3,8 @@
   <POU Name="ThrottleController" Id="{6dc91b83-2029-09fd-0e45-1417cb24c4ef}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK ThrottleController
 VAR_INPUT
+	Reset : BOOL;	
+
 	Enable : BOOL;
 	Disable : BOOL;
 	
@@ -24,6 +26,7 @@ VAR
 	_Enabler : StepperTerminalEnabler;
 	_TravelCommander : StepperTerminalTravelCommander;
 	_CounterHandler : StepperTerminalCounterHandler;
+	_Resetter : StepperTerminalResetter;
 	
 	_RunRising : R_TRIG;
 	_RunFalling : F_TRIG;
@@ -60,7 +63,17 @@ VAR_OUTPUT
 	
 END_VAR]]></Declaration>
     <Implementation>
-      <ST><![CDATA[IF Enable THEN
+      <ST><![CDATA[IF Reset THEN
+	IF _Resetter.CanResetTerminal THEN
+		_Resetter.ResetTerminal();
+	ELSIF _Resetter.State = StepperTerminalResetterState.DoneResetTerminal THEN
+		_Resetter.Reset();
+		Reset := FALSE;
+	END_IF
+END_IF
+
+
+IF Enable THEN
 	IF _Enabler.CanEnable THEN
 		_Enabler.Enable();
 	ELSIF _Enabler.State = StepperTerminalEnablerState.DoneEnable THEN
@@ -136,7 +149,8 @@ _StepperTerminal := StepperTerminal;
 
 _Enabler.Init(StepperTerminal := _StepperTerminal);
 _TravelCommander.Init(StepperTerminal := _StepperTerminal);
-_CounterHandler.Init(StepperTerminal := _StepperTerminal);]]></ST>
+_CounterHandler.Init(StepperTerminal := _StepperTerminal);
+_Resetter.Init(StepperTerminal := _StepperTerminal);]]></ST>
       </Implementation>
     </Method>
     <Method Name="UpdateOutput" Id="{c280e8aa-d00e-0ae8-3286-b4b78db9db6e}">

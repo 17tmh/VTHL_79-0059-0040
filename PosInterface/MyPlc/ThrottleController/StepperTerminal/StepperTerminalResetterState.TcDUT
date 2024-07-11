@@ -5,10 +5,12 @@
 {attribute 'strict'}
 TYPE StepperTerminalResetterState :
 (
-	Undefined := 0,
+	Undefined,
 	Idle,
-	Error
-)INT := Undefined;
+	Error,
+	BusyResetTerminal,
+	DoneResetTerminal
+);
 END_TYPE
 ]]></Declaration>
   </DUT>

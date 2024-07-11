@@ -160,7 +160,7 @@ END_VAR]]></Declaration>
 			RETURN;
 		END_IF
 	
-		_SetCounterProcess.Run(_StepperTerminal.IsReady, _StepperTerminal.CounterValue = _SetCounterValueStored);
+		_SetCounterProcess.Run(TRUE, _StepperTerminal.CounterValue = _SetCounterValueStored);
 		
 		CASE _SetCounterProcess.State OF
 			MultiStepProcessState.Step1Okay:

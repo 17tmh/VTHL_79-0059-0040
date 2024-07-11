@@ -90,7 +90,7 @@
     <Compile Include="Utils\Assert.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\BinarySignalGenerator\BinarySignalGenerator.TcPOU">
+    <Compile Include="Utils\BinarySignalGenerator.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\ErrorHelper.TcPOU">
@@ -157,7 +157,6 @@
     <Folder Include="ThrottleController" />
     <Folder Include="ThrottleController\StepperTerminal" />
     <Folder Include="Utils" />
-    <Folder Include="Utils\BinarySignalGenerator" />
     <Folder Include="Utils\MultiStepProcess" />
     <Folder Include="Utils\TerminalCoeAccessor" />
     <Folder Include="VISUs" />

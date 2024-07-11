@@ -21,6 +21,12 @@
     <CompilerDefines>VISU_USEPROPERTYINFO</CompilerDefines>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="Application\App.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Application\EncoderController.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Application\MAIN.TcPOU">
       <SubType>Code</SubType>
     </Compile>

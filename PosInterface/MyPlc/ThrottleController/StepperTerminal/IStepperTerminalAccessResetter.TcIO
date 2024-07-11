@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <Itf Name="IStepperTerminalAccessResetter" Id="{43477b81-13e6-0cab-286f-0a9b6bf159ee}">
+    <Declaration><![CDATA[INTERFACE IStepperTerminalAccessResetter EXTENDS IEmpty
+]]></Declaration>
+    <Property Name="Enable" Id="{bacf19ab-2cc8-0ade-075d-ae6d9fc26868}">
+      <Declaration><![CDATA[PROPERTY Enable : BOOL]]></Declaration>
+      <Get Name="Get" Id="{6cfe74d7-90c2-09c9-00b8-d3fa8e629381}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+      <Set Name="Set" Id="{6a7c2638-9705-0d69-1c89-8fc78856d916}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Set>
+    </Property>
+    <Property Name="IsReady" Id="{b309e98e-bdcb-0732-2ec2-95ae27aeda83}">
+      <Declaration><![CDATA[PROPERTY IsReady : BOOL]]></Declaration>
+      <Get Name="Get" Id="{e04824b8-b427-0aa5-0bfc-e8256301a1d9}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+    <Property Name="IsReadyToEnable" Id="{f8cd90ab-d33a-0259-24f2-a391e29c5b22}">
+      <Declaration><![CDATA[PROPERTY IsReadyToEnable : BOOL]]></Declaration>
+      <Get Name="Get" Id="{4a8b3192-3e56-0c12-3c27-70401becdc68}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+  </Itf>
+</TcPlcObject>

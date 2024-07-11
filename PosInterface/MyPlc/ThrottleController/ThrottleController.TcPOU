@@ -13,6 +13,12 @@ VAR_INPUT
 	Run : BOOL;
 	ResetTravelCommander : BOOL;
 	
+	SetMaxCurrent : BOOL;
+	SetReducedCurrent : BOOL;
+	
+	MaxCurrent : UINT := 2800;
+	ReducedCurrent : UINT := 1400;
+	
 	SetCounter : BOOL;
 	Counter : UDINT;
 
@@ -71,6 +77,24 @@ END_VAR]]></Declaration>
 	ELSIF _Resetter.State = StepperTerminalResetterState.DoneResetTerminal THEN
 		_Resetter.Reset();
 		Reset := FALSE;
+	END_IF
+END_IF
+
+IF SetMaxCurrent THEN
+	IF _TerminalCoeAccessor.CanWrite THEN
+		_TerminalCoeAccessor.WriteUint(16#8010, 16#01, MaxCurrent);
+	ELSIF _TerminalCoeAccessor.State = TerminalCoeAccessorState.Done THEN
+		_TerminalCoeAccessor.Reset();
+		SetMaxCurrent := FALSE;
+	END_IF
+END_IF
+
+IF SetReducedCurrent THEN
+	IF _TerminalCoeAccessor.CanWrite THEN
+		_TerminalCoeAccessor.WriteUint(16#8010, 16#02, ReducedCurrent);
+	ELSIF _TerminalCoeAccessor.State = TerminalCoeAccessorState.Done THEN
+		_TerminalCoeAccessor.Reset();
+		SetReducedCurrent := FALSE;
 	END_IF
 END_IF
 
@@ -143,6 +167,8 @@ UpdateOutput();]]></ST>
       <Declaration><![CDATA[METHOD Init
 VAR_INPUT
 	StepperTerminal : IStepperTerminalAccessFull;
+	EthercatMasterNetId : T_AmsNetId;
+	EthercatSlaveAddress : UINT;
 END_VAR
 ]]></Declaration>
       <Implementation>
@@ -152,7 +178,9 @@ _StepperTerminal := StepperTerminal;
 _Enabler.Init(StepperTerminal := _StepperTerminal);
 _TravelCommander.Init(StepperTerminal := _StepperTerminal);
 _CounterHandler.Init(StepperTerminal := _StepperTerminal);
-_Resetter.Init(StepperTerminal := _StepperTerminal);]]></ST>
+_Resetter.Init(StepperTerminal := _StepperTerminal);
+
+_TerminalCoeAccessor.Init(EthercatMasterNetId, EthercatSlaveAddress);]]></ST>
       </Implementation>
     </Method>
     <Method Name="UpdateOutput" Id="{c280e8aa-d00e-0ae8-3286-b4b78db9db6e}">

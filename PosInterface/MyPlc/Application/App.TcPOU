@@ -40,7 +40,9 @@ END_VAR
 	
 	_Blinky.Init();
 	
-	_ThrottleController.Init(StepperTerminal := _StepperTerminal_EL7031_0030);
+	_ThrottleController.Init(StepperTerminal := _StepperTerminal_EL7031_0030,
+							 EthercatMasterNetId := '5.88.77.194.2.1',
+							 EthercatSlaveAddress := 1005);
 	_EncoderController.Init(EncoderTerminal := _EncoderTerminal_EL5101);
 	
 	TargetPosition := Positions[PositionIndex];	

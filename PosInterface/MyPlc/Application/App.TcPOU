@@ -23,7 +23,7 @@ VAR
 	_StepperTerminal_EL7031_0030 : EL7031_0030_PositioningInterfaceWithInfoData;
 	_StepperTerminal_EL7041: EL7041_PositioningInterfaceWithInfoData;
 	
-//	Controller : ThrottleController;
+	_ThrottleController : ThrottleController;
 END_VAR
 
 VAR
@@ -56,7 +56,7 @@ END_VAR
 	
 	_Blinky.Init();
 	
-//	Controller.Init(StepperTerminal := Stepper2800);
+	_ThrottleController.Init(StepperTerminal := _StepperTerminal_EL7031_0030);
 	
 //	_EncoderTerminalCounterHandler.Init(EncoderTerminal);
 	
@@ -89,7 +89,7 @@ IF Run THEN
 	END_IF
 END_IF
 
-//Controller(Pos := TargetPosition);
+_ThrottleController(Pos := TargetPosition);
 
 UpdateOutput();
 ]]></ST>

@@ -5,6 +5,8 @@
 
 VAR
 	_EncoderTerminal : IEncoderTerminal;
+	
+	_SetCounterState : INT := 0;
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -26,21 +28,17 @@ VAR_INPUT
 	CounterValue : UINT;
 END_VAR
 
-VAR_INST
-	State: INT := 0;
-END_VAR
-
 
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE State OF
+        <ST><![CDATA[CASE _SetCounterState OF
 	0:
 		_EncoderTerminal.SetCounterValue := CounterValue;
 		_EncoderTerminal.SetCounterBit := TRUE;
-		IncInt(State);
+		_SetCounterState := 1;
 	1:
 		_EncoderTerminal.SetCounterBit := FALSE;
-		State := 0;
+		_SetCounterState := 0;
 		SetCounter := TRUE;
 		RETURN;
 END_CASE

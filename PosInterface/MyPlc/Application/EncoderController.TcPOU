@@ -10,6 +10,8 @@ END_VAR
 VAR
 	_EncoderTerminal : IEncoderTerminal;
 	_EncoderTerminalCounterHandler : EncoderTerminalCounterHandler;
+	
+	_ScaledCounterValueHelper : LinearEquation;
 END_VAR
 
 VAR
@@ -22,7 +24,6 @@ END_VAR
 
 VAR_OUTPUT
 	EncoderTerminalCounterValue : UINT;
-	
 	EncoderControllerScaledCounterValue : DINT;
 END_VAR]]></Declaration>
     <Implementation>
@@ -32,6 +33,23 @@ END_VAR]]></Declaration>
 	END_IF
 END_IF]]></ST>
     </Implementation>
+    <Method Name="ConfigScaledCounterValue" Id="{d2e0d3f0-745b-06cf-0c97-c0deb6e7de40}">
+      <Declaration><![CDATA[METHOD ConfigScaledCounterValue : BOOL
+VAR_INPUT
+	Point1_Encoder : LREAL;
+	Point1_Scaled : LREAL;
+	Point2_Encoder : LREAL;
+	Point2_Scaled : LREAL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_ScaledCounterValueHelper.Update(
+	SupportPoint1_x := Point1_Encoder,
+    SupportPoint1_y := Point1_Scaled,
+    SupportPoint2_x := Point2_Encoder,
+    SupportPoint2_y := Point2_Scaled);]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="Init" Id="{e7e28220-804f-0a11-1aee-08639d58ee87}">
       <Declaration><![CDATA[METHOD Init : BOOL
 VAR_INPUT
@@ -44,7 +62,7 @@ _EncoderTerminal := EncoderTerminal;
 
 _EncoderTerminalCounterHandler.Init(EncoderTerminal);
 
-_EncoderTerminalCounterHandler.InitScaledCounterValue(
+ConfigScaledCounterValue(
 	Point1_Encoder := UINT_TO_LREAL(EncoderCalibrationValue),
 	Point1_Scaled := UDINT_TO_LREAL(StepperTerminalCalibrationValue),
 	Point2_Encoder := UDINT_TO_LREAL(EncoderCalibrationValue + EncoderStepsPerRotation),
@@ -56,7 +74,7 @@ _EncoderTerminalCounterHandler.InitScaledCounterValue(
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[EncoderTerminalCounterValue := _EncoderTerminal.CounterValue;
-EncoderControllerScaledCounterValue := _EncoderTerminalCounterHandler.ScaledCounterValue;
+EncoderControllerScaledCounterValue := LREAL_TO_DINT(_ScaledCounterValueHelper.y(_EncoderTerminal.CounterValue));
 	
 
 	

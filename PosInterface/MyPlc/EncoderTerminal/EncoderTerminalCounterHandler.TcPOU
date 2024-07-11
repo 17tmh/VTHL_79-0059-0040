@@ -5,8 +5,6 @@
 
 VAR
 	_EncoderTerminal : IEncoderTerminal;
-	
-	_ScaledCounterValueHelper : LinearEquation;
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -22,32 +20,6 @@ END_VAR
         <ST><![CDATA[_EncoderTerminal := EncoderTerminal;]]></ST>
       </Implementation>
     </Method>
-    <Method Name="InitScaledCounterValue" Id="{d2e0d3f0-745b-06cf-0c97-c0deb6e7de40}">
-      <Declaration><![CDATA[METHOD InitScaledCounterValue : BOOL
-VAR_INPUT
-	Point1_Encoder : LREAL;
-	Point1_Scaled : LREAL;
-	Point2_Encoder : LREAL;
-	Point2_Scaled : LREAL;
-END_VAR
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[_ScaledCounterValueHelper.Update(
-	SupportPoint1_x := Point1_Encoder,
-    SupportPoint1_y := Point1_Scaled,
-    SupportPoint2_x := Point2_Encoder,
-    SupportPoint2_y := Point2_Scaled);]]></ST>
-      </Implementation>
-    </Method>
-    <Property Name="ScaledCounterValue" Id="{efb01fd1-e2a1-0d33-3d2d-74bd39178f9e}">
-      <Declaration><![CDATA[PROPERTY PUBLIC ScaledCounterValue : DINT]]></Declaration>
-      <Get Name="Get" Id="{679b49d9-001e-0eaa-318f-f6b95797886c}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[ScaledCounterValue := LREAL_TO_DINT(_ScaledCounterValueHelper.y(_EncoderTerminal.CounterValue));]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
     <Method Name="SetCounter" Id="{5c3a453b-ea41-0be1-3f24-416e769ac327}">
       <Declaration><![CDATA[METHOD PUBLIC SetCounter : BOOL
 VAR_INPUT

@@ -21,13 +21,13 @@
     <CompilerDefines>VISU_USEPROPERTYINFO</CompilerDefines>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="Application\EL5101_Standard16Bit.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="Application\MAIN.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Application\ThrottleController.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="EncoderTerminal\EL5101_Standard16Bit.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="GlobalTextList.TcGTLO">
@@ -143,6 +143,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Application" />
+    <Folder Include="EncoderTerminal" />
     <Folder Include="StepperTerminal" />
     <Folder Include="Utils" />
     <Folder Include="Utils\BinarySignalGenerator" />

@@ -1,12 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <POU Name="StepperTerminalTravelCommander" Id="{8f018be3-41bb-0b97-009c-d5165343410b}" SpecialFunc="None">
-    <Declaration><![CDATA[{attribute 'no_assign'}
-FUNCTION_BLOCK StepperTerminalTravelCommander
+    <Declaration><![CDATA[FUNCTION_BLOCK StepperTerminalTravelCommander EXTENDS StepperTerminalController
 
 VAR
 	_StepperTerminal : IStepperTerminalAccessTravelCommander;
-	_State : StepperTerminalControllerState;
 	
 	_SetCalibratedProcess : TwoStepProcess;
 	_ClearCalibratedProcess : TwoStepProcess;
@@ -15,8 +13,6 @@ VAR
 	_StatePositioning : (Idle, Active) := Idle;
 	_PositioningUpdatedWhileBusy : BOOL;
 	_TargetWindow : UINT;
-	
-	_ErrorHelper : ErrorHelper;
 END_VAR
 
 VAR CONSTANT
@@ -112,19 +108,19 @@ END_CASE]]></ST>
       </Implementation>
     </Method>
     <Method Name="EnterStateError" Id="{475caccf-832d-0d42-23c8-e4f2d4dacdc2}">
-      <Declaration><![CDATA[METHOD PRIVATE EnterStateError
+      <Declaration><![CDATA[METHOD PROTECTED EnterStateError
+
 VAR_INPUT
 	InputError : ErrorStruct;
 END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[_StepperTerminal.Execute := FALSE;
 
-_ErrorHelper.Error := InputError;
-_State := StepperTerminalControllerState.Error;]]></ST>
+SUPER^.EnterStateError(InputError);]]></ST>
       </Implementation>
     </Method>
     <Method Name="EnterStateIdle" Id="{a7da1ba2-1ce4-08f3-2b21-0b17e7dd44d9}">
-      <Declaration><![CDATA[METHOD PRIVATE EnterStateIdle
+      <Declaration><![CDATA[METHOD PROTECTED EnterStateIdle
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_StepperTerminal.Execute := FALSE;
@@ -137,19 +133,9 @@ _SetCalibratedProcess.Reset();
 _ClearCalibratedProcess.Reset();
 _PositioningProcess.Reset();
 
-_ErrorHelper.ClearError();
-_State := StepperTerminalControllerState.Idle;]]></ST>
+SUPER^.EnterStateIdle();]]></ST>
       </Implementation>
     </Method>
-    <Property Name="Error" Id="{00253fc2-dbf7-0234-0010-d96e4fb17ce4}">
-      <Declaration><![CDATA[PROPERTY Error : ErrorStruct]]></Declaration>
-      <Get Name="Get" Id="{4d807bf2-9e60-0ce6-022d-2577922f6254}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[Error := _ErrorHelper.Error;]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
     <Method Name="HasNewTargetPosition" Id="{32dce8ca-8cde-0584-1ac2-a696a93b79da}">
       <Declaration><![CDATA[METHOD PRIVATE HasNewTargetPosition : BOOL
 
@@ -360,16 +346,6 @@ ELSE
 END_CASE]]></ST>
       </Implementation>
     </Method>
-    <Property Name="State" Id="{1f4e5f40-5758-0e54-162d-02c8b4df9820}">
-      <Declaration><![CDATA[PROPERTY State : StepperTerminalControllerState]]></Declaration>
-      <Get Name="Get" Id="{cf5d6ce5-a2a7-0df8-3f34-177f0d1db4be}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[State := _State;
-]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
     <Method Name="StopPositioning" Id="{efc93646-24c5-0374-0959-09a68db44128}">
       <Declaration><![CDATA[METHOD StopPositioning
 

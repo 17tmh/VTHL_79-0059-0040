@@ -1,13 +1,11 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <POU Name="StepperTerminalResetter" Id="{90b171a6-3002-0426-174b-08d1549a64c8}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK StepperTerminalResetter
+    <Declaration><![CDATA[FUNCTION_BLOCK StepperTerminalResetter EXTENDS StepperTerminalController
 
 VAR
 	_StepperTerminal : IStepperTerminalAccessResetter;
-	_State : StepperTerminalControllerState;
 	_ResetProcess : TwoStepProcess;
-	_ErrorHelper : ErrorHelper;
 END_VAR
 
 VAR CONSTANT
@@ -27,38 +25,26 @@ END_VAR]]></Declaration>
       </Get>
     </Property>
     <Method Name="EnterStateError" Id="{43c8eef1-950a-072d-04a8-12f1cf6076f9}">
-      <Declaration><![CDATA[METHOD PRIVATE EnterStateError
+      <Declaration><![CDATA[METHOD PROTECTED EnterStateError
+
 VAR_INPUT
 	InputError : ErrorStruct;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_ErrorHelper.Error := InputError;
-
-_State := StepperTerminalControllerState.Error;]]></ST>
+        <ST><![CDATA[SUPER^.EnterStateError(InputError);]]></ST>
       </Implementation>
     </Method>
     <Method Name="EnterStateIdle" Id="{fa035276-94af-097b-1b70-bef0123d988a}">
-      <Declaration><![CDATA[METHOD PRIVATE EnterStateIdle
+      <Declaration><![CDATA[METHOD PROTECTED EnterStateIdle
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_StepperTerminal.Reset := FALSE;
 
 _ResetProcess.Reset();
 
-_ErrorHelper.ClearError();
-
-_State := StepperTerminalControllerState.Idle;]]></ST>
+SUPER^.EnterStateIdle();]]></ST>
       </Implementation>
     </Method>
-    <Property Name="Error" Id="{33fab3a3-e633-0dd9-1a44-6f17aabd2349}">
-      <Declaration><![CDATA[PROPERTY Error : ErrorStruct]]></Declaration>
-      <Get Name="Get" Id="{38152bf3-4c93-01d1-0a0e-51aaff379820}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[Error := _ErrorHelper.Error;]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
     <Method Name="Init" Id="{d888cabd-7218-08bf-3131-80067596889c}">
       <Declaration><![CDATA[METHOD Init
 
@@ -132,16 +118,6 @@ ELSE
 END_CASE]]></ST>
       </Implementation>
     </Method>
-    <Property Name="State" Id="{37f61caa-613c-0153-0f12-cc863e27efe3}">
-      <Declaration><![CDATA[PROPERTY State : StepperTerminalControllerState]]></Declaration>
-      <Get Name="Get" Id="{3f0c5fd2-a931-03d9-23a6-116a0b5a9776}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[State := _State;
-]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
     <Method Name="Verify" Id="{97870d67-fcce-09bd-3e33-bb0bb9699a30}">
       <Declaration><![CDATA[METHOD PRIVATE Verify
 VAR_INPUT

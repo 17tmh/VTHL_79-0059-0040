@@ -1,14 +1,11 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <POU Name="StepperTerminalEnabler" Id="{ba6b1595-8b2f-0411-1784-ea4c36f272d1}" SpecialFunc="None">
-    <Declaration><![CDATA[{attribute 'no_assign'}
-FUNCTION_BLOCK StepperTerminalEnabler
+    <Declaration><![CDATA[FUNCTION_BLOCK StepperTerminalEnabler EXTENDS StepperTerminalController
 
 VAR
 	_StepperTerminal : IStepperTerminalAccessEnabler;
-	_State : StepperTerminalControllerState;
 	_EnableProcess : TwoStepProcess;
-	_ErrorHelper : ErrorHelper;
 END_VAR
 
 VAR CONSTANT
@@ -94,38 +91,26 @@ END_CASE]]></ST>
       </Implementation>
     </Method>
     <Method Name="EnterStateError" Id="{50182e11-4dd5-0d74-236e-276f4454e932}">
-      <Declaration><![CDATA[METHOD PRIVATE EnterStateError
+      <Declaration><![CDATA[METHOD PROTECTED EnterStateError
+
 VAR_INPUT
 	InputError : ErrorStruct;
 END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[_StepperTerminal.Enable := FALSE;
 
-_ErrorHelper.Error := InputError;
-
-_State := StepperTerminalControllerState.Error;]]></ST>
+SUPER^.EnterStateError(InputError);]]></ST>
       </Implementation>
     </Method>
     <Method Name="EnterStateIdle" Id="{629a94b2-3ed9-0855-0871-0ad2b28d11c3}">
-      <Declaration><![CDATA[METHOD PRIVATE EnterStateIdle
+      <Declaration><![CDATA[METHOD PROTECTED EnterStateIdle
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_EnableProcess.Reset();
 
-_ErrorHelper.ClearError();
-
-_State := StepperTerminalControllerState.Idle;]]></ST>
+SUPER^.EnterStateIdle();]]></ST>
       </Implementation>
     </Method>
-    <Property Name="Error" Id="{13d36df9-d69f-09d3-140e-ff1b1e1b66dc}">
-      <Declaration><![CDATA[PROPERTY Error : ErrorStruct]]></Declaration>
-      <Get Name="Get" Id="{52301a57-820e-0273-2f00-e08ec1aa345c}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[Error := _ErrorHelper.Error;]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
     <Method Name="Init" Id="{33744724-3798-0b74-3013-f4ca20f5bdaf}">
       <Declaration><![CDATA[METHOD Init
 
@@ -169,16 +154,6 @@ ELSE
 END_CASE]]></ST>
       </Implementation>
     </Method>
-    <Property Name="State" Id="{e9d3619e-d7d8-0a8e-1d81-e913a712faa2}">
-      <Declaration><![CDATA[PROPERTY State : StepperTerminalControllerState]]></Declaration>
-      <Get Name="Get" Id="{cb14028a-9694-02ac-321d-b52aacf3baba}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[State := _State;
-]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
     <Property Name="TimeoutReady" Id="{f3167d18-236e-0d39-1265-b4da7e07ebd5}">
       <Declaration><![CDATA[PROPERTY TimeoutReady : TIME]]></Declaration>
       <Get Name="Get" Id="{7d69e315-8de1-00cf-18cc-3284610e981f}">

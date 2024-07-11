@@ -22,7 +22,7 @@ END_VAR]]></Declaration>
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
           <ST><![CDATA[CanReduce :=    (_State = StepperTerminalControllerState.Idle)
-                        OR (_State = StepperTerminalControllerState.BusyClearReduceTorque);]]></ST>
+                        OR (_State = StepperTerminalControllerState.BusyReduce);]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -32,7 +32,7 @@ END_VAR]]></Declaration>
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
           <ST><![CDATA[CanUseDefault :=    (_State = StepperTerminalControllerState.Idle)
-                      OR (_State = StepperTerminalControllerState.BusySetReduceTorque);]]></ST>
+                      OR (_State = StepperTerminalControllerState.BusyUseDefault);]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -95,27 +95,19 @@ END_VAR]]></Declaration>
         <ST><![CDATA[CASE _State OF
 
 	StepperTerminalControllerState.Idle:
-		_SetCounterValueStored := SetCounterValue;
 		_State := StepperTerminalControllerState.BusySetCounter;
 
-	StepperTerminalControllerState.BusySetCounter:
-		IF(SetCounterValue <> _SetCounterValueStored) THEN
-			EnterStateError(_ErrorSetCounterValueChanged);
-			RETURN;
-		END_IF
-	
-		_SetCounterProcess.Run(TRUE, _StepperTerminal.CounterValue = _SetCounterValueStored);
+	StepperTerminalControllerState.BusyReduce:
+
+		_ReduceProcess.Run(TRUE, _StepperTerminal.HasTorqueReduced);
 		
-		CASE _SetCounterProcess.State OF
+		CASE _ReduceProcess.State OF
 			MultiStepProcessState.Step1Okay:
-				_StepperTerminal.SetCounterValue := _SetCounterValueStored;
-				_StepperTerminal.SetCounter := TRUE;
+				_StepperTerminal.ReduceTorque := TRUE;
 			MultiStepProcessState.Step2Okay:
-				_State := StepperTerminalControllerState.DoneSetCounter;
-			MultiStepProcessState.Step1Timeout:
-				EnterStateError(_ErrorNotReady);
+				_State := StepperTerminalControllerState.DoneReduce;
 			MultiStepProcessState.Step2Timeout:
-				EnterStateError(_ErrorFailedSettingCounter);
+				EnterStateError(_ErrorFailedReduce);
 		END_CASE
 
 ELSE
@@ -154,27 +146,19 @@ END_VAR]]></Declaration>
         <ST><![CDATA[CASE _State OF
 
 	StepperTerminalControllerState.Idle:
-		_SetCounterValueStored := SetCounterValue;
-		_State := StepperTerminalControllerState.BusySetCounter;
+		_State := StepperTerminalControllerState.BusyUseDefault;
 
-	StepperTerminalControllerState.BusySetCounter:
-		IF(SetCounterValue <> _SetCounterValueStored) THEN
-			EnterStateError(_ErrorSetCounterValueChanged);
-			RETURN;
-		END_IF
-	
-		_SetCounterProcess.Run(TRUE, _StepperTerminal.CounterValue = _SetCounterValueStored);
+	StepperTerminalControllerState.BusyUseDefault:
+
+		_UseDefaultProcess.Run(TRUE, NOT _StepperTerminal.HasTorqueReduced);
 		
-		CASE _SetCounterProcess.State OF
+		CASE _UseDefaultProcess.State OF
 			MultiStepProcessState.Step1Okay:
-				_StepperTerminal.SetCounterValue := _SetCounterValueStored;
-				_StepperTerminal.SetCounter := TRUE;
+				_StepperTerminal.ReduceTorque := FALSE;
 			MultiStepProcessState.Step2Okay:
-				_State := StepperTerminalControllerState.DoneSetCounter;
-			MultiStepProcessState.Step1Timeout:
-				EnterStateError(_ErrorNotReady);
+				_State := StepperTerminalControllerState.DoneUseDefault;
 			MultiStepProcessState.Step2Timeout:
-				EnterStateError(_ErrorFailedSettingCounter);
+				EnterStateError(_ErrorFailedUseDefault);
 		END_CASE
 
 ELSE

@@ -84,7 +84,7 @@ END_CASE
       </Implementation>
     </Method>
     <Method Name="IsCounterValue" Id="{4b6c15bf-9464-0b15-0745-0382a43c49f4}">
-      <Declaration><![CDATA[METHOD IsCounterValue : StepperTerminalCounterHandlerIsCounterValueResult
+      <Declaration><![CDATA[METHOD IsCounterValue : StepperTerminalResult
 
 VAR_INPUT
 	CounterValue : UDINT;
@@ -94,15 +94,15 @@ END_VAR]]></Declaration>
 	
 	StepperTerminalControllerState.Idle:
 		IF _StepperTerminal.CounterValue = CounterValue THEN
-			IsCounterValue := StepperTerminalCounterHandlerIsCounterValueResult.Yes;
+			IsCounterValue := StepperTerminalResult.Yes;
 		ELSE
-			IsCounterValue := StepperTerminalCounterHandlerIsCounterValueResult.No;
+			IsCounterValue := StepperTerminalResult.No;
 		END_IF
 
 ELSE
 	
 	Globals._Assert.IsTrue(IsInitialized());
-	IsCounterValue := StepperTerminalCounterHandlerIsCounterValueResult.Undefined;
+	IsCounterValue := StepperTerminalResult.Undefined;
 	
 END_CASE]]></ST>
       </Implementation>

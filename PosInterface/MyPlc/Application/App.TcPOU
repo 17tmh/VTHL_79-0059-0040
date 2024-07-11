@@ -4,10 +4,129 @@
     <Declaration><![CDATA[FUNCTION_BLOCK App
 
 VAR
+	Output AT %Q*: BOOL;
+	_Blinky : BinarySignalGenerator;
+	IsFirstCycle: BOOL := TRUE;
 END_VAR
+
+//VAR
+//	StepperTerminalCalibrationValue : UDINT := 0;
+//	StepperTerimanlStepsPerRotation : UDINT := 12800;
+	
+//	EncoderCalibrationValue: UINT := 1000;
+//	EncoderStepsPerRotation: UDINT := 4000;
+//END_VAR
+
+VAR
+	Brake AT %Q*: BOOL := TRUE;	
+
+	_StepperTerminal_EL7031_0030 : EL7031_0030_PositioningInterfaceWithInfoData;
+	_StepperTerminal_EL7041: EL7041_PositioningInterfaceWithInfoData;
+	
+//	Controller : ThrottleController;
+END_VAR
+
+VAR
+//	ResetEncoder : BOOL;
+	_EncoderTerminal_EL5101: EL5101_Standard16Bit;
+//	_EncoderTerminalCounterHandler : EncoderTerminalCounterHandler;
+END_VAR
+
+VAR
+	Run : BOOL;
+	TargetPosition : UINT;
+	PositionTimer: TON := (PT := T#500MS);
+	Positions : ARRAY[PositionIndexMin..PositionIndexMax] OF UINT := [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000];
+	PositionIndex : INT := PositionIndexMin;
+END_VAR
+
+VAR CONSTANT
+	PositionIndexMin : INT  := 0;
+	PositionIndexMax : INT  := 7;
+END_VAR
+
+//VAR_OUTPUT
+//	EncoderTerminalCounter : UINT;
+//	EncoderTerminalScaledCounter : DINT;
+//END_VAR
 ]]></Declaration>
     <Implementation>
-      <ST><![CDATA[]]></ST>
+      <ST><![CDATA[IF IsFirstCycle THEN
+	IsFirstCycle := FALSE;
+	
+	_Blinky.Init();
+	
+//	Controller.Init(StepperTerminal := Stepper2800);
+	
+//	_EncoderTerminalCounterHandler.Init(EncoderTerminal);
+	
+//	_EncoderTerminalCounterHandler.InitScaledCounterValue(
+//		Point1_Encoder := UINT_TO_LREAL(EncoderCalibrationValue),
+//		Point1_Scaled := UDINT_TO_LREAL(StepperTerminalCalibrationValue),
+//		Point2_Encoder := UDINT_TO_LREAL(EncoderCalibrationValue + EncoderStepsPerRotation),
+//		Point2_Scaled := UDINT_TO_LREAL(StepperTerminalCalibrationValue + StepperTerimanlStepsPerRotation));
+
+	TargetPosition := Positions[PositionIndex];
+	
+END_IF
+
+_Blinky.Run();
+Output := _Blinky.SignalWhenOn;
+
+//IF ResetEncoder THEN
+//	IF _EncoderTerminalCounterHandler.SetCounter(EncoderCalibrationValue) = TRUE THEN
+//		ResetEncoder := FALSE;
+//	END_IF
+//END_IF
+
+IF Run THEN
+	PositionTimer(IN:=TRUE);
+
+	IF PositionTimer.Q THEN
+		PositionTimer(IN:=FALSE);
+		PositionTimer(IN:=TRUE);
+		UpdateTargetPosition();
+	END_IF
+END_IF
+
+//Controller(Pos := TargetPosition);
+
+UpdateOutput();
+]]></ST>
     </Implementation>
+    <Method Name="UpdateOutput" Id="{0e0823d3-cb11-0e66-3778-077c0c1018d6}">
+      <Declaration><![CDATA[METHOD UpdateOutput
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[//EncoderTerminalCounter := EncoderTerminal.CounterValue;
+//EncoderTerminalScaledCounter := _EncoderTerminalCounterHandler.ScaledCounterValue;
+	
+
+	
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="UpdatePositionIndex" Id="{a5d6f9cb-c60c-09eb-2c8e-d746650ee0f3}">
+      <Declaration><![CDATA[METHOD PRIVATE UpdatePositionIndex
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[PositionIndex := PositionIndex + 1;
+
+IF PositionIndex > PositionIndexMax  THEN
+	PositionIndex := PositionIndexMin;
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="UpdateTargetPosition" Id="{0e6e2d2a-5abe-0636-2ee4-6719ea2918e7}">
+      <Declaration><![CDATA[METHOD PRIVATE UpdateTargetPosition
+
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[UpdatePositionIndex();
+
+TargetPosition := Positions[PositionIndex];]]></ST>
+      </Implementation>
+    </Method>
   </POU>
 </TcPlcObject>

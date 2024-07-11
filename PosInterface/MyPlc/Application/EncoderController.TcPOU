@@ -2,15 +2,23 @@
 <TcPlcObject Version="1.1.0.1">
   <POU Name="EncoderController" Id="{0c81157e-8ce2-0799-3d0d-7bd8e9aeca7a}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK EncoderController
-VAR_INPUT
-END_VAR
-VAR_OUTPUT
-END_VAR
+
 VAR
+	_EncoderTerminal : IEncoderTerminal;
 END_VAR
 ]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
+    <Method Name="Init" Id="{e7e28220-804f-0a11-1aee-08639d58ee87}">
+      <Declaration><![CDATA[METHOD Init : BOOL
+VAR_INPUT
+	EncoderTerminal : IEncoderTerminal;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_EncoderTerminal := EncoderTerminal;]]></ST>
+      </Implementation>
+    </Method>
   </POU>
 </TcPlcObject>

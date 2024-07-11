@@ -33,6 +33,7 @@ VAR
 	_TravelCommander : StepperTerminalTravelCommander;
 	_CounterHandler : StepperTerminalCounterHandler;
 	_Resetter : StepperTerminalResetter;
+	_TorqueHandler : StepperTerminalTorqueHandler;
 	
 	_TerminalCoeAccessor : TerminalCoeAccessor;
 	
@@ -182,6 +183,7 @@ _Enabler.Init(StepperTerminal := _StepperTerminal);
 _TravelCommander.Init(StepperTerminal := _StepperTerminal);
 _CounterHandler.Init(StepperTerminal := _StepperTerminal);
 _Resetter.Init(StepperTerminal := _StepperTerminal);
+_TorqueHandler.Init(StepperTerminal := _StepperTerminal);
 
 _TerminalCoeAccessor.Init(EthercatMasterNetId, EthercatSlaveAddress);]]></ST>
       </Implementation>

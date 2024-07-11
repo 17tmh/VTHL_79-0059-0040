@@ -42,18 +42,17 @@ VAR_INPUT
 	InputError : ErrorStruct;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[SUPER^.EnterStateError(InputError);]]></ST>
+        <ST><![CDATA[_StepperTerminal.ReduceTorque := FALSE;
+
+SUPER^.EnterStateError(InputError);]]></ST>
       </Implementation>
     </Method>
     <Method Name="EnterStateIdle" Id="{ca0254d0-66b1-08cd-2ff8-ccf5f4bd84fa}">
       <Declaration><![CDATA[METHOD PROTECTED EnterStateIdle
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_StepperTerminal.SetCounterValue := 0;
-_StepperTerminal.SetCounter := FALSE;
-
-_SetCounterProcess.Reset();
-_SetCounterValueStored := 0;
+        <ST><![CDATA[_ReduceProcess.Reset();
+_UseDefaultProcess.Reset();
 
 SUPER^.EnterStateIdle();]]></ST>
       </Implementation>
@@ -83,6 +82,26 @@ END_VAR
 
 END_CASE
 ]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="IsReduced" Id="{f0c78b89-81fd-0e89-16a7-25f17766ae3c}">
+      <Declaration><![CDATA[METHOD IsReduced : StepperTerminalResult]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE _State OF
+	
+	StepperTerminalControllerState.Idle:
+		IF _StepperTerminal.HasTorqueReduced THEN
+			IsReduced := StepperTerminalResult.Yes;
+		ELSE
+			IsReduced := StepperTerminalResult.No;
+		END_IF
+
+ELSE
+	
+	Globals._Assert.IsTrue(IsInitialized());
+	IsReduced := StepperTerminalResult.Undefined;
+	
+END_CASE]]></ST>
       </Implementation>
     </Method>
     <Method Name="Reduce" Id="{1285df6e-2101-096f-0b4b-4ae70097884b}">

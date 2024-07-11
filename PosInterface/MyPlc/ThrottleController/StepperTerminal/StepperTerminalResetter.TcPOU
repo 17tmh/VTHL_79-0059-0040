@@ -34,7 +34,7 @@ END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[_ErrorHelper.Error := InputError;
 
-_State := StepperTerminalCounterHandlerState.Error;]]></ST>
+_State := StepperTerminalResetterState.Error;]]></ST>
       </Implementation>
     </Method>
     <Method Name="EnterStateIdle" Id="{fa035276-94af-097b-1b70-bef0123d988a}">
@@ -69,7 +69,7 @@ END_VAR
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
-	StepperTerminalCounterHandlerState.Undefined:
+	StepperTerminalResetterState.Undefined:
 	
 		Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
 		_StepperTerminal := StepperTerminal;

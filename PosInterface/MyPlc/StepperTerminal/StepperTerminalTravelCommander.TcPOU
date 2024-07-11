@@ -40,6 +40,15 @@ END_VAR]]></Declaration>
         </Implementation>
       </Get>
     </Property>
+    <Property Name="CanRunPositioning" Id="{b34733a3-da69-0665-1280-b5196faa99c2}">
+      <Declaration><![CDATA[PROPERTY CanRunPositioning : BOOL]]></Declaration>
+      <Get Name="Get" Id="{f68bf929-f314-0089-2291-1ac3037f2971}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanRunPositioning := _State = StepperTerminalTravelCommanderState.Positioning;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Property Name="CanSetCalibrated" Id="{fd2f51f6-aa10-0139-141d-7956c9db72d9}">
       <Declaration><![CDATA[PROPERTY CanSetCalibrated : BOOL]]></Declaration>
       <Get Name="Get" Id="{42ae29cd-0cb5-06d9-107e-d76fcd6de713}">
@@ -47,6 +56,24 @@ END_VAR]]></Declaration>
         <Implementation>
           <ST><![CDATA[CanSetCalibrated := 	(_State = StepperTerminalTravelCommanderState.Idle)
 			         OR (_State = StepperTerminalTravelCommanderState.BusySetCalibrated);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="CanStartPositioning" Id="{fab648e0-115d-03d0-3d4b-18601a155fe7}">
+      <Declaration><![CDATA[PROPERTY CanStartPositioning : BOOL]]></Declaration>
+      <Get Name="Get" Id="{7c9db05e-0dc0-064a-0c0f-28fab1bf0cb2}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanStartPositioning := _State = StepperTerminalTravelCommanderState.Idle;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="CanStopPositioning" Id="{68d3775c-31a7-0c42-3e9f-d19fc5df53c7}">
+      <Declaration><![CDATA[PROPERTY CanStopPositioning : BOOL]]></Declaration>
+      <Get Name="Get" Id="{f0f76db8-583a-0c64-17b8-66660e34adaf}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanStopPositioning := _State = StepperTerminalTravelCommanderState.Idle;]]></ST>
         </Implementation>
       </Get>
     </Property>

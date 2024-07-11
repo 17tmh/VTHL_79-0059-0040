@@ -121,12 +121,6 @@
     <Compile Include="Utils\NoOp.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\TerminalCoeAccessor\TerminalCoeAccessor.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Utils\TerminalCoeAccessor\TerminalCoeAccessorState.TcDUT">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="Utils\MultiStepProcess\MultiStepProcessState.TcDUT">
       <SubType>Code</SubType>
     </Compile>
@@ -136,7 +130,13 @@
     <Compile Include="Utils\MultiStepProcess\FourStepProcess.TcPOU">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Utils\TerminalCoeAccessorState.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Utils\TimeoutTimer.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Utils\TimeoutTimer_1.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Visualisierungsmanager.TcVMO">
@@ -158,7 +158,6 @@
     <Folder Include="ThrottleController\StepperTerminal" />
     <Folder Include="Utils" />
     <Folder Include="Utils\MultiStepProcess" />
-    <Folder Include="Utils\TerminalCoeAccessor" />
     <Folder Include="VISUs" />
   </ItemGroup>
   <ItemGroup>

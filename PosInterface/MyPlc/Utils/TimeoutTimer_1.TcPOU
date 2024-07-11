@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="TimeoutTimer_1" Id="{1f6adab6-0da0-0cee-0b96-6bed0f3b0745}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK TimeoutTimer_1
+
+VAR
+	_Timer : TON;
+	_WasStarted : BOOL := FALSE;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="FB_init" Id="{5aed2dd2-a039-0f04-2d08-e486e2b9f093}">
+      <Declaration><![CDATA[METHOD FB_init : BOOL
+VAR_INPUT
+	bInitRetains : BOOL; // if TRUE, the retain variables are initialized (warm start / cold start)
+	bInCopyCode : BOOL;  // if TRUE, the instance afterwards gets moved into the copy code (online change)
+	TimeToTimeout : TIME;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_Timer.PT := TimeToTimeout;]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="HasTimeout" Id="{ebbeb583-9b1c-081c-2e9b-11240adef977}">
+      <Declaration><![CDATA[PROPERTY HasTimeout : BOOL]]></Declaration>
+      <Get Name="Get" Id="{c6a353a5-ee32-0988-2a2c-4fdbb93a64f6}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[HasTimeout := _Timer.Q;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Method Name="Reset" Id="{ef76f186-a6f2-0430-1361-6fbc44f84705}">
+      <Declaration><![CDATA[METHOD Reset
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_WasStarted := FALSE;
+_Timer(IN := FALSE);]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Run" Id="{346aa4e1-6ce5-023e-32b4-3128fea11614}">
+      <Declaration><![CDATA[METHOD Run
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[Globals._Assert.IsTrue(_WasStarted);
+
+_Timer(IN := TRUE);
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Start" Id="{0801219b-682b-0910-3907-760956b71b51}">
+      <Declaration><![CDATA[METHOD Start
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[Globals._Assert.IsFalse(_WasStarted);
+
+_WasStarted := TRUE;
+_Timer(IN := TRUE);
+
+	]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="Timeout" Id="{95c9a8a8-8905-0d6c-0cb0-d202b0129976}">
+      <Declaration><![CDATA[PROPERTY Timeout : TIME]]></Declaration>
+      <Get Name="Get" Id="{f42e1c0c-1dad-0780-0781-f9362ba2e1f4}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Timeout := _Timer.PT;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{622f37f2-957e-083a-069c-ad130d9591a3}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_Timer.PT := Timeout;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="WasStarted" Id="{76263f9c-41f9-0d9e-2dd2-eb404cafa90c}">
+      <Declaration><![CDATA[PROPERTY WasStarted : BOOL]]></Declaration>
+      <Get Name="Get" Id="{d24cc2e3-c6d3-0f05-3d8d-53450667ba6a}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[WasStarted := _WasStarted;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+  </POU>
+</TcPlcObject>

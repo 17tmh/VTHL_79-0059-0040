@@ -33,7 +33,58 @@
     <Compile Include="Application\ThrottleController.TcPOU">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="EncoderController\EncoderTerminal\EL5101_Standard16Bit.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="EncoderController\EncoderTerminal\EncoderTerminalCounterHandler.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="EncoderController\EncoderTerminal\IEncoderTerminal.TcIO">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="GlobalTextList.TcGTLO">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\StepperTerminal\EL7031_0030_PositioningInterfaceWithInfoData.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\StepperTerminal\EL7041_PositioningInterfaceWithInfoData.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\StepperTerminal\EL70x1_PositioningInterfaceStartType.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\StepperTerminal\IStepperTerminalAccessCounterHandler.TcIO">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\StepperTerminal\IStepperTerminalAccessEnabler.TcIO">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\StepperTerminal\IStepperTerminalAccessFull.TcIO">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\StepperTerminal\IStepperTerminalAccessTravelCommander.TcIO">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\StepperTerminal\StepperTerminalCounterHandler.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\StepperTerminal\StepperTerminalCounterHandlerIsCounterValueResult.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\StepperTerminal\StepperTerminalCounterHandlerState.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\StepperTerminal\StepperTerminalEnabler.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\StepperTerminal\StepperTerminalEnablerState.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\StepperTerminal\StepperTerminalTravelCommander.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\StepperTerminal\StepperTerminalTravelCommanderState.TcDUT">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\Assert.TcPOU">

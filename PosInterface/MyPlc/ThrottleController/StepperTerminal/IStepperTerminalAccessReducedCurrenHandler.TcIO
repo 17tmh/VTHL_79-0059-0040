@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <Itf Name="IStepperTerminalAccessResetter_1" Id="{f331dedf-f2e5-00de-1ae2-513f377f40a3}">
+    <Declaration><![CDATA[INTERFACE IStepperTerminalAccessResetter_1 EXTENDS IEmpty
+]]></Declaration>
+    <Property Name="HasError" Id="{0c804475-f9e4-0553-1191-47dae68c5907}">
+      <Declaration><![CDATA[PROPERTY HasError : BOOL]]></Declaration>
+      <Get Name="Get" Id="{b7e03ced-37f7-0d8e-36e0-d9df13b23304}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+    <Property Name="Reset" Id="{305ade42-da40-0436-34de-8e653d02f13d}">
+      <Declaration><![CDATA[PROPERTY Reset : BOOL]]></Declaration>
+      <Get Name="Get" Id="{e3f7d3f8-f87c-0b8d-3e69-319fc58952d0}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+      <Set Name="Set" Id="{922296f6-7885-03a2-3890-062f89a183aa}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Set>
+    </Property>
+  </Itf>
+</TcPlcObject>

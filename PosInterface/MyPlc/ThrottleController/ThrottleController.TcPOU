@@ -24,7 +24,7 @@ VAR_INPUT
 
 	Pos : UDINT;
     Vel : INT := 1000;
-	Acc : UINT := 50;;
+	Acc : UINT := 50;
 END_VAR
 
 VAR
@@ -169,10 +169,11 @@ UpdateOutput();]]></ST>
     </Implementation>
     <Method Name="Init" Id="{7a22a1ba-4d34-0b6f-12b2-26a15563ae11}">
       <Declaration><![CDATA[METHOD Init
+
 VAR_INPUT
 	StepperTerminal : IStepperTerminalAccessFull;
-	EthercatMasterNetId : T_AmsNetId;
-	EthercatSlaveAddress : UINT;
+	StepperTerminalEthercatMasterNetId : T_AmsNetId;
+	StepperTerminalEthercatSlaveAddress : UINT;
 END_VAR
 ]]></Declaration>
       <Implementation>
@@ -185,7 +186,7 @@ _CounterHandler.Init(StepperTerminal := _StepperTerminal);
 _Resetter.Init(StepperTerminal := _StepperTerminal);
 _TorqueHandler.Init(StepperTerminal := _StepperTerminal);
 
-_TerminalCoeAccessor.Init(EthercatMasterNetId, EthercatSlaveAddress);]]></ST>
+_TerminalCoeAccessor.Init(StepperTerminalEthercatMasterNetId, StepperTerminalEthercatSlaveAddress);]]></ST>
       </Implementation>
     </Method>
     <Method Name="UpdateOutput" Id="{c280e8aa-d00e-0ae8-3286-b4b78db9db6e}">

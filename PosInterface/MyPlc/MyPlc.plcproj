@@ -49,6 +49,9 @@
     <Compile Include="GlobalTextList.TcGTLO">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="ThrottleController\ThrottleControllerState.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="ThrottleController\StepperTerminal\EL7031_0030_PositioningInterfaceWithInfoData.TcPOU">
       <SubType>Code</SubType>
     </Compile>

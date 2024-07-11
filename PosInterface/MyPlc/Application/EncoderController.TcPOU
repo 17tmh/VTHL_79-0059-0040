@@ -9,7 +9,7 @@ END_VAR
 
 VAR
 	_EncoderTerminal : IEncoderTerminal;
-	_EncoderTerminalCounterHandler : EncoderTerminalCounterHandler;
+	_CounterHandler : EncoderTerminalCounterHandler;
 	
 	_ScaledCounterValueHelper : LinearEquation;
 END_VAR
@@ -28,7 +28,7 @@ VAR_OUTPUT
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[IF ResetEncoder THEN
-	IF _EncoderTerminalCounterHandler.SetCounter(EncoderCalibrationValue) = TRUE THEN
+	IF _CounterHandler.SetCounter(EncoderCalibrationValue) = TRUE THEN
 		ResetEncoder := FALSE;
 	END_IF
 END_IF]]></ST>
@@ -60,7 +60,7 @@ END_VAR
         <ST><![CDATA[Globals._Assert.IsValidInterfaceVariable(EncoderTerminal);
 _EncoderTerminal := EncoderTerminal;
 
-_EncoderTerminalCounterHandler.Init(EncoderTerminal);
+_CounterHandler.Init(EncoderTerminal);
 
 ConfigScaledCounterValue(
 	Point1_Encoder := UINT_TO_LREAL(EncoderCalibrationValue),

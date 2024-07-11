@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="EncoderTerminalCounterHandler" Id="{a028842c-0014-05c2-3f9a-4b51c0c74965}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK EncoderTerminalCounterHandler
+
+VAR
+	_EncoderTerminal : IEncoderTerminal;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="Init" Id="{b849ea02-727e-0b4e-1390-27bdda9221bc}">
+      <Declaration><![CDATA[METHOD Init : BOOL
+VAR_INPUT
+	EncoderTerminal : IEncoderTerminal;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_EncoderTerminal := EncoderTerminal;]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

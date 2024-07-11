@@ -30,6 +30,9 @@
     <Compile Include="EncoderTerminal\EL5101_Standard16Bit.TcPOU">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="EncoderTerminal\EncoderTerminalCounterHandler.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="EncoderTerminal\IEncoderTerminal.TcIO">
       <SubType>Code</SubType>
     </Compile>

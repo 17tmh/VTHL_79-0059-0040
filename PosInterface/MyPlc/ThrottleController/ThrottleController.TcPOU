@@ -77,7 +77,7 @@ END_VAR]]></Declaration>
       <ST><![CDATA[IF Reset THEN
 	IF _Resetter.CanResetTerminal THEN
 		_Resetter.ResetTerminal();
-	ELSIF _Resetter.State = StepperTerminalResetterState.DoneResetTerminal THEN
+	ELSIF _Resetter.State = StepperTerminalState.DoneResetTerminal THEN
 		_Resetter.Reset();
 		Reset := FALSE;
 	END_IF
@@ -105,7 +105,7 @@ END_IF
 IF Enable THEN
 	IF _Enabler.CanEnable THEN
 		_Enabler.Enable();
-	ELSIF _Enabler.State = StepperTerminalEnablerState.DoneEnable THEN
+	ELSIF _Enabler.State = StepperTerminalState.DoneEnable THEN
 		_Enabler.Reset();
 		Enable := FALSE;
 	END_IF

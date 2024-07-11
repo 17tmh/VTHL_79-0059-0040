@@ -6,7 +6,7 @@ FUNCTION_BLOCK StepperTerminalEnabler
 
 VAR
 	_StepperTerminal : IStepperTerminalAccessEnabler;
-	_State : StepperTerminalEnablerState;
+	_State : StepperTerminalState;
 	_EnableProcess : TwoStepProcess;
 	_ErrorHelper : ErrorHelper;
 END_VAR
@@ -24,7 +24,7 @@ END_VAR
       <Get Name="Get" Id="{60bd7bf0-ffc3-0649-3f50-ea51062b9127}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[CanDisable := _State = StepperTerminalEnablerState.Idle;]]></ST>
+          <ST><![CDATA[CanDisable := _State = StepperTerminalState.Idle;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -33,7 +33,7 @@ END_VAR
       <Get Name="Get" Id="{7ecbca05-f46a-01e9-003e-39dcb9d7650d}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[CanEnable := (_State = StepperTerminalEnablerState.Idle) or (_State = StepperTerminalEnablerState.BusyEnable);]]></ST>
+          <ST><![CDATA[CanEnable := (_State = StepperTerminalState.Idle) or (_State = StepperTerminalState.BusyEnable);]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -42,7 +42,7 @@ END_VAR
       <Get Name="Get" Id="{c3fc0d14-8acf-0ecc-35be-13aa1d16e3fc}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[CanReset := (_State = StepperTerminalEnablerState.Error) or (_State = StepperTerminalEnablerState.DoneEnable);]]></ST>
+          <ST><![CDATA[CanReset := (_State = StepperTerminalState.Error) or (_State = StepperTerminalState.DoneEnable);]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -52,13 +52,13 @@ END_VAR
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
-	StepperTerminalEnablerState.Idle:
+	StepperTerminalState.Idle:
 		_StepperTerminal.Enable := FALSE;
 		EnterStateIdle();
 
 ELSE
 	
-	Globals._Assert.IsTrue(_State <> StepperTerminalEnablerState.Undefined);
+	Globals._Assert.IsTrue(_State <> StepperTerminalState.Undefined);
 
 END_CASE]]></ST>
       </Implementation>
@@ -69,10 +69,10 @@ END_CASE]]></ST>
       <Implementation>
         <ST><![CDATA[CASE _State OF
 
-	StepperTerminalEnablerState.Idle:
-		_State := StepperTerminalEnablerState.BusyEnable;
+	StepperTerminalState.Idle:
+		_State := StepperTerminalState.BusyEnable;
 
-	StepperTerminalEnablerState.BusyEnable:
+	StepperTerminalState.BusyEnable:
 		_EnableProcess.Run(_StepperTerminal.IsReadyToEnable, _StepperTerminal.IsReady);
 		
 		CASE _EnableProcess.State OF
@@ -81,14 +81,14 @@ END_CASE]]></ST>
 			MultiStepProcessState.Step1Timeout:
 				EnterStateError(_ErrorNotReadyToEnable);
 			MultiStepProcessState.Step2Okay:
-				_State := StepperTerminalEnablerState.DoneEnable;
+				_State := StepperTerminalState.DoneEnable;
 			MultiStepProcessState.Step2Timeout:
 				EnterStateError(_ErrorEnableFailed);
 		END_CASE
 
 ELSE
 	
-	Globals._Assert.IsTrue(_State <> StepperTerminalEnablerState.Undefined);
+	Globals._Assert.IsTrue(_State <> StepperTerminalState.Undefined);
 	
 END_CASE]]></ST>
       </Implementation>
@@ -103,7 +103,7 @@ END_VAR]]></Declaration>
 
 _ErrorHelper.Error := InputError;
 
-_State := StepperTerminalEnablerState.Error;]]></ST>
+_State := StepperTerminalState.Error;]]></ST>
       </Implementation>
     </Method>
     <Method Name="EnterStateIdle" Id="{629a94b2-3ed9-0855-0871-0ad2b28d11c3}">
@@ -114,7 +114,7 @@ _State := StepperTerminalEnablerState.Error;]]></ST>
 
 _ErrorHelper.ClearError();
 
-_State := StepperTerminalEnablerState.Idle;]]></ST>
+_State := StepperTerminalState.Idle;]]></ST>
       </Implementation>
     </Method>
     <Property Name="Error" Id="{13d36df9-d69f-09d3-140e-ff1b1e1b66dc}">
@@ -136,7 +136,7 @@ END_VAR
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
-	StepperTerminalEnablerState.Undefined:
+	StepperTerminalState.Undefined:
 	
 		Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
 		_StepperTerminal := StepperTerminal;
@@ -156,21 +156,21 @@ END_CASE
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
-	StepperTerminalEnablerState.DoneEnable:
+	StepperTerminalState.DoneEnable:
 		EnterStateIdle();
 
-	StepperTerminalEnablerState.Error:
+	StepperTerminalState.Error:
 		EnterStateIdle();
 
 ELSE
 	
-	Globals._Assert.IsTrue(_State <> StepperTerminalEnablerState.Undefined);
+	Globals._Assert.IsTrue(_State <> StepperTerminalState.Undefined);
 
 END_CASE]]></ST>
       </Implementation>
     </Method>
     <Property Name="State" Id="{e9d3619e-d7d8-0a8e-1d81-e913a712faa2}">
-      <Declaration><![CDATA[PROPERTY State : StepperTerminalEnablerState]]></Declaration>
+      <Declaration><![CDATA[PROPERTY State : StepperTerminalState]]></Declaration>
       <Get Name="Get" Id="{cb14028a-9694-02ac-321d-b52aacf3baba}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>

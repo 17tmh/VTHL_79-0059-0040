@@ -9,12 +9,6 @@
         <Declaration><![CDATA[]]></Declaration>
       </Get>
     </Property>
-    <Property Name="IsReady" Id="{06b4cc0e-2b7b-0218-27d3-8bf16d224eec}">
-      <Declaration><![CDATA[PROPERTY IsReady : BOOL]]></Declaration>
-      <Get Name="Get" Id="{deb3f077-2127-03c3-03cd-8c1939ec780c}">
-        <Declaration><![CDATA[]]></Declaration>
-      </Get>
-    </Property>
     <Property Name="SetCounter" Id="{ae04f8b1-7d39-02aa-09d8-3ebb7c2a2854}">
       <Declaration><![CDATA[PROPERTY SetCounter : BOOL]]></Declaration>
       <Get Name="Get" Id="{1cd4f554-268c-048b-336c-f031b0e73642}">

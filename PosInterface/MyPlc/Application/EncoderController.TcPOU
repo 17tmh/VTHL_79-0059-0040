@@ -3,12 +3,34 @@
   <POU Name="EncoderController" Id="{0c81157e-8ce2-0799-3d0d-7bd8e9aeca7a}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK EncoderController
 
+VAR_INPUT
+	ResetEncoder : BOOL;
+END_VAR
+
 VAR
 	_EncoderTerminal : IEncoderTerminal;
+	_EncoderTerminalCounterHandler : EncoderTerminalCounterHandler;
 END_VAR
-]]></Declaration>
+
+VAR
+	StepperTerminalCalibrationValue : UDINT := 0;
+	StepperTerimanlStepsPerRotation : UDINT := 12800;
+	
+	EncoderCalibrationValue: UINT := 1000;
+	EncoderStepsPerRotation: UDINT := 4000;
+END_VAR
+
+VAR_OUTPUT
+	EncoderTerminalCounterValue : UINT;
+	
+	EncoderControllerScaledCounterValue : DINT;
+END_VAR]]></Declaration>
     <Implementation>
-      <ST><![CDATA[]]></ST>
+      <ST><![CDATA[IF ResetEncoder THEN
+	IF _EncoderTerminalCounterHandler.SetCounter(EncoderCalibrationValue) = TRUE THEN
+		ResetEncoder := FALSE;
+	END_IF
+END_IF]]></ST>
     </Implementation>
     <Method Name="Init" Id="{e7e28220-804f-0a11-1aee-08639d58ee87}">
       <Declaration><![CDATA[METHOD Init : BOOL
@@ -17,7 +39,28 @@ VAR_INPUT
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_EncoderTerminal := EncoderTerminal;]]></ST>
+        <ST><![CDATA[Globals._Assert.IsValidInterfaceVariable(EncoderTerminal);
+_EncoderTerminal := EncoderTerminal;
+
+_EncoderTerminalCounterHandler.Init(EncoderTerminal);
+
+_EncoderTerminalCounterHandler.InitScaledCounterValue(
+	Point1_Encoder := UINT_TO_LREAL(EncoderCalibrationValue),
+	Point1_Scaled := UDINT_TO_LREAL(StepperTerminalCalibrationValue),
+	Point2_Encoder := UDINT_TO_LREAL(EncoderCalibrationValue + EncoderStepsPerRotation),
+	Point2_Scaled := UDINT_TO_LREAL(StepperTerminalCalibrationValue + StepperTerimanlStepsPerRotation));]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="UpdateOutput" Id="{0e0823d3-cb11-0e66-3778-077c0c1018d6}">
+      <Declaration><![CDATA[METHOD UpdateOutput
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[EncoderTerminalCounterValue := _EncoderTerminal.CounterValue;
+EncoderControllerScaledCounterValue := _EncoderTerminalCounterHandler.ScaledCounterValue;
+	
+
+	
+]]></ST>
       </Implementation>
     </Method>
   </POU>

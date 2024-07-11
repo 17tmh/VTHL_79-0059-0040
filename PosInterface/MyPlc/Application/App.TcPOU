@@ -9,27 +9,16 @@ VAR
 	IsFirstCycle: BOOL := TRUE;
 END_VAR
 
-//VAR
-//	StepperTerminalCalibrationValue : UDINT := 0;
-//	StepperTerimanlStepsPerRotation : UDINT := 12800;
-	
-//	EncoderCalibrationValue: UINT := 1000;
-//	EncoderStepsPerRotation: UDINT := 4000;
-//END_VAR
-
 VAR
 	Brake AT %Q*: BOOL := TRUE;	
-
 	_StepperTerminal_EL7031_0030 : EL7031_0030_PositioningInterfaceWithInfoData;
 	_StepperTerminal_EL7041: EL7041_PositioningInterfaceWithInfoData;
-	
 	_ThrottleController : ThrottleController;
 END_VAR
 
 VAR
-//	ResetEncoder : BOOL;
 	_EncoderTerminal_EL5101: EL5101_Standard16Bit;
-//	_EncoderTerminalCounterHandler : EncoderTerminalCounterHandler;
+	_EncoderController : EncoderController;
 END_VAR
 
 VAR
@@ -44,11 +33,6 @@ VAR CONSTANT
 	PositionIndexMin : INT  := 0;
 	PositionIndexMax : INT  := 7;
 END_VAR
-
-//VAR_OUTPUT
-//	EncoderTerminalCounter : UINT;
-//	EncoderTerminalScaledCounter : DINT;
-//END_VAR
 ]]></Declaration>
     <Implementation>
       <ST><![CDATA[IF IsFirstCycle THEN
@@ -57,27 +41,15 @@ END_VAR
 	_Blinky.Init();
 	
 	_ThrottleController.Init(StepperTerminal := _StepperTerminal_EL7031_0030);
+	_EncoderController.Init(EncoderTerminal := _EncoderTerminal_EL5101);
 	
-//	_EncoderTerminalCounterHandler.Init(EncoderTerminal);
-	
-//	_EncoderTerminalCounterHandler.InitScaledCounterValue(
-//		Point1_Encoder := UINT_TO_LREAL(EncoderCalibrationValue),
-//		Point1_Scaled := UDINT_TO_LREAL(StepperTerminalCalibrationValue),
-//		Point2_Encoder := UDINT_TO_LREAL(EncoderCalibrationValue + EncoderStepsPerRotation),
-//		Point2_Scaled := UDINT_TO_LREAL(StepperTerminalCalibrationValue + StepperTerimanlStepsPerRotation));
-
-	TargetPosition := Positions[PositionIndex];
-	
+	TargetPosition := Positions[PositionIndex];	
 END_IF
 
 _Blinky.Run();
 Output := _Blinky.SignalWhenOn;
 
-//IF ResetEncoder THEN
-//	IF _EncoderTerminalCounterHandler.SetCounter(EncoderCalibrationValue) = TRUE THEN
-//		ResetEncoder := FALSE;
-//	END_IF
-//END_IF
+
 
 IF Run THEN
 	PositionTimer(IN:=TRUE);
@@ -90,22 +62,12 @@ IF Run THEN
 END_IF
 
 _ThrottleController(Pos := TargetPosition);
+_EncoderController();
 
-UpdateOutput();
+_ThrottleController.UpdateOutput();
+_EncoderController.UpdateOutput();
 ]]></ST>
     </Implementation>
-    <Method Name="UpdateOutput" Id="{0e0823d3-cb11-0e66-3778-077c0c1018d6}">
-      <Declaration><![CDATA[METHOD UpdateOutput
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[//EncoderTerminalCounter := EncoderTerminal.CounterValue;
-//EncoderTerminalScaledCounter := _EncoderTerminalCounterHandler.ScaledCounterValue;
-	
-
-	
-]]></ST>
-      </Implementation>
-    </Method>
     <Method Name="UpdatePositionIndex" Id="{a5d6f9cb-c60c-09eb-2c8e-d746650ee0f3}">
       <Declaration><![CDATA[METHOD PRIVATE UpdatePositionIndex
 ]]></Declaration>

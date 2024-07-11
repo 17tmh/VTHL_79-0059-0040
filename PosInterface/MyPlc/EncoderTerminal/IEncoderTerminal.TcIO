@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <Itf Name="IEncoderTerminal" Id="{25ea089d-e3f3-06ac-18f4-dbad352424ad}">
-    <Declaration><![CDATA[INTERFACE IEncoderTerminal
+    <Declaration><![CDATA[INTERFACE IEncoderTerminal EXTENDS IEmpty
 ]]></Declaration>
     <Property Name="CounterValue" Id="{fe79f5f3-6ae8-0e96-2181-90d826729735}">
       <Declaration><![CDATA[PROPERTY PUBLIC CounterValue : UINT]]></Declaration>

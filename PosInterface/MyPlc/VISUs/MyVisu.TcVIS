@@ -263,11 +263,11 @@
                     </o>
                     <o>
                       <v n="Id">1649127785L</v>
-                      <v n="Value">169</v>
+                      <v n="Value">236</v>
                     </o>
                     <o>
                       <v n="Id">357335551L</v>
-                      <v n="Value">4</v>
+                      <v n="Value">6</v>
                     </o>
                     <o>
                       <v n="Id">2422045748L</v>
@@ -310,7 +310,7 @@
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">""</v>
+                      <v n="Value">"MAIN._App._EncoderController.EncoderTerminalCounterValue"</v>
                     </o>
                     <o>
                       <v n="Id">2597686782L</v>
@@ -424,15 +424,15 @@
                     </o>
                     <o>
                       <v n="Id">1649127785L</v>
-                      <v n="Value">193</v>
+                      <v n="Value">236</v>
                     </o>
                     <o>
                       <v n="Id">357335551L</v>
-                      <v n="Value">73</v>
+                      <v n="Value">76</v>
                     </o>
                     <o>
                       <v n="Id">2422045748L</v>
-                      <v n="Value">109</v>
+                      <v n="Value">86</v>
                     </o>
                     <o>
                       <v n="Id">2134141914L</v>
@@ -475,7 +475,7 @@
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">""</v>
+                      <v n="Value">"MAIN._App._ThrottleController.StepperTerminalVirtualAxisPosition"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -585,11 +585,11 @@
                     </o>
                     <o>
                       <v n="Id">1649127785L</v>
-                      <v n="Value">168</v>
+                      <v n="Value">236</v>
                     </o>
                     <o>
                       <v n="Id">357335551L</v>
-                      <v n="Value">37</v>
+                      <v n="Value">39</v>
                     </o>
                     <o>
                       <v n="Id">2422045748L</v>
@@ -632,7 +632,7 @@
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">""</v>
+                      <v n="Value">"MAIN._App._EncoderController.EncoderControllerScaledCounterValue"</v>
                     </o>
                     <o>
                       <v n="Id">2597686782L</v>
@@ -710,15 +710,15 @@
                     </o>
                     <o>
                       <v n="Id">1649127785L</v>
-                      <v n="Value">31</v>
+                      <v n="Value">17</v>
                     </o>
                     <o>
                       <v n="Id">357335551L</v>
-                      <v n="Value">71</v>
+                      <v n="Value">76</v>
                     </o>
                     <o>
                       <v n="Id">2422045748L</v>
-                      <v n="Value">150</v>
+                      <v n="Value">218</v>
                     </o>
                     <o>
                       <v n="Id">2134141914L</v>
@@ -726,7 +726,7 @@
                     </o>
                     <o>
                       <v n="Id">390574330L</v>
-                      <v n="Value">"Stepper virtual axis position"</v>
+                      <v n="Value">"StepperTerminal  VirtualAxisPosition"</v>
                     </o>
                     <o>
                       <v n="Id">3729828405L</v>
@@ -769,7 +769,7 @@
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
-                      <v n="Value">"919"</v>
+                      <v n="Value">"761"</v>
                     </o>
                   </l>
                 </o>
@@ -839,15 +839,15 @@
                     </o>
                     <o>
                       <v n="Id">1649127785L</v>
-                      <v n="Value">331</v>
+                      <v n="Value">349</v>
                     </o>
                     <o>
                       <v n="Id">357335551L</v>
-                      <v n="Value">73</v>
+                      <v n="Value">7</v>
                     </o>
                     <o>
                       <v n="Id">2422045748L</v>
-                      <v n="Value">69</v>
+                      <v n="Value">171</v>
                     </o>
                     <o>
                       <v n="Id">2134141914L</v>
@@ -855,7 +855,7 @@
                     </o>
                     <o>
                       <v n="Id">390574330L</v>
-                      <v n="Value">"Warning"</v>
+                      <v n="Value">"StepperTerminal HasWarning"</v>
                     </o>
                     <o>
                       <v n="Id">3729828405L</v>
@@ -898,7 +898,7 @@
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
-                      <v n="Value">"223"</v>
+                      <v n="Value">"688"</v>
                     </o>
                   </l>
                 </o>
@@ -968,15 +968,15 @@
                     </o>
                     <o>
                       <v n="Id">1649127785L</v>
-                      <v n="Value">330</v>
+                      <v n="Value">349</v>
                     </o>
                     <o>
                       <v n="Id">357335551L</v>
-                      <v n="Value">107</v>
+                      <v n="Value">39</v>
                     </o>
                     <o>
                       <v n="Id">2422045748L</v>
-                      <v n="Value">61</v>
+                      <v n="Value">159</v>
                     </o>
                     <o>
                       <v n="Id">2134141914L</v>
@@ -984,7 +984,7 @@
                     </o>
                     <o>
                       <v n="Id">390574330L</v>
-                      <v n="Value">"Error"</v>
+                      <v n="Value">"StepperTerminal HasError"</v>
                     </o>
                     <o>
                       <v n="Id">3729828405L</v>
@@ -1027,7 +1027,7 @@
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
-                      <v n="Value">"428"</v>
+                      <v n="Value">"676"</v>
                     </o>
                   </l>
                 </o>
@@ -1065,11 +1065,11 @@
                     </o>
                     <o>
                       <v n="Id">1649127785L</v>
-                      <v n="Value">411</v>
+                      <v n="Value">535</v>
                     </o>
                     <o>
                       <v n="Id">357335551L</v>
-                      <v n="Value">77</v>
+                      <v n="Value">6</v>
                     </o>
                     <o>
                       <v n="Id">2422045748L</v>
@@ -1117,7 +1117,7 @@
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">""</v>
+                      <v n="Value">"MAIN._App._ThrottleController.StepperTerminalHasWarning"</v>
                     </o>
                     <o>
                       <v n="Id">2597686782L</v>
@@ -1159,11 +1159,11 @@
                     </o>
                     <o>
                       <v n="Id">1649127785L</v>
-                      <v n="Value">410</v>
+                      <v n="Value">534</v>
                     </o>
                     <o>
                       <v n="Id">357335551L</v>
-                      <v n="Value">111</v>
+                      <v n="Value">40</v>
                     </o>
                     <o>
                       <v n="Id">2422045748L</v>
@@ -1211,7 +1211,7 @@
                     </o>
                     <o>
                       <v n="Id">743958181L</v>
-                      <v n="Value">""</v>
+                      <v n="Value">"MAIN._App._ThrottleController.StepperTerminalHasError"</v>
                     </o>
                     <o>
                       <v n="Id">2597686782L</v>
@@ -1293,7 +1293,7 @@
                     </o>
                     <o>
                       <v n="Id">2422045748L</v>
-                      <v n="Value">122</v>
+                      <v n="Value">160</v>
                     </o>
                     <o>
                       <v n="Id">2134141914L</v>
@@ -1301,7 +1301,7 @@
                     </o>
                     <o>
                       <v n="Id">390574330L</v>
-                      <v n="Value">"Encoder counter"</v>
+                      <v n="Value">"EncoderTerminal Counter"</v>
                     </o>
                     <o>
                       <v n="Id">3729828405L</v>
@@ -1344,7 +1344,7 @@
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
-                      <v n="Value">"317"</v>
+                      <v n="Value">"34"</v>
                     </o>
                   </l>
                 </o>
@@ -1414,15 +1414,15 @@
                     </o>
                     <o>
                       <v n="Id">1649127785L</v>
-                      <v n="Value">27</v>
+                      <v n="Value">15</v>
                     </o>
                     <o>
                       <v n="Id">357335551L</v>
-                      <v n="Value">35</v>
+                      <v n="Value">34</v>
                     </o>
                     <o>
                       <v n="Id">2422045748L</v>
-                      <v n="Value">134</v>
+                      <v n="Value">204</v>
                     </o>
                     <o>
                       <v n="Id">2134141914L</v>
@@ -1430,7 +1430,7 @@
                     </o>
                     <o>
                       <v n="Id">390574330L</v>
-                      <v n="Value">"Encoder scaled counter"</v>
+                      <v n="Value">"EncoderController ScaledCounter"</v>
                     </o>
                     <o>
                       <v n="Id">3729828405L</v>
@@ -1473,7 +1473,7 @@
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
-                      <v n="Value">"587"</v>
+                      <v n="Value">"887"</v>
                     </o>
                   </l>
                 </o>
@@ -1543,15 +1543,15 @@
                     </o>
                     <o>
                       <v n="Id">1649127785L</v>
-                      <v n="Value">19</v>
+                      <v n="Value">20</v>
                     </o>
                     <o>
                       <v n="Id">357335551L</v>
-                      <v n="Value">107</v>
+                      <v n="Value">112</v>
                     </o>
                     <o>
                       <v n="Id">2422045748L</v>
-                      <v n="Value">150</v>
+                      <v n="Value">185</v>
                     </o>
                     <o>
                       <v n="Id">2134141914L</v>
@@ -1559,7 +1559,7 @@
                     </o>
                     <o>
                       <v n="Id">390574330L</v>
-                      <v n="Value">"Stepper counter value"</v>
+                      <v n="Value">"StepperTerminal CounterValue"</v>
                     </o>
                     <o>
                       <v n="Id">3729828405L</v>
@@ -1602,7 +1602,7 @@
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
-                      <v n="Value">"785"</v>
+                      <v n="Value">"251"</v>
                     </o>
                   </l>
                 </o>
@@ -1708,15 +1708,15 @@
                     </o>
                     <o>
                       <v n="Id">1649127785L</v>
-                      <v n="Value">192</v>
+                      <v n="Value">235</v>
                     </o>
                     <o>
                       <v n="Id">357335551L</v>
-                      <v n="Value">112</v>
+                      <v n="Value">113</v>
                     </o>
                     <o>
                       <v n="Id">2422045748L</v>
-                      <v n="Value">109</v>
+                      <v n="Value">85</v>
                     </o>
                     <o>
                       <v n="Id">2134141914L</v>
@@ -1759,7 +1759,7 @@
                     </o>
                     <o>
                       <v n="Id">2477733581L</v>
-                      <v n="Value">""</v>
+                      <v n="Value">"MAIN._App._ThrottleController.StepperTerminalCounterValue"</v>
                     </o>
                     <o>
                       <v n="Id">823443203L</v>
@@ -1967,12 +1967,12 @@
             <d2 n="Size" ckt="Int32" cvt="VisualObjectSize">
               <v>0</v>
               <o>
-                <v n="Width">439</v>
+                <v n="Width">563</v>
                 <v n="Height">214</v>
               </o>
               <v>1</v>
               <o>
-                <v n="Width">439</v>
+                <v n="Width">563</v>
                 <v n="Height">215</v>
               </o>
             </d2>

@@ -11,7 +11,8 @@ END_VAR]]></Declaration>
       <ST><![CDATA[]]></ST>
     </Implementation>
     <Method Name="EnterStateError" Id="{99521c87-3278-0dce-099b-12a1f73c99de}">
-      <Declaration><![CDATA[METHOD PROTECTED ABSTRACT EnterStateError
+      <Declaration><![CDATA[METHOD PROTECTED EnterStateError
+
 VAR_INPUT
 	InputError : ErrorStruct;
 END_VAR]]></Declaration>
@@ -21,7 +22,7 @@ _State := StepperTerminalControllerState.Error;]]></ST>
       </Implementation>
     </Method>
     <Method Name="EnterStateIdle" Id="{24d97dfc-802c-0186-0def-206de1529864}">
-      <Declaration><![CDATA[METHOD PROTECTED ABSTRACT EnterStateIdle
+      <Declaration><![CDATA[METHOD PROTECTED EnterStateIdle
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_ErrorHelper.ClearError();

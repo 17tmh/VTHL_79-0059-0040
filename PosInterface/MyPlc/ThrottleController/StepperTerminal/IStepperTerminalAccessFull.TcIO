@@ -6,6 +6,7 @@
 											 IStepperTerminalAccessTravelCommander,
 											 IStepperTerminalAccessCounterHandler,
 											 IStepperTerminalAccessResetter
+//											 IStepperTerminalAccessReduceTorqueHandler
 ]]></Declaration>
     <Property Name="HasError" Id="{284d72b0-f19a-0baa-2d20-0598b8017c83}">
       <Declaration><![CDATA[PROPERTY HasError : BOOL]]></Declaration>

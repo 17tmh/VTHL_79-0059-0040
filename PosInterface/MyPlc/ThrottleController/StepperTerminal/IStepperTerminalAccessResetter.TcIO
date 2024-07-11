@@ -3,12 +3,12 @@
   <Itf Name="IStepperTerminalAccessResetter" Id="{43477b81-13e6-0cab-286f-0a9b6bf159ee}">
     <Declaration><![CDATA[INTERFACE IStepperTerminalAccessResetter EXTENDS IEmpty
 ]]></Declaration>
-    <Property Name="Enable" Id="{bacf19ab-2cc8-0ade-075d-ae6d9fc26868}">
-      <Declaration><![CDATA[PROPERTY Enable : BOOL]]></Declaration>
-      <Get Name="Get" Id="{6cfe74d7-90c2-09c9-00b8-d3fa8e629381}">
+    <Property Name="Reset" Id="{dca22332-2029-0555-0ce0-708849790945}">
+      <Declaration><![CDATA[PROPERTY Reset : BOOL]]></Declaration>
+      <Get Name="Get" Id="{b49aac64-f0b5-04d2-3481-98418a14ff43}">
         <Declaration><![CDATA[]]></Declaration>
       </Get>
-      <Set Name="Set" Id="{6a7c2638-9705-0d69-1c89-8fc78856d916}">
+      <Set Name="Set" Id="{77cfee58-bf0e-0cae-0d5e-3a642b8ba9a3}">
         <Declaration><![CDATA[]]></Declaration>
       </Set>
     </Property>

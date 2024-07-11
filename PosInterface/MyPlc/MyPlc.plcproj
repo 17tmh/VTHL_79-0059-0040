@@ -24,13 +24,10 @@
     <Compile Include="Application\App.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Application\EncoderController.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="Application\MAIN.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Application\ThrottleController.TcPOU">
+    <Compile Include="EncoderController\EncoderController.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="EncoderController\EncoderTerminal\EL5101_Standard16Bit.TcPOU">
@@ -85,6 +82,9 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ThrottleController\StepperTerminal\StepperTerminalTravelCommanderState.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\ThrottleController.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\Assert.TcPOU">

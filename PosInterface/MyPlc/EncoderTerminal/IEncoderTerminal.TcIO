@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <Itf Name="IEncoderTerminal" Id="{25ea089d-e3f3-06ac-18f4-dbad352424ad}">
+    <Declaration><![CDATA[INTERFACE IEncoderTerminal
+]]></Declaration>
+    <Property Name="CounterValue" Id="{fe79f5f3-6ae8-0e96-2181-90d826729735}">
+      <Declaration><![CDATA[PROPERTY PUBLIC CounterValue : UINT]]></Declaration>
+      <Get Name="Get" Id="{2d913e98-979d-0150-381a-cfd75d509930}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+    </Property>
+    <Property Name="SetCounterBit" Id="{9c0b5fff-a037-096c-1899-fb3e8d5e74f8}">
+      <Declaration><![CDATA[PROPERTY PUBLIC SetCounterBit : BOOL]]></Declaration>
+      <Get Name="Get" Id="{9fe8a36c-2d5d-0851-093f-9fbfb0df04ef}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+      <Set Name="Set" Id="{af2e9660-fd19-033d-2396-404c881961d0}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Set>
+    </Property>
+    <Property Name="SetCounterValue" Id="{cd1e590a-2798-0ac3-0576-fdb1693c2a14}">
+      <Declaration><![CDATA[PROPERTY PUBLIC SetCounterValue : UINT]]></Declaration>
+      <Get Name="Get" Id="{9c03ae22-f372-0bf7-0876-225b019e8c9e}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Get>
+      <Set Name="Set" Id="{b3731ddf-0f4d-0fc2-19f0-79109364f5cd}">
+        <Declaration><![CDATA[]]></Declaration>
+      </Set>
+    </Property>
+  </Itf>
+</TcPlcObject>

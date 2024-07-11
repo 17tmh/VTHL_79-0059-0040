@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <POU Name="EL5101_Standard16Bit" Id="{aa5aa379-9ca8-00e3-2a2c-65aea07ab5e7}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK EL5101_Standard16Bit
+    <Declaration><![CDATA[FUNCTION_BLOCK EL5101_Standard16Bit IMPLEMENTS IEncoderTerminal
 
 VAR
 	Data: MDP5001_511_38233583;
@@ -62,11 +62,11 @@ END_VAR
       <Implementation>
         <ST><![CDATA[CASE State OF
 	0:
-		Data.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Set_counter_value := CounterValue;
-		Data.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := TRUE;
+		SetCounterValue := CounterValue;
+		SetCounterBit := TRUE;
 		IncInt(State);
 	1:
-		Data.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := FALSE;
+		SetCounterBit := FALSE;
 		State := 0;
 		SetCounter := TRUE;
 		RETURN;
@@ -75,5 +75,35 @@ END_CASE
 SetCounter := FALSE;]]></ST>
       </Implementation>
     </Method>
+    <Property Name="SetCounterBit" Id="{81945d21-19b3-03a7-2a3f-9a3b559968d4}">
+      <Declaration><![CDATA[PROPERTY PUBLIC SetCounterBit : BOOL]]></Declaration>
+      <Get Name="Get" Id="{eab53e06-1515-06b9-2c63-4305c0b331dd}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[SetCounterBit := Data.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{e43fe8e9-13d6-0e2e-326e-06ea22049c32}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Data.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Control.Set_counter := SetCounterBit;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="SetCounterValue" Id="{b8d44759-2da9-0890-1949-0731e870723b}">
+      <Declaration><![CDATA[PROPERTY PUBLIC SetCounterValue : UINT]]></Declaration>
+      <Get Name="Get" Id="{1bd72263-d790-01c7-266c-018defecdd17}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[SetCounterValue := Data.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Set_counter_value;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{5ab6699e-b5d0-025d-0373-ebd4473f3e80}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Data.MDP5001_511_Output.MDP5001_511_ENC_Control_compact_Set_counter_value := SetCounterValue;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
   </POU>
 </TcPlcObject>

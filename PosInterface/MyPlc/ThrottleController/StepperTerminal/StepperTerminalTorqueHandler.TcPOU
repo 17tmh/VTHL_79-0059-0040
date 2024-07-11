@@ -1,0 +1,188 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="StepperTerminalTorqueHandler" Id="{af21672a-e374-0ea4-0709-ba72eee42e24}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK StepperTerminalTorqueHandler EXTENDS StepperTerminalController
+
+VAR
+	_StepperTerminal : IStepperTerminalAccessReduceTorqueHandler;
+    _ReduceProcess : TwoStepProcess;
+	_UseDefaultProcess : TwoStepProcess;
+END_VAR
+
+VAR CONSTANT
+	_ErrorFailedReduce : ErrorStruct := (Id := 1, Text := 'Failed to reduce torque');
+	_ErrorFailedUseDefault : ErrorStruct := (Id := 2, Text := 'Failed to use default torque');
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Property Name="CanReduce" Id="{28ea4c96-e5e4-0e87-02e2-5e9ab03e11d7}">
+      <Declaration><![CDATA[PROPERTY CanReduce : BOOL]]></Declaration>
+      <Get Name="Get" Id="{e8394006-d0e8-0f73-0df6-3049d145b0d6}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanReduce :=    (_State = StepperTerminalControllerState.Idle)
+                        OR (_State = StepperTerminalControllerState.BusyClearReduceTorque);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="CanUseDefault" Id="{1a87be37-51b2-02fa-1d8a-22507e1a2b59}">
+      <Declaration><![CDATA[PROPERTY CanUseDefault : BOOL]]></Declaration>
+      <Get Name="Get" Id="{55496be9-8daf-04ef-23de-eab5a831ef2d}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanUseDefault :=    (_State = StepperTerminalControllerState.Idle)
+                      OR (_State = StepperTerminalControllerState.BusySetReduceTorque);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Method Name="EnterStateError" Id="{e6d6073f-e7f7-0eec-1966-fa029c9029d7}">
+      <Declaration><![CDATA[METHOD PROTECTED EnterStateError
+VAR_INPUT
+	InputError : ErrorStruct;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[SUPER^.EnterStateError(InputError);]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="EnterStateIdle" Id="{ca0254d0-66b1-08cd-2ff8-ccf5f4bd84fa}">
+      <Declaration><![CDATA[METHOD PROTECTED EnterStateIdle
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_StepperTerminal.SetCounterValue := 0;
+_StepperTerminal.SetCounter := FALSE;
+
+_SetCounterProcess.Reset();
+_SetCounterValueStored := 0;
+
+SUPER^.EnterStateIdle();]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Init" Id="{4557fc37-20e2-052b-0614-d5384be28e25}">
+      <Declaration><![CDATA[METHOD Init
+
+VAR_INPUT
+	StepperTerminal : IStepperTerminalAccessReduceTorqueHandler;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE _State OF
+	
+	StepperTerminalControllerState.Undefined:
+	
+		Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
+		_StepperTerminal := StepperTerminal;
+	
+		_ReduceProcess.TimeoutStep1 := Globals.TimeZero;
+		_ReduceProcess.TimeoutStep2 := Globals.Time1Second;
+		
+		_UseDefaultProcess.TimeoutStep1 := Globals.TimeZero;
+		_UseDefaultProcess.TimeoutStep2 := Globals.Time1Second;
+		
+		EnterStateIdle();
+
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Reduce" Id="{1285df6e-2101-096f-0b4b-4ae70097884b}">
+      <Declaration><![CDATA[METHOD PUBLIC Reduce
+
+VAR_INPUT
+	SetCounterValue : UDINT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE _State OF
+
+	StepperTerminalControllerState.Idle:
+		_SetCounterValueStored := SetCounterValue;
+		_State := StepperTerminalControllerState.BusySetCounter;
+
+	StepperTerminalControllerState.BusySetCounter:
+		IF(SetCounterValue <> _SetCounterValueStored) THEN
+			EnterStateError(_ErrorSetCounterValueChanged);
+			RETURN;
+		END_IF
+	
+		_SetCounterProcess.Run(TRUE, _StepperTerminal.CounterValue = _SetCounterValueStored);
+		
+		CASE _SetCounterProcess.State OF
+			MultiStepProcessState.Step1Okay:
+				_StepperTerminal.SetCounterValue := _SetCounterValueStored;
+				_StepperTerminal.SetCounter := TRUE;
+			MultiStepProcessState.Step2Okay:
+				_State := StepperTerminalControllerState.DoneSetCounter;
+			MultiStepProcessState.Step1Timeout:
+				EnterStateError(_ErrorNotReady);
+			MultiStepProcessState.Step2Timeout:
+				EnterStateError(_ErrorFailedSettingCounter);
+		END_CASE
+
+ELSE
+	
+	Globals._Assert.IsTrue(IsInitialized());
+	
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Reset" Id="{8e5109aa-1e9c-0bf6-15be-464bbf2c58ec}">
+      <Declaration><![CDATA[METHOD Reset
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE _State OF
+	
+	StepperTerminalControllerState.DoneSetCounter:
+		EnterStateIdle();
+
+	StepperTerminalControllerState.Error:
+		EnterStateIdle();
+
+ELSE
+	
+	Globals._Assert.IsTrue(IsInitialized());
+
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="UseDefault" Id="{98828995-1aba-0f45-278d-b326d667a0aa}">
+      <Declaration><![CDATA[METHOD PUBLIC UseDefault
+
+VAR_INPUT
+	SetCounterValue : UDINT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE _State OF
+
+	StepperTerminalControllerState.Idle:
+		_SetCounterValueStored := SetCounterValue;
+		_State := StepperTerminalControllerState.BusySetCounter;
+
+	StepperTerminalControllerState.BusySetCounter:
+		IF(SetCounterValue <> _SetCounterValueStored) THEN
+			EnterStateError(_ErrorSetCounterValueChanged);
+			RETURN;
+		END_IF
+	
+		_SetCounterProcess.Run(TRUE, _StepperTerminal.CounterValue = _SetCounterValueStored);
+		
+		CASE _SetCounterProcess.State OF
+			MultiStepProcessState.Step1Okay:
+				_StepperTerminal.SetCounterValue := _SetCounterValueStored;
+				_StepperTerminal.SetCounter := TRUE;
+			MultiStepProcessState.Step2Okay:
+				_State := StepperTerminalControllerState.DoneSetCounter;
+			MultiStepProcessState.Step1Timeout:
+				EnterStateError(_ErrorNotReady);
+			MultiStepProcessState.Step2Timeout:
+				EnterStateError(_ErrorFailedSettingCounter);
+		END_CASE
+
+ELSE
+	
+	Globals._Assert.IsTrue(IsInitialized());
+	
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

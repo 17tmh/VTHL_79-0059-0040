@@ -22,7 +22,12 @@ TYPE StepperTerminalControllerState :
 	DoneSetCalibrated,
 	BusyClearCalibrated,
 	DoneClearCalibrated,
-	Positioning
+	Positioning,
+	
+	BusyReduce,
+	DoneReduce,
+	BusyUseDefault,
+	DoneUseDefault
 );
 END_TYPE
 ]]></Declaration>

@@ -85,6 +85,9 @@
     <Compile Include="ThrottleController\StepperTerminal\StepperTerminalController.TcPOU">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="ThrottleController\StepperTerminal\StepperTerminalTorqueHandler.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="ThrottleController\StepperTerminal\StepperTerminalResetter.TcPOU">
       <SubType>Code</SubType>
     </Compile>

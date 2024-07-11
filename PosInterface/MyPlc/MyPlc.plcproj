@@ -70,6 +70,9 @@
     <Compile Include="ThrottleController\StepperTerminal\IStepperTerminalAccessFull.TcIO">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="ThrottleController\StepperTerminal\IStepperTerminalAccessReducedCurrenHandler.TcIO">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="ThrottleController\StepperTerminal\IStepperTerminalAccessTravelCommander.TcIO">
       <SubType>Code</SubType>
     </Compile>

@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="StepperTerminalController" Id="{abb1fcc4-33ed-0938-0d50-19b4e39bbe54}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK ABSTRACT StepperTerminalController
+
+VAR
+	_State : StepperTerminalControllerState;
+	_ErrorHelper : ErrorHelper;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="EnterStateError" Id="{99521c87-3278-0dce-099b-12a1f73c99de}">
+      <Declaration><![CDATA[METHOD PROTECTED EnterStateError
+VAR_INPUT
+	InputError : ErrorStruct;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_ErrorHelper.Error := InputError;
+_State := StepperTerminalControllerState.Error;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="EnterStateIdle" Id="{24d97dfc-802c-0186-0def-206de1529864}">
+      <Declaration><![CDATA[METHOD PROTECTED ABSTRACT EnterStateIdle
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="Error" Id="{7f9bd69f-5947-0def-0d3b-53960ec0a5ac}">
+      <Declaration><![CDATA[PROPERTY Error : ErrorStruct]]></Declaration>
+      <Get Name="Get" Id="{7c12b5e4-d728-0fa1-1562-acffb4be3008}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Error := _ErrorHelper.Error;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Method Name="Reset" Id="{d2377afe-d09e-0d2d-3b81-bac6aa783db8}">
+      <Declaration><![CDATA[METHOD ABSTRACT Reset
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="State" Id="{70889da1-6ed5-0524-2609-c52a23e666f0}">
+      <Declaration><![CDATA[PROPERTY State : StepperTerminalControllerState]]></Declaration>
+      <Get Name="Get" Id="{8e942b0f-ddbf-034b-38f0-78272102fe58}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[State := _State;
+]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+  </POU>
+</TcPlcObject>

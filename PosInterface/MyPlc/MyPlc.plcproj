@@ -82,6 +82,9 @@
     <Compile Include="ThrottleController\StepperTerminal\StepperTerminalCounterHandlerIsCounterValueResult.TcDUT">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="ThrottleController\StepperTerminal\StepperTerminalController.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="ThrottleController\StepperTerminal\StepperTerminalResetter.TcPOU">
       <SubType>Code</SubType>
     </Compile>

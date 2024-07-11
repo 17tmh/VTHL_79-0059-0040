@@ -44,8 +44,10 @@ END_VAR
 VAR_OUTPUT
 	StepperTerminalReset : BOOL;
 	StepperTerminalEnable : BOOL;
-	StepperTerminalExecute : BOOL;	
-
+	StepperTerminalExecute : BOOL;
+	StepperTerminalReduceTorque : BOOL;
+	
+	StepperTerminalHasTorqueReduced : BOOL;
 	StepperTerminalHasError : BOOL;
 	StepperTerminalHasWarning : BOOL;
 	StepperTerminalIsBusy : BOOL;
@@ -191,7 +193,9 @@ _TerminalCoeAccessor.Init(EthercatMasterNetId, EthercatSlaveAddress);]]></ST>
         <ST><![CDATA[StepperTerminalReset := _StepperTerminal.Reset;
 StepperTerminalEnable := _StepperTerminal.Enable;
 StepperTerminalExecute := _StepperTerminal.Execute;
+StepperTerminalReduceTorque := _StepperTerminal.ReduceTorque;
 
+StepperTerminalHasTorqueReduced := _StepperTerminal.HasTorqueReduced;
 StepperTerminalHasError := _StepperTerminal.HasError;
 StepperTerminalHasWarning := _StepperTerminal.HasWarning;
 StepperTerminalIsInTarget := _StepperTerminal.IsInTarget;

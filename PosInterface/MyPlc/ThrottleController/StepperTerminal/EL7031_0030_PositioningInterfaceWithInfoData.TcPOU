@@ -82,12 +82,20 @@ END_VAR
     <Property Name="HasError" Id="{90377f86-7b97-066e-18f5-7632c14b1352}">
       <Declaration><![CDATA[PROPERTY HasError : BOOL]]></Declaration>
       <Get Name="Get" Id="{7f86fb86-41e7-0613-20a0-2926d95a67c3}">
-        <Declaration><![CDATA[VAR
-END_VAR
-]]></Declaration>
+        <Declaration><![CDATA[]]></Declaration>
         <Implementation>
           <ST><![CDATA[HasError :=    Data.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Error
          OR Data.MDP5001_300_511_703_704_Input.MDP5001_703_STM_Status_Error;
+]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="HasTorqueReduced" Id="{8d86ccfd-8357-0efc-2721-0fe1527e1ef6}">
+      <Declaration><![CDATA[PROPERTY HasTorqueReduced : BOOL]]></Declaration>
+      <Get Name="Get" Id="{74a98dbf-0b27-0d81-0f82-4b01d5ae4584}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[HasTorqueReduced :=    Data.MDP5001_300_511_703_704_Input.MDP5001_703_STM_Status_Torque_reduced;
 ]]></ST>
         </Implementation>
       </Get>
@@ -158,6 +166,21 @@ END_VAR
           <ST><![CDATA[IsReadyToExecute := Data.MDP5001_300_511_703_704_Input.MDP5001_704_POS_Status_Ready_to_execute;]]></ST>
         </Implementation>
       </Get>
+    </Property>
+    <Property Name="ReduceTorque" Id="{488c988c-da4c-0cf7-25d2-b0e19a07db15}">
+      <Declaration><![CDATA[PROPERTY ReduceTorque : BOOL]]></Declaration>
+      <Get Name="Get" Id="{fe8e46b3-1fdc-0f37-0e5c-2c88f54c71d8}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Reset := Data.MDP5001_300_511_703_704_Output.MDP5001_703_STM_Control_Reduce_torque;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{9976433d-1a01-0568-0c64-69210d114114}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Data.MDP5001_300_511_703_704_Output.MDP5001_703_STM_Control_Reduce_torque := Reset;]]></ST>
+        </Implementation>
+      </Set>
     </Property>
     <Property Name="Reset" Id="{078e96d1-94ed-0fd2-18f7-22fe1640df99}">
       <Declaration><![CDATA[PROPERTY Reset : BOOL]]></Declaration>

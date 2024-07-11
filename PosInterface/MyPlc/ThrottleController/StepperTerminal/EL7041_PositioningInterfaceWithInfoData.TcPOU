@@ -91,6 +91,15 @@ END_VAR
         </Implementation>
       </Get>
     </Property>
+    <Property Name="HasTorqueReduced" Id="{11ab5ba9-44c6-0e49-316b-c84b002b34d1}">
+      <Declaration><![CDATA[PROPERTY HasTorqueReduced : BOOL]]></Declaration>
+      <Get Name="Get" Id="{97191bd6-b8bb-08f2-05e3-c063d781b8d7}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[HasTorqueReduced :=    Data.MDP5001_511_703_704_Input.MDP5001_703_STM_Status_Status.Torque_reduced;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Property Name="HasWarning" Id="{0ba9da6f-6d85-0769-28ac-8e6342a91cea}">
       <Declaration><![CDATA[PROPERTY HasWarning : BOOL]]></Declaration>
       <Get Name="Get" Id="{29705f96-b01b-0bac-0451-44b705118650}">
@@ -157,6 +166,21 @@ END_VAR
           <ST><![CDATA[IsReadyToExecute := Data.MDP5001_511_703_704_Input.MDP5001_704_POS_Status_Status.Ready_to_execute;]]></ST>
         </Implementation>
       </Get>
+    </Property>
+    <Property Name="ReduceTorque" Id="{e289f9d2-9cd1-050e-1737-13eab76ae1d4}">
+      <Declaration><![CDATA[PROPERTY ReduceTorque : BOOL]]></Declaration>
+      <Get Name="Get" Id="{41af7a78-cc5d-0b61-1b8c-1b5cb018473a}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[ReduceTorque := Data.MDP5001_511_703_704_Output.MDP5001_703_STM_Control_Control.Reduce_torque;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{215c7024-687b-0d5b-175b-4c329b77af43}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Data.MDP5001_511_703_704_Output.MDP5001_703_STM_Control_Control.Reduce_torque := ReduceTorque;]]></ST>
+        </Implementation>
+      </Set>
     </Property>
     <Property Name="Reset" Id="{6e410602-7054-075d-00c9-7a5f30752695}">
       <Declaration><![CDATA[PROPERTY Reset : BOOL]]></Declaration>

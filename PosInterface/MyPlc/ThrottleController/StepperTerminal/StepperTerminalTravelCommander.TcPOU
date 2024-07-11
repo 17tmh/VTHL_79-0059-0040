@@ -6,7 +6,7 @@ FUNCTION_BLOCK StepperTerminalTravelCommander
 
 VAR
 	_StepperTerminal : IStepperTerminalAccessTravelCommander;
-	_State : StepperTerminalState;
+	_State : StepperTerminalControllerState;
 	
 	_SetCalibratedProcess : TwoStepProcess;
 	_ClearCalibratedProcess : TwoStepProcess;
@@ -35,8 +35,8 @@ END_VAR]]></Declaration>
       <Get Name="Get" Id="{1b7f7082-f80a-02ee-3de3-bec6736cc039}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[CanClearCalibrated := 	(_State = StepperTerminalState.Idle)
-			         OR (_State = StepperTerminalState.BusyClearCalibrated);]]></ST>
+          <ST><![CDATA[CanClearCalibrated := 	(_State = StepperTerminalControllerState.Idle)
+			         OR (_State = StepperTerminalControllerState.BusyClearCalibrated);]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -45,7 +45,7 @@ END_VAR]]></Declaration>
       <Get Name="Get" Id="{f68bf929-f314-0089-2291-1ac3037f2971}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[CanRunPositioning := _State = StepperTerminalState.Positioning;]]></ST>
+          <ST><![CDATA[CanRunPositioning := _State = StepperTerminalControllerState.Positioning;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -54,8 +54,8 @@ END_VAR]]></Declaration>
       <Get Name="Get" Id="{42ae29cd-0cb5-06d9-107e-d76fcd6de713}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[CanSetCalibrated := 	(_State = StepperTerminalState.Idle)
-			         OR (_State = StepperTerminalState.BusySetCalibrated);]]></ST>
+          <ST><![CDATA[CanSetCalibrated := 	(_State = StepperTerminalControllerState.Idle)
+			         OR (_State = StepperTerminalControllerState.BusySetCalibrated);]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -64,7 +64,7 @@ END_VAR]]></Declaration>
       <Get Name="Get" Id="{7c9db05e-0dc0-064a-0c0f-28fab1bf0cb2}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[CanStartPositioning := _State = StepperTerminalState.Idle;]]></ST>
+          <ST><![CDATA[CanStartPositioning := _State = StepperTerminalControllerState.Idle;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -73,7 +73,7 @@ END_VAR]]></Declaration>
       <Get Name="Get" Id="{f0f76db8-583a-0c64-17b8-66660e34adaf}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[CanStopPositioning := _State = StepperTerminalState.Idle;]]></ST>
+          <ST><![CDATA[CanStopPositioning := _State = StepperTerminalControllerState.Idle;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -83,10 +83,10 @@ END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
-	StepperTerminalState.Idle:
-		_State := StepperTerminalState.BusyClearCalibrated;
+	StepperTerminalControllerState.Idle:
+		_State := StepperTerminalControllerState.BusyClearCalibrated;
 
-	StepperTerminalState.BusyClearCalibrated:
+	StepperTerminalControllerState.BusyClearCalibrated:
 		
 		_ClearCalibratedProcess.Run(_StepperTerminal.IsReadyToExecute, NOT _StepperTerminal.IsCalibrated);
 		
@@ -96,7 +96,7 @@ END_VAR]]></Declaration>
 				_StepperTerminal.Execute := TRUE;
 			MultiStepProcessState.Step2Okay:
 				_StepperTerminal.Execute := FALSE;
-				_State := StepperTerminalState.DoneClearCalibrated;
+				_State := StepperTerminalControllerState.DoneClearCalibrated;
 			
 			MultiStepProcessState.Step1Timeout:
 				EnterStateError(_ErrorNotReadyToExecute);
@@ -106,7 +106,7 @@ END_VAR]]></Declaration>
 
 ELSE
 	
-	Globals._Assert.IsTrue(_State <> StepperTerminalState.Undefined);
+	Globals._Assert.IsTrue(_State <> StepperTerminalControllerState.Undefined);
 
 END_CASE]]></ST>
       </Implementation>
@@ -120,7 +120,7 @@ END_VAR]]></Declaration>
         <ST><![CDATA[_StepperTerminal.Execute := FALSE;
 
 _ErrorHelper.Error := InputError;
-_State := StepperTerminalState.Error;]]></ST>
+_State := StepperTerminalControllerState.Error;]]></ST>
       </Implementation>
     </Method>
     <Method Name="EnterStateIdle" Id="{a7da1ba2-1ce4-08f3-2b21-0b17e7dd44d9}">
@@ -138,7 +138,7 @@ _ClearCalibratedProcess.Reset();
 _PositioningProcess.Reset();
 
 _ErrorHelper.ClearError();
-_State := StepperTerminalState.Idle;]]></ST>
+_State := StepperTerminalControllerState.Idle;]]></ST>
       </Implementation>
     </Method>
     <Property Name="Error" Id="{00253fc2-dbf7-0234-0010-d96e4fb17ce4}">
@@ -170,7 +170,7 @@ END_VAR
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
-	StepperTerminalState.Undefined:
+	StepperTerminalControllerState.Undefined:
 		Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
 		_StepperTerminal := StepperTerminal;
 		
@@ -209,18 +209,18 @@ END_CASE
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
-	StepperTerminalState.DoneSetCalibrated:
+	StepperTerminalControllerState.DoneSetCalibrated:
 		EnterStateIdle();
 
-	StepperTerminalState.DoneClearCalibrated:
+	StepperTerminalControllerState.DoneClearCalibrated:
 		EnterStateIdle();
 
-	StepperTerminalState.Error:
+	StepperTerminalControllerState.Error:
 		EnterStateIdle();
 
 ELSE
 	
-	Globals._Assert.IsTrue(_State <> StepperTerminalState.Undefined);
+	Globals._Assert.IsTrue(_State <> StepperTerminalControllerState.Undefined);
 
 END_CASE]]></ST>
       </Implementation>
@@ -236,7 +236,7 @@ END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
-	StepperTerminalState.Positioning:
+	StepperTerminalControllerState.Positioning:
 		
 		IF HasNewTargetPosition(TargetPosition) THEN
 			_StatePositioning := Active;
@@ -286,7 +286,7 @@ END_VAR]]></Declaration>
 		END_CASE
 ELSE
 	
-	Globals._Assert.IsTrue(_State <> StepperTerminalState.Undefined);
+	Globals._Assert.IsTrue(_State <> StepperTerminalControllerState.Undefined);
 
 END_CASE
 ]]></ST>
@@ -298,10 +298,10 @@ END_CASE
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
-	StepperTerminalState.Idle:
-		_State := StepperTerminalState.BusySetCalibrated;
+	StepperTerminalControllerState.Idle:
+		_State := StepperTerminalControllerState.BusySetCalibrated;
 
-	StepperTerminalState.BusySetCalibrated:
+	StepperTerminalControllerState.BusySetCalibrated:
 		
 		_SetCalibratedProcess.Run(_StepperTerminal.IsReadyToExecute,
 								  _StepperTerminal.IsCalibrated);
@@ -312,7 +312,7 @@ END_CASE
 				_StepperTerminal.Execute := TRUE;
 			MultiStepProcessState.Step2Okay:
 				_StepperTerminal.Execute := FALSE;
-				_State := StepperTerminalState.DoneSetCalibrated;
+				_State := StepperTerminalControllerState.DoneSetCalibrated;
 			
 			MultiStepProcessState.Step1Timeout:
 				EnterStateError(_ErrorNotReadyToExecute);
@@ -322,7 +322,7 @@ END_CASE
 
 ELSE
 	
-	Globals._Assert.IsTrue(_State <> StepperTerminalState.Undefined);
+	Globals._Assert.IsTrue(_State <> StepperTerminalControllerState.Undefined);
 
 END_CASE]]></ST>
       </Implementation>
@@ -349,19 +349,19 @@ _StepperTerminal.Deceleration := Acceleration;]]></ST>
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
-	StepperTerminalState.Idle:
+	StepperTerminalControllerState.Idle:
 		_StatePositioning := Active;
-		_State := StepperTerminalState.Positioning;
+		_State := StepperTerminalControllerState.Positioning;
 
 ELSE
 	
-	Globals._Assert.IsTrue(_State <> StepperTerminalState.Undefined);
+	Globals._Assert.IsTrue(_State <> StepperTerminalControllerState.Undefined);
 	
 END_CASE]]></ST>
       </Implementation>
     </Method>
     <Property Name="State" Id="{1f4e5f40-5758-0e54-162d-02c8b4df9820}">
-      <Declaration><![CDATA[PROPERTY State : StepperTerminalState]]></Declaration>
+      <Declaration><![CDATA[PROPERTY State : StepperTerminalControllerState]]></Declaration>
       <Get Name="Get" Id="{cf5d6ce5-a2a7-0df8-3f34-177f0d1db4be}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
@@ -377,12 +377,12 @@ END_CASE]]></ST>
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
-	StepperTerminalState.Positioning:
+	StepperTerminalControllerState.Positioning:
 		EnterStateIdle();
 		
 ELSE
 
-	Globals._Assert.IsTrue(_State <> StepperTerminalState.Undefined);	
+	Globals._Assert.IsTrue(_State <> StepperTerminalControllerState.Undefined);	
 
 END_CASE]]></ST>
       </Implementation>

@@ -5,7 +5,7 @@
 
 VAR
 	_StepperTerminal : IStepperTerminalAccessResetter;
-	_State : StepperTerminalState;
+	_State : StepperTerminalControllerState;
 	_ResetProcess : TwoStepProcess;
 	_ErrorHelper : ErrorHelper;
 END_VAR
@@ -21,8 +21,8 @@ END_VAR]]></Declaration>
       <Get Name="Get" Id="{d233332e-a51d-0198-19e9-8c9d9c95dd3b}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[CanResetTerminal :=    (_State = StepperTerminalState.Idle)
-                    OR (_State = StepperTerminalState.BusyResetTerminal);]]></ST>
+          <ST><![CDATA[CanResetTerminal :=    (_State = StepperTerminalControllerState.Idle)
+                    OR (_State = StepperTerminalControllerState.BusyResetTerminal);]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -34,7 +34,7 @@ END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[_ErrorHelper.Error := InputError;
 
-_State := StepperTerminalState.Error;]]></ST>
+_State := StepperTerminalControllerState.Error;]]></ST>
       </Implementation>
     </Method>
     <Method Name="EnterStateIdle" Id="{fa035276-94af-097b-1b70-bef0123d988a}">
@@ -47,7 +47,7 @@ _ResetProcess.Reset();
 
 _ErrorHelper.ClearError();
 
-_State := StepperTerminalState.Idle;]]></ST>
+_State := StepperTerminalControllerState.Idle;]]></ST>
       </Implementation>
     </Method>
     <Property Name="Error" Id="{33fab3a3-e633-0dd9-1a44-6f17aabd2349}">
@@ -69,7 +69,7 @@ END_VAR
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
-	StepperTerminalState.Undefined:
+	StepperTerminalControllerState.Undefined:
 	
 		Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
 		_StepperTerminal := StepperTerminal;
@@ -89,15 +89,15 @@ END_CASE
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
-	StepperTerminalState.DoneResetTerminal:
+	StepperTerminalControllerState.DoneResetTerminal:
 		EnterStateIdle();
 
-	StepperTerminalState.Error:
+	StepperTerminalControllerState.Error:
 		EnterStateIdle();
 
 ELSE
 	
-	Globals._Assert.IsTrue(_State <> StepperTerminalState.Undefined);
+	Globals._Assert.IsTrue(_State <> StepperTerminalControllerState.Undefined);
 
 END_CASE]]></ST>
       </Implementation>
@@ -108,10 +108,10 @@ END_CASE]]></ST>
       <Implementation>
         <ST><![CDATA[CASE _State OF
 	
-	StepperTerminalState.Idle:
-		_State := StepperTerminalState.BusyResetTerminal;
+	StepperTerminalControllerState.Idle:
+		_State := StepperTerminalControllerState.BusyResetTerminal;
 
-	StepperTerminalState.BusyResetTerminal:
+	StepperTerminalControllerState.BusyResetTerminal:
 		_ResetProcess.Run(TRUE, NOT _StepperTerminal.HasError);
 		Verify(_ResetProcess.State);
 		
@@ -120,20 +120,20 @@ END_CASE]]></ST>
 				_StepperTerminal.Reset := TRUE;
 			MultiStepProcessState.Step2Okay:
 				_StepperTerminal.Reset := FALSE;
-				_State := StepperTerminalState.DoneResetTerminal;
+				_State := StepperTerminalControllerState.DoneResetTerminal;
 			MultiStepProcessState.Step2Timeout:
 				EnterStateError(_ErrorFailedToReset);
 		END_CASE
 
 ELSE
 	
-	Globals._Assert.IsTrue(_State <> StepperTerminalState.Undefined);
+	Globals._Assert.IsTrue(_State <> StepperTerminalControllerState.Undefined);
 
 END_CASE]]></ST>
       </Implementation>
     </Method>
     <Property Name="State" Id="{37f61caa-613c-0153-0f12-cc863e27efe3}">
-      <Declaration><![CDATA[PROPERTY State : StepperTerminalState]]></Declaration>
+      <Declaration><![CDATA[PROPERTY State : StepperTerminalControllerState]]></Declaration>
       <Get Name="Get" Id="{3f0c5fd2-a931-03d9-23a6-116a0b5a9776}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>

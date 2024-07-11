@@ -77,7 +77,7 @@ END_VAR]]></Declaration>
       <ST><![CDATA[IF Reset THEN
 	IF _Resetter.CanResetTerminal THEN
 		_Resetter.ResetTerminal();
-	ELSIF _Resetter.State = StepperTerminalState.DoneResetTerminal THEN
+	ELSIF _Resetter.State = StepperTerminalControllerState.DoneResetTerminal THEN
 		_Resetter.Reset();
 		Reset := FALSE;
 	END_IF
@@ -105,7 +105,7 @@ END_IF
 IF Enable THEN
 	IF _Enabler.CanEnable THEN
 		_Enabler.Enable();
-	ELSIF _Enabler.State = StepperTerminalState.DoneEnable THEN
+	ELSIF _Enabler.State = StepperTerminalControllerState.DoneEnable THEN
 		_Enabler.Reset();
 		Enable := FALSE;
 	END_IF
@@ -123,7 +123,7 @@ IF SetCounter THEN
 		_CounterHandler.SetCounter(Counter);
 	END_IF
 	
-	IF _CounterHandler.State = StepperTerminalState.DoneSetCounter THEN
+	IF _CounterHandler.State = StepperTerminalControllerState.DoneSetCounter THEN
 		_CounterHandler.Reset();
 		SetCounter := FALSE;
 	END_IF
@@ -133,7 +133,7 @@ END_IF
 IF SetCalibrated THEN
 	IF _TravelCommander.CanSetCalibrated THEN
 		_TravelCommander.SetCalibrated();
-	ELSIF _TravelCommander.State = StepperTerminalState.DoneSetCalibrated THEN
+	ELSIF _TravelCommander.State = StepperTerminalControllerState.DoneSetCalibrated THEN
 		_TravelCommander.Reset();
 		SetCalibrated := FALSE;
 	END_IF
@@ -142,7 +142,7 @@ END_IF
 IF ClearCalibrated THEN
 	IF _TravelCommander.CanClearCalibrated THEN
 		_TravelCommander.ClearCalibrated();
-	ELSIF _TravelCommander.State = StepperTerminalState.DoneClearCalibrated THEN
+	ELSIF _TravelCommander.State = StepperTerminalControllerState.DoneClearCalibrated THEN
 		_TravelCommander.Reset();
 		ClearCalibrated := FALSE;
 	END_IF

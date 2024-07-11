@@ -126,7 +126,7 @@ Reset()</panel_attributes>
       <w>230</w>
       <h>40</h>
     </coordinates>
-    <panel_attributes>StepperTerminalCounterHandler
+    <panel_attributes>StepperTerminalResetter
 bg=green</panel_attributes>
     <additional_attributes/>
   </element>
@@ -139,7 +139,7 @@ bg=green</panel_attributes>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-SetCounter()</panel_attributes>
+DoReset()</panel_attributes>
     <additional_attributes>10.0;20.0;220.0;20.0</additional_attributes>
   </element>
   <element>
@@ -167,7 +167,7 @@ valign=top
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-SetCounter() [Loop]</panel_attributes>
+DoReset() [Loop]</panel_attributes>
     <additional_attributes>10.0;20.0;180.0;20.0</additional_attributes>
   </element>
   <element>
@@ -197,17 +197,5 @@ valign=top
     <panel_attributes>lt=-&gt;
 Reset()</panel_attributes>
     <additional_attributes>540.0;20.0;10.0;20.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>530</x>
-      <y>250</y>
-      <w>250</w>
-      <h>80</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-IsCounterValue()</panel_attributes>
-    <additional_attributes>10.0;10.0;130.0;10.0;130.0;60.0;10.0;60.0</additional_attributes>
   </element>
 </diagram>

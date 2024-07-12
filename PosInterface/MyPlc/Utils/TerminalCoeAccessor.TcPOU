@@ -26,16 +26,11 @@ END_VAR]]></Declaration>
       <Declaration><![CDATA[METHOD Acknowledge
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE _State OF
-	
-	TerminalCoeAccessorState.Done:
-		EnterStateIdle();
-		
-ELSE
-	
-	Globals._Assert.IsTrue(_State <> TerminalCoeAccessorState.Undefined);
+        <ST><![CDATA[Globals._Assert.IsTrue(IsDefined());
 
-END_CASE]]></ST>
+IF _State = TerminalCoeAccessorState.Done THEN
+	EnterStateIdle();
+END_IF]]></ST>
       </Implementation>
     </Method>
     <Property Name="BufferBool" Id="{9466c8b7-c027-0a30-360b-d494b0794940}">
@@ -113,7 +108,10 @@ _State := TerminalCoeAccessorState.Error;]]></ST>
       <Declaration><![CDATA[METHOD PRIVATE EnterStateIdle
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_CoESdoWriterReaderErrorId := 0;
+        <ST><![CDATA[_CoESdoWriter(bExecute := FALSE);
+_CoESdoReader(bExecute := FALSE);
+
+_CoESdoWriterReaderErrorId := 0;
 
 _BufferBool := FALSE;
 _BufferUint := 0;
@@ -139,22 +137,22 @@ VAR_INPUT
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE State OF
-	TerminalCoeAccessorState.Undefined:
-		_CoESdoWriter.sNetId := EthercatMasterNetId;
-		_CoESdoWriter.nSlaveAddr := EthercatSlaveAddress;
+        <ST><![CDATA[_CoESdoWriter.sNetId := EthercatMasterNetId;
+_CoESdoWriter.nSlaveAddr := EthercatSlaveAddress;
 		
-		_CoESdoReader.sNetId := EthercatMasterNetId;
-		_CoESdoReader.nSlaveAddr := EthercatSlaveAddress;
+_CoESdoReader.sNetId := EthercatMasterNetId;
+_CoESdoReader.nSlaveAddr := EthercatSlaveAddress;
 		
-		EnterStateIdle();
-		
-ELSE
-	;		
-
-END_CASE
+EnterStateIdle();
 
 ]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="IsDefined" Id="{ba635f10-5ab4-026f-3bc3-cc5aa261e00a}">
+      <Declaration><![CDATA[METHOD PRIVATE IsDefined : BOOL
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IsDefined := _State <> TerminalCoeAccessorState.Undefined;]]></ST>
       </Implementation>
     </Method>
     <Method Name="Read" Id="{9395f580-7e84-06bd-0c07-fe146120ca63}">
@@ -167,7 +165,9 @@ VAR_INPUT
 	BufferSize : UINT;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE _State OF
+        <ST><![CDATA[Globals._Assert.IsTrue(IsDefined());
+
+CASE _State OF
 	
 	TerminalCoeAccessorState.Idle:
 		
@@ -191,10 +191,6 @@ END_VAR]]></Declaration>
 				EnterStateDone();
 			END_IF
 		END_IF	
-		
-ELSE
-
-	Globals._Assert.IsTrue(_State <> TerminalCoeAccessorState.Undefined);
 
 END_CASE]]></ST>
       </Implementation>
@@ -225,16 +221,13 @@ END_VAR]]></Declaration>
       <Declaration><![CDATA[METHOD Reset
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE _State OF
-		
-	TerminalCoeAccessorState.Error:
-		EnterStateIdle();
-		
-ELSE
-	
-	Globals._Assert.IsTrue(_State <> TerminalCoeAccessorState.Undefined);
+        <ST><![CDATA[Globals._Assert.IsTrue(IsDefined());
 
-END_CASE]]></ST>
+if _State = TerminalCoeAccessorState.Error then
+	EnterStateIdle();
+END_IF
+		
+		]]></ST>
       </Implementation>
     </Method>
     <Property Name="State" Id="{c552eec6-afaa-0c31-15cc-228afeaf8fcd}">
@@ -256,7 +249,9 @@ VAR_INPUT
 	BufferSize : UINT;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE _State OF
+        <ST><![CDATA[Globals._Assert.IsTrue(IsDefined());
+
+CASE _State OF
 	
 	TerminalCoeAccessorState.Idle:
 		
@@ -280,11 +275,7 @@ END_VAR]]></Declaration>
 				EnterStateDone();
 			END_IF
 		END_IF
-
-ELSE
-
-	Globals._Assert.IsTrue(_State <> TerminalCoeAccessorState.Undefined);
-
+		
 END_CASE]]></ST>
       </Implementation>
     </Method>

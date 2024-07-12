@@ -99,16 +99,9 @@ _State := StepperTerminalControllerState.Injected;
       <Declaration><![CDATA[METHOD Reset
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE _State OF
-
-	StepperTerminalControllerState.Error:
-		EnterStateIdle();
-
-ELSE
-	
-	Globals._Assert.IsTrue(IsInitialized());
-
-END_CASE]]></ST>
+        <ST><![CDATA[IF CanReset THEN
+	EnterStateIdle();
+END_IF]]></ST>
       </Implementation>
     </Method>
     <Property Name="State" Id="{70889da1-6ed5-0524-2609-c52a23e666f0}">

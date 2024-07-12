@@ -4,7 +4,7 @@
     <Declaration><![CDATA[FUNCTION_BLOCK StepperTerminalTorqueHandler EXTENDS StepperTerminalController
 
 VAR
-	_StepperTerminal : IStepperTerminalAccessReduceTorqueHandler;
+	_StepperTerminal : IStepperTerminalAccessTorqueHandler;
     _ReduceProcess : TwoStepProcess;
 	_UseDefaultProcess : TwoStepProcess;
 END_VAR

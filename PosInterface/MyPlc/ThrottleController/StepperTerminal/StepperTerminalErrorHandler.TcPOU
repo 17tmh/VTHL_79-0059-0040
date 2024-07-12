@@ -1,10 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="StepperTerminalResetter" Id="{90b171a6-3002-0426-174b-08d1549a64c8}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK StepperTerminalResetter EXTENDS StepperTerminalController
+  <POU Name="StepperTerminalErrorHandler" Id="{90b171a6-3002-0426-174b-08d1549a64c8}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK StepperTerminalErrorHandler EXTENDS StepperTerminalController
 
 VAR
-	_StepperTerminal : IStepperTerminalAccessResetter;
+	_StepperTerminal : IStepperTerminalAccessErrorHandler;
 	_ResetProcess : TwoStepProcess;
 END_VAR
 

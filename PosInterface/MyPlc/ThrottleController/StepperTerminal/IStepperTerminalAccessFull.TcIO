@@ -2,11 +2,11 @@
 <TcPlcObject Version="1.1.0.1">
   <Itf Name="IStepperTerminalAccessFull" Id="{e6b18e26-9c0f-09d8-10ed-a6234a287ca3}">
     <Declaration><![CDATA[INTERFACE IStepperTerminalAccessFull EXTENDS IEmpty,
-											 IStepperTerminalAccessEnabler,
+											 IStepperTerminalAccessEnableHandler,
 											 IStepperTerminalAccessTravelCommander,
 											 IStepperTerminalAccessCounterHandler,
-											 IStepperTerminalAccessResetter,
-											 IStepperTerminalAccessReduceTorqueHandler
+											 IStepperTerminalAccessErrorHandler,
+											 IStepperTerminalAccessTorqueHandler
 ]]></Declaration>
     <Property Name="HasWarning" Id="{35e80bd2-9f63-09e8-21d0-dbbd69e1d29f}">
       <Declaration><![CDATA[PROPERTY HasWarning : BOOL]]></Declaration>

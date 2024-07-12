@@ -1,10 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="StepperTerminalEnabler" Id="{ba6b1595-8b2f-0411-1784-ea4c36f272d1}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK StepperTerminalEnabler EXTENDS StepperTerminalController
+  <POU Name="StepperTerminalEnableHandler" Id="{ba6b1595-8b2f-0411-1784-ea4c36f272d1}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK StepperTerminalEnableHandler EXTENDS StepperTerminalController
 
 VAR
-	_StepperTerminal : IStepperTerminalAccessEnabler;
+	_StepperTerminal : IStepperTerminalAccessEnableHandler;
 	_EnableProcess : TwoStepProcess;
 	_DisableProcess : TwoStepProcess;
 END_VAR

@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <Itf Name="IStepperTerminalAccessResetter" Id="{43477b81-13e6-0cab-286f-0a9b6bf159ee}">
-    <Declaration><![CDATA[INTERFACE IStepperTerminalAccessResetter EXTENDS IEmpty
+  <Itf Name="IStepperTerminalAccessErrorHandler" Id="{43477b81-13e6-0cab-286f-0a9b6bf159ee}">
+    <Declaration><![CDATA[INTERFACE IStepperTerminalAccessErrorHandler EXTENDS IEmpty
 ]]></Declaration>
     <Property Name="HasError" Id="{b04a93ff-1e4e-0909-118c-18b17165ad92}">
       <Declaration><![CDATA[PROPERTY HasError : BOOL]]></Declaration>

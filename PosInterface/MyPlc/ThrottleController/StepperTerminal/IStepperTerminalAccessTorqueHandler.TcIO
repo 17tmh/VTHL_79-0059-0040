@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <Itf Name="IStepperTerminalAccessReduceTorqueHandler" Id="{f331dedf-f2e5-00de-1ae2-513f377f40a3}">
-    <Declaration><![CDATA[INTERFACE IStepperTerminalAccessReduceTorqueHandler EXTENDS IEmpty
+  <Itf Name="IStepperTerminalAccessTorqueHandler" Id="{f331dedf-f2e5-00de-1ae2-513f377f40a3}">
+    <Declaration><![CDATA[INTERFACE IStepperTerminalAccessTorqueHandler EXTENDS IEmpty
 ]]></Declaration>
     <Property Name="HasTorqueReduced" Id="{e62b1258-e1ce-0cf6-3d38-dbdc88dbb8c5}">
       <Declaration><![CDATA[PROPERTY HasTorqueReduced : BOOL]]></Declaration>

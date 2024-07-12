@@ -29,13 +29,13 @@ END_VAR
 
 VAR
 	_StepperTerminal : IStepperTerminalAccessFull;
-	_Enabler : StepperTerminalEnabler;
-	_TravelCommander : StepperTerminalTravelCommander;
-	_CounterHandler : StepperTerminalCounterHandler;
-	_Resetter : StepperTerminalResetter;
-	_TorqueHandler : StepperTerminalTorqueHandler;
+	_StEnableHandler : StepperTerminalEnableHandler;
+	_StTravelCommander : StepperTerminalTravelCommander;
+	_StCounterHandler : StepperTerminalCounterHandler;
+	_StErrorHandler : StepperTerminalErrorHandler;
+	_StTorqueHandler : StepperTerminalTorqueHandler;
 	
-	_TerminalCoeAccessor : TerminalCoeAccessor;
+	_StCoeAccessor : TerminalCoeAccessor;
 	
 	_RunRising : R_TRIG;
 	_RunFalling : F_TRIG;
@@ -76,77 +76,77 @@ VAR_OUTPUT
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[IF Reset THEN
-	IF _Resetter.CanResetTerminal THEN
-		_Resetter.ResetTerminal();
-	ELSIF _Resetter.State = StepperTerminalControllerState.DoneResetTerminal THEN
-		_Resetter.Acknowledge();
+	IF _StErrorHandler.CanResetTerminal THEN
+		_StErrorHandler.ResetTerminal();
+	ELSIF _StErrorHandler.State = StepperTerminalControllerState.DoneResetTerminal THEN
+		_StErrorHandler.Acknowledge();
 		Reset := FALSE;
 	END_IF
 END_IF
 
 IF SetMaxCurrent THEN
-	IF _TerminalCoeAccessor.CanWrite THEN
-		_TerminalCoeAccessor.WriteUint(16#8010, 16#01, MaxCurrent);
-	ELSIF _TerminalCoeAccessor.State = TerminalCoeAccessorState.Done THEN
-		_TerminalCoeAccessor.Acknowledge();
+	IF _StCoeAccessor.CanWrite THEN
+		_StCoeAccessor.WriteUint(16#8010, 16#01, MaxCurrent);
+	ELSIF _StCoeAccessor.State = TerminalCoeAccessorState.Done THEN
+		_StCoeAccessor.Acknowledge();
 		SetMaxCurrent := FALSE;
 	END_IF
 END_IF
 
 IF SetReducedCurrent THEN
-	IF _TerminalCoeAccessor.CanWrite THEN
-		_TerminalCoeAccessor.WriteUint(16#8010, 16#02, ReducedCurrent);
-	ELSIF _TerminalCoeAccessor.State = TerminalCoeAccessorState.Done THEN
-		_TerminalCoeAccessor.Acknowledge();
+	IF _StCoeAccessor.CanWrite THEN
+		_StCoeAccessor.WriteUint(16#8010, 16#02, ReducedCurrent);
+	ELSIF _StCoeAccessor.State = TerminalCoeAccessorState.Done THEN
+		_StCoeAccessor.Acknowledge();
 		SetReducedCurrent := FALSE;
 	END_IF
 END_IF
 
 
 IF Enable THEN
-	_Enabler.Enable();
-	CASE _Enabler.State OF
+	_StEnableHandler.Enable();
+	CASE _StEnableHandler.State OF
 		StepperTerminalControllerState.DoneEnable:
-			_Enabler.Acknowledge();
+			_StEnableHandler.Acknowledge();
 			Enable := FALSE;
 	END_CASE
 END_IF
 
 IF Disable THEN
-	_Enabler.Disable();
-	CASE _Enabler.State OF
+	_StEnableHandler.Disable();
+	CASE _StEnableHandler.State OF
 		StepperTerminalControllerState.DoneDisable:
-			_Enabler.Acknowledge();
+			_StEnableHandler.Acknowledge();
 			Disable := FALSE;
 	END_CASE
 END_IF
 
 IF SetCounter THEN
-	IF _CounterHandler.CanSetCounter THEN
-		_CounterHandler.SetCounter(Counter);
+	IF _StCounterHandler.CanSetCounter THEN
+		_StCounterHandler.SetCounter(Counter);
 	END_IF
 	
-	IF _CounterHandler.State = StepperTerminalControllerState.DoneSetCounter THEN
-		_CounterHandler.Acknowledge();
+	IF _StCounterHandler.State = StepperTerminalControllerState.DoneSetCounter THEN
+		_StCounterHandler.Acknowledge();
 		SetCounter := FALSE;
 	END_IF
 	
 END_IF
 
 IF SetCalibrated THEN
-	IF _TravelCommander.CanSetCalibrated THEN
-		_TravelCommander.SetCalibrated();
-	ELSIF _TravelCommander.State = StepperTerminalControllerState.DoneSetCalibrated THEN
-		_TravelCommander.Acknowledge();
+	IF _StTravelCommander.CanSetCalibrated THEN
+		_StTravelCommander.SetCalibrated();
+	ELSIF _StTravelCommander.State = StepperTerminalControllerState.DoneSetCalibrated THEN
+		_StTravelCommander.Acknowledge();
 		SetCalibrated := FALSE;
 	END_IF
 END_IF
 
 IF ClearCalibrated THEN
-	IF _TravelCommander.CanClearCalibrated THEN
-		_TravelCommander.ClearCalibrated();
-	ELSIF _TravelCommander.State = StepperTerminalControllerState.DoneClearCalibrated THEN
-		_TravelCommander.Acknowledge();
+	IF _StTravelCommander.CanClearCalibrated THEN
+		_StTravelCommander.ClearCalibrated();
+	ELSIF _StTravelCommander.State = StepperTerminalControllerState.DoneClearCalibrated THEN
+		_StTravelCommander.Acknowledge();
 		ClearCalibrated := FALSE;
 	END_IF
 END_IF
@@ -155,15 +155,15 @@ _RunRising(CLK := Run);
 _RunFalling(CLK := Run);
 
 IF _RunRising.Q THEN
-	_TravelCommander.StartPositioning();
+	_StTravelCommander.StartPositioning();
 ELSIF _RunFalling.Q THEN
-	_TravelCommander.StopPositioning();
+	_StTravelCommander.StopPositioning();
 ELSIF Run THEN
-	_TravelCommander.RunPositioning(Pos, Vel, Acc);
+	_StTravelCommander.RunPositioning(Pos, Vel, Acc);
 END_IF
 
 IF ResetTravelCommander THEN
-	_TravelCommander.Reset();
+	_StTravelCommander.Reset();
 	ResetTravelCommander := FALSE;
 END_IF
 
@@ -182,22 +182,22 @@ END_VAR
         <ST><![CDATA[Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
 _StepperTerminal := StepperTerminal;
 
-_Enabler.Inject(StepperTerminal := _StepperTerminal);
-_Enabler.Init();
+_StEnableHandler.Inject(StepperTerminal := _StepperTerminal);
+_StEnableHandler.Init();
 
-_TravelCommander.Inject(StepperTerminal := _StepperTerminal);
-_TravelCommander.Init(TargetWindow := 10); // Todo
+_StTravelCommander.Inject(StepperTerminal := _StepperTerminal);
+_StTravelCommander.Init(TargetWindow := 10); // Todo
 
-_CounterHandler.Inject(StepperTerminal := _StepperTerminal);
-_CounterHandler.Init();
+_StCounterHandler.Inject(StepperTerminal := _StepperTerminal);
+_StCounterHandler.Init();
 
-_Resetter.Inject(StepperTerminal := _StepperTerminal);
-_Resetter.Init();
+_StErrorHandler.Inject(StepperTerminal := _StepperTerminal);
+_StErrorHandler.Init();
 
-_TorqueHandler.Inject(StepperTerminal := _StepperTerminal);
-_TorqueHandler.Init();
+_StTorqueHandler.Inject(StepperTerminal := _StepperTerminal);
+_StTorqueHandler.Init();
 
-_TerminalCoeAccessor.Init(StepperTerminalEthercatMasterNetId, StepperTerminalEthercatSlaveAddress);]]></ST>
+_StCoeAccessor.Init(StepperTerminalEthercatMasterNetId, StepperTerminalEthercatSlaveAddress);]]></ST>
       </Implementation>
     </Method>
     <Method Name="UpdateOutput" Id="{c280e8aa-d00e-0ae8-3286-b4b78db9db6e}">

@@ -64,16 +64,16 @@
     <Compile Include="ThrottleController\StepperTerminal\IStepperTerminalAccessCounterHandler.TcIO">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ThrottleController\StepperTerminal\IStepperTerminalAccessEnabler.TcIO">
+    <Compile Include="ThrottleController\StepperTerminal\IStepperTerminalAccessEnableHandler.TcIO">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ThrottleController\StepperTerminal\IStepperTerminalAccessResetter.TcIO">
+    <Compile Include="ThrottleController\StepperTerminal\IStepperTerminalAccessErrorHandler.TcIO">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ThrottleController\StepperTerminal\IStepperTerminalAccessFull.TcIO">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ThrottleController\StepperTerminal\IStepperTerminalAccessReduceTorqueHandler.TcIO">
+    <Compile Include="ThrottleController\StepperTerminal\IStepperTerminalAccessTorqueHandler.TcIO">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ThrottleController\StepperTerminal\IStepperTerminalAccessTravelCommander.TcIO">
@@ -88,10 +88,10 @@
     <Compile Include="ThrottleController\StepperTerminal\StepperTerminalTorqueHandler.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ThrottleController\StepperTerminal\StepperTerminalResetter.TcPOU">
+    <Compile Include="ThrottleController\StepperTerminal\StepperTerminalErrorHandler.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ThrottleController\StepperTerminal\StepperTerminalEnabler.TcPOU">
+    <Compile Include="ThrottleController\StepperTerminal\StepperTerminalEnableHandler.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ThrottleController\StepperTerminal\StepperTerminalControllerState.TcDUT">

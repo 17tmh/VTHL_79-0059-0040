@@ -35,6 +35,15 @@ ELSE
 END_CASE]]></ST>
       </Implementation>
     </Method>
+    <Property Name="CanAcknowledge" Id="{e5f9ecc6-8cc5-04db-0a8c-9d4d9d7859b5}">
+      <Declaration><![CDATA[PROPERTY CanAcknowledge : BOOL]]></Declaration>
+      <Get Name="Get" Id="{6b72864b-cc24-0cc9-2008-0043139d229c}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanAcknowledge := (_State = StepperTerminalControllerState.DoneReduce) or (_State = StepperTerminalControllerState.DoneUseDefault);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Property Name="CanReduce" Id="{28ea4c96-e5e4-0e87-02e2-5e9ab03e11d7}">
       <Declaration><![CDATA[PROPERTY CanReduce : BOOL]]></Declaration>
       <Get Name="Get" Id="{e8394006-d0e8-0f73-0df6-3049d145b0d6}">

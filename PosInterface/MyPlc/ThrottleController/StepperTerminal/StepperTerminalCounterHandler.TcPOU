@@ -18,6 +18,15 @@ END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
+    <Property Name="CanAcknowledge" Id="{e76c4a3d-0e31-0ee3-0d35-8de76de6c47f}">
+      <Declaration><![CDATA[PROPERTY CanAcknowledge : BOOL]]></Declaration>
+      <Get Name="Get" Id="{fa6eeae5-fd69-08d6-0343-b15ed46f35bb}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanAcknowledge := _State = StepperTerminalControllerState.DoneSetCounter;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Property Name="CanIsCounterValue" Id="{d8a49145-f4ad-0f95-1fbc-a07b3bee88cb}">
       <Declaration><![CDATA[PROPERTY CanIsCounterValue : BOOL]]></Declaration>
       <Get Name="Get" Id="{2258c914-cfe6-0bbc-1424-8abf83a0ca70}">

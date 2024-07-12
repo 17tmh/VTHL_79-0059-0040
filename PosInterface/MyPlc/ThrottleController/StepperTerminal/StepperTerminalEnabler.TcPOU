@@ -18,6 +18,15 @@ END_VAR
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
+    <Property Name="CanAcknowledge" Id="{4e735ead-8855-076b-0ba2-bd7e9e804574}">
+      <Declaration><![CDATA[PROPERTY CanAcknowledge : BOOL]]></Declaration>
+      <Get Name="Get" Id="{f040fa54-1320-002f-29b1-70db7b5b3e69}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanAcknowledge := (_State = StepperTerminalControllerState.DoneEnable) or (_State = StepperTerminalControllerState.DoneDisable);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Property Name="CanDisable" Id="{a68ed30a-8449-0932-3bf3-4683ce7a5d4a}">
       <Declaration><![CDATA[PROPERTY CanDisable : BOOL]]></Declaration>
       <Get Name="Get" Id="{60bd7bf0-ffc3-0649-3f50-ea51062b9127}">

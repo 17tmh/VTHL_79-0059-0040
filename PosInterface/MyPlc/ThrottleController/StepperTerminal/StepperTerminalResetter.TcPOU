@@ -14,6 +14,15 @@ END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
+    <Property Name="CanAcknowledge" Id="{ad9dbeab-3ced-0de1-1e8a-615ff750db3a}">
+      <Declaration><![CDATA[PROPERTY CanAcknowledge : BOOL]]></Declaration>
+      <Get Name="Get" Id="{d6b684ad-cbcf-0158-3f50-c271a0547760}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanAcknowledge := _State = StepperTerminalControllerState.DoneResetTerminal;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Property Name="CanResetTerminal" Id="{73d50992-7dae-079f-2236-c4cbfaf2ab9e}">
       <Declaration><![CDATA[PROPERTY CanResetTerminal : BOOL]]></Declaration>
       <Get Name="Get" Id="{d233332e-a51d-0198-19e9-8c9d9c95dd3b}">

@@ -26,6 +26,15 @@ END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
+    <Property Name="CanAcknowledge" Id="{2d811d04-9182-079d-38bb-3d8f69634eed}">
+      <Declaration><![CDATA[PROPERTY CanAcknowledge : BOOL]]></Declaration>
+      <Get Name="Get" Id="{58ff12c1-8965-002c-041f-88433b46158e}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanAcknowledge := (_State = StepperTerminalControllerState.DoneSetCalibrated) or (_State = StepperTerminalControllerState.DoneClearCalibrated);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Property Name="CanClearCalibrated" Id="{e28abb48-dfe9-0a00-19eb-bbbae35ccb49}">
       <Declaration><![CDATA[PROPERTY CanClearCalibrated : BOOL]]></Declaration>
       <Get Name="Get" Id="{1b7f7082-f80a-02ee-3de3-bec6736cc039}">

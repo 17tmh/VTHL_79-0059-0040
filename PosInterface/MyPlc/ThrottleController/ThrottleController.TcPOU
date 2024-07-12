@@ -39,7 +39,6 @@ VAR
 	
 	_RunRising : R_TRIG;
 	_RunFalling : F_TRIG;
-	ENLIF: INT;
 END_VAR
 
 VAR_OUTPUT

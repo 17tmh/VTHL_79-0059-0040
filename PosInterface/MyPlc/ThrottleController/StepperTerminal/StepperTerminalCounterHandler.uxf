@@ -195,7 +195,7 @@ valign=top
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-Reset()</panel_attributes>
+Acknowledge()</panel_attributes>
     <additional_attributes>540.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>

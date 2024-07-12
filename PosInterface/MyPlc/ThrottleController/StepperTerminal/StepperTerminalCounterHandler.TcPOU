@@ -18,6 +18,22 @@ END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
+    <Method Name="Acknowledge" Id="{9e56c006-e64e-04e6-21d4-a13ad3c65b13}">
+      <Declaration><![CDATA[METHOD Acknowledge
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE _State OF
+	
+	StepperTerminalControllerState.DoneSetCounter:
+		EnterStateIdle();
+
+ELSE
+	
+	Globals._Assert.IsTrue(IsInitialized());
+
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
     <Property Name="CanIsCounterValue" Id="{d8a49145-f4ad-0f95-1fbc-a07b3bee88cb}">
       <Declaration><![CDATA[PROPERTY CanIsCounterValue : BOOL]]></Declaration>
       <Get Name="Get" Id="{2258c914-cfe6-0bbc-1424-8abf83a0ca70}">
@@ -112,9 +128,6 @@ END_CASE]]></ST>
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF
-	
-	StepperTerminalControllerState.DoneSetCounter:
-		EnterStateIdle();
 
 	StepperTerminalControllerState.Error:
 		EnterStateIdle();

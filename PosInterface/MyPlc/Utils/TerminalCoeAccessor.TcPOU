@@ -10,6 +10,7 @@ VAR
 	_CoESdoWriterReaderErrorId : UDINT;
 	
 	_BufferBool : BOOL;
+	_BufferByte : BYTE;
 	_BufferUint : UINT;
 	
 	_State : TerminalCoeAccessorState;
@@ -206,6 +207,17 @@ END_VAR]]></Declaration>
         <ST><![CDATA[Read(Index, SubIndex, ADR(_BufferBool), SIZEOF(_BufferBool));]]></ST>
       </Implementation>
     </Method>
+    <Method Name="ReadByte" Id="{27a5746e-977a-00f9-1370-68f76e8624ed}">
+      <Declaration><![CDATA[METHOD ReadByte
+
+VAR_INPUT
+	Index : WORD;
+	SubIndex : BYTE;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[Read(Index, SubIndex, ADR(_BufferByte), SIZEOF(_BufferByte));]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="ReadUint" Id="{376ca1d0-9250-00f5-13a8-180ef1a55f60}">
       <Declaration><![CDATA[METHOD ReadUint
 
@@ -289,6 +301,18 @@ END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[_BufferBool := Value;
 Write(Index, SubIndex, ADR(_BufferBool), SIZEOF(_BufferBool));]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="WriteByte" Id="{583711a8-5f3f-0b2d-2585-f1cbdfdca450}">
+      <Declaration><![CDATA[METHOD WriteByte
+VAR_INPUT
+	Index : WORD;
+	SubIndex : BYTE;
+	Value : Byte;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_BufferByte := Value;
+Write(Index, SubIndex, ADR(_BufferByte), SIZEOF(_BufferByte));]]></ST>
       </Implementation>
     </Method>
     <Method Name="WriteUint" Id="{0b261bd8-52c5-0b38-0bfd-b74c2f9f0986}">

@@ -105,7 +105,7 @@ bg=green</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>440</x>
+      <x>450</x>
       <y>600</y>
       <w>70</w>
       <h>150</h>
@@ -167,7 +167,7 @@ valign=top
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-Reset()</panel_attributes>
+Acknowledgeet()</panel_attributes>
     <additional_attributes>550.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
@@ -303,7 +303,7 @@ ClearCalibrated() [Loop]</panel_attributes>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-Reset()</panel_attributes>
+Acknowledge()</panel_attributes>
     <additional_attributes>550.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>

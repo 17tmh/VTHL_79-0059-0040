@@ -70,7 +70,7 @@ EnterStateIdle();]]></ST>
       <Declaration><![CDATA[METHOD Inject
 
 VAR_INPUT
-	StepperTerminal : IStepperTerminalAccessResetter;
+	StepperTerminal : IStepperTerminalAccessFull;
 END_VAR
 ]]></Declaration>
       <Implementation>

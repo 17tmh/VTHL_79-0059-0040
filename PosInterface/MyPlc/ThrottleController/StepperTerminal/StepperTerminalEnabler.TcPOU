@@ -13,6 +13,7 @@ VAR CONSTANT
 	_ErrorNotReadyToEnable : ErrorStruct := (Id := 1, Text := 'Not ready to enable');
 	_ErrorEnableFailed : ErrorStruct := (Id := 2, Text := 'Enable faild');
 	_ErrorDisableFailed : ErrorStruct := (Id := 3, Text := 'Disable faild');
+	_ErrorIsEnabledVerificationFailed : ErrorStruct := (Id := 4, Text := 'Expected to be enabled, but is not');
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -42,6 +43,15 @@ END_VAR
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
           <ST><![CDATA[CanEnable := (_State = StepperTerminalControllerState.Idle) or (_State = StepperTerminalControllerState.BusyEnable);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="CanVerifyIsEnabled" Id="{2bf0a8a3-3a25-0d05-02d6-f156140dfc0a}">
+      <Declaration><![CDATA[PROPERTY CanVerifyIsEnabled : BOOL]]></Declaration>
+      <Get Name="Get" Id="{da8a930e-031d-0632-3c14-36196b210fea}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanVerifyIsEnabled := _State = StepperTerminalControllerState.Idle;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -146,6 +156,16 @@ END_VAR
 
 _StepperTerminal := StepperTerminal;
 ]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="VerifyIsEnabled" Id="{ed252d91-b2ae-0fa2-08d4-06e23783b0e7}">
+      <Declaration><![CDATA[METHOD VerifyIsEnabled : StepperTerminalResult]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF CanVerifyIsEnabled THEN
+	IF NOT _StepperTerminal.IsReady THEN
+		EnterStateError(_ErrorIsEnabledVerificationFailed);
+	END_IF
+END_IF]]></ST>
       </Implementation>
     </Method>
   </POU>

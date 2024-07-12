@@ -104,21 +104,21 @@ END_IF
 
 
 IF Enable THEN
-	IF _Enabler.CanEnable THEN
-		_Enabler.Enable();
-	ELSIF _Enabler.State = StepperTerminalControllerState.DoneEnable THEN
-		_Enabler.Acknowledge();
-		Enable := FALSE;
-	END_IF
+	_Enabler.Enable();
+	CASE _Enabler.State OF
+		StepperTerminalControllerState.DoneEnable:
+			_Enabler.Acknowledge();
+			Enable := FALSE;
+	END_CASE
 END_IF
-		
+
 IF Disable THEN
-	IF _Enabler.CanDisable THEN
-		_Enabler.Disable();
-	ELSIF _Enabler.State = StepperTerminalControllerState.DoneDisable THEN
-		_Enabler.Acknowledge();
-		Disable := FALSE;
-	END_IF
+	_Enabler.Disable();
+	CASE _Enabler.State OF
+		StepperTerminalControllerState.DoneDisable:
+			_Enabler.Acknowledge();
+			Disable := FALSE;
+	END_CASE
 END_IF
 
 IF SetCounter THEN

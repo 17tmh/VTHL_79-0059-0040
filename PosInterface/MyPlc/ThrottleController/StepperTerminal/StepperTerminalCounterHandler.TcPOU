@@ -154,7 +154,7 @@ END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF CanVerifyCounterValue THEN
 	IF _StepperTerminal.CounterValue <> ExpectedCounterValue THEN
-		EnterStateError(_ErrorCouterVerificationFailed);
+		EnterStateError(_ErrorUnexpectedCounterValue);
 	END_IF
 END_IF]]></ST>
       </Implementation>

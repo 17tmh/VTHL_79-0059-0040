@@ -13,6 +13,7 @@ VAR CONSTANT
 	_ErrorFailedReduce : ErrorStruct := (Id := 1, Text := 'Failed to reduce torque');
 	_ErrorFailedUseDefault : ErrorStruct := (Id := 2, Text := 'Failed to use default torque');
 	_ErrorNotReducedWhenExpected : ErrorStruct := (Id := 3, Text := 'Expected to be reduced, but is not');
+	_ErrorNotDefaultWhenExpected : ErrorStruct := (Id := 3, Text := 'Expected to be default, but is not');
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
@@ -43,6 +44,15 @@ END_VAR]]></Declaration>
         <Implementation>
           <ST><![CDATA[CanUseDefault :=    (_State = StepperTerminalControllerState.Idle)
                       OR (_State = StepperTerminalControllerState.BusyUseDefault);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="CanVerifyIsDefault" Id="{e5f45b23-37bb-0d48-1da1-e1e55964104b}">
+      <Declaration><![CDATA[PROPERTY CanVerifyIsDefault : BOOL]]></Declaration>
+      <Get Name="Get" Id="{9f56a6bb-0bd2-0aa7-1950-20868ec453db}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanVerifyIsDefault := _State = StepperTerminalControllerState.Idle;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -163,6 +173,16 @@ END_VAR]]></Declaration>
 		END_CASE
 	
 END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="VerifyIsDefault" Id="{275786c8-567c-06ed-16f5-2472d499d035}">
+      <Declaration><![CDATA[METHOD VerifyIsDefault]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF CanVerifyIsDefault THEN
+	IF _StepperTerminal.HasTorqueReduced THEN
+		EnterStateError(_ErrorNotDefaultWhenExpected);
+	END_IF
+END_IF]]></ST>
       </Implementation>
     </Method>
     <Method Name="VerifyIsReduced" Id="{f0c78b89-81fd-0e89-16a7-25f17766ae3c}">

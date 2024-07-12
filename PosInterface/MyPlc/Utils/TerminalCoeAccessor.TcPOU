@@ -28,11 +28,10 @@ END_VAR]]></Declaration>
       <Declaration><![CDATA[METHOD Acknowledge
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(IsDefined());
-
-IF _State = TerminalCoeAccessorState.Done THEN
+        <ST><![CDATA[IF CanAcknowledge THEN
 	EnterStateIdle();
-END_IF]]></ST>
+END_IF
+]]></ST>
       </Implementation>
     </Method>
     <Property Name="BufferBool" Id="{9466c8b7-c027-0a30-360b-d494b0794940}">
@@ -41,6 +40,24 @@ END_IF]]></ST>
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
           <ST><![CDATA[BufferBool := _BufferBool;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="BufferByte" Id="{6f4bd669-cff4-0cc8-167e-bcf69ff2acef}">
+      <Declaration><![CDATA[PROPERTY BufferByte : Byte]]></Declaration>
+      <Get Name="Get" Id="{9d3dcd8b-a264-00af-2565-844488021bf0}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[BufferByte := _BufferByte;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="BufferUdint" Id="{2c29c31d-a978-0f81-3179-81c903d10b6a}">
+      <Declaration><![CDATA[PROPERTY BufferUdint : UDINT]]></Declaration>
+      <Get Name="Get" Id="{1b414ed8-9fc9-0fd1-3b2e-ce981476fbd1}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[BufferUdint := _BufferUdint;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -53,6 +70,15 @@ END_IF]]></ST>
         </Implementation>
       </Get>
     </Property>
+    <Property Name="CanAcknowledge" Id="{23209b87-d404-0dee-0624-e98259fe8c48}">
+      <Declaration><![CDATA[PROPERTY CanAcknowledge : BOOL]]></Declaration>
+      <Get Name="Get" Id="{840c19af-c795-0aca-2823-ed8f15e0cb11}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanAcknowledge := _State = TerminalCoeAccessorState.Done;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Property Name="CanRead" Id="{63bb9918-cf86-0234-1940-87ff95baae7f}">
       <Declaration><![CDATA[PROPERTY CanRead : BOOL]]></Declaration>
       <Get Name="Get" Id="{e26077f0-67d8-017a-225c-b92bd8a52993}">
@@ -60,6 +86,15 @@ END_IF]]></ST>
         <Implementation>
           <ST><![CDATA[CanRead :=    (_State = TerminalCoeAccessorState.Idle)
 			   OR (_State = TerminalCoeAccessorState.BusyReading);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="CanReset" Id="{e2e3547c-92d5-0ad2-2f09-b774a008b7e5}">
+      <Declaration><![CDATA[PROPERTY CanReset : BOOL]]></Declaration>
+      <Get Name="Get" Id="{c4d3f520-c7e7-0a14-1d69-5775b26a630e}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanReset := _State = TerminalCoeAccessorState.Error;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -148,28 +183,49 @@ _State := TerminalCoeAccessorState.Idle;]]></ST>
     </Property>
     <Method Name="Init" Id="{a4e8f75f-b09a-0b81-0280-1dd2868406a5}">
       <Declaration><![CDATA[METHOD Init
+
+VAR_INPUT
+	ErrorIdOffset : UINT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[Globals._Assert.IsTrue(NOT IsUndefined());
+
+_ErrorHelper.ErrorIdOffset := ErrorIdOffset;
+
+EnterStateIdle();
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Inject" Id="{c2ec252d-5da7-09a0-2205-23a814913f7a}">
+      <Declaration><![CDATA[METHOD Inject
 VAR_INPUT
 	EthercatMasterNetId : T_AmsNetId;
 	EthercatSlaveAddress : UINT;
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_CoESdoWriter.sNetId := EthercatMasterNetId;
+        <ST><![CDATA[Globals._Assert.IsTrue(IsUndefined());
+
+_CoESdoWriter.sNetId := EthercatMasterNetId;
 _CoESdoWriter.nSlaveAddr := EthercatSlaveAddress;
 		
 _CoESdoReader.sNetId := EthercatMasterNetId;
 _CoESdoReader.nSlaveAddr := EthercatSlaveAddress;
-		
-EnterStateIdle();
-
 ]]></ST>
       </Implementation>
     </Method>
-    <Method Name="IsDefined" Id="{ba635f10-5ab4-026f-3bc3-cc5aa261e00a}">
-      <Declaration><![CDATA[METHOD PRIVATE IsDefined : BOOL
+    <Method Name="IsInitialized" Id="{b8570f59-22d2-0847-0bed-b85ae9263fba}">
+      <Declaration><![CDATA[METHOD PRIVATE IsInitialized : BOOL
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[IsDefined := _State <> TerminalCoeAccessorState.Undefined;]]></ST>
+        <ST><![CDATA[IsInitialized := (_State <> TerminalCoeAccessorState.Undefined) AND (_State <> TerminalCoeAccessorState.Injected);]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="IsUndefined" Id="{ca6ddd26-676a-0919-2542-c4320e4e7f1d}">
+      <Declaration><![CDATA[METHOD PRIVATE IsUndefined : BOOL
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IsUndefined := _State = TerminalCoeAccessorState.Undefined;]]></ST>
       </Implementation>
     </Method>
     <Method Name="Read" Id="{9395f580-7e84-06bd-0c07-fe146120ca63}">
@@ -182,9 +238,7 @@ VAR_INPUT
 	BufferSize : UINT;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(IsDefined());
-
-CASE _State OF
+        <ST><![CDATA[CASE _State OF
 	
 	TerminalCoeAccessorState.Idle:
 		
@@ -260,9 +314,7 @@ END_VAR]]></Declaration>
       <Declaration><![CDATA[METHOD Reset
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(IsDefined());
-
-if _State = TerminalCoeAccessorState.Error then
+        <ST><![CDATA[if CanReset then
 	EnterStateIdle();
 END_IF
 		
@@ -288,9 +340,7 @@ VAR_INPUT
 	BufferSize : UINT;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(IsDefined());
-
-CASE _State OF
+        <ST><![CDATA[CASE _State OF
 	
 	TerminalCoeAccessorState.Idle:
 		

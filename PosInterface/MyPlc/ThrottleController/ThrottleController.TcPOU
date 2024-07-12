@@ -191,7 +191,7 @@ _StCounterHandler.Init(_ParameterHandler.ErrorId_ComponentOffset_StCounterHandle
 _StErrorHandler.Init(_ParameterHandler.ErrorId_ComponentOffset_StErrorHandler);
 _StTorqueHandler.Init(_ParameterHandler.ErrorId_ComponentOffset_StTorqueHandler);
 
-_StCoeAccessor.ErrorIdOffset := _ParameterHandler.ErrorId_ComponentOffset_StCoeAccessor;
+_StCoeAccessor.Init(_ParameterHandler.ErrorId_ComponentOffset_StCoeAccessor);
 
 _ErrorHelper.ErrorIdOffset := _ParameterHandler.ErrorId_ComponentOffset_ThrottleController;
 ]]></ST>
@@ -220,7 +220,7 @@ IF IsUndefined() THEN
 	_StErrorHandler.Inject(StepperTerminal := _StepperTerminal);
 	_StTorqueHandler.Inject(StepperTerminal := _StepperTerminal);
 
-	_StCoeAccessor.Init(StepperTerminalEthercatMasterNetId, StepperTerminalEthercatSlaveAddress);
+	_StCoeAccessor.Inject(StepperTerminalEthercatMasterNetId, StepperTerminalEthercatSlaveAddress);
 	
 	_State := ThrottleControllerState.Injected;
 END_IF

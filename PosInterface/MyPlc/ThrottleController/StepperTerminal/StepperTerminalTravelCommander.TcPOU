@@ -163,11 +163,15 @@ END_VAR]]></Declaration>
       <Declaration><![CDATA[METHOD Init
 
 VAR_INPUT
+	ErrorIdOffset : UINT;
 	TargetWindow : UINT;
 END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[Globals._Assert.IsTrue(NOT IsUndefined());
+
+_ErrorHelper.ErrorIdOffset := ErrorIdOffset;
+_TargetWindow := TargetWindow;
 
 _SetCalibratedProcess.TimeoutStep1 := Globals.Time1Second;
 _SetCalibratedProcess.TimeoutStep2 := Globals.Time1Second;
@@ -179,8 +183,6 @@ _PositioningProcess.TimeoutStep1 := Globals.Time100Milliseconds;
 _PositioningProcess.TimeoutStep2 := Globals.Time100Milliseconds;	
 _PositioningProcess.TimeoutStep3IsEnabled := FALSE;
 _PositioningProcess.TimeoutStep4 := Globals.Time100Milliseconds;
-		
-_TargetWindow := TargetWindow;
 		
 EnterStateIdle();
 

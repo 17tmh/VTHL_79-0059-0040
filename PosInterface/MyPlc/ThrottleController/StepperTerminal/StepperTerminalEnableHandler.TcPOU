@@ -128,9 +128,15 @@ SUPER^.EnterStateIdle();]]></ST>
       </Implementation>
     </Method>
     <Method Name="Init" Id="{33744724-3798-0b74-3013-f4ca20f5bdaf}">
-      <Declaration><![CDATA[METHOD Init]]></Declaration>
+      <Declaration><![CDATA[METHOD Init
+
+VAR_INPUT
+	ErrorIdOffset : UINT;
+END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[Globals._Assert.IsTrue(NOT IsUndefined());
+
+_ErrorHelper.ErrorIdOffset := ErrorIdOffset;
 
 _StepperTerminal.Enable := FALSE;
 

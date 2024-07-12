@@ -44,7 +44,7 @@ VAR_INPUT
 	InputError : ErrorStruct;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_ErrorHelper.Error := InputError;
+        <ST><![CDATA[_ErrorHelper.ErrorInternal := InputError;
 _State := StepperTerminalControllerState.Error;]]></ST>
       </Implementation>
     </Method>

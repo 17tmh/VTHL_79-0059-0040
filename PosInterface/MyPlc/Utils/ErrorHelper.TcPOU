@@ -4,7 +4,10 @@
     <Declaration><![CDATA[FUNCTION_BLOCK ErrorHelper
 
 VAR
-	_Error : ErrorStruct := ErrorNone;
+	_ErrorIdInternal : UINT;
+	_ErrorIdOffset : UINT := 0;
+	
+	_ErrorText : STRING;
 END_VAR
 
 VAR CONSTANT
@@ -17,21 +20,42 @@ END_VAR]]></Declaration>
       <Declaration><![CDATA[METHOD ClearError
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_Error := ErrorNone;]]></ST>
+        <ST><![CDATA[_ErrorIdInternal := ErrorNone.Id;
+_ErrorText := ErrorNone.Text;]]></ST>
       </Implementation>
     </Method>
-    <Property Name="Error" Id="{f84ca3bb-ea3c-0ec1-093b-e54fb309076f}">
+    <Property Name="Error" Id="{8c6678ce-5f23-027d-08ce-d264a00563d3}">
       <Declaration><![CDATA[PROPERTY Error : ErrorStruct]]></Declaration>
-      <Get Name="Get" Id="{0525f50e-2d4b-0c73-3e2c-afd7ea34ad28}">
+      <Get Name="Get" Id="{35632f09-20b3-007d-1cdc-08ae6247ce2a}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[Error := _Error;]]></ST>
+          <ST><![CDATA[Error.Id := _ErrorIdOffset + _ErrorIdInternal;
+Error.Text := _ErrorText;]]></ST>
         </Implementation>
       </Get>
+    </Property>
+    <Property Name="ErrorIdOffset" Id="{a7236533-d1c6-0d21-2410-55e283b66fab}">
+      <Declaration><![CDATA[PROPERTY ErrorIdOffset : UINT]]></Declaration>
+      <Get Name="Get" Id="{1d391664-12f1-0f09-3362-a7f711493c6a}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[ErrorIdOffset := _ErrorIdOffset;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{9640ad66-4b9b-03ef-258f-a6e060e6dece}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_ErrorIdOffset := ErrorIdOffset;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="ErrorInternal" Id="{f84ca3bb-ea3c-0ec1-093b-e54fb309076f}">
+      <Declaration><![CDATA[PROPERTY ErrorInternal : ErrorStruct]]></Declaration>
       <Set Name="Set" Id="{311407f5-d21f-04a9-3b4b-9ccbf413b703}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_Error := Error;]]></ST>
+          <ST><![CDATA[_ErrorIdInternal := ErrorInternal.Id;
+_ErrorText := ErrorInternal.Text;]]></ST>
         </Implementation>
       </Set>
     </Property>

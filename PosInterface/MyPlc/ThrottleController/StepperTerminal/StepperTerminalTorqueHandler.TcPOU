@@ -88,9 +88,14 @@ SUPER^.EnterStateIdle();]]></ST>
     </Method>
     <Method Name="Init" Id="{4557fc37-20e2-052b-0614-d5384be28e25}">
       <Declaration><![CDATA[METHOD Init
-]]></Declaration>
+
+VAR_INPUT
+	ErrorIdOffset : UINT;
+END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[Globals._Assert.IsTrue(NOT IsUndefined());
+
+_ErrorHelper.ErrorIdOffset := ErrorIdOffset;
 	
 _StepperTerminal.ReduceTorque := FALSE;
 

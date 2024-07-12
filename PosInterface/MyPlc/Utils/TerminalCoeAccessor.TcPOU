@@ -102,7 +102,7 @@ END_VAR]]></Declaration>
         <ST><![CDATA[_CoESdoWriter(bExecute := FALSE);
 _CoESdoReader(bExecute := FALSE);
 
-_ErrorHelper.Error := InputError;
+_ErrorHelper.ErrorInternal := InputError;
 _State := TerminalCoeAccessorState.Error;]]></ST>
       </Implementation>
     </Method>

@@ -175,11 +175,11 @@ UpdateOutput();]]></ST>
     <Method Name="Init" Id="{7a22a1ba-4d34-0b6f-12b2-26a15563ae11}">
       <Declaration><![CDATA[METHOD Init]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_StEnableHandler.Init();
-_StTravelCommander.Init(TargetWindow := 10); // Todo
-_StCounterHandler.Init();
-_StErrorHandler.Init();
-_StTorqueHandler.Init();]]></ST>
+        <ST><![CDATA[_StEnableHandler.Init(0);
+_StTravelCommander.Init(0, TargetWindow := 10); // Todo
+_StCounterHandler.Init(0);
+_StErrorHandler.Init(0);
+_StTorqueHandler.Init(0);]]></ST>
       </Implementation>
     </Method>
     <Method Name="Inject" Id="{73d5404b-5155-0ef8-2cd7-50d1e264a048}">

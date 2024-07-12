@@ -70,9 +70,15 @@ SUPER^.EnterStateIdle();]]></ST>
       </Implementation>
     </Method>
     <Method Name="Init" Id="{0fb039fc-9348-031b-1cba-15a2bfb56399}">
-      <Declaration><![CDATA[METHOD Init]]></Declaration>
+      <Declaration><![CDATA[METHOD Init
+
+VAR_INPUT
+	ErrorIdOffset : UINT;
+END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[Globals._Assert.IsTrue(NOT IsUndefined());
+
+_ErrorHelper.ErrorIdOffset := ErrorIdOffset;
 
 _SetCounterProcess.TimeoutStep1 := Globals.TimeZero;
 _SetCounterProcess.TimeoutStep2 := Globals.Time500Milliseconds;

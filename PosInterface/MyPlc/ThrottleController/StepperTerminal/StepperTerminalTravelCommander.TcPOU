@@ -76,7 +76,7 @@ END_VAR]]></Declaration>
       <Get Name="Get" Id="{f0f76db8-583a-0c64-17b8-66660e34adaf}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[CanStopPositioning := _State = StepperTerminalControllerState.Idle;]]></ST>
+          <ST><![CDATA[CanStopPositioning := _State = StepperTerminalControllerState.Positioning;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -106,10 +106,6 @@ END_VAR]]></Declaration>
 			MultiStepProcessState.Step2Timeout:
 				EnterStateError(_ErrorFailedToClearCalibrated);			
 		END_CASE
-
-ELSE
-	
-	Globals._Assert.IsTrue(IsInitialized());
 
 END_CASE]]></ST>
       </Implementation>
@@ -214,61 +210,56 @@ VAR_INPUT
 	Acceleration : UINT;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE _State OF
-	
-	StepperTerminalControllerState.Positioning:
+        <ST><![CDATA[IF NOT CanRunPositioning THEN
+	RETURN;
+END_IF
 		
-		IF HasNewTargetPosition(TargetPosition) THEN
+IF HasNewTargetPosition(TargetPosition) THEN
+	_StatePositioning := Active;
+END_IF
+
+IF _StatePositioning = Active THEN
+	_PositioningProcess.Run(_StepperTerminal.IsReadyToExecute,
+							_StepperTerminal.IsBusy,
+							NOT _StepperTerminal.IsBusy,
+							_StepperTerminal.IsInTarget);
+ELSE
+	Globals._Assert.IsTrue(_PositioningProcess.State = MultiStepProcessState.Idle);
+END_IF
+		
+CASE _PositioningProcess.State OF
+	
+	MultiStepProcessState.Step1Okay:
+		SetRunParameters(TargetPosition, Velocity, Acceleration);
+		_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE;
+		_StepperTerminal.Execute := TRUE;
+	MultiStepProcessState.Step3Waiting:
+		IF _PositioningUpdatedWhileBusy THEN
+			_PositioningUpdatedWhileBusy := FALSE;
+			_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE;
+		ELSIF HasNewTargetPosition(TargetPosition) THEN
+			SetRunParameters(TargetPosition, Velocity, Acceleration);
+			_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE_CHANGE;
+			_PositioningUpdatedWhileBusy := TRUE;
+		END_IF
+	MultiStepProcessState.Step4Okay:
+		_StepperTerminal.Execute := FALSE;
+		_StepperTerminal.StartType:= EL70x1_PositioningInterfaceStartType.IDLE;
+		_PositioningUpdatedWhileBusy := FALSE;
+		_PositioningProcess.Reset();
+		IF IsReallyInTargetWindow() THEN
+			_StatePositioning := Idle;
+		ELSE
 			_StatePositioning := Active;
 		END_IF
-	
-		IF _StatePositioning = Active THEN
-			_PositioningProcess.Run(_StepperTerminal.IsReadyToExecute,
-									_StepperTerminal.IsBusy,
-									NOT _StepperTerminal.IsBusy,
-									_StepperTerminal.IsInTarget);
-		ELSE
-			Globals._Assert.IsTrue(_PositioningProcess.State = MultiStepProcessState.Idle);
-		END_IF
-		
-		CASE _PositioningProcess.State OF
-			
-			MultiStepProcessState.Step1Okay:
-				SetRunParameters(TargetPosition, Velocity, Acceleration);
-				_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE;
-				_StepperTerminal.Execute := TRUE;
-			MultiStepProcessState.Step3Waiting:
-				IF _PositioningUpdatedWhileBusy THEN
-					_PositioningUpdatedWhileBusy := FALSE;
-					_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE;
-				ELSIF HasNewTargetPosition(TargetPosition) THEN
-					SetRunParameters(TargetPosition, Velocity, Acceleration);
-					_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE_CHANGE;
-					_PositioningUpdatedWhileBusy := TRUE;
-				END_IF
-			MultiStepProcessState.Step4Okay:
-				_StepperTerminal.Execute := FALSE;
-				_StepperTerminal.StartType:= EL70x1_PositioningInterfaceStartType.IDLE;
-				_PositioningUpdatedWhileBusy := FALSE;
-				_PositioningProcess.Reset();
-				IF IsReallyInTargetWindow() THEN
-					_StatePositioning := Idle;
-				ELSE
-					_StatePositioning := Active;
-				END_IF
-
-			MultiStepProcessState.Step1Timeout:
-				EnterStateError(_ErrorNotReadyToExecute);
-			MultiStepProcessState.Step2Timeout:
-				EnterStateError(_ErrorRunning);
-			MultiStepProcessState.Step4Timeout:
-				EnterStateError(_ErrorRunning);	
-		END_CASE
-ELSE
-	
-	Globals._Assert.IsTrue(IsInitialized());
-
+		MultiStepProcessState.Step1Timeout:
+		EnterStateError(_ErrorNotReadyToExecute);
+	MultiStepProcessState.Step2Timeout:
+		EnterStateError(_ErrorRunning);
+	MultiStepProcessState.Step4Timeout:
+		EnterStateError(_ErrorRunning);	
 END_CASE
+
 ]]></ST>
       </Implementation>
     </Method>
@@ -299,11 +290,7 @@ END_CASE
 			MultiStepProcessState.Step2Timeout:
 				EnterStateError(_ErrorFailedToSetCalibrated);		
 		END_CASE
-
-ELSE
-	
-	Globals._Assert.IsTrue(IsInitialized());
-
+		
 END_CASE]]></ST>
       </Implementation>
     </Method>
@@ -327,17 +314,10 @@ _StepperTerminal.Deceleration := Acceleration;]]></ST>
 
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE _State OF
-	
-	StepperTerminalControllerState.Idle:
-		_StatePositioning := Active;
-		_State := StepperTerminalControllerState.Positioning;
-
-ELSE
-	
-	Globals._Assert.IsTrue(IsInitialized());
-	
-END_CASE]]></ST>
+        <ST><![CDATA[IF CanStartPositioning THEN
+	_StatePositioning := Active;
+	_State := StepperTerminalControllerState.Positioning;
+END_IF]]></ST>
       </Implementation>
     </Method>
     <Method Name="StopPositioning" Id="{efc93646-24c5-0374-0959-09a68db44128}">
@@ -345,16 +325,9 @@ END_CASE]]></ST>
 
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE _State OF
-	
-	StepperTerminalControllerState.Positioning:
-		EnterStateIdle();
-		
-ELSE
-
-	Globals._Assert.IsTrue(IsInitialized());	
-
-END_CASE]]></ST>
+        <ST><![CDATA[IF CanStopPositioning THEN
+	EnterStateIdle();
+END_IF]]></ST>
       </Implementation>
     </Method>
     <Property Name="TargetWindow" Id="{68e00fcc-637e-0598-3d92-d18161429e43}">

@@ -12,8 +12,8 @@ END_VAR
 
 VAR CONSTANT
 	_ErrorSetCounterValueChanged : ErrorStruct := (Id := 1, Text := 'Set counter value changed in process');
-	_ErrorNotReady : ErrorStruct := (Id := 2, Text := 'Not ready');
-	_ErrorFailedSettingCounter : ErrorStruct := (Id := 3, Text := 'Setting counter failed');
+	_ErrorFailedSettingCounter : ErrorStruct := (Id := 2, Text := 'Setting counter failed');
+	_ErrorCouterVerificationFailed : ErrorStruct := (Id := 3, Text := 'Counter verification failed');
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
@@ -27,15 +27,6 @@ END_VAR]]></Declaration>
         </Implementation>
       </Get>
     </Property>
-    <Property Name="CanIsCounterValue" Id="{d8a49145-f4ad-0f95-1fbc-a07b3bee88cb}">
-      <Declaration><![CDATA[PROPERTY CanIsCounterValue : BOOL]]></Declaration>
-      <Get Name="Get" Id="{2258c914-cfe6-0bbc-1424-8abf83a0ca70}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[CanIsCounterValue := _State = StepperTerminalControllerState.Idle;]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
     <Property Name="CanSetCounter" Id="{11368dc8-8b1c-033e-212c-cf791e8f2a22}">
       <Declaration><![CDATA[PROPERTY CanSetCounter : BOOL]]></Declaration>
       <Get Name="Get" Id="{e8e4aae0-35ca-0620-2e3f-39a619e1a36b}">
@@ -43,6 +34,15 @@ END_VAR]]></Declaration>
         <Implementation>
           <ST><![CDATA[CanSetCounter :=    (_State = StepperTerminalControllerState.Idle)
 				 OR (_State = StepperTerminalControllerState.BusySetCounter);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="CanVerifyCounterValue" Id="{d8a49145-f4ad-0f95-1fbc-a07b3bee88cb}">
+      <Declaration><![CDATA[PROPERTY CanVerifyCounterValue : BOOL]]></Declaration>
+      <Get Name="Get" Id="{2258c914-cfe6-0bbc-1424-8abf83a0ca70}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanVerifyCounterValue := _State = StepperTerminalControllerState.Idle;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -95,30 +95,6 @@ _StepperTerminal := StepperTerminal;
 ]]></ST>
       </Implementation>
     </Method>
-    <Method Name="IsCounterValue" Id="{4b6c15bf-9464-0b15-0745-0382a43c49f4}">
-      <Declaration><![CDATA[METHOD IsCounterValue : StepperTerminalResult
-
-VAR_INPUT
-	CounterValue : UDINT;
-END_VAR]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[CASE _State OF
-	
-	StepperTerminalControllerState.Idle:
-		IF _StepperTerminal.CounterValue = CounterValue THEN
-			IsCounterValue := StepperTerminalResult.Yes;
-		ELSE
-			IsCounterValue := StepperTerminalResult.No;
-		END_IF
-
-ELSE
-	
-	Globals._Assert.IsTrue(IsInitialized());
-	IsCounterValue := StepperTerminalResult.Undefined;
-	
-END_CASE]]></ST>
-      </Implementation>
-    </Method>
     <Method Name="Reset" Id="{e27f193e-4835-0629-1545-e456866dbce2}">
       <Declaration><![CDATA[METHOD Reset
 ]]></Declaration>
@@ -162,13 +138,25 @@ END_VAR]]></Declaration>
 				_StepperTerminal.SetCounter := TRUE;
 			MultiStepProcessState.Step2Okay:
 				_State := StepperTerminalControllerState.DoneSetCounter;
-			MultiStepProcessState.Step1Timeout:
-				EnterStateError(_ErrorNotReady);
 			MultiStepProcessState.Step2Timeout:
 				EnterStateError(_ErrorFailedSettingCounter);
 		END_CASE
 	
 END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="VerifyCounterValue" Id="{4b6c15bf-9464-0b15-0745-0382a43c49f4}">
+      <Declaration><![CDATA[METHOD VerifyCounterValue : StepperTerminalResult
+
+VAR_INPUT
+	ExpectedCounterValue : UDINT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF CanVerifyCounterValue THEN
+	IF _StepperTerminal.CounterValue <> ExpectedCounterValue THEN
+		EnterStateError(_ErrorCouterVerificationFailed);
+	END_IF
+END_IF]]></ST>
       </Implementation>
     </Method>
   </POU>

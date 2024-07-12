@@ -18,16 +18,16 @@
       <x>160</x>
       <y>80</y>
       <w>30</w>
-      <h>70</h>
+      <h>60</h>
     </coordinates>
     <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;50.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;40.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>330</x>
-      <y>130</y>
+      <x>350</x>
+      <y>120</y>
       <w>140</w>
       <h>80</h>
     </coordinates>
@@ -43,7 +43,7 @@ valign=top
     <id>UMLState</id>
     <coordinates>
       <x>100</x>
-      <y>130</y>
+      <y>120</y>
       <w>140</w>
       <h>80</h>
     </coordinates>
@@ -59,25 +59,25 @@ valign=top
     <id>Relation</id>
     <coordinates>
       <x>230</x>
-      <y>160</y>
-      <w>120</w>
+      <y>150</y>
+      <w>140</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Init()</panel_attributes>
-    <additional_attributes>10.0;20.0;100.0;20.0</additional_attributes>
+    <additional_attributes>10.0;20.0;120.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>160</x>
-      <y>200</y>
+      <y>190</y>
       <w>750</w>
-      <h>440</h>
+      <h>450</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Reset()</panel_attributes>
-    <additional_attributes>730.0;420.0;10.0;420.0;10.0;10.0</additional_attributes>
+    <additional_attributes>730.0;430.0;10.0;430.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLNote</id>
@@ -94,20 +94,20 @@ bg=green</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>460</x>
-      <y>160</y>
-      <w>140</w>
+      <x>480</x>
+      <y>150</y>
+      <w>130</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Init() [Loop]</panel_attributes>
-    <additional_attributes>10.0;20.0;120.0;20.0</additional_attributes>
+    <additional_attributes>10.0;20.0;110.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>580</x>
-      <y>130</y>
+      <x>590</x>
+      <y>120</y>
       <w>170</w>
       <h>80</h>
     </coordinates>
@@ -123,7 +123,7 @@ valign=top
     <id>UMLState</id>
     <coordinates>
       <x>870</x>
-      <y>130</y>
+      <y>120</y>
       <w>170</w>
       <h>80</h>
     </coordinates>
@@ -138,20 +138,20 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>740</x>
-      <y>160</y>
-      <w>150</w>
+      <x>750</x>
+      <y>150</y>
+      <w>140</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Calibrate()</panel_attributes>
-    <additional_attributes>10.0;20.0;130.0;20.0</additional_attributes>
+    <additional_attributes>10.0;20.0;120.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>1030</x>
-      <y>160</y>
+      <y>150</y>
       <w>170</w>
       <h>40</h>
     </coordinates>
@@ -163,7 +163,7 @@ Calibrate() [Loop]</panel_attributes>
     <id>UMLState</id>
     <coordinates>
       <x>1180</x>
-      <y>130</y>
+      <y>120</y>
       <w>170</w>
       <h>80</h>
     </coordinates>
@@ -180,12 +180,16 @@ valign=top
     <coordinates>
       <x>890</x>
       <y>580</y>
-      <w>170</w>
+      <w>320</w>
       <h>80</h>
     </coordinates>
     <panel_attributes>Error
 -
 
+- Das können Fehler aus den FBs sein.
+
+
+- Das kann ein Fehler der Klemme sein!
 
 valign=top
 </panel_attributes>
@@ -194,10 +198,10 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>300</x>
-      <y>90</y>
-      <w>1140</w>
-      <h>410</h>
+      <x>320</x>
+      <y>100</y>
+      <w>1120</w>
+      <h>400</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes/>
@@ -218,7 +222,7 @@ In case of error</panel_attributes>
     <id>UMLState</id>
     <coordinates>
       <x>1180</x>
-      <y>290</y>
+      <y>280</y>
       <w>170</w>
       <h>80</h>
     </coordinates>
@@ -233,8 +237,8 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1260</x>
-      <y>200</y>
+      <x>1290</x>
+      <y>190</y>
       <w>60</w>
       <h>110</h>
     </coordinates>
@@ -246,12 +250,24 @@ Run()</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>1230</x>
-      <y>360</y>
+      <y>350</y>
       <w>100</w>
-      <h>80</h>
+      <h>90</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Run()</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;60.0;80.0;60.0;80.0;10.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;70.0;80.0;70.0;80.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1220</x>
+      <y>190</y>
+      <w>70</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Stop()</panel_attributes>
+    <additional_attributes>10.0;90.0;10.0;10.0</additional_attributes>
   </element>
 </diagram>

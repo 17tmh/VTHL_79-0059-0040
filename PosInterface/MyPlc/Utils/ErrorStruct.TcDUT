@@ -3,7 +3,7 @@
   <DUT Name="ErrorStruct" Id="{ec0b9774-af20-0d86-282a-796483d1a304}">
     <Declaration><![CDATA[TYPE ErrorStruct :
 STRUCT
-	Id : INT;
+	Id : UINT;
 	Text : STRING;
 END_STRUCT
 END_TYPE

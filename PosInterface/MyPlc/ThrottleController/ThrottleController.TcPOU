@@ -31,7 +31,7 @@ VAR_INPUT
 END_VAR
 
 VAR
-	_State : ThrottleControllerState;	
+	_State : ThrottleControllerState := ThrottleControllerState.Undefined;	
 	
 	_ParameterHandler : ThrottleControllerParameterHandler;
 	
@@ -201,17 +201,20 @@ END_VAR
       <Implementation>
         <ST><![CDATA[Globals._Assert.IsTrue(IsUndefined());
 
-Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
+IF IsUndefined() THEN
+	Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
 
-_StepperTerminal := StepperTerminal;
+	_StepperTerminal := StepperTerminal;
 
-_StEnableHandler.Inject(StepperTerminal := _StepperTerminal);
-_StTravelCommander.Inject(StepperTerminal := _StepperTerminal);
-_StCounterHandler.Inject(StepperTerminal := _StepperTerminal);
-_StErrorHandler.Inject(StepperTerminal := _StepperTerminal);
-_StTorqueHandler.Inject(StepperTerminal := _StepperTerminal);
+	_StEnableHandler.Inject(StepperTerminal := _StepperTerminal);
+	_StTravelCommander.Inject(StepperTerminal := _StepperTerminal);
+	_StCounterHandler.Inject(StepperTerminal := _StepperTerminal);
+	_StErrorHandler.Inject(StepperTerminal := _StepperTerminal);
+	_StTorqueHandler.Inject(StepperTerminal := _StepperTerminal);
 
-_StCoeAccessor.Init(StepperTerminalEthercatMasterNetId, StepperTerminalEthercatSlaveAddress);
+	_StCoeAccessor.Init(StepperTerminalEthercatMasterNetId, StepperTerminalEthercatSlaveAddress);
+END_IF
+
 ]]></ST>
       </Implementation>
     </Method>

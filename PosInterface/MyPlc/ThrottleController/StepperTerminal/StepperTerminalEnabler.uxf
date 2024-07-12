@@ -128,8 +128,8 @@ valign=top
     <coordinates>
       <x>330</x>
       <y>150</y>
-      <w>690</w>
-      <h>220</h>
+      <w>680</w>
+      <h>230</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes/>
@@ -137,14 +137,14 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>640</x>
-      <y>360</y>
+      <x>630</x>
+      <y>370</y>
       <w>120</w>
-      <h>90</h>
+      <h>80</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 In case of error</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;70.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;60.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>

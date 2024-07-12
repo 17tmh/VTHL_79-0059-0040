@@ -155,22 +155,6 @@ ELSE
 END_CASE]]></ST>
       </Implementation>
     </Method>
-    <Method Name="Reset" Id="{8e5109aa-1e9c-0bf6-15be-464bbf2c58ec}">
-      <Declaration><![CDATA[METHOD Reset
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[CASE _State OF
-
-	StepperTerminalControllerState.Error:
-		EnterStateIdle();
-
-ELSE
-	
-	Globals._Assert.IsTrue(IsInitialized());
-
-END_CASE]]></ST>
-      </Implementation>
-    </Method>
     <Method Name="UseDefault" Id="{98828995-1aba-0f45-278d-b326d667a0aa}">
       <Declaration><![CDATA[METHOD PUBLIC UseDefault
 

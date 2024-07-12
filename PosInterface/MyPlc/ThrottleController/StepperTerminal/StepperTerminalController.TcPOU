@@ -25,8 +25,7 @@ _State := StepperTerminalControllerState.Error;]]></ST>
       <Declaration><![CDATA[METHOD PROTECTED EnterStateIdle
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_ErrorHelper.ClearError();
-_State := StepperTerminalControllerState.Idle;]]></ST>
+        <ST><![CDATA[_State := StepperTerminalControllerState.Idle;]]></ST>
       </Implementation>
     </Method>
     <Property Name="Error" Id="{7f9bd69f-5947-0def-0d3b-53960ec0a5ac}">
@@ -46,10 +45,20 @@ _State := StepperTerminalControllerState.Idle;]]></ST>
       </Implementation>
     </Method>
     <Method Name="Reset" Id="{d2377afe-d09e-0d2d-3b81-bac6aa783db8}">
-      <Declaration><![CDATA[METHOD ABSTRACT Reset
+      <Declaration><![CDATA[METHOD Reset
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[]]></ST>
+        <ST><![CDATA[CASE _State OF
+
+	StepperTerminalControllerState.Error:
+		_ErrorHelper.ClearError();
+		EnterStateIdle();
+
+ELSE
+	
+	Globals._Assert.IsTrue(IsInitialized());
+
+END_CASE]]></ST>
       </Implementation>
     </Method>
     <Property Name="State" Id="{70889da1-6ed5-0524-2609-c52a23e666f0}">

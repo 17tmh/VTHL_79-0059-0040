@@ -208,22 +208,6 @@ END_CASE
 <= _TargetWindow;]]></ST>
       </Implementation>
     </Method>
-    <Method Name="Reset" Id="{19d9343c-fb4e-0c9a-266b-abe1116e045f}">
-      <Declaration><![CDATA[METHOD Reset
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[CASE _State OF
-
-	StepperTerminalControllerState.Error:
-		EnterStateIdle();
-
-ELSE
-	
-	Globals._Assert.IsTrue(IsInitialized());
-
-END_CASE]]></ST>
-      </Implementation>
-    </Method>
     <Method Name="RunPositioning" Id="{0735b381-a26e-0e1b-29cb-c2dac2c35322}">
       <Declaration><![CDATA[METHOD RunPositioning
 

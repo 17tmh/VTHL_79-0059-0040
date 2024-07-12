@@ -151,22 +151,6 @@ END_CASE
 ]]></ST>
       </Implementation>
     </Method>
-    <Method Name="Reset" Id="{07645c84-25dc-0933-066a-6cc2b684b8fb}">
-      <Declaration><![CDATA[METHOD Reset
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[CASE _State OF
-
-	StepperTerminalControllerState.Error:
-		EnterStateIdle();
-
-ELSE
-	
-	Globals._Assert.IsTrue(IsInitialized());
-
-END_CASE]]></ST>
-      </Implementation>
-    </Method>
     <Property Name="TimeoutReady" Id="{f3167d18-236e-0d39-1265-b4da7e07ebd5}">
       <Declaration><![CDATA[PROPERTY TimeoutReady : TIME]]></Declaration>
       <Get Name="Get" Id="{7d69e315-8de1-00cf-18cc-3284610e981f}">

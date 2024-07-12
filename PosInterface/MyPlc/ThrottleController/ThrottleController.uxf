@@ -26,7 +26,7 @@
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>350</x>
+      <x>360</x>
       <y>120</y>
       <w>140</w>
       <h>80</h>
@@ -51,6 +51,8 @@ valign=top
 -
 
 
+
+
 valign=top
 </panel_attributes>
     <additional_attributes/>
@@ -60,24 +62,24 @@ valign=top
     <coordinates>
       <x>230</x>
       <y>150</y>
-      <w>140</w>
+      <w>150</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Init()</panel_attributes>
-    <additional_attributes>10.0;20.0;120.0;20.0</additional_attributes>
+    <additional_attributes>10.0;20.0;130.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>160</x>
+      <x>670</x>
       <y>190</y>
-      <w>750</w>
-      <h>450</h>
+      <w>70</w>
+      <h>410</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Reset()</panel_attributes>
-    <additional_attributes>730.0;430.0;10.0;430.0;10.0;10.0</additional_attributes>
+    <additional_attributes>10.0;390.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLNote</id>
@@ -94,14 +96,14 @@ bg=green</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>480</x>
+      <x>490</x>
       <y>150</y>
-      <w>130</w>
+      <w>120</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Init() [Loop]</panel_attributes>
-    <additional_attributes>10.0;20.0;110.0;20.0</additional_attributes>
+    <additional_attributes>10.0;20.0;100.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>
@@ -114,6 +116,7 @@ Init() [Loop]</panel_attributes>
     <panel_attributes>ReadyForCalibration
 -
 
+Stepper under power
 
 valign=top
 </panel_attributes>
@@ -125,7 +128,7 @@ valign=top
       <x>870</x>
       <y>120</y>
       <w>170</w>
-      <h>80</h>
+      <h>50</h>
     </coordinates>
     <panel_attributes>Calibrating
 -
@@ -139,7 +142,7 @@ valign=top
     <id>Relation</id>
     <coordinates>
       <x>750</x>
-      <y>150</y>
+      <y>140</y>
       <w>140</w>
       <h>40</h>
     </coordinates>
@@ -151,7 +154,7 @@ Calibrate()</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>1030</x>
-      <y>150</y>
+      <y>140</y>
       <w>170</w>
       <h>40</h>
     </coordinates>
@@ -178,18 +181,19 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>890</x>
+      <x>390</x>
       <y>580</y>
-      <w>320</w>
-      <h>80</h>
+      <w>870</w>
+      <h>150</h>
     </coordinates>
     <panel_attributes>Error
 -
+FBs fangen alle Fehler ab.
 
-- Das können Fehler aus den FBs sein.
+Man knan sie auf höher Ebene noch umformulieren,
+aber letztlich ändert das an der Diagnose nichts
 
-
-- Das kann ein Fehler der Klemme sein!
+Stepper not under power.
 
 valign=top
 </panel_attributes>
@@ -269,5 +273,29 @@ Run()</panel_attributes>
     <panel_attributes>lt=-&gt;
 Stop()</panel_attributes>
     <additional_attributes>10.0;90.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>420</x>
+      <y>190</y>
+      <w>60</w>
+      <h>410</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Init()</panel_attributes>
+    <additional_attributes>10.0;390.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>750</x>
+      <y>170</y>
+      <w>450</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Recalibrate()</panel_attributes>
+    <additional_attributes>430.0;20.0;10.0;20.0</additional_attributes>
   </element>
 </diagram>

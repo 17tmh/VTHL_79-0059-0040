@@ -7,7 +7,7 @@
       <x>570</x>
       <y>140</y>
       <w>130</w>
-      <h>210</h>
+      <h>230</h>
     </coordinates>
     <panel_attributes>Idle
 -
@@ -72,13 +72,13 @@ In case of error</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>630</x>
-      <y>340</y>
+      <y>360</y>
       <w>70</w>
-      <h>110</h>
+      <h>90</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Reset()</panel_attributes>
-    <additional_attributes>10.0;90.0;10.0;10.0</additional_attributes>
+    <additional_attributes>10.0;70.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLNote</id>
@@ -138,7 +138,7 @@ ResetTerminal() [Loop]</panel_attributes>
       <x>1230</x>
       <y>160</y>
       <w>150</w>
-      <h>120</h>
+      <h>100</h>
     </coordinates>
     <panel_attributes>DoneResetTerminal
 -
@@ -152,7 +152,7 @@ valign=top
     <id>Relation</id>
     <coordinates>
       <x>690</x>
-      <y>230</y>
+      <y>210</y>
       <w>560</w>
       <h>40</h>
     </coordinates>
@@ -192,17 +192,17 @@ valign=top
     <coordinates>
       <x>240</x>
       <y>170</y>
-      <w>170</w>
+      <w>180</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Inject()</panel_attributes>
-    <additional_attributes>10.0;20.0;150.0;20.0</additional_attributes>
+    <additional_attributes>10.0;20.0;160.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>390</x>
+      <x>400</x>
       <y>150</y>
       <w>140</w>
       <h>70</h>
@@ -225,5 +225,17 @@ valign=top
     </coordinates>
     <panel_attributes>type=initial</panel_attributes>
     <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>690</x>
+      <y>280</y>
+      <w>270</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+VerifyHasNoError()</panel_attributes>
+    <additional_attributes>10.0;10.0;130.0;10.0;130.0;50.0;10.0;50.0</additional_attributes>
   </element>
 </diagram>

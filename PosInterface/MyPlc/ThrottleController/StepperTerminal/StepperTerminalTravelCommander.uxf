@@ -174,7 +174,7 @@ Acknowledgeet()</panel_attributes>
     <id>UMLState</id>
     <coordinates>
       <x>1000</x>
-      <y>430</y>
+      <y>500</y>
       <w>180</w>
       <h>110</h>
     </coordinates>
@@ -190,7 +190,7 @@ valign=top
     <id>Relation</id>
     <coordinates>
       <x>770</x>
-      <y>450</y>
+      <y>520</y>
       <w>250</w>
       <h>40</h>
     </coordinates>
@@ -202,7 +202,7 @@ StartPositioning()</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>1170</x>
-      <y>460</y>
+      <y>530</y>
       <w>230</w>
       <h>70</h>
     </coordinates>
@@ -310,7 +310,7 @@ Acknowledge()</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>770</x>
-      <y>490</y>
+      <y>560</y>
       <w>250</w>
       <h>40</h>
     </coordinates>
@@ -345,5 +345,17 @@ valign=top
     <panel_attributes>lt=-&gt;
 Inject()</panel_attributes>
     <additional_attributes>10.0;20.0;240.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>770</x>
+      <y>410</y>
+      <w>270</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+VerifyIsCalibrated()</panel_attributes>
+    <additional_attributes>10.0;10.0;130.0;10.0;130.0;50.0;10.0;50.0</additional_attributes>
   </element>
 </diagram>

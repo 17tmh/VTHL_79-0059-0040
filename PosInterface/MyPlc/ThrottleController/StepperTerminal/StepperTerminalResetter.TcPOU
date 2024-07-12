@@ -10,6 +10,7 @@ END_VAR
 
 VAR CONSTANT
 	_ErrorFailedToReset : ErrorStruct := (Id := 1, Text := 'Failed to reset');
+	_ErrorSteperTerminalInternalError : ErrorStruct := (Id := 2, Text := 'Stepper terminal hast internal error');
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
@@ -30,6 +31,15 @@ END_VAR]]></Declaration>
         <Implementation>
           <ST><![CDATA[CanResetTerminal :=    (_State = StepperTerminalControllerState.Idle)
                     OR (_State = StepperTerminalControllerState.BusyResetTerminal);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="CanVerifyHasNoError" Id="{83dd121d-5217-03e6-04d4-35a6aa2069ae}">
+      <Declaration><![CDATA[PROPERTY CanVerifyHasNoError : BOOL]]></Declaration>
+      <Get Name="Get" Id="{aee09284-721d-0398-2e3c-b77b35310fba}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanVerifyHasNoError := _State = StepperTerminalControllerState.Idle;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -120,6 +130,16 @@ END_VAR
 
 Globals._Assert.IsTrue(State <> MultiStepProcessState.Step1Timeout);
 Globals._Assert.IsTrue(State <> MultiStepProcessState.Step1Waiting);]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="VerifyHasNoError" Id="{2d6b657f-62a5-0622-2c5f-31692259911a}">
+      <Declaration><![CDATA[METHOD VerifyHasNoError : StepperTerminalResult]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF CanVerifyHasNoError THEN
+	IF _StepperTerminal.HasError THEN
+		EnterStateError(_ErrorSteperTerminalInternalError);
+	END_IF
+END_IF]]></ST>
       </Implementation>
     </Method>
   </POU>

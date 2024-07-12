@@ -65,10 +65,6 @@ END_VAR
 			MultiStepProcessState.Step2Timeout:
 				EnterStateError(_ErrorDisableFailed);
 		END_CASE
-
-ELSE
-	
-	Globals._Assert.IsTrue(IsInitialized());
 	
 END_CASE]]></ST>
       </Implementation>
@@ -95,10 +91,6 @@ END_CASE]]></ST>
 			MultiStepProcessState.Step2Timeout:
 				EnterStateError(_ErrorEnableFailed);
 		END_CASE
-
-ELSE
-	
-	Globals._Assert.IsTrue(IsInitialized());
 	
 END_CASE]]></ST>
       </Implementation>

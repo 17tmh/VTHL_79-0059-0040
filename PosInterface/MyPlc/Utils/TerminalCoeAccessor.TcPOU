@@ -211,6 +211,8 @@ _CoESdoWriter.nSlaveAddr := EthercatSlaveAddress;
 		
 _CoESdoReader.sNetId := EthercatMasterNetId;
 _CoESdoReader.nSlaveAddr := EthercatSlaveAddress;
+
+_State := TerminalCoeAccessorState.Injected;
 ]]></ST>
       </Implementation>
     </Method>

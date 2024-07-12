@@ -159,20 +159,5 @@ _State := StepperTerminalControllerState.Injected;
 ]]></ST>
       </Implementation>
     </Method>
-    <Property Name="TimeoutReady" Id="{f3167d18-236e-0d39-1265-b4da7e07ebd5}">
-      <Declaration><![CDATA[PROPERTY TimeoutReady : TIME]]></Declaration>
-      <Get Name="Get" Id="{7d69e315-8de1-00cf-18cc-3284610e981f}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[TimeoutReady := _EnableProcess.TimeoutStep2;]]></ST>
-        </Implementation>
-      </Get>
-      <Set Name="Set" Id="{47fb61dc-b5bd-0948-1f34-8c42b41607d7}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[_EnableProcess.TimeoutStep2 := TimeoutReady;]]></ST>
-        </Implementation>
-      </Set>
-    </Property>
   </POU>
 </TcPlcObject>

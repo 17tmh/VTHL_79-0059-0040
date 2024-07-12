@@ -131,6 +131,21 @@ _State := TerminalCoeAccessorState.Idle;]]></ST>
         </Implementation>
       </Get>
     </Property>
+    <Property Name="ErrorIdOffset" Id="{bf5900ac-9e76-0619-3202-7ab7e8ecb244}">
+      <Declaration><![CDATA[PROPERTY ErrorIdOffset : UINT]]></Declaration>
+      <Get Name="Get" Id="{882d2276-2ec2-0152-06a7-8e45b46cc4cd}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[ErrorIdOffset := _ErrorHelper.ErrorIdOffset;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{e02831fd-b4a5-0958-12d2-77b802ba83b7}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_ErrorHelper.ErrorIdOffset := ErrorIdOffset;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
     <Method Name="Init" Id="{a4e8f75f-b09a-0b81-0280-1dd2868406a5}">
       <Declaration><![CDATA[METHOD Init
 VAR_INPUT

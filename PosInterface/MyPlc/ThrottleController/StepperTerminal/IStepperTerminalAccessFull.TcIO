@@ -8,12 +8,6 @@
 											 IStepperTerminalAccessResetter,
 											 IStepperTerminalAccessReduceTorqueHandler
 ]]></Declaration>
-    <Property Name="HasError" Id="{284d72b0-f19a-0baa-2d20-0598b8017c83}">
-      <Declaration><![CDATA[PROPERTY HasError : BOOL]]></Declaration>
-      <Get Name="Get" Id="{33aebc4e-8e2d-05d7-0442-de67a876320d}">
-        <Declaration><![CDATA[]]></Declaration>
-      </Get>
-    </Property>
     <Property Name="HasWarning" Id="{35e80bd2-9f63-09e8-21d0-dbbd69e1d29f}">
       <Declaration><![CDATA[PROPERTY HasWarning : BOOL]]></Declaration>
       <Get Name="Get" Id="{b6681377-bb71-036f-04db-c9eae4c34bd9}">

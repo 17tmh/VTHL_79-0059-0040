@@ -28,6 +28,8 @@ VAR_INPUT
 END_VAR
 
 VAR
+	_State : ThrottleControllerState;	
+
 	_ParameterHandler : ThrottleControllerParameterHandler;	
 
 	_StepperTerminal : IStepperTerminalAccessFull;
@@ -171,7 +173,17 @@ END_IF
 UpdateOutput();]]></ST>
     </Implementation>
     <Method Name="Init" Id="{7a22a1ba-4d34-0b6f-12b2-26a15563ae11}">
-      <Declaration><![CDATA[METHOD Init
+      <Declaration><![CDATA[METHOD Init]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_StEnableHandler.Init();
+_StTravelCommander.Init(TargetWindow := 10); // Todo
+_StCounterHandler.Init();
+_StErrorHandler.Init();
+_StTorqueHandler.Init();]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Inject" Id="{73d5404b-5155-0ef8-2cd7-50d1e264a048}">
+      <Declaration><![CDATA[METHOD Inject
 
 VAR_INPUT
 	StepperTerminal : IStepperTerminalAccessFull;
@@ -180,25 +192,26 @@ VAR_INPUT
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
+        <ST><![CDATA[Globals._Assert.IsTrue(IsUndefined());
+
+Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
+
 _StepperTerminal := StepperTerminal;
 
 _StEnableHandler.Inject(StepperTerminal := _StepperTerminal);
-_StEnableHandler.Init();
-
 _StTravelCommander.Inject(StepperTerminal := _StepperTerminal);
-_StTravelCommander.Init(TargetWindow := 10); // Todo
-
 _StCounterHandler.Inject(StepperTerminal := _StepperTerminal);
-_StCounterHandler.Init();
-
 _StErrorHandler.Inject(StepperTerminal := _StepperTerminal);
-_StErrorHandler.Init();
-
 _StTorqueHandler.Inject(StepperTerminal := _StepperTerminal);
-_StTorqueHandler.Init();
-
-_StCoeAccessor.Init(StepperTerminalEthercatMasterNetId, StepperTerminalEthercatSlaveAddress);]]></ST>
+_StCoeAccessor.Init(StepperTerminalEthercatMasterNetId, StepperTerminalEthercatSlaveAddress);
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="IsUndefined" Id="{d151efe5-5843-02d6-2868-7d2cee5746f7}">
+      <Declaration><![CDATA[METHOD PRIVATE IsUndefined : BOOL
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IsUndefined := _State = ThrottleControllerState.Undefined;]]></ST>
       </Implementation>
     </Method>
     <Method Name="UpdateOutput" Id="{c280e8aa-d00e-0ae8-3286-b4b78db9db6e}">

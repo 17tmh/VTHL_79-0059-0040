@@ -20,14 +20,14 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>310</x>
+      <x>350</x>
       <y>290</y>
-      <w>260</w>
+      <w>220</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Init()</panel_attributes>
-    <additional_attributes>10.0;20.0;240.0;20.0</additional_attributes>
+    <additional_attributes>10.0;20.0;200.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>
@@ -48,9 +48,9 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>320</x>
+      <x>360</x>
       <y>110</y>
-      <w>970</w>
+      <w>930</w>
       <h>470</h>
     </coordinates>
     <panel_attributes/>

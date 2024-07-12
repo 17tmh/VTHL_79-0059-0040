@@ -26,25 +26,6 @@ END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
-    <Method Name="Acknowledge" Id="{1e8acb4b-b7ee-03a1-1c23-b446480a4437}">
-      <Declaration><![CDATA[METHOD Acknowledge
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[CASE _State OF
-	
-	StepperTerminalControllerState.DoneSetCalibrated:
-		EnterStateIdle();
-
-	StepperTerminalControllerState.DoneClearCalibrated:
-		EnterStateIdle();
-
-ELSE
-	
-	Globals._Assert.IsTrue(IsInitialized());
-
-END_CASE]]></ST>
-      </Implementation>
-    </Method>
     <Property Name="CanClearCalibrated" Id="{e28abb48-dfe9-0a00-19eb-bbbae35ccb49}">
       <Declaration><![CDATA[PROPERTY CanClearCalibrated : BOOL]]></Declaration>
       <Get Name="Get" Id="{1b7f7082-f80a-02ee-3de3-bec6736cc039}">

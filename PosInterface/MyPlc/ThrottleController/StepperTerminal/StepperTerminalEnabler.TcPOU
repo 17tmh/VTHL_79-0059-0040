@@ -18,25 +18,6 @@ END_VAR
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
-    <Method Name="Acknowledge" Id="{c0cb01ea-be34-0bfa-3411-fa4eac588918}">
-      <Declaration><![CDATA[METHOD Acknowledge
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[CASE _State OF
-	
-	StepperTerminalControllerState.DoneEnable:
-		EnterStateIdle();
-
-	StepperTerminalControllerState.DoneDisable:
-		EnterStateIdle();
-		
-ELSE
-	
-	Globals._Assert.IsTrue(IsInitialized());
-
-END_CASE]]></ST>
-      </Implementation>
-    </Method>
     <Property Name="CanDisable" Id="{a68ed30a-8449-0932-3bf3-4683ce7a5d4a}">
       <Declaration><![CDATA[PROPERTY CanDisable : BOOL]]></Declaration>
       <Get Name="Get" Id="{60bd7bf0-ffc3-0649-3f50-ea51062b9127}">

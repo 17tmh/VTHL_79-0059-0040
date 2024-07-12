@@ -44,7 +44,7 @@ END_VAR
 						       StepperTerminalEthercatMasterNetId := '5.88.77.194.2.1',
 							   StepperTerminalEthercatSlaveAddress := 1005);
 	
-	_ThrottleController.Init();						   
+	_ThrottleController.ExecuteInit();						   
 	
 	_EncoderController.Init(EncoderTerminal := _EncoderTerminal_EL5101);
 	

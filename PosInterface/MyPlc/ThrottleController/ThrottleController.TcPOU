@@ -2,6 +2,12 @@
 <TcPlcObject Version="1.1.0.1">
   <POU Name="ThrottleController" Id="{6dc91b83-2029-09fd-0e45-1417cb24c4ef}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK ThrottleController
+
+VAR_INPUT
+	Init : BOOL;
+	Calibrate : BOOL;
+END_VAR
+
 VAR_INPUT
 	Reset : BOOL;	
 
@@ -175,8 +181,8 @@ END_IF
 
 UpdateOutput();]]></ST>
     </Implementation>
-    <Method Name="Init" Id="{7a22a1ba-4d34-0b6f-12b2-26a15563ae11}">
-      <Declaration><![CDATA[METHOD Init //todo private]]></Declaration>
+    <Method Name="ExecuteInit" Id="{7a22a1ba-4d34-0b6f-12b2-26a15563ae11}">
+      <Declaration><![CDATA[METHOD ExecuteInit //todo private]]></Declaration>
       <Implementation>
         <ST><![CDATA[_StEnableHandler.Init(_ParameterHandler.ErrorId_ComponentOffset_StEnableHandler);
 _StTravelCommander.Init(_ParameterHandler.ErrorId_ComponentOffset_StTravelCommande,

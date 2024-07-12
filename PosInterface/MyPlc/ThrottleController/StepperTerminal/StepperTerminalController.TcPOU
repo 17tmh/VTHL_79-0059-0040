@@ -65,6 +65,22 @@ _State := StepperTerminalControllerState.Idle;]]></ST>
         </Implementation>
       </Get>
     </Property>
+    <Method Name="Inject" Id="{eebdc0b5-8193-0d71-31ca-261fd37f3239}">
+      <Declaration><![CDATA[METHOD Inject
+
+VAR_INPUT
+	StepperTerminal : IStepperTerminalAccessFull;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[Globals._Assert.IsTrue(IsUndefined());
+
+Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
+
+_State := StepperTerminalControllerState.Injected;
+]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="IsInitialized" Id="{692d8441-66d7-055f-0517-5292e5941065}">
       <Declaration><![CDATA[METHOD PROTECTED IsInitialized : BOOL
 ]]></Declaration>

@@ -150,12 +150,9 @@ VAR_INPUT
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(IsUndefined());
+        <ST><![CDATA[SUPER^.Inject(StepperTerminal);
 
-Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
 _StepperTerminal := StepperTerminal;
-
-_State := StepperTerminalControllerState.Injected;
 ]]></ST>
       </Implementation>
     </Method>

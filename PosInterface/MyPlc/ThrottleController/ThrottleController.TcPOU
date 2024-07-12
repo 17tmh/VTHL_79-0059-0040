@@ -25,15 +25,20 @@ VAR_INPUT
 	Pos : UDINT;
     Vel : INT := 1000;
 	Acc : UINT := 50;
+	
+	_RunRising : R_TRIG;
+	_RunFalling : F_TRIG;
 END_VAR
 
 VAR
 	_State : ThrottleControllerState;	
-
-	_ParameterHandler : ThrottleControllerParameterHandler;	
-
-	_StepperTerminal : IStepperTerminalAccessFull;
 	
+	_ParameterHandler : ThrottleControllerParameterHandler;
+	
+	_StepperTerminal : IStepperTerminalAccessFull;
+END_VAR
+
+VAR
 	_StEnableHandler : StepperTerminalEnableHandler;
 	_StTravelCommander : StepperTerminalTravelCommander;
 	_StCounterHandler : StepperTerminalCounterHandler;
@@ -41,9 +46,6 @@ VAR
 	_StTorqueHandler : StepperTerminalTorqueHandler;
 	
 	_StCoeAccessor : TerminalCoeAccessor;
-	
-	_RunRising : R_TRIG;
-	_RunFalling : F_TRIG;
 END_VAR
 
 VAR_OUTPUT

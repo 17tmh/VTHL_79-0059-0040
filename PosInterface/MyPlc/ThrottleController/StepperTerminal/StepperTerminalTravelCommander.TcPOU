@@ -330,56 +330,5 @@ END_IF]]></ST>
 END_IF]]></ST>
       </Implementation>
     </Method>
-    <Property Name="TargetWindow" Id="{68e00fcc-637e-0598-3d92-d18161429e43}">
-      <Declaration><![CDATA[PROPERTY TargetWindow : UINT]]></Declaration>
-      <Get Name="Get" Id="{66702b5e-0b8e-0994-15bf-b06cd242aee1}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[TargetWindow := _TargetWindow;]]></ST>
-        </Implementation>
-      </Get>
-      <Set Name="Set" Id="{5d38d530-ec2e-0a4d-0170-72c4890a5bc6}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[_TargetWindow := TargetWindow;]]></ST>
-        </Implementation>
-      </Set>
-    </Property>
-    <Property Name="TimeoutClearCalibrated" Id="{2a883dd7-2370-0fda-1b1c-bf6fca85bbe4}">
-      <Declaration><![CDATA[PROPERTY TimeoutClearCalibrated : TIME]]></Declaration>
-      <Get Name="Get" Id="{67fb52e6-5f11-037f-016d-c9a59dfc3b21}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[Globals._Assert.AreEqualTime(_ClearCalibratedProcess.TimeoutStep1, _ClearCalibratedProcess.TimeoutStep2);
-
-TimeoutClearCalibrated := _ClearCalibratedProcess.TimeoutStep1;]]></ST>
-        </Implementation>
-      </Get>
-      <Set Name="Set" Id="{2322d6df-639d-0440-2223-20230acaf388}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[_ClearCalibratedProcess.TimeoutStep1 := TimeoutClearCalibrated;
-_ClearCalibratedProcess.TimeoutStep2 := TimeoutClearCalibrated;]]></ST>
-        </Implementation>
-      </Set>
-    </Property>
-    <Property Name="TimeoutSetCalibrated" Id="{79925cec-fa43-0fe4-3524-dd3d7e744520}">
-      <Declaration><![CDATA[PROPERTY TimeoutSetCalibrated : TIME]]></Declaration>
-      <Get Name="Get" Id="{6f388c07-e436-0778-2dbd-e155b3069f08}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[Globals._Assert.AreEqualTime(_SetCalibratedProcess.TimeoutStep1, _SetCalibratedProcess.TimeoutStep2);
-
-TimeoutSetCalibrated := _SetCalibratedProcess.TimeoutStep1;]]></ST>
-        </Implementation>
-      </Get>
-      <Set Name="Set" Id="{43d16000-738e-0b97-3d69-f1c09440e72a}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[_SetCalibratedProcess.TimeoutStep1 := TimeoutSetCalibrated;
-_SetCalibratedProcess.TimeoutStep2 := TimeoutSetCalibrated;]]></ST>
-        </Implementation>
-      </Set>
-    </Property>
   </POU>
 </TcPlcObject>

@@ -106,10 +106,6 @@ _State := StepperTerminalControllerState.Injected;
 				EnterStateError(_ErrorFailedToReset);
 		END_CASE
 
-ELSE
-	
-	Globals._Assert.IsTrue(IsInitialized());
-
 END_CASE]]></ST>
       </Implementation>
     </Method>

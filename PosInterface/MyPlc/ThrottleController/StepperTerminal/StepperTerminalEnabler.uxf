@@ -30,10 +30,10 @@ bg=green</panel_attributes>
       <x>150</x>
       <y>130</y>
       <w>30</w>
-      <h>60</h>
+      <h>70</h>
     </coordinates>
     <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;40.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;50.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>
@@ -67,9 +67,9 @@ Enable() [Loop]</panel_attributes>
     <id>UMLState</id>
     <coordinates>
       <x>90</x>
-      <y>170</y>
+      <y>180</y>
       <w>140</w>
-      <h>80</h>
+      <h>70</h>
     </coordinates>
     <panel_attributes>Undefined
 -
@@ -207,7 +207,7 @@ Disable()</panel_attributes>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-Reset()</panel_attributes>
+Acknowledge()</panel_attributes>
     <additional_attributes>400.0;20.0;10.0;20.0</additional_attributes>
   </element>
 </diagram>

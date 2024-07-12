@@ -10,6 +10,24 @@ END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
+    <Method Name="Acknowledge" Id="{54d0b887-ae39-0da0-0786-4c9d2c6acb51}">
+      <Declaration><![CDATA[METHOD Acknowledge
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF CanAcknowledge THEN
+	EnterStateIdle();
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="CanAcknowledge" Id="{bef2115c-6512-0c07-2d5a-8a1ea6c39983}">
+      <Declaration><![CDATA[PROPERTY ABSTRACT CanAcknowledge : BOOL]]></Declaration>
+      <Get Name="Get" Id="{f3af6537-085e-00bb-2f8e-73ce815ad8ad}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Method Name="EnterStateError" Id="{99521c87-3278-0dce-099b-12a1f73c99de}">
       <Declaration><![CDATA[METHOD PROTECTED EnterStateError
 

@@ -3,15 +3,13 @@
   <POU Name="ThrottleControllerParameterHandler" Id="{a8e64b1a-e5f3-0762-121b-8be8d7655d3e}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK ThrottleControllerParameterHandler
 
-VAR_OUTPUT
-  StepperTerminal_SpeedRange : CoeParameterByte := (Index := 16#8012, SubIndex := 16#05, Value := SpeedRange_1000FullstepsPerSecond);
+VAR_OUTPUT // Open for change
   StepperTerminal_InvertMotorPolarity : CoeParameterBool := (Index := 16#8012, SubIndex := 16#09, Value := FALSE);
   
   StepperTerminal_MaximalCurrent : CoeParameterUint := (Index := 16#8010, SubIndex := 16#01, Value := 2800);
   StepperTerminal_ReducedCurrent : CoeParameterUint := (Index := 16#8010, SubIndex := 16#02, Value := 1400);
   StepperTerminal_NominalVoltage : CoeParameterUint := (Index := 16#8010, SubIndex := 16#03, Value := 24000);
-  StepperTerminal_MotorFullsteps : CoeParameterUint := (Index := 16#8010, SubIndex := 16#06, Value := 200);
-    
+
   StepperTerminal_CurrentController_Kp : CoeParameterUint := (Index := 16#8011, SubIndex := 16#01, Value := 5000);
   StepperTerminal_CurrentController_Ki : CoeParameterUint := (Index := 16#8011, SubIndex := 16#02, Value := 4);
   StepperTerminal_CurrentController_Ka : CoeParameterUint := (Index := 16#8011, SubIndex := 16#07, Value := 0);
@@ -23,12 +21,29 @@ VAR_OUTPUT
   StepperTerminal_SpeedController_Kd : CoeParameterUint := (Index := 16#8013, SubIndex := 16#08, Value := 0);
   
   StepperTerminal_TargetWindow : CoeParameterUint := (Index := 16#8020, SubIndex := 16#0B, Value := 10);
+  
+  AccelerationCalibrating : UINT := 100;
+  VelocityCalibrating : UINT := 1000;
+  
+  AccelerationPositioning : UINT := 20;
+  VelocityPositioning : INT := 5000;
+ 
+  CalibrationPhase1_MoveMicrostepsNegative : UINT := 12800;
+  CalibrationPhase2_MoveMicrostepsPositive : UINT := 100;
+  
+  InitAndCalibration_SetCounter : UINT := 20000;
+  MaxMicrostepsToMoveWhilePositioning : UINT := 12800 / 2;
 END_VAR
 
-VAR_OUTPUT CONSTANT
-	StepperTerminal_RestoreDefaultParameters : CoeParameterUdint := (Index := 16#1011, SubIndex := 16#01, Value := 16#64616F6C);	
+VAR_OUTPUT CONSTANT // Unlikely/impossible to be changed
+	StepperTerminal_SpeedRange : CoeParameterByte := (Index := 16#8012, SubIndex := 16#05, Value := SpeedRange_1000FullstepsPerSecond);
 
+	StepperTerminal_RestoreDefaultParameters : CoeParameterUdint := (Index := 16#1011, SubIndex := 16#01, Value := 16#64616F6C);	
+	StepperTerminal_MotorFullsteps : CoeParameterUint := (Index := 16#8010, SubIndex := 16#06, Value := 200);
+	
 	StepperTerminal_MicrostepsPerFullstep : UINT := 64;
+	
+	MicrostepsPerRevolution : UINT := StepperTerminal_MotorFullsteps.Value * StepperTerminal_MicrostepsPerFullstep;
 END_VAR
 
 VAR CONSTANT
@@ -39,14 +54,5 @@ END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
-    <Property Name="MicrostepsPerRevolution" Id="{387d2d71-f30a-0180-049e-4c2d435f2049}">
-      <Declaration><![CDATA[PROPERTY MicrostepsPerRevolution : UINT]]></Declaration>
-      <Get Name="Get" Id="{90c869ef-f20d-087f-0a04-157deebb8dd5}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[MicrostepsPerRevolution := StepperTerminal_MotorFullsteps.Value * StepperTerminal_MicrostepsPerFullstep;]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
   </POU>
 </TcPlcObject>

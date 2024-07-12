@@ -115,7 +115,9 @@ END_IF
 IF Disable THEN
 	IF _Enabler.CanDisable THEN
 		_Enabler.Disable();
-		DISABLE := FALSE;
+	ELSIF _Enabler.State = StepperTerminalControllerState.DoneDisable THEN
+		_Enabler.Acknowledge();
+		Disable := FALSE;
 	END_IF
 END_IF
 

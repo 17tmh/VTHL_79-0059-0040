@@ -6,11 +6,13 @@
 VAR
 	_StepperTerminal : IStepperTerminalAccessEnabler;
 	_EnableProcess : TwoStepProcess;
+	_DisableProcess : TwoStepProcess;
 END_VAR
 
 VAR CONSTANT
 	_ErrorNotReadyToEnable : ErrorStruct := (Id := 1, Text := 'Not ready to enable');
 	_ErrorEnableFailed : ErrorStruct := (Id := 2, Text := 'Enable faild');
+	_ErrorDisableFailed : ErrorStruct := (Id := 3, Text := 'Disable faild');
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -25,6 +27,9 @@ END_VAR
 	StepperTerminalControllerState.DoneEnable:
 		EnterStateIdle();
 
+	StepperTerminalControllerState.DoneDisable:
+		EnterStateIdle();
+		
 ELSE
 	
 	Globals._Assert.IsTrue(IsInitialized());
@@ -37,7 +42,7 @@ END_CASE]]></ST>
       <Get Name="Get" Id="{60bd7bf0-ffc3-0649-3f50-ea51062b9127}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[CanDisable := _State = StepperTerminalControllerState.Idle;]]></ST>
+          <ST><![CDATA[CanDisable := (_State = StepperTerminalControllerState.Idle) or (_State = StepperTerminalControllerState.BusyDisable);]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -59,20 +64,31 @@ END_CASE]]></ST>
         </Implementation>
       </Get>
     </Property>
-    <Method Name="Disable" Id="{5d9290c5-d6b3-096c-12b8-0dc786398ada}">
-      <Declaration><![CDATA[METHOD Disable
+    <Method Name="Disable" Id="{9fcd825a-28b6-029a-2301-7a46f9dd4b3b}">
+      <Declaration><![CDATA[METHOD PUBLIC Disable
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF
-	
+
 	StepperTerminalControllerState.Idle:
-		_StepperTerminal.Enable := FALSE;
-		EnterStateIdle();
+		_State := StepperTerminalControllerState.BusyDisable;
+
+	StepperTerminalControllerState.BusyDisable:
+		_DisableProcess.Run(TRUE, NOT _StepperTerminal.IsReady);
+		
+		CASE _DisableProcess.State OF
+			MultiStepProcessState.Step1Okay:
+				_StepperTerminal.Enable := FALSE;
+			MultiStepProcessState.Step2Okay:
+				_State := StepperTerminalControllerState.DoneDisable;
+			MultiStepProcessState.Step2Timeout:
+				EnterStateError(_ErrorDisableFailed);
+		END_CASE
 
 ELSE
 	
 	Globals._Assert.IsTrue(IsInitialized());
-
+	
 END_CASE]]></ST>
       </Implementation>
     </Method>
@@ -123,6 +139,7 @@ SUPER^.EnterStateError(InputError);]]></ST>
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_EnableProcess.Reset();
+_DisableProcess.Reset();
 
 SUPER^.EnterStateIdle();]]></ST>
       </Implementation>
@@ -144,6 +161,9 @@ END_VAR
 		
 		_EnableProcess.TimeoutStep1 := Globals.TimeZero;
 		_EnableProcess.TimeoutStep2 := Globals.Time1Second;
+
+		_DisableProcess.TimeoutStep1 := Globals.TimeZero;
+		_DisableProcess.TimeoutStep2 := Globals.Time1Second;
 		
 		EnterStateIdle();
 

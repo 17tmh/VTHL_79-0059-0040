@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="ThrottleControllerParameterHandler" Id="{a8e64b1a-e5f3-0762-121b-8be8d7655d3e}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK ThrottleControllerParameterHandler
+
+VAR
+  StepperTerminal_SpeedRange_8012_05 : BYTE := SpeedRange_8012_05_2000FullstepsPerSecond;
+END_VAR
+
+
+VAR CONSTANT
+	SpeedRange_8012_05_1000FullstepsPerSecond : BYTE := 0;
+	SpeedRange_8012_05_2000FullstepsPerSecond : BYTE := 1;
+	SpeedRange_8012_05_4000FullstepsPerSecond : BYTE := 2;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

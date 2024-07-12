@@ -48,6 +48,9 @@
     <Compile Include="ThrottleController\ThrottleControllerInitializer.TcPOU">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="ThrottleController\ThrottleControllerParameterHandler.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="ThrottleController\ThrottleControllerState.TcDUT">
       <SubType>Code</SubType>
     </Compile>

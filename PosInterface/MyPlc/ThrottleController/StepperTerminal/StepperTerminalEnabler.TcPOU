@@ -126,29 +126,36 @@ SUPER^.EnterStateIdle();]]></ST>
       </Implementation>
     </Method>
     <Method Name="Init" Id="{33744724-3798-0b74-3013-f4ca20f5bdaf}">
-      <Declaration><![CDATA[METHOD Init
+      <Declaration><![CDATA[METHOD Init]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[Globals._Assert.IsTrue(NOT IsUndefined());
+
+_StepperTerminal.Enable := FALSE;
+
+_EnableProcess.TimeoutStep1 := Globals.TimeZero;
+_EnableProcess.TimeoutStep2 := Globals.Time1Second;
+
+_DisableProcess.TimeoutStep1 := Globals.TimeZero;
+_DisableProcess.TimeoutStep2 := Globals.Time1Second;
+
+EnterStateIdle();
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Inject" Id="{de116d61-1836-0b52-398f-09bda4af1326}">
+      <Declaration><![CDATA[METHOD Inject
 
 VAR_INPUT
 	StepperTerminal : IStepperTerminalAccessEnabler;
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE _State OF
-	
-	StepperTerminalControllerState.Undefined:
-	
-		Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
-		_StepperTerminal := StepperTerminal;
-		
-		_EnableProcess.TimeoutStep1 := Globals.TimeZero;
-		_EnableProcess.TimeoutStep2 := Globals.Time1Second;
+        <ST><![CDATA[Globals._Assert.IsTrue(IsUndefined());
 
-		_DisableProcess.TimeoutStep1 := Globals.TimeZero;
-		_DisableProcess.TimeoutStep2 := Globals.Time1Second;
-		
-		EnterStateIdle();
+Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
+_StepperTerminal := StepperTerminal;
 
-END_CASE
+_State := StepperTerminalControllerState.Injected;
 ]]></ST>
       </Implementation>
     </Method>

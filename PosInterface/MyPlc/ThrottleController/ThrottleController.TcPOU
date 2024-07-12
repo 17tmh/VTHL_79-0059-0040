@@ -182,7 +182,9 @@ END_VAR
         <ST><![CDATA[Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
 _StepperTerminal := StepperTerminal;
 
-_Enabler.Init(StepperTerminal := _StepperTerminal);
+_Enabler.Inject(StepperTerminal := _StepperTerminal);
+_Enabler.Init();
+
 _TravelCommander.Init(StepperTerminal := _StepperTerminal);
 _CounterHandler.Init(StepperTerminal := _StepperTerminal);
 _Resetter.Init(StepperTerminal := _StepperTerminal);

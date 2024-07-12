@@ -72,6 +72,13 @@ _State := StepperTerminalControllerState.Idle;]]></ST>
         <ST><![CDATA[IsInitialized := (_State <> StepperTerminalControllerState.Undefined) AND (_State <> StepperTerminalControllerState.Injected);]]></ST>
       </Implementation>
     </Method>
+    <Method Name="IsUndefined" Id="{4126d3b4-d11a-0fdb-262b-50204bbc06d6}">
+      <Declaration><![CDATA[METHOD PROTECTED IsUndefined : BOOL
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IsUndefined := _State = StepperTerminalControllerState.Undefined;]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="Reset" Id="{d2377afe-d09e-0d2d-3b81-bac6aa783db8}">
       <Declaration><![CDATA[METHOD Reset
 ]]></Declaration>

@@ -16,8 +16,6 @@ VAR
 END_VAR
 
 VAR CONSTANT
-	_DefaultTargetWindow : UINT := 10;	
-
 	_ErrorNotReadyToExecute : ErrorStruct  := (Id := 1, Text := 'Terminal not ready to execute travel command');
 	_ErrorFailedToSetCalibrated : ErrorStruct  := (Id := 2, Text := 'Failed to set the calibrated bit');
 	_ErrorFailedToClearCalibrated : ErrorStruct  := (Id := 3, Text := 'Failed to clear the calibrated bit');
@@ -159,32 +157,41 @@ END_VAR]]></Declaration>
       <Declaration><![CDATA[METHOD Init
 
 VAR_INPUT
-	StepperTerminal : IStepperTerminalAccessTravelCommander;
+	TargetWindow : UINT;
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE _State OF
-	
-	StepperTerminalControllerState.Undefined:
-		Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
-		_StepperTerminal := StepperTerminal;
+        <ST><![CDATA[Globals._Assert.IsTrue(NOT IsUndefined());
+
+_SetCalibratedProcess.TimeoutStep1 := Globals.Time1Second;
+_SetCalibratedProcess.TimeoutStep2 := Globals.Time1Second;
 		
-		_SetCalibratedProcess.TimeoutStep1 := Globals.Time1Second;
-		_SetCalibratedProcess.TimeoutStep2 := Globals.Time1Second;
+_ClearCalibratedProcess.TimeoutStep1 := Globals.Time1Second;
+_ClearCalibratedProcess.TimeoutStep2 := Globals.Time1Second;
 		
-		_ClearCalibratedProcess.TimeoutStep1 := Globals.Time1Second;
-		_ClearCalibratedProcess.TimeoutStep2 := Globals.Time1Second;
+_PositioningProcess.TimeoutStep1 := Globals.Time100Milliseconds;
+_PositioningProcess.TimeoutStep2 := Globals.Time100Milliseconds;	
+_PositioningProcess.TimeoutStep3IsEnabled := FALSE;
+_PositioningProcess.TimeoutStep4 := Globals.Time100Milliseconds;
 		
-		_PositioningProcess.TimeoutStep1 := Globals.Time100Milliseconds;
-		_PositioningProcess.TimeoutStep2 := Globals.Time100Milliseconds;	
-		_PositioningProcess.TimeoutStep3IsEnabled := FALSE;
-		_PositioningProcess.TimeoutStep4 := Globals.Time100Milliseconds;
+_TargetWindow := TargetWindow;
 		
-		_TargetWindow := _DefaultTargetWindow;
-		
-		EnterStateIdle();
-		
-END_CASE
+EnterStateIdle();
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Inject" Id="{ddc911ac-887c-0064-2ae4-d0c5c03e1a60}">
+      <Declaration><![CDATA[METHOD Inject
+
+VAR_INPUT
+	StepperTerminal : IStepperTerminalAccessFull;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[SUPER^.Inject(StepperTerminal);
+
+_StepperTerminal := StepperTerminal;
 ]]></ST>
       </Implementation>
     </Method>

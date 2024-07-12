@@ -185,7 +185,8 @@ _StepperTerminal := StepperTerminal;
 _Enabler.Inject(StepperTerminal := _StepperTerminal);
 _Enabler.Init();
 
-_TravelCommander.Init(StepperTerminal := _StepperTerminal);
+_TravelCommander.Inject(StepperTerminal := _StepperTerminal);
+_TravelCommander.Init(TargetWindow := 10); // Todo
 
 _CounterHandler.Inject(StepperTerminal := _StepperTerminal);
 _CounterHandler.Init();

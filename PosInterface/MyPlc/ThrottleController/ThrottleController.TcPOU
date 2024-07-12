@@ -187,7 +187,11 @@ _Enabler.Init();
 
 _TravelCommander.Init(StepperTerminal := _StepperTerminal);
 _CounterHandler.Init(StepperTerminal := _StepperTerminal);
-_Resetter.Init(StepperTerminal := _StepperTerminal);
+
+
+_Resetter.Inject(StepperTerminal := _StepperTerminal);
+_Resetter.Init();
+
 _TorqueHandler.Init(StepperTerminal := _StepperTerminal);
 
 _TerminalCoeAccessor.Init(StepperTerminalEthercatMasterNetId, StepperTerminalEthercatSlaveAddress);]]></ST>

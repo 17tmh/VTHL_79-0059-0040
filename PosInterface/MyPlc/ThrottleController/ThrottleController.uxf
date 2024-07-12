@@ -75,11 +75,11 @@ Init()</panel_attributes>
       <x>760</x>
       <y>210</y>
       <w>70</w>
-      <h>410</h>
+      <h>380</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Reset()</panel_attributes>
-    <additional_attributes>10.0;390.0;10.0;10.0</additional_attributes>
+    <additional_attributes>10.0;360.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLNote</id>
@@ -182,7 +182,7 @@ valign=top
     <id>UMLState</id>
     <coordinates>
       <x>470</x>
-      <y>600</y>
+      <y>570</y>
       <w>870</w>
       <h>150</h>
     </coordinates>
@@ -214,13 +214,13 @@ valign=top
     <id>Relation</id>
     <coordinates>
       <x>1020</x>
-      <y>740</y>
+      <y>710</y>
       <w>120</w>
-      <h>80</h>
+      <h>110</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 In case of error</panel_attributes>
-    <additional_attributes>10.0;60.0;10.0;10.0</additional_attributes>
+    <additional_attributes>10.0;90.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>

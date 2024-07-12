@@ -6,6 +6,7 @@
 TYPE StepperTerminalControllerState :
 (
 	Undefined,
+	Injected,
 	Error,
 	Idle,
 	

@@ -63,32 +63,35 @@ END_VAR]]></Declaration>
 _StepperTerminal.SetCounter := FALSE;
 
 _SetCounterProcess.Reset();
+
 _SetCounterValueStored := 0;
 
 SUPER^.EnterStateIdle();]]></ST>
       </Implementation>
     </Method>
     <Method Name="Init" Id="{0fb039fc-9348-031b-1cba-15a2bfb56399}">
-      <Declaration><![CDATA[METHOD Init
+      <Declaration><![CDATA[METHOD Init]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[Globals._Assert.IsTrue(NOT IsUndefined());
+
+_SetCounterProcess.TimeoutStep1 := Globals.TimeZero;
+_SetCounterProcess.TimeoutStep2 := Globals.Time500Milliseconds;
+
+EnterStateIdle();
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Inject" Id="{4b6f6047-47f2-0344-164b-0b6c849a6d84}">
+      <Declaration><![CDATA[METHOD Inject
 
 VAR_INPUT
-	StepperTerminal : IStepperTerminalAccessCounterHandler;
+	StepperTerminal : IStepperTerminalAccessFull;
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE _State OF
-	
-	StepperTerminalControllerState.Undefined:
-	
-		Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
-		_StepperTerminal := StepperTerminal;
-		
-		_SetCounterProcess.TimeoutStep1 := Globals.TimeZero;
-		_SetCounterProcess.TimeoutStep2 := Globals.Time500Milliseconds;
-		
-		EnterStateIdle();
+        <ST><![CDATA[SUPER^.Inject(StepperTerminal);
 
-END_CASE
+_StepperTerminal := StepperTerminal;
 ]]></ST>
       </Implementation>
     </Method>

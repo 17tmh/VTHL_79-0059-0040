@@ -186,8 +186,9 @@ _Enabler.Inject(StepperTerminal := _StepperTerminal);
 _Enabler.Init();
 
 _TravelCommander.Init(StepperTerminal := _StepperTerminal);
-_CounterHandler.Init(StepperTerminal := _StepperTerminal);
 
+_CounterHandler.Inject(StepperTerminal := _StepperTerminal);
+_CounterHandler.Init();
 
 _Resetter.Inject(StepperTerminal := _StepperTerminal);
 _Resetter.Init();

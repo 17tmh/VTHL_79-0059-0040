@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="ThrottleControllerInitializer" Id="{bea2d8f0-a0f3-0ea5-0672-0aa7cc4cf16e}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK ThrottleControllerInitializer
+VAR_INPUT
+END_VAR
+VAR_OUTPUT
+END_VAR
+VAR
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

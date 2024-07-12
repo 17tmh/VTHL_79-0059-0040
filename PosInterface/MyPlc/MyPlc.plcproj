@@ -39,14 +39,13 @@
     <Compile Include="EncoderController\EncoderTerminal\IEncoderTerminal.TcIO">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="EncoderController\EncoderControllerGlobals.TcGVL">
-      <SubType>Code</SubType>
-      <LinkAlways>true</LinkAlways>
-    </Compile>
     <Compile Include="Globals.TcGVL">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="GlobalTextList.TcGTLO">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\ThrottleControllerInitializer.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ThrottleController\ThrottleControllerState.TcDUT">
@@ -102,10 +101,6 @@
     </Compile>
     <Compile Include="ThrottleController\ThrottleController.TcPOU">
       <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="ThrottleController\ThrottleControllerGlobals.TcGVL">
-      <SubType>Code</SubType>
-      <LinkAlways>true</LinkAlways>
     </Compile>
     <Compile Include="Utils\Assert.TcPOU">
       <SubType>Code</SubType>

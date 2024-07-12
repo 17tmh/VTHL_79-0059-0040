@@ -79,7 +79,7 @@ END_VAR]]></Declaration>
 	IF _Resetter.CanResetTerminal THEN
 		_Resetter.ResetTerminal();
 	ELSIF _Resetter.State = StepperTerminalControllerState.DoneResetTerminal THEN
-		_Resetter.Reset();
+		_Resetter.Acknowledge();
 		Reset := FALSE;
 	END_IF
 END_IF
@@ -88,7 +88,7 @@ IF SetMaxCurrent THEN
 	IF _TerminalCoeAccessor.CanWrite THEN
 		_TerminalCoeAccessor.WriteUint(16#8010, 16#01, MaxCurrent);
 	ELSIF _TerminalCoeAccessor.State = TerminalCoeAccessorState.Done THEN
-		_TerminalCoeAccessor.Reset();
+		_TerminalCoeAccessor.Acknowledge();
 		SetMaxCurrent := FALSE;
 	END_IF
 END_IF
@@ -97,7 +97,7 @@ IF SetReducedCurrent THEN
 	IF _TerminalCoeAccessor.CanWrite THEN
 		_TerminalCoeAccessor.WriteUint(16#8010, 16#02, ReducedCurrent);
 	ELSIF _TerminalCoeAccessor.State = TerminalCoeAccessorState.Done THEN
-		_TerminalCoeAccessor.Reset();
+		_TerminalCoeAccessor.Acknowledge();
 		SetReducedCurrent := FALSE;
 	END_IF
 END_IF
@@ -107,7 +107,7 @@ IF Enable THEN
 	IF _Enabler.CanEnable THEN
 		_Enabler.Enable();
 	ELSIF _Enabler.State = StepperTerminalControllerState.DoneEnable THEN
-		_Enabler.Reset();
+		_Enabler.Acknowledge();
 		Enable := FALSE;
 	END_IF
 END_IF
@@ -125,7 +125,7 @@ IF SetCounter THEN
 	END_IF
 	
 	IF _CounterHandler.State = StepperTerminalControllerState.DoneSetCounter THEN
-		_CounterHandler.Reset();
+		_CounterHandler.Acknowledge();
 		SetCounter := FALSE;
 	END_IF
 	
@@ -135,7 +135,7 @@ IF SetCalibrated THEN
 	IF _TravelCommander.CanSetCalibrated THEN
 		_TravelCommander.SetCalibrated();
 	ELSIF _TravelCommander.State = StepperTerminalControllerState.DoneSetCalibrated THEN
-		_TravelCommander.Reset();
+		_TravelCommander.Acknowledge();
 		SetCalibrated := FALSE;
 	END_IF
 END_IF
@@ -144,7 +144,7 @@ IF ClearCalibrated THEN
 	IF _TravelCommander.CanClearCalibrated THEN
 		_TravelCommander.ClearCalibrated();
 	ELSIF _TravelCommander.State = StepperTerminalControllerState.DoneClearCalibrated THEN
-		_TravelCommander.Reset();
+		_TravelCommander.Acknowledge();
 		ClearCalibrated := FALSE;
 	END_IF
 END_IF

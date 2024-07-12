@@ -16,25 +16,6 @@ END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
-    <Method Name="Acknowledge" Id="{4b88ca06-2374-0da6-3945-5973519c5f7c}">
-      <Declaration><![CDATA[METHOD Acknowledge
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[CASE _State OF
-	
-	StepperTerminalControllerState.DoneReduce:
-		EnterStateIdle();
-
-	StepperTerminalControllerState.DoneUseDefault:
-		EnterStateIdle();
-		
-ELSE
-	
-	Globals._Assert.IsTrue(IsInitialized());
-
-END_CASE]]></ST>
-      </Implementation>
-    </Method>
     <Property Name="CanAcknowledge" Id="{e5f9ecc6-8cc5-04db-0a8c-9d4d9d7859b5}">
       <Declaration><![CDATA[PROPERTY CanAcknowledge : BOOL]]></Declaration>
       <Get Name="Get" Id="{6b72864b-cc24-0cc9-2008-0043139d229c}">
@@ -87,28 +68,34 @@ SUPER^.EnterStateIdle();]]></ST>
     </Method>
     <Method Name="Init" Id="{4557fc37-20e2-052b-0614-d5384be28e25}">
       <Declaration><![CDATA[METHOD Init
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[Globals._Assert.IsTrue(NOT IsUndefined());
+	
+_StepperTerminal.ReduceTorque := FALSE;
+
+_ReduceProcess.TimeoutStep1 := Globals.TimeZero;
+_ReduceProcess.TimeoutStep2 := Globals.Time1Second;
+		
+_UseDefaultProcess.TimeoutStep1 := Globals.TimeZero;
+_UseDefaultProcess.TimeoutStep2 := Globals.Time1Second;
+		
+EnterStateIdle();
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Inject" Id="{42569fb7-7418-00b4-0beb-9d6b04663388}">
+      <Declaration><![CDATA[METHOD Inject
 
 VAR_INPUT
-	StepperTerminal : IStepperTerminalAccessReduceTorqueHandler;
+	StepperTerminal : IStepperTerminalAccessFull;
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE _State OF
-	
-	StepperTerminalControllerState.Undefined:
-	
-		Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
-		_StepperTerminal := StepperTerminal;
-	
-		_ReduceProcess.TimeoutStep1 := Globals.TimeZero;
-		_ReduceProcess.TimeoutStep2 := Globals.Time1Second;
-		
-		_UseDefaultProcess.TimeoutStep1 := Globals.TimeZero;
-		_UseDefaultProcess.TimeoutStep2 := Globals.Time1Second;
-		
-		EnterStateIdle();
+        <ST><![CDATA[SUPER^.Inject(StepperTerminal);
 
-END_CASE
+_StepperTerminal := StepperTerminal;
 ]]></ST>
       </Implementation>
     </Method>

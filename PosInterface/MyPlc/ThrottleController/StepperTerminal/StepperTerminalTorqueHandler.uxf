@@ -26,7 +26,7 @@
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>410</x>
+      <x>620</x>
       <y>140</y>
       <w>130</w>
       <h>210</h>
@@ -58,19 +58,19 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>240</x>
-      <y>160</y>
-      <w>190</w>
+      <x>340</x>
+      <y>290</y>
+      <w>300</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Init()</panel_attributes>
-    <additional_attributes>10.0;20.0;170.0;20.0</additional_attributes>
+    <additional_attributes>10.0;20.0;280.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>450</x>
+      <x>660</x>
       <y>430</y>
       <w>320</w>
       <h>80</h>
@@ -88,8 +88,8 @@ valign=top
     <coordinates>
       <x>350</x>
       <y>110</y>
-      <w>920</w>
-      <h>260</h>
+      <w>1130</w>
+      <h>480</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes/>
@@ -97,19 +97,19 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>660</x>
-      <y>360</y>
+      <x>870</x>
+      <y>500</y>
       <w>120</w>
-      <h>90</h>
+      <h>110</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 In case of error</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;70.0</additional_attributes>
+    <additional_attributes>10.0;90.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>470</x>
+      <x>680</x>
       <y>340</y>
       <w>70</w>
       <h>110</h>
@@ -133,7 +133,7 @@ bg=green</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>530</x>
+      <x>740</x>
       <y>170</y>
       <w>220</w>
       <h>40</h>
@@ -145,7 +145,7 @@ Reduce()</panel_attributes>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>730</x>
+      <x>940</x>
       <y>160</y>
       <w>190</w>
       <h>50</h>
@@ -161,7 +161,7 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>910</x>
+      <x>1120</x>
       <y>170</y>
       <w>170</w>
       <h>40</h>
@@ -173,7 +173,7 @@ Reduce() [Loop]</panel_attributes>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>1060</x>
+      <x>1270</x>
       <y>160</y>
       <w>180</w>
       <h>90</h>
@@ -189,7 +189,7 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>530</x>
+      <x>740</x>
       <y>210</y>
       <w>550</w>
       <h>40</h>
@@ -201,7 +201,7 @@ Acknowledge()</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>530</x>
+      <x>740</x>
       <y>260</y>
       <w>220</w>
       <h>40</h>
@@ -213,7 +213,7 @@ UseDefault()</panel_attributes>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>730</x>
+      <x>940</x>
       <y>260</y>
       <w>170</w>
       <h>50</h>
@@ -229,7 +229,7 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>890</x>
+      <x>1100</x>
       <y>270</y>
       <w>190</w>
       <h>40</h>
@@ -241,7 +241,7 @@ UseDefault() [Loop]</panel_attributes>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>1060</x>
+      <x>1270</x>
       <y>260</y>
       <w>180</w>
       <h>90</h>
@@ -257,7 +257,7 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>530</x>
+      <x>740</x>
       <y>310</y>
       <w>550</w>
       <h>40</h>
@@ -265,5 +265,33 @@ valign=top
     <panel_attributes>lt=-&gt;
 Acknowledge()</panel_attributes>
     <additional_attributes>530.0;20.0;10.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>240</x>
+      <y>160</y>
+      <w>170</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Inject()</panel_attributes>
+    <additional_attributes>10.0;20.0;150.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLState</id>
+    <coordinates>
+      <x>390</x>
+      <y>140</y>
+      <w>140</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>Injected
+-
+
+
+valign=top
+</panel_attributes>
+    <additional_attributes/>
   </element>
 </diagram>

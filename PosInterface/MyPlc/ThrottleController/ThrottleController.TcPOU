@@ -193,7 +193,8 @@ _CounterHandler.Init();
 _Resetter.Inject(StepperTerminal := _StepperTerminal);
 _Resetter.Init();
 
-_TorqueHandler.Init(StepperTerminal := _StepperTerminal);
+_TorqueHandler.Inject(StepperTerminal := _StepperTerminal);
+_TorqueHandler.Init();
 
 _TerminalCoeAccessor.Init(StepperTerminalEthercatMasterNetId, StepperTerminalEthercatSlaveAddress);]]></ST>
       </Implementation>

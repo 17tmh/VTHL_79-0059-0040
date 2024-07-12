@@ -116,7 +116,7 @@ Init() [Loop]</panel_attributes>
     <panel_attributes>ReadyForCalibration
 -
 
-Stepper under power
+
 
 valign=top
 </panel_attributes>
@@ -128,11 +128,12 @@ valign=top
       <x>950</x>
       <y>140</y>
       <w>170</w>
-      <h>50</h>
+      <h>90</h>
     </coordinates>
     <panel_attributes>Calibrating
 -
 
+Stepper under power
 
 valign=top
 </panel_attributes>
@@ -289,14 +290,14 @@ Init()</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>840</x>
-      <y>190</y>
-      <w>440</w>
-      <h>40</h>
+      <x>820</x>
+      <y>200</y>
+      <w>460</w>
+      <h>100</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Recalibrate()</panel_attributes>
-    <additional_attributes>420.0;20.0;10.0;20.0</additional_attributes>
+    <additional_attributes>440.0;10.0;440.0;80.0;30.0;80.0;10.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>

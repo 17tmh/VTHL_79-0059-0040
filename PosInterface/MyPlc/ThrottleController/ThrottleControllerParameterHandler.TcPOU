@@ -31,7 +31,7 @@ VAR_OUTPUT // Open for change
   CalibrationPhase1_MoveMicrostepsNegative : UINT := 12800;
   CalibrationPhase2_MoveMicrostepsPositive : UINT := 100;
   
-  InitAndCalibration_SetCounter : UINT := 20000;
+  Calibration_SetCounter : UINT := 20000;
   MaxMicrostepsToMoveWhilePositioning : UINT := 12800 / 2;
 END_VAR
 

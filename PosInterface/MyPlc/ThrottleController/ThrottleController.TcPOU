@@ -5,18 +5,20 @@
 
 VAR_INPUT
 	Init : BOOL;
+	Reset : BOOL;
 	Calibrate : BOOL;
+	Recalibrate : BOOL;
+	Run : BOOL;
+	Stop : BOOL;
 END_VAR
 
 VAR_INPUT
-	Reset : BOOL;	
-
 	Enable : BOOL;
 	Disable : BOOL;
 	
 	SetCalibrated : BOOL;	
 	ClearCalibrated : BOOL;
-	Run : BOOL;
+
 	ResetTravelCommander : BOOL;
 	
 	SetMaxCurrent : BOOL;
@@ -37,7 +39,11 @@ VAR_INPUT
 END_VAR
 
 VAR
-	_State : ThrottleControllerState := ThrottleControllerState.Undefined;	
+	_State : ThrottleControllerState := ThrottleControllerState.Undefined;
+	
+	_StateInitializing : ThrottleControllerState;
+	_StateCalibrating : ThrottleControllerState;	
+	
 	_ErrorHelper : ErrorHelper;
 	_ParameterHandler : ThrottleControllerParameterHandler;
 	
@@ -87,104 +93,121 @@ VAR_OUTPUT
 	
 END_VAR]]></Declaration>
     <Implementation>
-      <ST><![CDATA[IF Reset THEN
-	IF _StErrorHandler.CanResetTerminal THEN
-		_StErrorHandler.ResetTerminal();
-	ELSIF _StErrorHandler.State = StepperTerminalControllerState.DoneResetTerminal THEN
-		_StErrorHandler.Acknowledge();
-		Reset := FALSE;
-	END_IF
-END_IF
+      <ST><![CDATA[CASE _State OF
 
-IF SetMaxCurrent THEN
-	IF _StCoeAccessor.CanWrite THEN
-		_StCoeAccessor.WriteUint(16#8010, 16#01, MaxCurrent);
-	ELSIF _StCoeAccessor.State = TerminalCoeAccessorState.Done THEN
-		_StCoeAccessor.Acknowledge();
-		SetMaxCurrent := FALSE;
-	END_IF
-END_IF
-
-IF SetReducedCurrent THEN
-	IF _StCoeAccessor.CanWrite THEN
-		_StCoeAccessor.WriteUint(16#8010, 16#02, ReducedCurrent);
-	ELSIF _StCoeAccessor.State = TerminalCoeAccessorState.Done THEN
-		_StCoeAccessor.Acknowledge();
-		SetReducedCurrent := FALSE;
-	END_IF
-END_IF
-
-
-IF Enable THEN
-	_StEnableHandler.Enable();
-	CASE _StEnableHandler.State OF
-		StepperTerminalControllerState.DoneEnable:
-			_StEnableHandler.Acknowledge();
-			Enable := FALSE;
-	END_CASE
-END_IF
-
-IF Disable THEN
-	_StEnableHandler.Disable();
-	CASE _StEnableHandler.State OF
-		StepperTerminalControllerState.DoneDisable:
-			_StEnableHandler.Acknowledge();
-			Disable := FALSE;
-	END_CASE
-END_IF
-
-IF SetCounter THEN
-	IF _StCounterHandler.CanSetCounter THEN
-		_StCounterHandler.SetCounter(Counter);
-	END_IF
+	ThrottleControllerState.Undefined:
+		;
+		
+	ThrottleControllerState.Injected:
+		IF Init THEN
+			ExecuteInit();
+		END_IF
+		
 	
-	IF _StCounterHandler.State = StepperTerminalControllerState.DoneSetCounter THEN
-		_StCounterHandler.Acknowledge();
-		SetCounter := FALSE;
-	END_IF
+END_CASE
+
+
+//IF Reset THEN
+//	IF _StErrorHandler.CanResetTerminal THEN
+//		_StErrorHandler.ResetTerminal();
+//	ELSIF _StErrorHandler.State = StepperTerminalControllerState.DoneResetTerminal THEN
+//		_StErrorHandler.Acknowledge();
+//		Reset := FALSE;
+//	END_IF
+//END_IF
+
+//IF SetMaxCurrent THEN
+//	IF _StCoeAccessor.CanWrite THEN
+//		_StCoeAccessor.WriteUint(16#8010, 16#01, MaxCurrent);
+//	ELSIF _StCoeAccessor.State = TerminalCoeAccessorState.Done THEN
+//		_StCoeAccessor.Acknowledge();
+//		SetMaxCurrent := FALSE;
+//	END_IF
+//END_IF
+
+//IF SetReducedCurrent THEN
+//	IF _StCoeAccessor.CanWrite THEN
+//		_StCoeAccessor.WriteUint(16#8010, 16#02, ReducedCurrent);
+//	ELSIF _StCoeAccessor.State = TerminalCoeAccessorState.Done THEN
+//		_StCoeAccessor.Acknowledge();
+//		SetReducedCurrent := FALSE;
+//	END_IF
+//END_IF
+
+
+//IF Enable THEN
+//	_StEnableHandler.Enable();
+//	CASE _StEnableHandler.State OF
+//		StepperTerminalControllerState.DoneEnable:
+//			_StEnableHandler.Acknowledge();
+//			Enable := FALSE;
+//	END_CASE
+//END_IF
+
+//IF Disable THEN
+//	_StEnableHandler.Disable();
+//	CASE _StEnableHandler.State OF
+//		StepperTerminalControllerState.DoneDisable:
+//			_StEnableHandler.Acknowledge();
+//			Disable := FALSE;
+//	END_CASE
+//END_IF
+
+//IF SetCounter THEN
+//	IF _StCounterHandler.CanSetCounter THEN
+//		_StCounterHandler.SetCounter(Counter);
+//	END_IF
 	
-END_IF
+//	IF _StCounterHandler.State = StepperTerminalControllerState.DoneSetCounter THEN
+//		_StCounterHandler.Acknowledge();
+//		SetCounter := FALSE;
+//	END_IF
+	
+//END_IF
 
-IF SetCalibrated THEN
-	IF _StTravelCommander.CanSetCalibrated THEN
-		_StTravelCommander.SetCalibrated();
-	ELSIF _StTravelCommander.State = StepperTerminalControllerState.DoneSetCalibrated THEN
-		_StTravelCommander.Acknowledge();
-		SetCalibrated := FALSE;
-	END_IF
-END_IF
+//IF SetCalibrated THEN
+//	IF _StTravelCommander.CanSetCalibrated THEN
+//		_StTravelCommander.SetCalibrated();
+//	ELSIF _StTravelCommander.State = StepperTerminalControllerState.DoneSetCalibrated THEN
+//		_StTravelCommander.Acknowledge();
+//		SetCalibrated := FALSE;
+//	END_IF
+//END_IF
 
-IF ClearCalibrated THEN
-	IF _StTravelCommander.CanClearCalibrated THEN
-		_StTravelCommander.ClearCalibrated();
-	ELSIF _StTravelCommander.State = StepperTerminalControllerState.DoneClearCalibrated THEN
-		_StTravelCommander.Acknowledge();
-		ClearCalibrated := FALSE;
-	END_IF
-END_IF
+//IF ClearCalibrated THEN
+//	IF _StTravelCommander.CanClearCalibrated THEN
+//		_StTravelCommander.ClearCalibrated();
+//	ELSIF _StTravelCommander.State = StepperTerminalControllerState.DoneClearCalibrated THEN
+//		_StTravelCommander.Acknowledge();
+//		ClearCalibrated := FALSE;
+//	END_IF
+//END_IF
 
-_RunRising(CLK := Run);
-_RunFalling(CLK := Run);
+//_RunRising(CLK := Run);
+//_RunFalling(CLK := Run);
 
-IF _RunRising.Q THEN
-	_StTravelCommander.StartPositioning();
-ELSIF _RunFalling.Q THEN
-	_StTravelCommander.StopPositioning();
-ELSIF Run THEN
-	_StTravelCommander.RunPositioning(Pos, Vel, Acc);
-END_IF
+//IF _RunRising.Q THEN
+//	_StTravelCommander.StartPositioning();
+//ELSIF _RunFalling.Q THEN
+//	_StTravelCommander.StopPositioning();
+//ELSIF Run THEN
+//	_StTravelCommander.RunPositioning(Pos, Vel, Acc);
+//END_IF
 
-IF ResetTravelCommander THEN
-	_StTravelCommander.Reset();
-	ResetTravelCommander := FALSE;
-END_IF
+//IF ResetTravelCommander THEN
+//	_StTravelCommander.Reset();
+//	ResetTravelCommander := FALSE;
+//END_IF
 
 UpdateOutput();]]></ST>
     </Implementation>
     <Method Name="ExecuteInit" Id="{7a22a1ba-4d34-0b6f-12b2-26a15563ae11}">
       <Declaration><![CDATA[METHOD ExecuteInit //todo private]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_StEnableHandler.Init(_ParameterHandler.ErrorId_ComponentOffset_StEnableHandler);
+        <ST><![CDATA[
+
+
+_StEnableHandler.Init(_ParameterHandler.ErrorId_ComponentOffset_StEnableHandler);
 _StTravelCommander.Init(_ParameterHandler.ErrorId_ComponentOffset_StTravelCommande,
 						TargetWindow := _ParameterHandler.StepperTerminal_TargetWindow.Value);
 _StCounterHandler.Init(_ParameterHandler.ErrorId_ComponentOffset_StCounterHandler);

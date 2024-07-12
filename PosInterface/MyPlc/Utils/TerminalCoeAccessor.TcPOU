@@ -22,6 +22,22 @@ END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
+    <Method Name="Acknowledge" Id="{1d696360-0bba-0abe-22eb-b79c125bfe44}">
+      <Declaration><![CDATA[METHOD Acknowledge
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE _State OF
+	
+	TerminalCoeAccessorState.Done:
+		EnterStateIdle();
+		
+ELSE
+	
+	Globals._Assert.IsTrue(_State <> TerminalCoeAccessorState.Undefined);
+
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
     <Property Name="BufferBool" Id="{9466c8b7-c027-0a30-360b-d494b0794940}">
       <Declaration><![CDATA[PROPERTY BufferBool : BOOL]]></Declaration>
       <Get Name="Get" Id="{408b7b3d-618d-01f7-2638-2f43c6efe681}">
@@ -210,9 +226,6 @@ END_VAR]]></Declaration>
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF
-	
-	TerminalCoeAccessorState.Done:
-		EnterStateIdle();
 		
 	TerminalCoeAccessorState.Error:
 		EnterStateIdle();

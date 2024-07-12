@@ -19,7 +19,7 @@ VAR CONSTANT
 	_ErrorNotReadyToExecute : ErrorStruct  := (Id := 1, Text := 'Terminal not ready to execute travel command');
 	_ErrorFailedToSetCalibrated : ErrorStruct  := (Id := 2, Text := 'Failed to set the calibrated bit');
 	_ErrorFailedToClearCalibrated : ErrorStruct  := (Id := 3, Text := 'Failed to clear the calibrated bit');
-	_ErrorIsNotCalibratedWhenExpected : ErrorStruct  := (Id := 4, Text := 'Expected to be calibrated, but is not');
+	_ErrorNotCalibratedWhenExpected : ErrorStruct  := (Id := 4, Text := 'Expected to be calibrated, but is not');
 	_ErrorRunning : ErrorStruct  := (Id := 5, Text := 'Error while running');
 END_VAR]]></Declaration>
     <Implementation>

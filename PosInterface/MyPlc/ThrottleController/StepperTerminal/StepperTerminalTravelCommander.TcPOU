@@ -19,7 +19,8 @@ VAR CONSTANT
 	_ErrorNotReadyToExecute : ErrorStruct  := (Id := 1, Text := 'Terminal not ready to execute travel command');
 	_ErrorFailedToSetCalibrated : ErrorStruct  := (Id := 2, Text := 'Failed to set the calibrated bit');
 	_ErrorFailedToClearCalibrated : ErrorStruct  := (Id := 3, Text := 'Failed to clear the calibrated bit');
-	_ErrorRunning : ErrorStruct  := (Id := 4, Text := 'Error while running');
+	_ErrorNotCalibratedWhenExpected : ErrorStruct  := (Id := 3, Text := 'Expected to be calibrated, but is not');
+	_ErrorRunning : ErrorStruct  := (Id := 5, Text := 'Error while running');
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
@@ -77,6 +78,15 @@ END_VAR]]></Declaration>
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
           <ST><![CDATA[CanStopPositioning := _State = StepperTerminalControllerState.Positioning;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="CanVerifyIsCalibrated" Id="{1027a7c2-dd5c-0ed0-2382-3888d988dcac}">
+      <Declaration><![CDATA[PROPERTY CanVerifyIsCalibrated : BOOL]]></Declaration>
+      <Get Name="Get" Id="{1660378f-9dc3-0199-12e9-2f41b2d362fb}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanVerifyIsCalibrated := _State = StepperTerminalControllerState.Idle;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -327,6 +337,16 @@ END_IF]]></ST>
       <Implementation>
         <ST><![CDATA[IF CanStopPositioning THEN
 	EnterStateIdle();
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="VerifyIsCalibrated" Id="{4dcb405a-69d6-085b-3ee4-dbb2944ac5bb}">
+      <Declaration><![CDATA[METHOD VerifyIsCalibrated]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF CanVerifyIsCalibrated THEN
+	IF NOT _StepperTerminal.IsCalibrated THEN
+		EnterStateError(_ErrorNotCalibratedWhenExpected);
+	END_IF
 END_IF]]></ST>
       </Implementation>
     </Method>

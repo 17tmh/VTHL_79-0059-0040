@@ -12,6 +12,7 @@ END_VAR
 VAR CONSTANT
 	_ErrorFailedReduce : ErrorStruct := (Id := 1, Text := 'Failed to reduce torque');
 	_ErrorFailedUseDefault : ErrorStruct := (Id := 2, Text := 'Failed to use default torque');
+	_ErrorNotReducedWhenExpected : ErrorStruct := (Id := 3, Text := 'Expected to be reduced, but is not');
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
@@ -22,15 +23,6 @@ END_VAR]]></Declaration>
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
           <ST><![CDATA[CanAcknowledge := (_State = StepperTerminalControllerState.DoneReduce) or (_State = StepperTerminalControllerState.DoneUseDefault);]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
-    <Property Name="CanIsReduced" Id="{1ea2ae00-5fc8-0aa7-271c-c8fd79cdc6f3}">
-      <Declaration><![CDATA[PROPERTY CanIsReduced : BOOL]]></Declaration>
-      <Get Name="Get" Id="{8ca9d32a-e7a3-03e7-1e2d-c2a797a2f7da}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[CanIsReduced := _State = StepperTerminalControllerState.Idle;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -51,6 +43,15 @@ END_VAR]]></Declaration>
         <Implementation>
           <ST><![CDATA[CanUseDefault :=    (_State = StepperTerminalControllerState.Idle)
                       OR (_State = StepperTerminalControllerState.BusyUseDefault);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="CanVerifyIsReduced" Id="{1ea2ae00-5fc8-0aa7-271c-c8fd79cdc6f3}">
+      <Declaration><![CDATA[PROPERTY CanVerifyIsReduced : BOOL]]></Declaration>
+      <Get Name="Get" Id="{8ca9d32a-e7a3-03e7-1e2d-c2a797a2f7da}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanVerifyIsReduced := _State = StepperTerminalControllerState.Idle;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -108,20 +109,6 @@ _StepperTerminal := StepperTerminal;
 ]]></ST>
       </Implementation>
     </Method>
-    <Method Name="IsReduced" Id="{f0c78b89-81fd-0e89-16a7-25f17766ae3c}">
-      <Declaration><![CDATA[METHOD IsReduced : StepperTerminalResult]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[IF CanIsReduced THEN
-	IF _StepperTerminal.HasTorqueReduced THEN
-		IsReduced := StepperTerminalResult.Yes;
-	ELSE
-		IsReduced := StepperTerminalResult.No;
-	END_IF
-ELSE
-	IsReduced := StepperTerminalResult.Undefined;
-END_IF]]></ST>
-      </Implementation>
-    </Method>
     <Method Name="Reduce" Id="{1285df6e-2101-096f-0b4b-4ae70097884b}">
       <Declaration><![CDATA[METHOD PUBLIC Reduce
 
@@ -176,6 +163,16 @@ END_VAR]]></Declaration>
 		END_CASE
 	
 END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="VerifyIsReduced" Id="{f0c78b89-81fd-0e89-16a7-25f17766ae3c}">
+      <Declaration><![CDATA[METHOD VerifyIsReduced]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF CanVerifyIsReduced THEN
+	IF NOT _StepperTerminal.HasTorqueReduced THEN
+		EnterStateError(_ErrorNotReducedWhenExpected);
+	END_IF
+END_IF]]></ST>
       </Implementation>
     </Method>
   </POU>

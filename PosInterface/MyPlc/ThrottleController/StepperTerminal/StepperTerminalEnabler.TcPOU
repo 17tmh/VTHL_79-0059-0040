@@ -159,7 +159,7 @@ _StepperTerminal := StepperTerminal;
       </Implementation>
     </Method>
     <Method Name="VerifyIsEnabled" Id="{ed252d91-b2ae-0fa2-08d4-06e23783b0e7}">
-      <Declaration><![CDATA[METHOD VerifyIsEnabled : StepperTerminalResult]]></Declaration>
+      <Declaration><![CDATA[METHOD VerifyIsEnabled]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF CanVerifyIsEnabled THEN
 	IF NOT _StepperTerminal.IsReady THEN

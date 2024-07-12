@@ -146,7 +146,7 @@ END_CASE]]></ST>
       </Implementation>
     </Method>
     <Method Name="VerifyCounterValue" Id="{4b6c15bf-9464-0b15-0745-0382a43c49f4}">
-      <Declaration><![CDATA[METHOD VerifyCounterValue : StepperTerminalResult
+      <Declaration><![CDATA[METHOD VerifyCounterValue
 
 VAR_INPUT
 	ExpectedCounterValue : UDINT;

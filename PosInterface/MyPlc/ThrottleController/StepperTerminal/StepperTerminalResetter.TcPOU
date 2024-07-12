@@ -133,7 +133,7 @@ Globals._Assert.IsTrue(State <> MultiStepProcessState.Step1Waiting);]]></ST>
       </Implementation>
     </Method>
     <Method Name="VerifyHasNoError" Id="{2d6b657f-62a5-0622-2c5f-31692259911a}">
-      <Declaration><![CDATA[METHOD VerifyHasNoError : StepperTerminalResult]]></Declaration>
+      <Declaration><![CDATA[METHOD VerifyHasNoError]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF CanVerifyHasNoError THEN
 	IF _StepperTerminal.HasError THEN

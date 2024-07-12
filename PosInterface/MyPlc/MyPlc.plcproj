@@ -45,6 +45,18 @@
     <Compile Include="GlobalTextList.TcGTLO">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="ThrottleController\CoeParameterUdint.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\CoeParameterByte.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\CoeParameterUint.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\CoeParameterBool.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="ThrottleController\ThrottleControllerInitializer.TcPOU">
       <SubType>Code</SubType>
     </Compile>

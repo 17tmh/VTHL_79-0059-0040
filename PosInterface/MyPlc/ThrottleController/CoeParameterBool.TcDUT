@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="CoeParameterBool" Id="{c31bc11a-00ea-0b70-1a5d-e58263380f64}">
+    <Declaration><![CDATA[TYPE CoeParameterBool :
+STRUCT
+	Index : WORD;
+	SubIndex : BYTE;
+	Value : BOOL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

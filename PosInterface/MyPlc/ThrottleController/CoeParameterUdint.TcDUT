@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="CoeParameterUdint" Id="{e3a40a49-87f3-0a8e-3029-8d711914af77}">
+    <Declaration><![CDATA[TYPE CoeParameterUdint :
+STRUCT
+	Index : WORD;
+	SubIndex : BYTE;
+	Value : UDINT;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

@@ -28,6 +28,8 @@ VAR_INPUT
 END_VAR
 
 VAR
+	_ParameterHandler : ThrottleControllerParameterHandler;	
+
 	_StepperTerminal : IStepperTerminalAccessFull;
 	_StEnableHandler : StepperTerminalEnableHandler;
 	_StTravelCommander : StepperTerminalTravelCommander;

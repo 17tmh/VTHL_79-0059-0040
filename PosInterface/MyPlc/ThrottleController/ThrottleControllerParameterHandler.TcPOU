@@ -3,15 +3,30 @@
   <POU Name="ThrottleControllerParameterHandler" Id="{a8e64b1a-e5f3-0762-121b-8be8d7655d3e}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK ThrottleControllerParameterHandler
 
-VAR
-  StepperTerminal_SpeedRange_8012_05 : BYTE := SpeedRange_8012_05_2000FullstepsPerSecond;
+VAR_OUTPUT
+  StepperTerminal_SpeedRange : CoeParameterByte := (Index := 16#8012, SubIndex := 16#05, Value := SpeedRange_1000FullstepsPerSecond);
+  StepperTerminal_InvertMotorPolarity : CoeParameterBool := (Index := 16#8012, SubIndex := 16#09, Value := FALSE);
+  
+  StepperTerminal_MaximalCurrent : CoeParameterUint := (Index := 16#8010, SubIndex := 16#01, Value := 2800);
+  StepperTerminal_ReducedCurrent : CoeParameterUint := (Index := 16#8010, SubIndex := 16#02, Value := 1400);
+    
+  StepperTerminal_CurrentController_Kp : CoeParameterUint := (Index := 16#8011, SubIndex := 16#01, Value := 5000);
+  StepperTerminal_CurrentController_Ki : CoeParameterUint := (Index := 16#8011, SubIndex := 16#02, Value := 4);
+  StepperTerminal_CurrentController_Ka : CoeParameterUint := (Index := 16#8011, SubIndex := 16#07, Value := 0);
+  StepperTerminal_CurrentController_Kd : CoeParameterUint := (Index := 16#8011, SubIndex := 16#08, Value := 0);
+  
+  StepperTerminal_SpeedController_Kp : CoeParameterUint := (Index := 16#8013, SubIndex := 16#01, Value := 20000);
+  StepperTerminal_SpeedController_Ki : CoeParameterUint := (Index := 16#8013, SubIndex := 16#02, Value := 0);
+  StepperTerminal_SpeedController_Ka : CoeParameterUint := (Index := 16#8013, SubIndex := 16#07, Value := 0);
+  StepperTerminal_SpeedController_Kd : CoeParameterUint := (Index := 16#8013, SubIndex := 16#08, Value := 0);
+  
+  StepperTerminal_TargetWindow : CoeParameterUint := (Index := 16#8020, SubIndex := 16#0B, Value := 10);
 END_VAR
 
-
 VAR CONSTANT
-	SpeedRange_8012_05_1000FullstepsPerSecond : BYTE := 0;
-	SpeedRange_8012_05_2000FullstepsPerSecond : BYTE := 1;
-	SpeedRange_8012_05_4000FullstepsPerSecond : BYTE := 2;
+	SpeedRange_1000FullstepsPerSecond : BYTE := 0;
+	SpeedRange_2000FullstepsPerSecond : BYTE := 1;
+	SpeedRange_4000FullstepsPerSecond : BYTE := 2;
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>

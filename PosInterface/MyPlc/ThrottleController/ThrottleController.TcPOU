@@ -32,7 +32,7 @@ END_VAR
 
 VAR
 	_State : ThrottleControllerState := ThrottleControllerState.Undefined;	
-	
+	_ErrorHelper : ErrorHelper;
 	_ParameterHandler : ThrottleControllerParameterHandler;
 	
 	_StepperTerminal : IStepperTerminalAccessFull;
@@ -186,6 +186,8 @@ _StErrorHandler.Init(_ParameterHandler.ErrorId_ComponentOffset_StErrorHandler);
 _StTorqueHandler.Init(_ParameterHandler.ErrorId_ComponentOffset_StTorqueHandler);
 
 _StCoeAccessor.ErrorIdOffset := _ParameterHandler.ErrorId_ComponentOffset_StCoeAccessor;
+
+_ErrorHelper.ErrorIdOffset := _ParameterHandler.ErrorId_ComponentOffset_ThrottleController;
 ]]></ST>
       </Implementation>
     </Method>

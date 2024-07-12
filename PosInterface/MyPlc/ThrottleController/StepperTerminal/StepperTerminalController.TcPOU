@@ -25,7 +25,8 @@ _State := StepperTerminalControllerState.Error;]]></ST>
       <Declaration><![CDATA[METHOD PROTECTED EnterStateIdle
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_State := StepperTerminalControllerState.Idle;]]></ST>
+        <ST><![CDATA[_ErrorHelper.ClearError();
+_State := StepperTerminalControllerState.Idle;]]></ST>
       </Implementation>
     </Method>
     <Property Name="Error" Id="{7f9bd69f-5947-0def-0d3b-53960ec0a5ac}">
@@ -51,7 +52,6 @@ _State := StepperTerminalControllerState.Error;]]></ST>
         <ST><![CDATA[CASE _State OF
 
 	StepperTerminalControllerState.Error:
-		_ErrorHelper.ClearError();
 		EnterStateIdle();
 
 ELSE

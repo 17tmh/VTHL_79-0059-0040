@@ -176,7 +176,7 @@ END_IF
 UpdateOutput();]]></ST>
     </Implementation>
     <Method Name="Init" Id="{7a22a1ba-4d34-0b6f-12b2-26a15563ae11}">
-      <Declaration><![CDATA[METHOD Init]]></Declaration>
+      <Declaration><![CDATA[METHOD Init //todo private]]></Declaration>
       <Implementation>
         <ST><![CDATA[_StEnableHandler.Init(_ParameterHandler.ErrorId_ComponentOffset_StEnableHandler);
 _StTravelCommander.Init(_ParameterHandler.ErrorId_ComponentOffset_StTravelCommande,
@@ -213,6 +213,8 @@ IF IsUndefined() THEN
 	_StTorqueHandler.Inject(StepperTerminal := _StepperTerminal);
 
 	_StCoeAccessor.Init(StepperTerminalEthercatMasterNetId, StepperTerminalEthercatSlaveAddress);
+	
+	_State := ThrottleControllerState.Injected;
 END_IF
 
 ]]></ST>
@@ -226,7 +228,7 @@ END_IF
       </Implementation>
     </Method>
     <Method Name="UpdateOutput" Id="{c280e8aa-d00e-0ae8-3286-b4b78db9db6e}">
-      <Declaration><![CDATA[METHOD UpdateOutput
+      <Declaration><![CDATA[METHOD PRIVATE UpdateOutput
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[StepperTerminalReset := _StepperTerminal.Reset;

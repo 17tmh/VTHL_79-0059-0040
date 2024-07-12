@@ -67,9 +67,8 @@ IF Run THEN
 END_IF
 
 _ThrottleController(Pos := TargetPosition);
-_EncoderController();
 
-_ThrottleController.UpdateOutput();
+_EncoderController();
 _EncoderController.UpdateOutput();
 ]]></ST>
     </Implementation>

@@ -54,7 +54,9 @@ VAR_INPUT
 END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF Error^.HasControlledId AND Error^.SubmoduleError <> 0 THEN
-	GetManagedErrorId := THIS^.GetManagedErrorId(Error^.SubmoduleError);
+	GetManagedErrorId := Error^.Id + THIS^.GetManagedErrorId(Error^.SubmoduleError);
+ELSIF Error^.HasControlledId THEN
+	GetManagedErrorId := Error^.Id;
 ELSE
 	GetManagedErrorId := 0;
 END_IF

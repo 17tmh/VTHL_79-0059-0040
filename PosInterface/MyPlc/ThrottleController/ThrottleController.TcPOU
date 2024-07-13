@@ -218,7 +218,7 @@ _StErrorHandler.Init(_ParameterHandler.ErrorId_ComponentOffset_StErrorHandler);
 _StTorqueHandler.Init(_ParameterHandler.ErrorId_ComponentOffset_StTorqueHandler);
 
 _StCoeAccessor.Init(_StepperTerminalEthercatMasterNetId, _StepperTerminalEthercatSlaveAddress,
-					_ParameterHandler.ErrorId_ComponentOffset_StCoeAccessor);
+					_ParameterHandler.ErrorId_ComponentOffset_StCoeAccessor, TRUE);
 
 _ErrorHelper.ErrorIdOffset := _ParameterHandler.ErrorId_ComponentOffset_ThrottleController;
 

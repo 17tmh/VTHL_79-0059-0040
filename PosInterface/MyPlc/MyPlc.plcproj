@@ -126,6 +126,9 @@
     <Compile Include="Utils\ErrorInternal.TcDUT">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Utils\ErrorFull.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Utils\IEmpty.TcIO">
       <SubType>Code</SubType>
     </Compile>

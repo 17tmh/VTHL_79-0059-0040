@@ -3,10 +3,10 @@
   <DUT Name="ErrorFull" Id="{fad6bb9e-10d1-0f3e-163c-989a0636fbd5}">
     <Declaration><![CDATA[TYPE ErrorFull :
 STRUCT
-	Id : UDINT;
-	Message : STRING;
-	HasControlledId : BOOL;
-	SubmoduleError : REFERENCE TO ErrorFull;
+	Id : UDINT := 0;
+	Message : STRING := '';
+	HasControlledId : BOOL := FALSE;
+	SubmoduleError : REFERENCE TO ErrorFull REF= 0;
 END_STRUCT
 END_TYPE
 ]]></Declaration>

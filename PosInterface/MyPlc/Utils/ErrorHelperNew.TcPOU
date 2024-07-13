@@ -8,9 +8,9 @@ VAR
 	_ErrorIdOffset : UDINT := 0;	
 
 	_HasError : BOOL := FALSE;
-	_ModuleLevelError : ErrorInternal;
+	_ModuleLevelError : ErrorInternal := ErrorNone;
 	
-	_SubmoduleError : REFERENCE TO ErrorFull;
+	_SubmoduleError : REFERENCE TO ErrorFull REF= 0;
 END_VAR
 
 VAR CONSTANT
@@ -23,8 +23,9 @@ END_VAR]]></Declaration>
       <Declaration><![CDATA[METHOD ClearError
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[//_ErrorIdInternal := ErrorNone.Id;
-//_ErrorText := ErrorNone.Message;]]></ST>
+        <ST><![CDATA[_HasError := FALSE;
+_ModuleLevelError := ErrorNone;
+_SubmoduleError REF= 0;]]></ST>
       </Implementation>
     </Method>
     <Property Name="Error" Id="{a479af28-6560-0da2-2260-9e39a599593f}">
@@ -32,8 +33,16 @@ END_VAR]]></Declaration>
       <Get Name="Get" Id="{7bc581e2-c7ec-057c-23be-d9648a280a4e}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[//Error.Id := _ErrorIdOffset + _ErrorIdInternal;
-//Error.Message := _ErrorText;]]></ST>
+          <ST><![CDATA[Error.HasControlledId := _HasControlledId;
+
+IF _HasError THEN
+	Error.Id := _ErrorIdOffset + _ModuleLevelError.Id;
+ELSE
+	Error.Id := 0;
+END_IF
+
+Error.Message := _ModuleLevelError.Message;
+Error.SubmoduleError REF= _SubmoduleError;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -60,7 +69,7 @@ END_VAR]]></Declaration>
         <ST><![CDATA[_HasError := TRUE;
 _ModuleLevelError := ModuleLevelError;
 IF __ISVALIDREF(SubmoduleError) THEN
-	_SubmoduleError := SubmoduleError;
+	_SubmoduleError REF= SubmoduleError;
 END_IF
 ]]></ST>
       </Implementation>

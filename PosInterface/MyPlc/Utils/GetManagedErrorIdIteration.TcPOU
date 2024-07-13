@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="GetManagedErrorIdIteration" Id="{af58a17e-eefb-02bd-28f4-8667ca497a36}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION GetManagedErrorIdIteration : UDINT
+
+VAR_INPUT
+	Error : ErrorFull;
+END_VAR
+
+VAR
+	_ErrorTmp : POINTER TO ErrorFull;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[GetManagedErrorIdIteration := 0;
+
+IF Error.HasManagedId THEN
+	GetManagedErrorIdIteration := Error.ModuleError.Id;
+ELSE
+	RETURN;
+END_IF
+
+_ErrorTmp := Error.SubmoduleError;
+
+WHILE _ErrorTmp <> 0 DO
+	IF _ErrorTmp^.HasManagedId THEN
+		GetManagedErrorIdIteration := GetManagedErrorIdIteration + _ErrorTmp^.ModuleError.Id;
+	ELSE
+		RETURN;
+	END_IF
+	_ErrorTmp := _ErrorTmp^.SubmoduleError;
+END_WHILE
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

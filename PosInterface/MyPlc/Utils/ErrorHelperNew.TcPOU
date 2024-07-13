@@ -33,39 +33,6 @@ _Error.SubmoduleError := 0;]]></ST>
         </Implementation>
       </Get>
     </Property>
-    <Method Name="GetManagedErrorIdIteration" Id="{293e4dab-6a4a-0972-05e5-0cd9f803916f}">
-      <Declaration><![CDATA[METHOD GetManagedErrorIdIteration : UDINT
-
-VAR_INPUT
-	Error : ErrorFull;
-END_VAR
-
-VAR
-	ErrorPtr : POINTER TO ErrorFull;
-	Result : UDINT := 0;
-END_VAR]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[IF Error.HasManagedId THEN
-	Result := Result + Error.ModuleError.Id;
-ELSE
-	GetManagedErrorIdIteration := 0;
-	RETURN;
-END_IF
-
-ErrorPtr := Error.SubmoduleError;
-
-WHILE ErrorPtr <> 0 DO
-	IF ErrorPtr^.HasManagedId THEN
-		Result := Result + ErrorPtr^.ModuleError.Id;
-	ELSE
-		EXIT;
-	END_IF
-	ErrorPtr := ErrorPtr^.SubmoduleError;
-END_WHILE
-
-GetManagedErrorIdIteration := Result;]]></ST>
-      </Implementation>
-    </Method>
     <Method Name="GetManagedErrorIdRecursion" Id="{20fd7879-1171-0926-2144-b6faa9da9f0d}">
       <Declaration><![CDATA[METHOD GetManagedErrorIdRecursion : UDINT
 

@@ -4,11 +4,9 @@
     <Declaration><![CDATA[FUNCTION_BLOCK ErrorHelper
 
 VAR
+	_ErrorIdInternal : UDINT;
 	_ErrorIdOffset : UDINT := 0;	
 
-	_HasError : BOOL;
-	_ErrorIdInternal : UDINT;
-	
 	_ErrorText : STRING;
 END_VAR
 

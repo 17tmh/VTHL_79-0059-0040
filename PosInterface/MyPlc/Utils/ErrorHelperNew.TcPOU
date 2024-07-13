@@ -4,13 +4,9 @@
     <Declaration><![CDATA[FUNCTION_BLOCK ErrorHelperNew
 
 VAR
-	_HasControlledId : BOOL := FALSE;
 	_ErrorIdOffset : UDINT := 0;	
-
 	_HasError : BOOL := FALSE;
-	_ModuleLevelError : ErrorInternal := ErrorNone;
-	
-	_SubmoduleError : POINTER TO ErrorFull := 0;
+	_Error : ErrorFull;
 END_VAR
 
 VAR CONSTANT
@@ -24,8 +20,8 @@ END_VAR]]></Declaration>
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_HasError := FALSE;
-_ModuleLevelError := ErrorNone;
-_SubmoduleError := 0;]]></ST>
+_Error.ModuleError := ErrorNone;
+_Error.SubmoduleError := 0;]]></ST>
       </Implementation>
     </Method>
     <Property Name="Error" Id="{a479af28-6560-0da2-2260-9e39a599593f}">
@@ -33,32 +29,23 @@ _SubmoduleError := 0;]]></ST>
       <Get Name="Get" Id="{7bc581e2-c7ec-057c-23be-d9648a280a4e}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[Error.HasManagedId := _HasControlledId;
-
-IF _HasError THEN
-	Error.ModuleError.Id := _ErrorIdOffset + _ModuleLevelError.Id;
-ELSE
-	Error.ModuleError.Id := 0;
-END_IF
-
-Error.ModuleError.Message := _ModuleLevelError.Message;
-Error.SubmoduleError := _SubmoduleError;]]></ST>
+          <ST><![CDATA[Error := _Error;]]></ST>
         </Implementation>
       </Get>
     </Property>
-    <Method Name="GetManagedErrorId" Id="{20fd7879-1171-0926-2144-b6faa9da9f0d}">
-      <Declaration><![CDATA[METHOD GetManagedErrorId : UDINT
+    <Method Name="GetManagedErrorId_" Id="{20fd7879-1171-0926-2144-b6faa9da9f0d}">
+      <Declaration><![CDATA[METHOD GetManagedErrorId_ : UDINT
 
 VAR_INPUT
 	Error : POINTER TO ErrorFull;
 END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF Error^.HasManagedId AND Error^.SubmoduleError <> 0 THEN
-	GetManagedErrorId := Error^.ModuleError.Id + THIS^.GetManagedErrorId(Error^.SubmoduleError);
+	GetManagedErrorId_ := Error^.ModuleError.Id + THIS^.GetManagedErrorId_(Error^.SubmoduleError);
 ELSIF Error^.HasManagedId THEN
-	GetManagedErrorId := Error^.ModuleError.Id;
+	GetManagedErrorId_ := Error^.ModuleError.Id;
 ELSE
-	GetManagedErrorId := 0;
+	GetManagedErrorId_ := 0;
 END_IF
 ]]></ST>
       </Implementation>
@@ -66,27 +53,29 @@ END_IF
     <Method Name="Init" Id="{24dd7373-6e71-0c98-260e-df2fc0d6c3ed}">
       <Declaration><![CDATA[METHOD Init : BOOL
 VAR_INPUT
-	HasControlledId : BOOL;
+	HasManagedErrorId : BOOL;
 	ErrorIdOffset : UDINT;
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_HasControlledId := HasControlledId;
-_ErrorIdOffset := ErrorIdOffset;]]></ST>
+        <ST><![CDATA[_Error.HasManagedId := HasManagedErrorId;
+_ErrorIdOffset := ErrorIdOffset;
+
+ClearError();]]></ST>
       </Implementation>
     </Method>
     <Method Name="SetError" Id="{adf99792-911a-0aa0-09b8-3eb6488472a9}">
       <Declaration><![CDATA[METHOD SetError
 
 VAR_INPUT
-	ModuleLevelError : ErrorInternal;
+	ModuleError : ErrorInternal;
 	SubmoduleError : POINTER TO ErrorFull;
 END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[_HasError := TRUE;
-_ModuleLevelError := ModuleLevelError;
+_Error.ModuleError := ModuleError;
 IF SubmoduleError <> 0 THEN
-	_SubmoduleError := SubmoduleError;
+	_Error.SubmoduleError := SubmoduleError;
 END_IF
 ]]></ST>
       </Implementation>

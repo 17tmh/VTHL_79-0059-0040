@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="Fac" Id="{7fa78bcf-3590-0d7b-351b-9963543b7aa1}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION Fac : UDINT
+VAR_INPUT
+	x : UDINT;
+END_VAR
+
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[IF x = 0 THEN
+	Fac := 1;
+ELSE
+	Fac := THIS(x - 1);
+END_IF]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

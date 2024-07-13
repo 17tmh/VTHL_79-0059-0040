@@ -171,10 +171,10 @@ VAR_INPUT
 	EthercatMasterNetId : T_AmsNetId;
 	EthercatSlaveAddress : UINT;
 	ErrorIdOffset : UINT;
-	HasControlledId : BOOL;
+	HasManagedErrorId : BOOL;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_ErrorHelper.Init(HasControlledId, ErrorIdOffset);
+        <ST><![CDATA[_ErrorHelper.Init(HasManagedErrorId, ErrorIdOffset);
 
 _CoESdoWriter.sNetId := EthercatMasterNetId;
 _CoESdoWriter.nSlaveAddr := EthercatSlaveAddress;

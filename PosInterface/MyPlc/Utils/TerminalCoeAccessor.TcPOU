@@ -152,6 +152,8 @@ _CoESdoWriterReaderErrorId := 0;
 
 _BufferBool := FALSE;
 _BufferUint := 0;
+_BufferByte := 0;
+_BufferUdint := 0;
 
 _ErrorHelper.ClearError();
 _State := TerminalCoeAccessorState.Idle;]]></ST>
@@ -166,45 +168,16 @@ _State := TerminalCoeAccessorState.Idle;]]></ST>
         </Implementation>
       </Get>
     </Property>
-    <Property Name="ErrorIdOffset" Id="{bf5900ac-9e76-0619-3202-7ab7e8ecb244}">
-      <Declaration><![CDATA[PROPERTY ErrorIdOffset : UINT]]></Declaration>
-      <Get Name="Get" Id="{882d2276-2ec2-0152-06a7-8e45b46cc4cd}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[ErrorIdOffset := _ErrorHelper.ErrorIdOffset;]]></ST>
-        </Implementation>
-      </Get>
-      <Set Name="Set" Id="{e02831fd-b4a5-0958-12d2-77b802ba83b7}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[_ErrorHelper.ErrorIdOffset := ErrorIdOffset;]]></ST>
-        </Implementation>
-      </Set>
-    </Property>
     <Method Name="Init" Id="{a4e8f75f-b09a-0b81-0280-1dd2868406a5}">
       <Declaration><![CDATA[METHOD Init
 
 VAR_INPUT
+	EthercatMasterNetId : T_AmsNetId;
+	EthercatSlaveAddress : UINT;
 	ErrorIdOffset : UINT;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(NOT IsUndefined());
-
-_ErrorHelper.ErrorIdOffset := ErrorIdOffset;
-
-EnterStateIdle();
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="Inject" Id="{c2ec252d-5da7-09a0-2205-23a814913f7a}">
-      <Declaration><![CDATA[METHOD Inject
-VAR_INPUT
-	EthercatMasterNetId : T_AmsNetId;
-	EthercatSlaveAddress : UINT;
-END_VAR
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(IsUndefined());
+        <ST><![CDATA[_ErrorHelper.ErrorIdOffset := ErrorIdOffset;
 
 _CoESdoWriter.sNetId := EthercatMasterNetId;
 _CoESdoWriter.nSlaveAddr := EthercatSlaveAddress;
@@ -212,22 +185,8 @@ _CoESdoWriter.nSlaveAddr := EthercatSlaveAddress;
 _CoESdoReader.sNetId := EthercatMasterNetId;
 _CoESdoReader.nSlaveAddr := EthercatSlaveAddress;
 
-_State := TerminalCoeAccessorState.Injected;
+EnterStateIdle();
 ]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="IsInitialized" Id="{b8570f59-22d2-0847-0bed-b85ae9263fba}">
-      <Declaration><![CDATA[METHOD PRIVATE IsInitialized : BOOL
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[IsInitialized := (_State <> TerminalCoeAccessorState.Undefined) AND (_State <> TerminalCoeAccessorState.Injected);]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="IsUndefined" Id="{ca6ddd26-676a-0919-2542-c4320e4e7f1d}">
-      <Declaration><![CDATA[METHOD PRIVATE IsUndefined : BOOL
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[IsUndefined := _State = TerminalCoeAccessorState.Undefined;]]></ST>
       </Implementation>
     </Method>
     <Method Name="Read" Id="{9395f580-7e84-06bd-0c07-fe146120ca63}">
@@ -316,7 +275,7 @@ END_VAR]]></Declaration>
       <Declaration><![CDATA[METHOD Reset
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[if CanReset then
+        <ST><![CDATA[IF CanReset THEN
 	EnterStateIdle();
 END_IF
 		

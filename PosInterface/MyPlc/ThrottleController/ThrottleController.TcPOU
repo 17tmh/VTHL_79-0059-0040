@@ -48,6 +48,9 @@ VAR
 	_ParameterHandler : ThrottleControllerParameterHandler;
 	
 	_StepperTerminal : IStepperTerminalAccessFull;
+	
+	_StepperTerminalEthercatMasterNetId : T_AmsNetId;
+	_StepperTerminalEthercatSlaveAddress : UINT;
 END_VAR
 
 VAR
@@ -214,9 +217,11 @@ _StCounterHandler.Init(_ParameterHandler.ErrorId_ComponentOffset_StCounterHandle
 _StErrorHandler.Init(_ParameterHandler.ErrorId_ComponentOffset_StErrorHandler);
 _StTorqueHandler.Init(_ParameterHandler.ErrorId_ComponentOffset_StTorqueHandler);
 
-_StCoeAccessor.Init(_ParameterHandler.ErrorId_ComponentOffset_StCoeAccessor);
+_StCoeAccessor.Init(_StepperTerminalEthercatMasterNetId, _StepperTerminalEthercatSlaveAddress,
+					_ParameterHandler.ErrorId_ComponentOffset_StCoeAccessor);
 
 _ErrorHelper.ErrorIdOffset := _ParameterHandler.ErrorId_ComponentOffset_ThrottleController;
+
 ]]></ST>
       </Implementation>
     </Method>
@@ -243,7 +248,8 @@ IF IsUndefined() THEN
 	_StErrorHandler.Inject(StepperTerminal := _StepperTerminal);
 	_StTorqueHandler.Inject(StepperTerminal := _StepperTerminal);
 
-	_StCoeAccessor.Inject(StepperTerminalEthercatMasterNetId, StepperTerminalEthercatSlaveAddress);
+	_StepperTerminalEthercatMasterNetId := StepperTerminalEthercatMasterNetId;
+	_StepperTerminalEthercatSlaveAddress := StepperTerminalEthercatSlaveAddress;
 	
 	_State := ThrottleControllerState.Injected;
 END_IF

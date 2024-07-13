@@ -172,8 +172,8 @@ In case of error</panel_attributes>
 WriteUint() / ReadUint()
 
 ...is just one example.
-There will be more methods and corresponding
-busy- states for other data types when needed.
+There will be more methods for other
+data types when needed.
 bg=orange</panel_attributes>
     <additional_attributes/>
   </element>

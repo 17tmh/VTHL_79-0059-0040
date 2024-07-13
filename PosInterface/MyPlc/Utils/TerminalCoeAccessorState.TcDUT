@@ -6,7 +6,6 @@
 TYPE TerminalCoeAccessorState :
 (
 	Undefined,
-	Injected,
 	Idle,
 	Done,
 	Error,

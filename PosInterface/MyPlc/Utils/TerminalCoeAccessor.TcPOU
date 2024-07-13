@@ -170,11 +170,12 @@ _State := TerminalCoeAccessorState.Idle;]]></ST>
 VAR_INPUT
 	HasManagedErrorId : BOOL;
 	ErrorIdOffset : UINT;
+	ErrorIdBitShiftLeft : BYTE;
 	EthercatMasterNetId : T_AmsNetId;
 	EthercatSlaveAddress : UINT;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_ErrorHelper.Init(HasManagedErrorId, ErrorIdOffset);
+        <ST><![CDATA[_ErrorHelper.Init(HasManagedErrorId, ErrorIdOffset, ErrorIdBitShiftLeft);
 
 _CoESdoWriter.sNetId := EthercatMasterNetId;
 _CoESdoWriter.nSlaveAddr := EthercatSlaveAddress;

@@ -70,11 +70,12 @@ SUPER^.EnterStateIdle();]]></ST>
 VAR_INPUT
 	HasManagedErrorId : BOOL;
 	ErrorIdOffset : UINT;
+	ErrorIdBitShiftLeft : BYTE;
 END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[Globals._Assert.IsTrue(NOT IsUndefined());
 
-_ErrorHelper.Init(HasManagedErrorId, ErrorIdOffset);
+_ErrorHelper.Init(HasManagedErrorId, ErrorIdOffset, ErrorIdBitShiftLeft);
 
 _ResetProcess.TimeoutStep1 := Globals.TimeZero;
 _ResetProcess.TimeoutStep2 := Globals.Time1Second;

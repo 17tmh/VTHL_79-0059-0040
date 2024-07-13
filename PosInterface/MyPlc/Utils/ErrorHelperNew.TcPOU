@@ -4,7 +4,8 @@
     <Declaration><![CDATA[FUNCTION_BLOCK ErrorHelperNew
 
 VAR
-	_ErrorIdOffset : UDINT := 0;	
+	_ErrorIdOffset : UDINT := 0;
+	_ErrorIdBitShiftLeft : BYTE := 0;	
 	_HasError : BOOL := FALSE;
 	_Error : ErrorFull;
 END_VAR
@@ -55,11 +56,13 @@ END_IF
 VAR_INPUT
 	HasManagedErrorId : BOOL;
 	ErrorIdOffset : UDINT;
+	ErrorIdBitShiftLeft : BYTE;
 END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_Error.HasManagedId := HasManagedErrorId;
 _ErrorIdOffset := ErrorIdOffset;
+_ErrorIdBitShiftLeft := ErrorIdBitShiftLeft;
 
 ClearError();]]></ST>
       </Implementation>
@@ -90,7 +93,10 @@ VAR_INPUT
 END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[_HasError := TRUE;
-_Error.ModuleError := ModuleError;
+
+_Error.ModuleError.Id := SHL(_ErrorIdOffset + ModuleError.Id, _ErrorIdBitShiftLeft);
+_Error.ModuleError.Message := ModuleError.Message;
+
 IF SubmoduleError <> 0 THEN
 	_Error.SubmoduleError := SubmoduleError;
 END_IF

@@ -209,22 +209,40 @@ END_CASE
 UpdateOutput();]]></ST>
     </Implementation>
     <Method Name="ExecuteInit" Id="{7a22a1ba-4d34-0b6f-12b2-26a15563ae11}">
-      <Declaration><![CDATA[METHOD ExecuteInit //todo private]]></Declaration>
+      <Declaration><![CDATA[METHOD ExecuteInit //todo private
+VAR
+	ErrorId_Offset_StEnableHandler: INT;
+END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[
-
-
-_StEnableHandler.Init(TRUE, _ParameterHandler.ErrorId_ComponentOffset_StEnableHandler);
-_StTravelCommander.Init(TRUE, _ParameterHandler.ErrorId_ComponentOffset_StTravelCommande,
+        <ST><![CDATA[_StEnableHandler.Init(TRUE,
+					_ParameterHandler.ErrorId_StEnableHandler_Offset,	
+					_ParameterHandler.ErrorId_StepperTerminal_BitShiftLeft);
+					
+_StTravelCommander.Init(TRUE,
+						_ParameterHandler.ErrorId_StTravelCommande_Offset,
+						_ParameterHandler.ErrorId_StepperTerminal_BitShiftLeft,
 						TargetWindow := _ParameterHandler.StepperTerminal_TargetWindow.Value);
-_StCounterHandler.Init(TRUE, _ParameterHandler.ErrorId_ComponentOffset_StCounterHandler);
-_StErrorHandler.Init(TRUE, _ParameterHandler.ErrorId_ComponentOffset_StErrorHandler);
-_StTorqueHandler.Init(TRUE, _ParameterHandler.ErrorId_ComponentOffset_StTorqueHandler);
+						
+_StCounterHandler.Init(TRUE,
+						_ParameterHandler.ErrorId_StCounterHandler_Offset,
+						_ParameterHandler.ErrorId_StepperTerminal_BitShiftLeft);
+						
+_StErrorHandler.Init(TRUE,
+					_ParameterHandler.ErrorId_StErrorHandler_Offset,
+					_ParameterHandler.ErrorId_StepperTerminal_BitShiftLeft);
 
-_StCoeAccessor.Init(TRUE, _ParameterHandler.ErrorId_ComponentOffset_StCoeAccessor,
+_StTorqueHandler.Init(TRUE,
+					_ParameterHandler.ErrorId_StTorqueHandler_Offset,
+					_ParameterHandler.ErrorId_StepperTerminal_BitShiftLeft);
+
+_StCoeAccessor.Init(TRUE,
+					_ParameterHandler.ErrorId_StCoeAccessor_Offset,
+					_ParameterHandler.ErrorId_StepperTerminal_BitShiftLeft,
 					_StepperTerminalEthercatMasterNetId, _StepperTerminalEthercatSlaveAddress);
 
-_ErrorHelperNew.Init(TRUE, _ParameterHandler.ErrorId_ComponentOffset_ThrottleController);
+_ErrorHelperNew.Init(TRUE,
+					_ParameterHandler.ErrorId_ThrottleController_Offset,
+					_ParameterHandler.ErrorId_ThrottleController_BitShiftLeft);
 
 ]]></ST>
       </Implementation>

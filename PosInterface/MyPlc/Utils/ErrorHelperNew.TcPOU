@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="ErrorHelperNew" Id="{cf47a3ac-9efb-0658-1a65-6b7d869acff1}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK ErrorHelperNew
+
+VAR
+	_ErrorIdOffset : UDINT := 0;	
+
+	_HasError : BOOL;
+	_ErrorIdInternal : UDINT;
+	
+	_ErrorText : STRING;
+END_VAR
+
+VAR CONSTANT
+	ErrorNone : ErrorInternal  := (Id := 0, Message := 'No error');
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="ClearError" Id="{7cc87606-ae56-0a0c-338d-3e7882304c8a}">
+      <Declaration><![CDATA[METHOD ClearError
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_ErrorIdInternal := ErrorNone.Id;
+_ErrorText := ErrorNone.Message;]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="Error" Id="{a479af28-6560-0da2-2260-9e39a599593f}">
+      <Declaration><![CDATA[PROPERTY Error : ErrorInternal]]></Declaration>
+      <Get Name="Get" Id="{7bc581e2-c7ec-057c-23be-d9648a280a4e}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Error.Id := _ErrorIdOffset + _ErrorIdInternal;
+Error.Message := _ErrorText;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="ErrorIdOffset" Id="{eb74d739-7378-01f1-1287-0e8c8a009715}">
+      <Declaration><![CDATA[PROPERTY ErrorIdOffset : UDINT]]></Declaration>
+      <Get Name="Get" Id="{d2fdf72d-7a7b-0a05-01a5-fe6e1d4147da}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[ErrorIdOffset := _ErrorIdOffset;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{29567ac3-4988-01f7-1e11-77e466d5b970}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_ErrorIdOffset := ErrorIdOffset;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="ErrorInternal" Id="{a216579f-997f-0c05-2897-601420dce2ba}">
+      <Declaration><![CDATA[PROPERTY ErrorInternal : ErrorInternal]]></Declaration>
+      <Set Name="Set" Id="{7bd6b613-3905-018a-2fb6-40ee02efbf53}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_ErrorIdInternal := ErrorInternal.Id;
+_ErrorText := ErrorInternal.Message;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+  </POU>
+</TcPlcObject>

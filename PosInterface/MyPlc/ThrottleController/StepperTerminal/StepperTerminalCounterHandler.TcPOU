@@ -11,9 +11,9 @@ VAR
 END_VAR
 
 VAR CONSTANT
-	_ErrorSetCounterValueChanged : ErrorStruct := (Id := 1, Text := 'Set counter value changed in process');
-	_ErrorFailedSettingCounter : ErrorStruct := (Id := 2, Text := 'Setting counter failed');
-	_ErrorUnexpectedCounterValue : ErrorStruct := (Id := 3, Text := 'Counter has unexpected value');
+	_ErrorSetCounterValueChanged : ErrorStruct := (Id := 1, Message := 'Set counter value changed in process');
+	_ErrorFailedSettingCounter : ErrorStruct := (Id := 2, Message := 'Setting counter failed');
+	_ErrorUnexpectedCounterValue : ErrorStruct := (Id := 3, Message := 'Counter has unexpected value');
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>

@@ -10,10 +10,10 @@ VAR
 END_VAR
 
 VAR CONSTANT
-	_ErrorNotReadyToEnable : ErrorStruct := (Id := 1, Text := 'Not ready to enable');
-	_ErrorEnableFailed : ErrorStruct := (Id := 2, Text := 'Enable faild');
-	_ErrorDisableFailed : ErrorStruct := (Id := 3, Text := 'Disable faild');
-	_ErrorIsNotEnabledWhenExpected : ErrorStruct := (Id := 4, Text := 'Expected to be enabled, but is not');
+	_ErrorNotReadyToEnable : ErrorStruct := (Id := 1, Message := 'Not ready to enable');
+	_ErrorEnableFailed : ErrorStruct := (Id := 2, Message := 'Enable faild');
+	_ErrorDisableFailed : ErrorStruct := (Id := 3, Message := 'Disable faild');
+	_ErrorIsNotEnabledWhenExpected : ErrorStruct := (Id := 4, Message := 'Expected to be enabled, but is not');
 END_VAR
 ]]></Declaration>
     <Implementation>

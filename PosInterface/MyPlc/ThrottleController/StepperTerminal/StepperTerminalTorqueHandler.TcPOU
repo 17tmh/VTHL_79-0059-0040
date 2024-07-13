@@ -10,10 +10,10 @@ VAR
 END_VAR
 
 VAR CONSTANT
-	_ErrorFailedReduce : ErrorStruct := (Id := 1, Text := 'Failed to reduce torque');
-	_ErrorFailedUseDefault : ErrorStruct := (Id := 2, Text := 'Failed to use default torque');
-	_ErrorNotReducedWhenExpected : ErrorStruct := (Id := 3, Text := 'Expected to be reduced, but is not');
-	_ErrorNotDefaultWhenExpected : ErrorStruct := (Id := 3, Text := 'Expected to be default, but is not');
+	_ErrorFailedReduce : ErrorStruct := (Id := 1, Message := 'Failed to reduce torque');
+	_ErrorFailedUseDefault : ErrorStruct := (Id := 2, Message := 'Failed to use default torque');
+	_ErrorNotReducedWhenExpected : ErrorStruct := (Id := 3, Message := 'Expected to be reduced, but is not');
+	_ErrorNotDefaultWhenExpected : ErrorStruct := (Id := 3, Message := 'Expected to be default, but is not');
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>

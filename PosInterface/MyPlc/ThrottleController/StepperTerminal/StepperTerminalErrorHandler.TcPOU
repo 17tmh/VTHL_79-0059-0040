@@ -9,8 +9,8 @@ VAR
 END_VAR
 
 VAR CONSTANT
-	_ErrorFailedToReset : ErrorStruct := (Id := 1, Text := 'Failed to reset');
-	_ErrorSteperTerminalInternalError : ErrorStruct := (Id := 2, Text := 'Stepper terminal has internal error');
+	_ErrorFailedToReset : ErrorStruct := (Id := 1, Message := 'Failed to reset');
+	_ErrorSteperTerminalInternalError : ErrorStruct := (Id := 2, Message := 'Stepper terminal has internal error');
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>

@@ -4,14 +4,14 @@
     <Declaration><![CDATA[FUNCTION_BLOCK ErrorHelper
 
 VAR
-	_ErrorIdInternal : UINT;
-	_ErrorIdOffset : UINT := 0;
+	_ErrorIdInternal : UDINT;
+	_ErrorIdOffset : UDINT := 0;
 	
 	_ErrorText : STRING;
 END_VAR
 
 VAR CONSTANT
-	ErrorNone : ErrorStruct  := (Id := 0, Text := 'No error');
+	ErrorNone : ErrorStruct  := (Id := 0, Message := 'No error');
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
@@ -21,7 +21,7 @@ END_VAR]]></Declaration>
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_ErrorIdInternal := ErrorNone.Id;
-_ErrorText := ErrorNone.Text;]]></ST>
+_ErrorText := ErrorNone.Message;]]></ST>
       </Implementation>
     </Method>
     <Property Name="Error" Id="{8c6678ce-5f23-027d-08ce-d264a00563d3}">
@@ -30,12 +30,12 @@ _ErrorText := ErrorNone.Text;]]></ST>
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
           <ST><![CDATA[Error.Id := _ErrorIdOffset + _ErrorIdInternal;
-Error.Text := _ErrorText;]]></ST>
+Error.Message := _ErrorText;]]></ST>
         </Implementation>
       </Get>
     </Property>
     <Property Name="ErrorIdOffset" Id="{a7236533-d1c6-0d21-2410-55e283b66fab}">
-      <Declaration><![CDATA[PROPERTY ErrorIdOffset : UINT]]></Declaration>
+      <Declaration><![CDATA[PROPERTY ErrorIdOffset : UDINT]]></Declaration>
       <Get Name="Get" Id="{1d391664-12f1-0f09-3362-a7f711493c6a}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
@@ -55,7 +55,7 @@ Error.Text := _ErrorText;]]></ST>
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
           <ST><![CDATA[_ErrorIdInternal := ErrorInternal.Id;
-_ErrorText := ErrorInternal.Text;]]></ST>
+_ErrorText := ErrorInternal.Message;]]></ST>
         </Implementation>
       </Set>
     </Property>

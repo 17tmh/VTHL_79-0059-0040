@@ -168,10 +168,10 @@ _State := TerminalCoeAccessorState.Idle;]]></ST>
       <Declaration><![CDATA[METHOD Init
 
 VAR_INPUT
+	HasManagedErrorId : BOOL;
+	ErrorIdOffset : UINT;
 	EthercatMasterNetId : T_AmsNetId;
 	EthercatSlaveAddress : UINT;
-	ErrorIdOffset : UINT;
-	HasManagedErrorId : BOOL;
 END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[_ErrorHelper.Init(HasManagedErrorId, ErrorIdOffset);

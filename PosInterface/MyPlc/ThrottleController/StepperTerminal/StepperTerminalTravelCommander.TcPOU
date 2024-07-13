@@ -163,6 +163,7 @@ END_VAR]]></Declaration>
       <Declaration><![CDATA[METHOD Init
 
 VAR_INPUT
+	HasManagedErrorId : BOOL;
 	ErrorIdOffset : UINT;
 	TargetWindow : UINT;
 END_VAR
@@ -170,7 +171,7 @@ END_VAR
       <Implementation>
         <ST><![CDATA[Globals._Assert.IsTrue(NOT IsUndefined());
 
-_ErrorHelper.ErrorIdOffset := ErrorIdOffset;
+_ErrorHelper.Init(HasManagedErrorId, ErrorIdOffset);
 _TargetWindow := TargetWindow;
 
 _SetCalibratedProcess.TimeoutStep1 := Globals.Time1Second;

@@ -131,12 +131,13 @@ SUPER^.EnterStateIdle();]]></ST>
       <Declaration><![CDATA[METHOD Init
 
 VAR_INPUT
+	HasManagedErrorId : BOOL;
 	ErrorIdOffset : UINT;
 END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[Globals._Assert.IsTrue(NOT IsUndefined());
 
-_ErrorHelper.ErrorIdOffset := ErrorIdOffset;
+_ErrorHelper.Init(HasManagedErrorId, ErrorIdOffset);
 
 _StepperTerminal.Enable := FALSE;
 

@@ -44,7 +44,6 @@ VAR
 	_StateInitializing : ThrottleControllerState;
 	_StateCalibrating : ThrottleControllerState;	
 	
-	_ErrorHelper : ErrorHelper;
 	_ErrorHelperNew : ErrorHelperNew;
 	_ParameterHandler : ThrottleControllerParameterHandler;
 	
@@ -215,17 +214,17 @@ UpdateOutput();]]></ST>
         <ST><![CDATA[
 
 
-_StEnableHandler.Init(_ParameterHandler.ErrorId_ComponentOffset_StEnableHandler);
-_StTravelCommander.Init(_ParameterHandler.ErrorId_ComponentOffset_StTravelCommande,
+_StEnableHandler.Init(TRUE, _ParameterHandler.ErrorId_ComponentOffset_StEnableHandler);
+_StTravelCommander.Init(TRUE, _ParameterHandler.ErrorId_ComponentOffset_StTravelCommande,
 						TargetWindow := _ParameterHandler.StepperTerminal_TargetWindow.Value);
-_StCounterHandler.Init(_ParameterHandler.ErrorId_ComponentOffset_StCounterHandler);
-_StErrorHandler.Init(_ParameterHandler.ErrorId_ComponentOffset_StErrorHandler);
-_StTorqueHandler.Init(_ParameterHandler.ErrorId_ComponentOffset_StTorqueHandler);
+_StCounterHandler.Init(TRUE, _ParameterHandler.ErrorId_ComponentOffset_StCounterHandler);
+_StErrorHandler.Init(TRUE, _ParameterHandler.ErrorId_ComponentOffset_StErrorHandler);
+_StTorqueHandler.Init(TRUE, _ParameterHandler.ErrorId_ComponentOffset_StTorqueHandler);
 
-_StCoeAccessor.Init(_StepperTerminalEthercatMasterNetId, _StepperTerminalEthercatSlaveAddress,
-					_ParameterHandler.ErrorId_ComponentOffset_StCoeAccessor, TRUE);
+_StCoeAccessor.Init(TRUE, _ParameterHandler.ErrorId_ComponentOffset_StCoeAccessor,
+					_StepperTerminalEthercatMasterNetId, _StepperTerminalEthercatSlaveAddress);
 
-_ErrorHelper.ErrorIdOffset := _ParameterHandler.ErrorId_ComponentOffset_ThrottleController;
+_ErrorHelperNew.Init(TRUE, _ParameterHandler.ErrorId_ComponentOffset_ThrottleController);
 
 ]]></ST>
       </Implementation>

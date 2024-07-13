@@ -5,7 +5,11 @@
 
 VAR
 	_State : StepperTerminalControllerState;
-	_ErrorHelper : ErrorHelper;
+	_ErrorHelper : ErrorHelperNew;
+END_VAR
+
+VAR_OUTPUT
+	Error : ErrorFull;
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
@@ -44,7 +48,8 @@ VAR_INPUT
 	InputError : ErrorInternal;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_ErrorHelper.ErrorInternal := InputError;
+        <ST><![CDATA[_ErrorHelper.SetError(InputError, 0);
+Error := _ErrorHelper.Error;
 _State := StepperTerminalControllerState.Error;]]></ST>
       </Implementation>
     </Method>
@@ -53,18 +58,10 @@ _State := StepperTerminalControllerState.Error;]]></ST>
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_ErrorHelper.ClearError();
+Error := _ErrorHelper.Error;
 _State := StepperTerminalControllerState.Idle;]]></ST>
       </Implementation>
     </Method>
-    <Property Name="Error" Id="{7f9bd69f-5947-0def-0d3b-53960ec0a5ac}">
-      <Declaration><![CDATA[PROPERTY Error : ErrorInternal]]></Declaration>
-      <Get Name="Get" Id="{7c12b5e4-d728-0fa1-1562-acffb4be3008}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[Error := _ErrorHelper.Error;]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
     <Method Name="Inject" Id="{eebdc0b5-8193-0d71-31ca-261fd37f3239}">
       <Declaration><![CDATA[METHOD Inject
 

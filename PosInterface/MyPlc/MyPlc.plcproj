@@ -120,9 +120,6 @@
     <Compile Include="Utils\BinarySignalGenerator.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\ErrorHelper.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="Utils\ErrorHelperNew.TcPOU">
       <SubType>Code</SubType>
     </Compile>

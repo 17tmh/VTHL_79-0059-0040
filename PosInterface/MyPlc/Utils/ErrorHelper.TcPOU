@@ -11,7 +11,7 @@ VAR
 END_VAR
 
 VAR CONSTANT
-	ErrorNone : ErrorStruct  := (Id := 0, Message := 'No error');
+	ErrorNone : ErrorInternal  := (Id := 0, Message := 'No error');
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
@@ -25,7 +25,7 @@ _ErrorText := ErrorNone.Message;]]></ST>
       </Implementation>
     </Method>
     <Property Name="Error" Id="{8c6678ce-5f23-027d-08ce-d264a00563d3}">
-      <Declaration><![CDATA[PROPERTY Error : ErrorStruct]]></Declaration>
+      <Declaration><![CDATA[PROPERTY Error : ErrorInternal]]></Declaration>
       <Get Name="Get" Id="{35632f09-20b3-007d-1cdc-08ae6247ce2a}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
@@ -50,7 +50,7 @@ Error.Message := _ErrorText;]]></ST>
       </Set>
     </Property>
     <Property Name="ErrorInternal" Id="{f84ca3bb-ea3c-0ec1-093b-e54fb309076f}">
-      <Declaration><![CDATA[PROPERTY ErrorInternal : ErrorStruct]]></Declaration>
+      <Declaration><![CDATA[PROPERTY ErrorInternal : ErrorInternal]]></Declaration>
       <Set Name="Set" Id="{311407f5-d21f-04a9-3b4b-9ccbf413b703}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>

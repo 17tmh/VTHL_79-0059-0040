@@ -41,7 +41,7 @@ END_IF]]></ST>
       <Declaration><![CDATA[METHOD PROTECTED EnterStateError
 
 VAR_INPUT
-	InputError : ErrorStruct;
+	InputError : ErrorInternal;
 END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[_ErrorHelper.ErrorInternal := InputError;
@@ -57,7 +57,7 @@ _State := StepperTerminalControllerState.Idle;]]></ST>
       </Implementation>
     </Method>
     <Property Name="Error" Id="{7f9bd69f-5947-0def-0d3b-53960ec0a5ac}">
-      <Declaration><![CDATA[PROPERTY Error : ErrorStruct]]></Declaration>
+      <Declaration><![CDATA[PROPERTY Error : ErrorInternal]]></Declaration>
       <Get Name="Get" Id="{7c12b5e4-d728-0fa1-1562-acffb4be3008}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>

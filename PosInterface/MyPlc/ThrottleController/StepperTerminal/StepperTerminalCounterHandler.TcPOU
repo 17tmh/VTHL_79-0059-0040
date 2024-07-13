@@ -11,9 +11,9 @@ VAR
 END_VAR
 
 VAR CONSTANT
-	_ErrorSetCounterValueChanged : ErrorStruct := (Id := 1, Message := 'Set counter value changed in process');
-	_ErrorFailedSettingCounter : ErrorStruct := (Id := 2, Message := 'Setting counter failed');
-	_ErrorUnexpectedCounterValue : ErrorStruct := (Id := 3, Message := 'Counter has unexpected value');
+	_ErrorSetCounterValueChanged : ErrorInternal := (Id := 1, Message := 'Set counter value changed in process');
+	_ErrorFailedSettingCounter : ErrorInternal := (Id := 2, Message := 'Setting counter failed');
+	_ErrorUnexpectedCounterValue : ErrorInternal := (Id := 3, Message := 'Counter has unexpected value');
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
@@ -49,7 +49,7 @@ END_VAR]]></Declaration>
     <Method Name="EnterStateError" Id="{28039cda-ad80-0119-2c54-576981007e3b}">
       <Declaration><![CDATA[METHOD PROTECTED EnterStateError
 VAR_INPUT
-	InputError : ErrorStruct;
+	InputError : ErrorInternal;
 END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[SUPER^.EnterStateError(InputError);]]></ST>

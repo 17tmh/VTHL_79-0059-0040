@@ -9,8 +9,8 @@ VAR
 END_VAR
 
 VAR CONSTANT
-	_ErrorFailedToReset : ErrorStruct := (Id := 1, Message := 'Failed to reset');
-	_ErrorSteperTerminalInternalError : ErrorStruct := (Id := 2, Message := 'Stepper terminal has internal error');
+	_ErrorFailedToReset : ErrorInternal := (Id := 1, Message := 'Failed to reset');
+	_ErrorSteperTerminalInternalError : ErrorInternal := (Id := 2, Message := 'Stepper terminal has internal error');
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
@@ -47,7 +47,7 @@ END_VAR]]></Declaration>
       <Declaration><![CDATA[METHOD PROTECTED EnterStateError
 
 VAR_INPUT
-	InputError : ErrorStruct;
+	InputError : ErrorInternal;
 END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[SUPER^.EnterStateError(InputError);]]></ST>

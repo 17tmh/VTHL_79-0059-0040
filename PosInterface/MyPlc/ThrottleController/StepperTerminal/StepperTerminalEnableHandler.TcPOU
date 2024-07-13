@@ -10,10 +10,10 @@ VAR
 END_VAR
 
 VAR CONSTANT
-	_ErrorNotReadyToEnable : ErrorStruct := (Id := 1, Message := 'Not ready to enable');
-	_ErrorEnableFailed : ErrorStruct := (Id := 2, Message := 'Enable faild');
-	_ErrorDisableFailed : ErrorStruct := (Id := 3, Message := 'Disable faild');
-	_ErrorIsNotEnabledWhenExpected : ErrorStruct := (Id := 4, Message := 'Expected to be enabled, but is not');
+	_ErrorNotReadyToEnable : ErrorInternal := (Id := 1, Message := 'Not ready to enable');
+	_ErrorEnableFailed : ErrorInternal := (Id := 2, Message := 'Enable faild');
+	_ErrorDisableFailed : ErrorInternal := (Id := 3, Message := 'Disable faild');
+	_ErrorIsNotEnabledWhenExpected : ErrorInternal := (Id := 4, Message := 'Expected to be enabled, but is not');
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -109,7 +109,7 @@ END_CASE]]></ST>
       <Declaration><![CDATA[METHOD PROTECTED EnterStateError
 
 VAR_INPUT
-	InputError : ErrorStruct;
+	InputError : ErrorInternal;
 END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[_StepperTerminal.Enable := FALSE;

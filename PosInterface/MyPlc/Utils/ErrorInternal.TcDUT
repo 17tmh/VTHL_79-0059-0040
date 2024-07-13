@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <DUT Name="ErrorStruct" Id="{ec0b9774-af20-0d86-282a-796483d1a304}">
-    <Declaration><![CDATA[TYPE ErrorStruct :
+  <DUT Name="ErrorInternal" Id="{ec0b9774-af20-0d86-282a-796483d1a304}">
+    <Declaration><![CDATA[TYPE ErrorInternal :
 STRUCT
 	Id : UDINT;
 	Message : STRING;

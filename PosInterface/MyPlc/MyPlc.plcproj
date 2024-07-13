@@ -123,7 +123,7 @@
     <Compile Include="Utils\ErrorHelper.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\ErrorStruct.TcDUT">
+    <Compile Include="Utils\ErrorInternal.TcDUT">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\IEmpty.TcIO">

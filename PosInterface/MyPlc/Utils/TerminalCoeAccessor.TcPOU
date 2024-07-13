@@ -19,7 +19,7 @@ VAR
 END_VAR
 
 VAR CONSTANT
-	_ErrorCoESdoWriterReaderError : ErrorStruct := (Id := 1, Message := 'Check CoESdoWriterReaderErrorId for error of internal function block');
+	_ErrorCoESdoWriterReaderError : ErrorInternal := (Id := 1, Message := 'Check CoESdoWriterReaderErrorId for error of internal function block');
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
@@ -131,7 +131,7 @@ _State := TerminalCoeAccessorState.Done;]]></ST>
     <Method Name="EnterStateError" Id="{eced1ed1-66de-088a-3ae6-43b2b9aca92d}">
       <Declaration><![CDATA[METHOD PRIVATE EnterStateError
 VAR_INPUT
-	InputError : ErrorStruct;
+	InputError : ErrorInternal;
 END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[_CoESdoWriter(bExecute := FALSE);
@@ -160,7 +160,7 @@ _State := TerminalCoeAccessorState.Idle;]]></ST>
       </Implementation>
     </Method>
     <Property Name="Error" Id="{1969a8ed-e582-0e6f-05a9-a42b2c458842}">
-      <Declaration><![CDATA[PROPERTY Error : ErrorStruct]]></Declaration>
+      <Declaration><![CDATA[PROPERTY Error : ErrorInternal]]></Declaration>
       <Get Name="Get" Id="{be713c8e-3eb6-02bf-3229-91d7a0572267}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>

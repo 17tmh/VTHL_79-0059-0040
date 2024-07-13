@@ -165,9 +165,6 @@
     <Compile Include="Utils\TerminalCoeAccessorState.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\Fac.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="Utils\TimeoutTimer.TcPOU">
       <SubType>Code</SubType>
     </Compile>

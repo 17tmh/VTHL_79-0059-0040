@@ -10,7 +10,7 @@ VAR
 	_HasError : BOOL := FALSE;
 	_ModuleLevelError : ErrorInternal := ErrorNone;
 	
-	_SubmoduleError : REFERENCE TO ErrorFull REF= 0;
+	_SubmoduleError : POINTER TO ErrorFull := 0;
 END_VAR
 
 VAR CONSTANT
@@ -25,7 +25,7 @@ END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[_HasError := FALSE;
 _ModuleLevelError := ErrorNone;
-_SubmoduleError REF= 0;]]></ST>
+_SubmoduleError := 0;]]></ST>
       </Implementation>
     </Method>
     <Property Name="Error" Id="{a479af28-6560-0da2-2260-9e39a599593f}">
@@ -42,7 +42,7 @@ ELSE
 END_IF
 
 Error.Message := _ModuleLevelError.Message;
-Error.SubmoduleError REF= _SubmoduleError;]]></ST>
+Error.SubmoduleError := _SubmoduleError;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -63,13 +63,13 @@ _ErrorIdOffset := ErrorIdOffset;]]></ST>
 
 VAR_INPUT
 	ModuleLevelError : ErrorInternal;
-	SubmoduleError : REFERENCE TO ErrorFull;
+	SubmoduleError : POINTER TO ErrorFull;
 END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[_HasError := TRUE;
 _ModuleLevelError := ModuleLevelError;
-IF __ISVALIDREF(SubmoduleError) THEN
-	_SubmoduleError REF= SubmoduleError;
+IF SubmoduleError <> 0 THEN
+	_SubmoduleError := SubmoduleError;
 END_IF
 ]]></ST>
       </Implementation>

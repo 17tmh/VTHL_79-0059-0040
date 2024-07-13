@@ -18,8 +18,14 @@ VAR
 	_ErrorHelper : ErrorHelper;
 END_VAR
 
+VAR
+	_ErrorCoESdoWriterError : ErrorFull := (Message := 'Error ID from FB_EcCoESdoWrite');
+	_ErrorCoESdoReaderError : ErrorFull := (Message := 'Error ID from FB_EcCoeSdoRead');
+END_VAR
+
 VAR CONSTANT
-	_ErrorCoESdoWriterReaderError : ErrorInternal := (Id := 1, Message := 'Check CoESdoWriterReaderErrorId for error of internal function block');
+	_ErrorWritingFailed : ErrorInternal := (Id := 1, Message := 'Writing failed');
+	_ErrorReadingFailed : ErrorInternal := (Id := 2, Message := 'Reading failed');	
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
@@ -218,7 +224,7 @@ END_VAR]]></Declaration>
 		IF NOT _CoESdoReader.bBusy THEN
 			IF _CoESdoReader.bError THEN
 				_CoESdoWriterReaderErrorId := _CoESdoReader.nErrId;
-				EnterStateError(_ErrorCoESdoWriterReaderError);
+//				EnterStateError(_ErrorCoESdoWriterReaderError);
 			ELSE
 				EnterStateDone();
 			END_IF
@@ -320,7 +326,7 @@ END_VAR]]></Declaration>
 		IF NOT _CoESdoWriter.bBusy THEN
 			IF _CoESdoWriter.bError THEN
 				_CoESdoWriterReaderErrorId := _CoESdoReader.nErrId;
-				EnterStateError(_ErrorCoESdoWriterReaderError);
+//				EnterStateError(_ErrorCoESdoWriterReaderError);
 			ELSE
 				EnterStateDone();
 			END_IF

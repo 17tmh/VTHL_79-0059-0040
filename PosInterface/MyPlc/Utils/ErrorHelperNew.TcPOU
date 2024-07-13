@@ -33,7 +33,7 @@ _SubmoduleError := 0;]]></ST>
       <Get Name="Get" Id="{7bc581e2-c7ec-057c-23be-d9648a280a4e}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[Error.HasControlledId := _HasControlledId;
+          <ST><![CDATA[Error.HasManagedId := _HasControlledId;
 
 IF _HasError THEN
 	Error.Id := _ErrorIdOffset + _ModuleLevelError.Id;
@@ -53,9 +53,9 @@ VAR_INPUT
 	Error : POINTER TO ErrorFull;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[IF Error^.HasControlledId AND Error^.SubmoduleError <> 0 THEN
+        <ST><![CDATA[IF Error^.HasManagedId AND Error^.SubmoduleError <> 0 THEN
 	GetManagedErrorId := Error^.Id + THIS^.GetManagedErrorId(Error^.SubmoduleError);
-ELSIF Error^.HasControlledId THEN
+ELSIF Error^.HasManagedId THEN
 	GetManagedErrorId := Error^.Id;
 ELSE
 	GetManagedErrorId := 0;

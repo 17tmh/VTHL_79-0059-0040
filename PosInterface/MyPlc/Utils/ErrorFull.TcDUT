@@ -5,7 +5,7 @@
 STRUCT
 	Id : UDINT := 0;
 	Message : STRING := '';
-	HasControlledId : BOOL := FALSE;
+	HasManagedId : BOOL := FALSE;
 	SubmoduleError : POINTER TO ErrorFull := 0;
 END_STRUCT
 END_TYPE

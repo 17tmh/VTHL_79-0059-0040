@@ -45,15 +45,15 @@ VAR_OUTPUT CONSTANT // Unlikely/impossible to be changed
 	
 	MicrostepsPerRevolution : UINT := StepperTerminal_MotorFullsteps.Value * StepperTerminal_MicrostepsPerFullstep;
 	
-	ErrorId_ComponentOffset_ThrottleController : UINT := 16#0000;
+	ErrorId_ComponentOffset_ThrottleController : UINT := 16#00000000;
 
-	ErrorId_ComponentOffset_StErrorHandler  : UINT := 16#1000;
-	ErrorId_ComponentOffset_StEnableHandler : UINT := 16#2000;
-	ErrorId_ComponentOffset_StTravelCommande: UINT := 16#3000;
-	ErrorId_ComponentOffset_StCounterHandler: UINT := 16#4000;
-	ErrorId_ComponentOffset_StTorqueHandler : UINT := 16#5000;
+	ErrorId_ComponentOffset_StErrorHandler  : UINT := 16#00000000;
+	ErrorId_ComponentOffset_StEnableHandler : UINT := 16#00000000;
+	ErrorId_ComponentOffset_StTravelCommande: UINT := 16#00000000;
+	ErrorId_ComponentOffset_StCounterHandler: UINT := 16#00000000;
+	ErrorId_ComponentOffset_StTorqueHandler : UINT := 16#00000000;
 	
-	ErrorId_ComponentOffset_StCoeAccessor   : UINT := 16#6000;
+	ErrorId_ComponentOffset_StCoeAccessor   : UINT := 16#00000000;
 END_VAR
 
 VAR CONSTANT

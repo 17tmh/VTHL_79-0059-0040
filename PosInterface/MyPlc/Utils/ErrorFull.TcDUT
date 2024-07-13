@@ -3,9 +3,8 @@
   <DUT Name="ErrorFull" Id="{fad6bb9e-10d1-0f3e-163c-989a0636fbd5}">
     <Declaration><![CDATA[TYPE ErrorFull :
 STRUCT
-	Id : UDINT := 0;
-	Message : STRING := '';
 	HasManagedId : BOOL := FALSE;
+	ModuleError : ErrorInternal := (Id := 0, Message := '');
 	SubmoduleError : POINTER TO ErrorFull := 0;
 END_STRUCT
 END_TYPE

@@ -36,12 +36,12 @@ _SubmoduleError := 0;]]></ST>
           <ST><![CDATA[Error.HasManagedId := _HasControlledId;
 
 IF _HasError THEN
-	Error.Id := _ErrorIdOffset + _ModuleLevelError.Id;
+	Error.ModuleError.Id := _ErrorIdOffset + _ModuleLevelError.Id;
 ELSE
-	Error.Id := 0;
+	Error.ModuleError.Id := 0;
 END_IF
 
-Error.Message := _ModuleLevelError.Message;
+Error.ModuleError.Message := _ModuleLevelError.Message;
 Error.SubmoduleError := _SubmoduleError;]]></ST>
         </Implementation>
       </Get>
@@ -54,9 +54,9 @@ VAR_INPUT
 END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF Error^.HasManagedId AND Error^.SubmoduleError <> 0 THEN
-	GetManagedErrorId := Error^.Id + THIS^.GetManagedErrorId(Error^.SubmoduleError);
+	GetManagedErrorId := Error^.ModuleError.Id + THIS^.GetManagedErrorId(Error^.SubmoduleError);
 ELSIF Error^.HasManagedId THEN
-	GetManagedErrorId := Error^.Id;
+	GetManagedErrorId := Error^.ModuleError.Id;
 ELSE
 	GetManagedErrorId := 0;
 END_IF

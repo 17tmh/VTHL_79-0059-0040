@@ -4,12 +4,13 @@
     <Declaration><![CDATA[FUNCTION_BLOCK ErrorHelperNew
 
 VAR
+	_HasControlledId : BOOL := FALSE;
 	_ErrorIdOffset : UDINT := 0;	
 
-	_HasError : BOOL;
-	_ErrorIdInternal : UDINT;
+	_HasError : BOOL := FALSE;
+	_ModuleLevelError : ErrorInternal;
 	
-	_ErrorText : STRING;
+	_SubmoduleError : REFERENCE TO ErrorFull;
 END_VAR
 
 VAR CONSTANT
@@ -22,44 +23,47 @@ END_VAR]]></Declaration>
       <Declaration><![CDATA[METHOD ClearError
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_ErrorIdInternal := ErrorNone.Id;
-_ErrorText := ErrorNone.Message;]]></ST>
+        <ST><![CDATA[//_ErrorIdInternal := ErrorNone.Id;
+//_ErrorText := ErrorNone.Message;]]></ST>
       </Implementation>
     </Method>
     <Property Name="Error" Id="{a479af28-6560-0da2-2260-9e39a599593f}">
-      <Declaration><![CDATA[PROPERTY Error : ErrorInternal]]></Declaration>
+      <Declaration><![CDATA[PROPERTY Error : ErrorFull]]></Declaration>
       <Get Name="Get" Id="{7bc581e2-c7ec-057c-23be-d9648a280a4e}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[Error.Id := _ErrorIdOffset + _ErrorIdInternal;
-Error.Message := _ErrorText;]]></ST>
+          <ST><![CDATA[//Error.Id := _ErrorIdOffset + _ErrorIdInternal;
+//Error.Message := _ErrorText;]]></ST>
         </Implementation>
       </Get>
     </Property>
-    <Property Name="ErrorIdOffset" Id="{eb74d739-7378-01f1-1287-0e8c8a009715}">
-      <Declaration><![CDATA[PROPERTY ErrorIdOffset : UDINT]]></Declaration>
-      <Get Name="Get" Id="{d2fdf72d-7a7b-0a05-01a5-fe6e1d4147da}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[ErrorIdOffset := _ErrorIdOffset;]]></ST>
-        </Implementation>
-      </Get>
-      <Set Name="Set" Id="{29567ac3-4988-01f7-1e11-77e466d5b970}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[_ErrorIdOffset := ErrorIdOffset;]]></ST>
-        </Implementation>
-      </Set>
-    </Property>
-    <Property Name="ErrorInternal" Id="{a216579f-997f-0c05-2897-601420dce2ba}">
-      <Declaration><![CDATA[PROPERTY ErrorInternal : ErrorInternal]]></Declaration>
-      <Set Name="Set" Id="{7bd6b613-3905-018a-2fb6-40ee02efbf53}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[_ErrorIdInternal := ErrorInternal.Id;
-_ErrorText := ErrorInternal.Message;]]></ST>
-        </Implementation>
-      </Set>
-    </Property>
+    <Method Name="Init" Id="{24dd7373-6e71-0c98-260e-df2fc0d6c3ed}">
+      <Declaration><![CDATA[METHOD Init : BOOL
+VAR_INPUT
+	HasControlledId : BOOL;
+	ErrorIdOffset : UDINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_HasControlledId := HasControlledId;
+_ErrorIdOffset := ErrorIdOffset;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetError" Id="{adf99792-911a-0aa0-09b8-3eb6488472a9}">
+      <Declaration><![CDATA[METHOD SetError
+
+VAR_INPUT
+	ModuleLevelError : ErrorInternal;
+	SubmoduleError : REFERENCE TO ErrorFull;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_HasError := TRUE;
+_ModuleLevelError := ModuleLevelError;
+IF __ISVALIDREF(SubmoduleError) THEN
+	_SubmoduleError := SubmoduleError;
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
   </POU>
 </TcPlcObject>

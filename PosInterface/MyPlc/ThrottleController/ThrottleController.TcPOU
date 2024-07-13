@@ -45,6 +45,7 @@ VAR
 	_StateCalibrating : ThrottleControllerState;	
 	
 	_ErrorHelper : ErrorHelper;
+	_ErrorHelperNew : ErrorHelperNew;
 	_ParameterHandler : ThrottleControllerParameterHandler;
 	
 	_StepperTerminal : IStepperTerminalAccessFull;
@@ -61,6 +62,7 @@ VAR
 	_StTorqueHandler : StepperTerminalTorqueHandler;
 	
 	_StCoeAccessor : TerminalCoeAccessor;
+	eid : UDINT;
 END_VAR
 
 VAR_OUTPUT
@@ -96,7 +98,10 @@ VAR_OUTPUT
 	
 END_VAR]]></Declaration>
     <Implementation>
-      <ST><![CDATA[CASE _State OF
+      <ST><![CDATA[eid := _ErrorHelperNew.GetManagedErrorId(ADR(_StCoeAccessor.Error));
+
+
+CASE _State OF
 
 	ThrottleControllerState.Undefined:
 		;

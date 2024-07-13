@@ -46,6 +46,21 @@ Error.SubmoduleError := _SubmoduleError;]]></ST>
         </Implementation>
       </Get>
     </Property>
+    <Method Name="GetManagedErrorId" Id="{20fd7879-1171-0926-2144-b6faa9da9f0d}">
+      <Declaration><![CDATA[METHOD GetManagedErrorId : UDINT
+
+VAR_INPUT
+	Error : POINTER TO ErrorFull;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF Error^.HasControlledId AND Error^.SubmoduleError <> 0 THEN
+	GetManagedErrorId := THIS^.GetManagedErrorId(Error^.SubmoduleError);
+ELSE
+	GetManagedErrorId := 0;
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="Init" Id="{24dd7373-6e71-0c98-260e-df2fc0d6c3ed}">
       <Declaration><![CDATA[METHOD Init : BOOL
 VAR_INPUT

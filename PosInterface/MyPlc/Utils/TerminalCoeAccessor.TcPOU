@@ -7,8 +7,6 @@ VAR
 	_CoESdoWriter : FB_EcCoESdoWrite;
 	_CoESdoReader : FB_EcCoeSdoRead;
 	
-	_CoESdoWriterReaderErrorId : UDINT;
-	
 	_BufferBool : BOOL;
 	_BufferByte : BYTE;
 	_BufferUint : UINT;
@@ -116,16 +114,6 @@ END_IF
         </Implementation>
       </Get>
     </Property>
-    <Property Name="CoESdoWriterReaderErrorId" Id="{b7b84d72-dcb9-02bc-0bd6-6504190ecdf2}">
-      <Declaration><![CDATA[PROPERTY CoESdoWriterReaderErrorId : UDINT]]></Declaration>
-      <Get Name="Get" Id="{9d3a5613-a534-0b6e-0e26-9bdc2285b713}">
-        <Declaration><![CDATA[
-]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[CoESdoWriterReaderErrorId := _CoESdoWriterReaderErrorId;]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
     <Method Name="EnterStateDone" Id="{72e90815-1d8e-031a-15da-8eb5fee9caca}">
       <Declaration><![CDATA[METHOD PRIVATE EnterStateDone
 ]]></Declaration>
@@ -140,12 +128,14 @@ _State := TerminalCoeAccessorState.Done;]]></ST>
       <Declaration><![CDATA[METHOD PRIVATE EnterStateError
 VAR_INPUT
 	InputError : ErrorInternal;
+	SubmoduleError : POINTER TO ErrorFull;
 END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[_CoESdoWriter(bExecute := FALSE);
 _CoESdoReader(bExecute := FALSE);
 
-_ErrorHelper.ErrorInternal := InputError;
+_ErrorHelperNew.SetError(InputError, SubmoduleError);
+
 _State := TerminalCoeAccessorState.Error;]]></ST>
       </Implementation>
     </Method>
@@ -173,6 +163,15 @@ _State := TerminalCoeAccessorState.Idle;]]></ST>
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
           <ST><![CDATA[Error := _ErrorHelper.Error;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="ErrorNew" Id="{cfe44fec-24f9-0ade-19a0-9d11e2e7be53}">
+      <Declaration><![CDATA[PROPERTY ErrorNew : ErrorFull]]></Declaration>
+      <Get Name="Get" Id="{ca037273-ee4a-0ad1-15d3-8e32871077d6}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[ErrorNew := _ErrorHelperNew.Error;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -225,8 +224,8 @@ END_VAR]]></Declaration>
 		_CoESdoReader(bExecute := TRUE);
 		IF NOT _CoESdoReader.bBusy THEN
 			IF _CoESdoReader.bError THEN
-				_CoESdoWriterReaderErrorId := _CoESdoReader.nErrId;
-//				EnterStateError(_ErrorCoESdoWriterReaderError);
+				_ErrorCoESdoReaderError.Id := _CoESdoReader.nErrId;
+				EnterStateError(_ErrorReadingFailed, ADR(_ErrorCoESdoReaderError));
 			ELSE
 				EnterStateDone();
 			END_IF
@@ -327,8 +326,8 @@ END_VAR]]></Declaration>
 		_CoESdoWriter(bExecute := TRUE);
 		IF NOT _CoESdoWriter.bBusy THEN
 			IF _CoESdoWriter.bError THEN
-				_CoESdoWriterReaderErrorId := _CoESdoReader.nErrId;
-//				EnterStateError(_ErrorCoESdoWriterReaderError);
+				_ErrorCoESdoWriterError.Id := _CoESdoWriter.nErrId;
+				EnterStateError(_ErrorWritingFailed, ADR(_ErrorCoESdoWriterError));
 			ELSE
 				EnterStateDone();
 			END_IF

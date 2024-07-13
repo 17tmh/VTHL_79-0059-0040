@@ -14,7 +14,7 @@ VAR
 	
 	_State : TerminalCoeAccessorState;
 	
-	_ErrorHelperNew : ErrorHelperNew;
+	_ErrorHelper : ErrorHelperNew;
 END_VAR
 
 VAR
@@ -133,7 +133,7 @@ END_VAR]]></Declaration>
         <ST><![CDATA[_CoESdoWriter(bExecute := FALSE);
 _CoESdoReader(bExecute := FALSE);
 
-_ErrorHelperNew.SetError(InputError, SubmoduleError);
+_ErrorHelper.SetError(InputError, SubmoduleError);
 
 _State := TerminalCoeAccessorState.Error;]]></ST>
       </Implementation>
@@ -153,17 +153,17 @@ _BufferUdint := 0;
 _ErrorCoESdoWriterError.Id := 0;
 _ErrorCoESdoReaderError.Id := 0;
 
-_ErrorHelperNew.ClearError();
+_ErrorHelper.ClearError();
 
 _State := TerminalCoeAccessorState.Idle;]]></ST>
       </Implementation>
     </Method>
-    <Property Name="ErrorNew" Id="{cfe44fec-24f9-0ade-19a0-9d11e2e7be53}">
-      <Declaration><![CDATA[PROPERTY ErrorNew : ErrorFull]]></Declaration>
+    <Property Name="Error" Id="{cfe44fec-24f9-0ade-19a0-9d11e2e7be53}">
+      <Declaration><![CDATA[PROPERTY Error : ErrorFull]]></Declaration>
       <Get Name="Get" Id="{ca037273-ee4a-0ad1-15d3-8e32871077d6}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[ErrorNew := _ErrorHelperNew.Error;]]></ST>
+          <ST><![CDATA[Error := _ErrorHelper.Error;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -177,7 +177,7 @@ VAR_INPUT
 	HasControlledId : BOOL;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_ErrorHelperNew.Init(HasControlledId, ErrorIdOffset);
+        <ST><![CDATA[_ErrorHelper.Init(HasControlledId, ErrorIdOffset);
 
 _CoESdoWriter.sNetId := EthercatMasterNetId;
 _CoESdoWriter.nSlaveAddr := EthercatSlaveAddress;

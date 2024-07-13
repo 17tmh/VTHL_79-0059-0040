@@ -17,6 +17,10 @@ VAR
 	_ErrorHelper : ErrorHelperNew;
 END_VAR
 
+VAR_OUTPUT
+	Error : ErrorFull;
+END_VAR
+
 VAR
 	_ErrorCoESdoWriterError : ErrorFull := (Message := 'Error ID from FB_EcCoESdoWrite');
 	_ErrorCoESdoReaderError : ErrorFull := (Message := 'Error ID from FB_EcCoeSdoRead');
@@ -134,6 +138,7 @@ END_VAR]]></Declaration>
 _CoESdoReader(bExecute := FALSE);
 
 _ErrorHelper.SetError(InputError, SubmoduleError);
+Error := _ErrorHelper.Error;
 
 _State := TerminalCoeAccessorState.Error;]]></ST>
       </Implementation>
@@ -154,19 +159,11 @@ _ErrorCoESdoWriterError.Id := 0;
 _ErrorCoESdoReaderError.Id := 0;
 
 _ErrorHelper.ClearError();
+Error := _ErrorHelper.Error;
 
 _State := TerminalCoeAccessorState.Idle;]]></ST>
       </Implementation>
     </Method>
-    <Property Name="Error" Id="{cfe44fec-24f9-0ade-19a0-9d11e2e7be53}">
-      <Declaration><![CDATA[PROPERTY Error : ErrorFull]]></Declaration>
-      <Get Name="Get" Id="{ca037273-ee4a-0ad1-15d3-8e32871077d6}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[Error := _ErrorHelper.Error;]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
     <Method Name="Init" Id="{a4e8f75f-b09a-0b81-0280-1dd2868406a5}">
       <Declaration><![CDATA[METHOD Init
 

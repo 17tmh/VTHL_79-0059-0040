@@ -5,7 +5,7 @@
 
 VAR
 	_StepperTerminal : IStepperTerminalAccessCounterHandler;
-	_SetCounterManager : TwoGateManager;
+	_SetCounterManager : OneGateManager;
 	
 	_SetCounterValueStored : UDINT;
 END_VAR
@@ -82,8 +82,8 @@ END_VAR]]></Declaration>
 
 _ErrorHelper.Init(HasManagedErrorId, ErrorIdOffset, ErrorIdBitShiftLeft);
 
-_SetCounterManager.TimeoutGate1 := Globals.TimeZero;
-_SetCounterManager.TimeoutGate2 := Globals.Time500Milliseconds;
+_SetCounterManager.UseStartedState := TRUE;
+_SetCounterManager.TimeoutGate1 := Globals.Time500Milliseconds;
 
 EnterStateIdle();
 ]]></ST>
@@ -138,15 +138,15 @@ END_VAR]]></Declaration>
 			RETURN;
 		END_IF
 	
-		_SetCounterManager.Run(TRUE, _StepperTerminal.CounterValue = _SetCounterValueStored);
+		_SetCounterManager.Run(_StepperTerminal.CounterValue = _SetCounterValueStored);
 		
 		CASE _SetCounterManager.State OF
-			MultiGateManagerState.Gate1Okay:
+			MultiGateManagerState.Started:
 				_StepperTerminal.SetCounterValue := _SetCounterValueStored;
 				_StepperTerminal.SetCounter := TRUE;
-			MultiGateManagerState.Gate2Okay:
+			MultiGateManagerState.Gate1Okay:
 				_State := StepperTerminalControllerState.DoneSetCounter;
-			MultiGateManagerState.Gate2Timeout:
+			MultiGateManagerState.Gate1Timeout:
 				EnterStateError(_ErrorFailedSettingCounter);
 		END_CASE
 	

@@ -112,10 +112,9 @@ CASE _State OF
 
 	ThrottleControllerState.Undefined:
 		Inject(StepperTerminal, StepperTerminalEthercatMasterNetId, StepperTerminalEthercatSlaveAddress);
-		_State := ThrottleControllerState.Injected;
 		
-	ThrottleControllerState.Injected:
-		IF Init THEN
+	ThrottleControllerState.Idle:
+		IF InitInput.IsTrue THEN
 			ExecuteInit();
 		END_IF
 		
@@ -189,6 +188,8 @@ _StTorqueHandler.Inject(StepperTerminal := _StepperTerminal);
 
 _StepperTerminalEthercatMasterNetId := StepperTerminalEthercatMasterNetId;
 _StepperTerminalEthercatSlaveAddress := StepperTerminalEthercatSlaveAddress;
+
+_State := ThrottleControllerState.Idle;
 ]]></ST>
       </Implementation>
     </Method>

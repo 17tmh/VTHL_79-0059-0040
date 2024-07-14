@@ -4,7 +4,7 @@
   <element>
     <id>UMLSpecialState</id>
     <coordinates>
-      <x>99</x>
+      <x>72</x>
       <y>45</y>
       <w>18</w>
       <h>18</h>
@@ -15,7 +15,7 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>99</x>
+      <x>72</x>
       <y>54</y>
       <w>27</w>
       <h>63</h>
@@ -42,7 +42,7 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>45</x>
+      <x>18</x>
       <y>99</y>
       <w>126</w>
       <h>72</h>
@@ -60,14 +60,14 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>333</x>
+      <x>324</x>
       <y>126</y>
-      <w>90</w>
+      <w>99</w>
       <h>36</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Init()</panel_attributes>
-    <additional_attributes>10.0;20.0;80.0;20.0</additional_attributes>
+    <additional_attributes>10.0;20.0;90.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -182,9 +182,9 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>432</x>
+      <x>360</x>
       <y>396</y>
-      <w>783</w>
+      <w>855</w>
       <h>135</h>
     </coordinates>
     <panel_attributes>Error
@@ -202,9 +202,9 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>360</x>
+      <x>207</x>
       <y>81</y>
-      <w>1017</w>
+      <w>1170</w>
       <h>513</h>
     </coordinates>
     <panel_attributes/>
@@ -277,24 +277,24 @@ Stop()</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>351</x>
+      <x>198</x>
       <y>162</y>
-      <w>135</w>
+      <w>288</w>
       <h>108</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Init()</panel_attributes>
-    <additional_attributes>10.0;100.0;130.0;100.0;130.0;10.0</additional_attributes>
+    <additional_attributes>10.0;100.0;300.0;100.0;300.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>234</x>
+      <x>225</x>
       <y>99</y>
       <w>108</w>
       <h>72</h>
     </coordinates>
-    <panel_attributes>Injected
+    <panel_attributes>Idle
 -
 
 
@@ -307,14 +307,14 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>162</x>
+      <x>135</x>
       <y>126</y>
-      <w>90</w>
+      <w>108</w>
       <h>36</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Inject()</panel_attributes>
-    <additional_attributes>10.0;20.0;80.0;20.0</additional_attributes>
+    <additional_attributes>10.0;20.0;100.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>

@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="MultiStateManager" Id="{e3729ef3-1a95-0f58-299c-0297b3ecd413}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK MultiStateManager
+
+VAR
+	_State : INT := 0;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="Reset" Id="{cd0c58ad-5bbd-0747-35ae-97c93de1659a}">
+      <Declaration><![CDATA[METHOD Reset]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_State := 0;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Run" Id="{1c4afc21-df5f-016a-00fc-de8b82b245a0}">
+      <Declaration><![CDATA[METHOD Run]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_State := _State + 1;]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="State" Id="{31ed50f3-0ee0-02eb-0f8d-237b55b559d4}">
+      <Declaration><![CDATA[PROPERTY State : INT]]></Declaration>
+      <Get Name="Get" Id="{0399e33f-8bb4-045d-3731-1a14eb0c49e0}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[State := _State;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+  </POU>
+</TcPlcObject>

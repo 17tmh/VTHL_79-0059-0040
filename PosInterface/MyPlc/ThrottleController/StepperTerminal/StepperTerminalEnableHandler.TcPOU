@@ -6,7 +6,7 @@
 VAR
 	_StepperTerminal : IStepperTerminalAccessEnableHandler;
 	_EnableManager : TwoGateManager;
-	_DisableManager : TwoGateManager;
+	_DisableManager : OneGateManager;
 END_VAR
 
 VAR CONSTANT
@@ -65,14 +65,14 @@ END_VAR
 		_State := StepperTerminalControllerState.BusyDisable;
 
 	StepperTerminalControllerState.BusyDisable:
-		_DisableManager.Run(TRUE, NOT _StepperTerminal.IsReady);
+		_DisableManager.Run(NOT _StepperTerminal.IsReady);
 		
 		CASE _DisableManager.State OF
-			MultiGateManagerState.Gate1Okay:
+			MultiGateManagerState.Started:
 				_StepperTerminal.Enable := FALSE;
-			MultiGateManagerState.Gate2Okay:
+			MultiGateManagerState.Gate1Okay:
 				_State := StepperTerminalControllerState.DoneDisable;
-			MultiGateManagerState.Gate2Timeout:
+			MultiGateManagerState.Gate1Timeout:
 				EnterStateError(_ErrorDisableFailed);
 		END_CASE
 	
@@ -145,8 +145,8 @@ _StepperTerminal.Enable := FALSE;
 _EnableManager.TimeoutGate1 := Globals.TimeZero;
 _EnableManager.TimeoutGate2 := Globals.Time1Second;
 
-_DisableManager.TimeoutGate1 := Globals.TimeZero;
-_DisableManager.TimeoutGate2 := Globals.Time1Second;
+_DisableManager.UseStartedState := TRUE;
+_DisableManager.TimeoutGate1 := Globals.Time1Second;
 
 EnterStateIdle();
 ]]></ST>

@@ -25,7 +25,6 @@ SUPER^.EnterStateIdle();]]></ST>
 
 VAR_INPUT
 	Step1Requirement : BOOL;
-	Step2Requirement : BOOL;
 END_VAR
 
 VAR

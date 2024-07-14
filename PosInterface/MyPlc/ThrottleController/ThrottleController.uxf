@@ -501,22 +501,6 @@ HasError</panel_attributes>
     <additional_attributes>10.0;20.0;190.0;20.0</additional_attributes>
   </element>
   <element>
-    <id>UMLNote</id>
-    <coordinates>
-      <x>1053</x>
-      <y>639</y>
-      <w>306</w>
-      <h>153</h>
-    </coordinates>
-    <panel_attributes>Inject() : Im ersten Zyklus automatisch, sonst nie
-
-
-
-
-bg=orange</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
     <id>Relation</id>
     <coordinates>
       <x>747</x>

@@ -88,7 +88,7 @@ Reset()</panel_attributes>
       <w>230</w>
       <h>40</h>
     </coordinates>
-    <panel_attributes>StepperTerminalResetter
+    <panel_attributes>StepperTerminalErrorHandler
 bg=green</panel_attributes>
     <additional_attributes/>
   </element>

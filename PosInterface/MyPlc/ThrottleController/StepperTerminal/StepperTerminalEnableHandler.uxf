@@ -9,7 +9,7 @@
       <w>190</w>
       <h>40</h>
     </coordinates>
-    <panel_attributes>StepperTerminalEnabler
+    <panel_attributes>StepperTerminalEnableHandler
 bg=green</panel_attributes>
     <additional_attributes/>
   </element>

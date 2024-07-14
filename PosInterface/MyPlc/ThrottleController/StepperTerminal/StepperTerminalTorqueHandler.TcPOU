@@ -5,8 +5,8 @@
 
 VAR
 	_StepperTerminal : IStepperTerminalAccessTorqueHandler;
-    _ReduceProcess : TwoGateManager;
-	_UseDefaultProcess : TwoGateManager;
+    _ReduceManager : TwoGateManager;
+	_UseDefaultManager : TwoGateManager;
 END_VAR
 
 VAR CONSTANT
@@ -80,8 +80,8 @@ SUPER^.EnterStateError(InputError);]]></ST>
       <Declaration><![CDATA[METHOD PROTECTED EnterStateIdle
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_ReduceProcess.Reset();
-_UseDefaultProcess.Reset();
+        <ST><![CDATA[_ReduceManager.Reset();
+_UseDefaultManager.Reset();
 
 SUPER^.EnterStateIdle();]]></ST>
       </Implementation>
@@ -101,11 +101,11 @@ _ErrorHelper.Init(HasManagedErrorId, ErrorIdOffset, ErrorIdBitShiftLeft);
 	
 _StepperTerminal.ReduceTorque := FALSE;
 
-_ReduceProcess.TimeoutGate1 := Globals.TimeZero;
-_ReduceProcess.TimeoutGate2 := Globals.Time1Second;
+_ReduceManager.TimeoutGate1 := Globals.TimeZero;
+_ReduceManager.TimeoutGate2 := Globals.Time1Second;
 		
-_UseDefaultProcess.TimeoutGate1 := Globals.TimeZero;
-_UseDefaultProcess.TimeoutGate2 := Globals.Time1Second;
+_UseDefaultManager.TimeoutGate1 := Globals.TimeZero;
+_UseDefaultManager.TimeoutGate2 := Globals.Time1Second;
 		
 EnterStateIdle();
 
@@ -140,9 +140,9 @@ END_VAR]]></Declaration>
 
 	StepperTerminalControllerState.BusyReduce:
 
-		_ReduceProcess.Run(TRUE, _StepperTerminal.HasTorqueReduced);
+		_ReduceManager.Run(TRUE, _StepperTerminal.HasTorqueReduced);
 		
-		CASE _ReduceProcess.State OF
+		CASE _ReduceManager.State OF
 			MultiGateManagerState.Gate1Okay:
 				_StepperTerminal.ReduceTorque := TRUE;
 			MultiGateManagerState.Gate2Okay:
@@ -168,9 +168,9 @@ END_VAR]]></Declaration>
 
 	StepperTerminalControllerState.BusyUseDefault:
 
-		_UseDefaultProcess.Run(TRUE, NOT _StepperTerminal.HasTorqueReduced);
+		_UseDefaultManager.Run(TRUE, NOT _StepperTerminal.HasTorqueReduced);
 		
-		CASE _UseDefaultProcess.State OF
+		CASE _UseDefaultManager.State OF
 			MultiGateManagerState.Gate1Okay:
 				_StepperTerminal.ReduceTorque := FALSE;
 			MultiGateManagerState.Gate2Okay:

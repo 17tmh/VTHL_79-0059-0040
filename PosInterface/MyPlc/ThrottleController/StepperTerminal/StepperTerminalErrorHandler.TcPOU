@@ -5,7 +5,7 @@
 
 VAR
 	_StepperTerminal : IStepperTerminalAccessErrorHandler;
-	_ResetProcess : TwoGateManager;
+	_ResetManager : TwoGateManager;
 END_VAR
 
 VAR CONSTANT
@@ -59,7 +59,7 @@ END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[_StepperTerminal.Reset := FALSE;
 
-_ResetProcess.Reset();
+_ResetManager.Reset();
 
 SUPER^.EnterStateIdle();]]></ST>
       </Implementation>
@@ -77,8 +77,8 @@ END_VAR]]></Declaration>
 
 _ErrorHelper.Init(HasManagedErrorId, ErrorIdOffset, ErrorIdBitShiftLeft);
 
-_ResetProcess.TimeoutGate1 := Globals.TimeZero;
-_ResetProcess.TimeoutGate2 := Globals.Time1Second;
+_ResetManager.TimeoutGate1 := Globals.TimeZero;
+_ResetManager.TimeoutGate2 := Globals.Time1Second;
 		
 EnterStateIdle();]]></ST>
       </Implementation>
@@ -110,10 +110,10 @@ _State := StepperTerminalControllerState.Injected;
 		_State := StepperTerminalControllerState.BusyResetTerminal;
 
 	StepperTerminalControllerState.BusyResetTerminal:
-		_ResetProcess.Run(TRUE, NOT _StepperTerminal.HasError);
-		Verify(_ResetProcess.State);
+		_ResetManager.Run(TRUE, NOT _StepperTerminal.HasError);
+		Verify(_ResetManager.State);
 		
-		CASE _ResetProcess.State OF
+		CASE _ResetManager.State OF
 			MultiGateManagerState.Gate1Okay:
 				_StepperTerminal.Reset := TRUE;
 			MultiGateManagerState.Gate2Okay:

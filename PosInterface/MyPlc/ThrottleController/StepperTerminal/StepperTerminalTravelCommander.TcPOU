@@ -6,9 +6,9 @@
 VAR
 	_StepperTerminal : IStepperTerminalAccessTravelCommander;
 	
-	_SetCalibratedProcess : TwoGateManager;
-	_ClearCalibratedProcess : TwoGateManager;
-	_PositioningProcess : FourGateManager;
+	_SetCalibratedManager : TwoGateManager;
+	_ClearCalibratedManager : TwoGateManager;
+	_PositioningManager : FourGateManager;
 	
 	_StatePositioning : (Idle, Active) := Idle;
 	_PositioningUpdatedWhileBusy : BOOL;
@@ -101,9 +101,9 @@ END_VAR]]></Declaration>
 
 	StepperTerminalControllerState.BusyClearCalibrated:
 		
-		_ClearCalibratedProcess.Run(_StepperTerminal.IsReadyToExecute, NOT _StepperTerminal.IsCalibrated);
+		_ClearCalibratedManager.Run(_StepperTerminal.IsReadyToExecute, NOT _StepperTerminal.IsCalibrated);
 		
-		CASE _ClearCalibratedProcess.State OF
+		CASE _ClearCalibratedManager.State OF
 			MultiGateManagerState.Gate1Okay:
 				_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.CLEAR_CALIBRATION;
 				_StepperTerminal.Execute := TRUE;
@@ -142,9 +142,9 @@ _StepperTerminal.StartType:= EL70x1_PositioningInterfaceStartType.IDLE;
 _StatePositioning := Idle;
 _PositioningUpdatedWhileBusy := FALSE;
 
-_SetCalibratedProcess.Reset();
-_ClearCalibratedProcess.Reset();
-_PositioningProcess.Reset();
+_SetCalibratedManager.Reset();
+_ClearCalibratedManager.Reset();
+_PositioningManager.Reset();
 
 SUPER^.EnterStateIdle();]]></ST>
       </Implementation>
@@ -175,16 +175,16 @@ END_VAR
 _ErrorHelper.Init(HasManagedErrorId, ErrorIdOffset, ErrorIdBitShiftLeft);
 _TargetWindow := TargetWindow;
 
-_SetCalibratedProcess.TimeoutGate1 := Globals.Time1Second;
-_SetCalibratedProcess.TimeoutGate2 := Globals.Time1Second;
+_SetCalibratedManager.TimeoutGate1 := Globals.Time1Second;
+_SetCalibratedManager.TimeoutGate2 := Globals.Time1Second;
 		
-_ClearCalibratedProcess.TimeoutGate1 := Globals.Time1Second;
-_ClearCalibratedProcess.TimeoutGate2 := Globals.Time1Second;
+_ClearCalibratedManager.TimeoutGate1 := Globals.Time1Second;
+_ClearCalibratedManager.TimeoutGate2 := Globals.Time1Second;
 		
-_PositioningProcess.TimeoutGate1 := Globals.Time100Milliseconds;
-_PositioningProcess.TimeoutGate2 := Globals.Time100Milliseconds;	
-_PositioningProcess.TimeoutGate3IsEnabled := FALSE;
-_PositioningProcess.TimeoutGate4 := Globals.Time100Milliseconds;
+_PositioningManager.TimeoutGate1 := Globals.Time100Milliseconds;
+_PositioningManager.TimeoutGate2 := Globals.Time100Milliseconds;	
+_PositioningManager.TimeoutGate3IsEnabled := FALSE;
+_PositioningManager.TimeoutGate4 := Globals.Time100Milliseconds;
 		
 EnterStateIdle();
 
@@ -233,15 +233,15 @@ IF HasNewTargetPosition(TargetPosition) THEN
 END_IF
 
 IF _StatePositioning = Active THEN
-	_PositioningProcess.Run(_StepperTerminal.IsReadyToExecute,
+	_PositioningManager.Run(_StepperTerminal.IsReadyToExecute,
 							_StepperTerminal.IsBusy,
 							NOT _StepperTerminal.IsBusy,
 							_StepperTerminal.IsInTarget);
 ELSE
-	Globals._Assert.IsTrue(_PositioningProcess.State = MultiGateManagerState.Idle);
+	Globals._Assert.IsTrue(_PositioningManager.State = MultiGateManagerState.Idle);
 END_IF
 		
-CASE _PositioningProcess.State OF
+CASE _PositioningManager.State OF
 	
 	MultiGateManagerState.Gate1Okay:
 		SetRunParameters(TargetPosition, Velocity, Acceleration);
@@ -260,7 +260,7 @@ CASE _PositioningProcess.State OF
 		_StepperTerminal.Execute := FALSE;
 		_StepperTerminal.StartType:= EL70x1_PositioningInterfaceStartType.IDLE;
 		_PositioningUpdatedWhileBusy := FALSE;
-		_PositioningProcess.Reset();
+		_PositioningManager.Reset();
 		IF IsReallyInTargetWindow() THEN
 			_StatePositioning := Idle;
 		ELSE
@@ -288,10 +288,10 @@ END_CASE
 
 	StepperTerminalControllerState.BusySetCalibrated:
 		
-		_SetCalibratedProcess.Run(_StepperTerminal.IsReadyToExecute,
+		_SetCalibratedManager.Run(_StepperTerminal.IsReadyToExecute,
 								  _StepperTerminal.IsCalibrated);
 		
-		CASE _SetCalibratedProcess.State OF
+		CASE _SetCalibratedManager.State OF
 			MultiGateManagerState.Gate1Okay:
 				_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.SET_CALIBRATION;
 				_StepperTerminal.Execute := TRUE;

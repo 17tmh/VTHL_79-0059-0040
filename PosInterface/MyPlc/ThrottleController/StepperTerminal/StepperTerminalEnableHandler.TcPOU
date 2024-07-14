@@ -5,8 +5,8 @@
 
 VAR
 	_StepperTerminal : IStepperTerminalAccessEnableHandler;
-	_EnableProcess : TwoGateManager;
-	_DisableProcess : TwoGateManager;
+	_EnableManager : TwoGateManager;
+	_DisableManager : TwoGateManager;
 END_VAR
 
 VAR CONSTANT
@@ -65,9 +65,9 @@ END_VAR
 		_State := StepperTerminalControllerState.BusyDisable;
 
 	StepperTerminalControllerState.BusyDisable:
-		_DisableProcess.Run(TRUE, NOT _StepperTerminal.IsReady);
+		_DisableManager.Run(TRUE, NOT _StepperTerminal.IsReady);
 		
-		CASE _DisableProcess.State OF
+		CASE _DisableManager.State OF
 			MultiGateManagerState.Gate1Okay:
 				_StepperTerminal.Enable := FALSE;
 			MultiGateManagerState.Gate2Okay:
@@ -89,9 +89,9 @@ END_CASE]]></ST>
 		_State := StepperTerminalControllerState.BusyEnable;
 
 	StepperTerminalControllerState.BusyEnable:
-		_EnableProcess.Run(_StepperTerminal.IsReadyToEnable, _StepperTerminal.IsReady);
+		_EnableManager.Run(_StepperTerminal.IsReadyToEnable, _StepperTerminal.IsReady);
 		
-		CASE _EnableProcess.State OF
+		CASE _EnableManager.State OF
 			MultiGateManagerState.Gate1Okay:
 				_StepperTerminal.Enable := TRUE;
 			MultiGateManagerState.Gate1Timeout:
@@ -121,8 +121,8 @@ SUPER^.EnterStateError(InputError);]]></ST>
       <Declaration><![CDATA[METHOD PROTECTED EnterStateIdle
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_EnableProcess.Reset();
-_DisableProcess.Reset();
+        <ST><![CDATA[_EnableManager.Reset();
+_DisableManager.Reset();
 
 SUPER^.EnterStateIdle();]]></ST>
       </Implementation>
@@ -142,11 +142,11 @@ _ErrorHelper.Init(HasManagedErrorId, ErrorIdOffset, ErrorIdBitShiftLeft);
 
 _StepperTerminal.Enable := FALSE;
 
-_EnableProcess.TimeoutGate1 := Globals.TimeZero;
-_EnableProcess.TimeoutGate2 := Globals.Time1Second;
+_EnableManager.TimeoutGate1 := Globals.TimeZero;
+_EnableManager.TimeoutGate2 := Globals.Time1Second;
 
-_DisableProcess.TimeoutGate1 := Globals.TimeZero;
-_DisableProcess.TimeoutGate2 := Globals.Time1Second;
+_DisableManager.TimeoutGate1 := Globals.TimeZero;
+_DisableManager.TimeoutGate2 := Globals.Time1Second;
 
 EnterStateIdle();
 ]]></ST>

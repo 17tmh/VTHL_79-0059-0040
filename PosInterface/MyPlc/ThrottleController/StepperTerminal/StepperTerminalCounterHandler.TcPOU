@@ -5,7 +5,7 @@
 
 VAR
 	_StepperTerminal : IStepperTerminalAccessCounterHandler;
-	_SetCounterProcess : TwoGateManager;
+	_SetCounterManager : TwoGateManager;
 	
 	_SetCounterValueStored : UDINT;
 END_VAR
@@ -62,7 +62,7 @@ END_VAR]]></Declaration>
         <ST><![CDATA[_StepperTerminal.SetCounterValue := 0;
 _StepperTerminal.SetCounter := FALSE;
 
-_SetCounterProcess.Reset();
+_SetCounterManager.Reset();
 
 _SetCounterValueStored := 0;
 
@@ -82,8 +82,8 @@ END_VAR]]></Declaration>
 
 _ErrorHelper.Init(HasManagedErrorId, ErrorIdOffset, ErrorIdBitShiftLeft);
 
-_SetCounterProcess.TimeoutGate1 := Globals.TimeZero;
-_SetCounterProcess.TimeoutGate2 := Globals.Time500Milliseconds;
+_SetCounterManager.TimeoutGate1 := Globals.TimeZero;
+_SetCounterManager.TimeoutGate2 := Globals.Time500Milliseconds;
 
 EnterStateIdle();
 ]]></ST>
@@ -138,9 +138,9 @@ END_VAR]]></Declaration>
 			RETURN;
 		END_IF
 	
-		_SetCounterProcess.Run(TRUE, _StepperTerminal.CounterValue = _SetCounterValueStored);
+		_SetCounterManager.Run(TRUE, _StepperTerminal.CounterValue = _SetCounterValueStored);
 		
-		CASE _SetCounterProcess.State OF
+		CASE _SetCounterManager.State OF
 			MultiGateManagerState.Gate1Okay:
 				_StepperTerminal.SetCounterValue := _SetCounterValueStored;
 				_StepperTerminal.SetCounter := TRUE;

@@ -5,7 +5,7 @@
 
 VAR
 	_StepperTerminal : IStepperTerminalAccessErrorHandler;
-	_ResetProcess : TwoStepProcess;
+	_ResetProcess : TwoGateManager;
 END_VAR
 
 VAR CONSTANT

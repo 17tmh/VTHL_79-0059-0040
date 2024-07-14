@@ -1,11 +1,11 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="TwoStepProcess" Id="{20ed1d65-70c0-0465-381b-cf1c8c3ac339}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK TwoStepProcess EXTENDS MultiGateManager
+  <POU Name="TwoGateManager" Id="{20ed1d65-70c0-0465-381b-cf1c8c3ac339}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK TwoGateManager EXTENDS MultiGateManager
 
 VAR
-	_Step1 : ProcessStep;
-	_Step2 : ProcessStep;
+	_Step1 : GateHelper;
+	_Step2 : GateHelper;
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>

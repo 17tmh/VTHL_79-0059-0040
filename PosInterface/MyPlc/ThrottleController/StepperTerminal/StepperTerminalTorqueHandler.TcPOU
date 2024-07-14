@@ -5,8 +5,8 @@
 
 VAR
 	_StepperTerminal : IStepperTerminalAccessTorqueHandler;
-    _ReduceProcess : TwoStepProcess;
-	_UseDefaultProcess : TwoStepProcess;
+    _ReduceProcess : TwoGateManager;
+	_UseDefaultProcess : TwoGateManager;
 END_VAR
 
 VAR CONSTANT

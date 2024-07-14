@@ -5,7 +5,7 @@
 
 VAR
 	_StepperTerminal : IStepperTerminalAccessCounterHandler;
-	_SetCounterProcess : TwoStepProcess;
+	_SetCounterProcess : TwoGateManager;
 	
 	_SetCounterValueStored : UDINT;
 END_VAR

@@ -5,8 +5,8 @@
 
 VAR
 	_StepperTerminal : IStepperTerminalAccessEnableHandler;
-	_EnableProcess : TwoStepProcess;
-	_DisableProcess : TwoStepProcess;
+	_EnableProcess : TwoGateManager;
+	_DisableProcess : TwoGateManager;
 END_VAR
 
 VAR CONSTANT

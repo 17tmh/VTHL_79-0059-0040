@@ -28,7 +28,7 @@ END_VAR]]></Declaration>
       <Declaration><![CDATA[METHOD PROTECTED IsTrueBeforeTimeout : INT
 VAR_INPUT
 	Condition : BOOL;
-	Step : REFERENCE TO ProcessStep;
+	Step : REFERENCE TO GateHelper;
 END_VAR
 ]]></Declaration>
       <Implementation>

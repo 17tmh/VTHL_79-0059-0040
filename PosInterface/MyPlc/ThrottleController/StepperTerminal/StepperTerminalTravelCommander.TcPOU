@@ -6,9 +6,9 @@
 VAR
 	_StepperTerminal : IStepperTerminalAccessTravelCommander;
 	
-	_SetCalibratedProcess : TwoStepProcess;
-	_ClearCalibratedProcess : TwoStepProcess;
-	_PositioningProcess : FourStepProcess;
+	_SetCalibratedProcess : TwoGateManager;
+	_ClearCalibratedProcess : TwoGateManager;
+	_PositioningProcess : FourGateManager;
 	
 	_StatePositioning : (Idle, Active) := Idle;
 	_PositioningUpdatedWhileBusy : BOOL;

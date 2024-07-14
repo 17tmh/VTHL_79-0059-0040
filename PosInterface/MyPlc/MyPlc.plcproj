@@ -144,7 +144,7 @@
     <Compile Include="PlcTask.TcTTO">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\MultiStepProcess\ProcessStep.TcDUT">
+    <Compile Include="Utils\MultiStepProcess\GateHelper.TcDUT">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\NoOp.TcPOU">
@@ -153,10 +153,10 @@
     <Compile Include="Utils\MultiStepProcess\MultiGateManagerState.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\MultiStepProcess\TwoStepProcess.TcPOU">
+    <Compile Include="Utils\MultiStepProcess\TwoGateManager.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\MultiStepProcess\FourStepProcess.TcPOU">
+    <Compile Include="Utils\MultiStepProcess\FourGateManager.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\TerminalCoeAccessor.TcPOU">

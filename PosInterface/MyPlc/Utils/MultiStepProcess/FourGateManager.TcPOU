@@ -1,13 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="FourStepProcess" Id="{6d8a4623-c085-0d41-1674-91c279f2cecf}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK FourStepProcess EXTENDS MultiGateManager
+  <POU Name="FourGateManager" Id="{6d8a4623-c085-0d41-1674-91c279f2cecf}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FourGateManager EXTENDS MultiGateManager
 
 VAR
-	_Step1 : ProcessStep;
-	_Step2 : ProcessStep;
-	_Step3 : ProcessStep;
-	_Step4 : ProcessStep;
+	_Step1 : GateHelper;
+	_Step2 : GateHelper;
+	_Step3 : GateHelper;
+	_Step4 : GateHelper;
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>

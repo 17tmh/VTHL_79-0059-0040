@@ -65,7 +65,7 @@ _ThrottleController(StepperTerminal := _StepperTerminal_EL7031_0030,
 					StepperTerminalEthercatMasterNetId := '5.88.77.194.2.1',
 					StepperTerminalEthercatSlaveAddress := 1005,
 
-					Pos := TargetPosition);
+					ThrottlePositionTarget := TargetPosition);
 
 _EncoderController(ResetEncoder := ResetEncoder,
 				   StepperTerminalCounterValue := _ThrottleController.StepperTerminalCounterValue);

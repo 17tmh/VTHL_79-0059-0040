@@ -16,6 +16,8 @@ VAR_INPUT
 	Recalibrate : BOOL;
 	Run : BOOL;
 	Stop : BOOL;
+	
+	ThrottlePositionTarget : UDINT;
 END_VAR
 
 VAR
@@ -59,7 +61,7 @@ VAR_INPUT
 	SetCounter : BOOL;
 	Counter : UDINT;
 
-	Pos : UDINT;
+
     Vel : INT := 1000;
 	Acc : UINT := 50;
 	
@@ -115,6 +117,10 @@ VAR_OUTPUT
 	StepperTerminalSetCounter : BOOL;
 	StepperTerminalSetCounterValue : UDINT;
 	
+END_VAR
+
+VAR_OUTPUT
+	ThrottlePositionActual : UDINT;
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[UpdateInput();
@@ -288,10 +294,10 @@ Globals._Assert.IsTrue(_StTorqueHandler.IsInValidState());
 		CASE _InitManager.State OF
 			1:
 				InitStepperTerminalModules();
-			2:
 				_ErrorHelper.Init(TRUE,
 								  _ParameterHandler.ErrorId_ThrottleController_Offset,
 								  _ParameterHandler.ErrorId_ThrottleController_BitShiftLeft);
+				_ParameterHandler.InitTransformers();
 			3:
 				_InitManager.Deactivate();
 				_ParameterHandler.WriteCoeParameters(_StCoeAccessor);
@@ -386,7 +392,7 @@ END_IF
 		_State := ThrottleControllerState.Positioning;
 		
 	ThrottleControllerState.Positioning:
-		_StTravelCommander.RunPositioning(Pos,
+		_StTravelCommander.RunPositioning(_ParameterHandler.CounterFromThrottlePosition(ThrottlePositionTarget),
 										  _ParameterHandler.VelocityPositioning,
 										  _ParameterHandler.AccelerationPositioning);
 END_CASE
@@ -450,7 +456,11 @@ StepperTerminalIsCalibrated := _StepperTerminal.IsCalibrated;
 StepperTerminalIsReadyToEnable := _StepperTerminal.IsReadyToEnable;
 
 StepperTerminalSetCounter := _StepperTerminal.SetCounter;
-StepperTerminalSetCounterValue := _StepperTerminal.SetCounterValue;]]></ST>
+StepperTerminalSetCounterValue := _StepperTerminal.SetCounterValue;
+
+
+
+ThrottlePositionActual := _ParameterHandler.ThrottlePositionFromCounter(_StepperTerminal.CounterValue);]]></ST>
       </Implementation>
     </Method>
   </POU>

@@ -29,6 +29,13 @@ END_VAR
 VAR CONSTANT
 	_ErrorWritingFailed : ErrorInternal := (Id := 1, Message := 'Writing failed');
 	_ErrorReadingFailed : ErrorInternal := (Id := 2, Message := 'Reading failed');	
+END_VAR
+
+VAR CONSTANT
+	// For later implementation of terminal reset
+	TerminalRestoreDefaultParameters_Index : WORD := 16#1011;
+	TerminalRestoreDefaultParameters_SubIndex : BYTE := 16#01;
+	TerminalRestoreDefaultParameters_Value : UDINT := 16#64616F6C;
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>

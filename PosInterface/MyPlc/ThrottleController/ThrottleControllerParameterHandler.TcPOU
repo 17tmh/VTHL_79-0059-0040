@@ -37,8 +37,6 @@ END_VAR
 
 VAR_OUTPUT CONSTANT // Unlikely/impossible to be changed
 	StepperTerminal_SpeedRange : CoeParameterByte := (Index := 16#8012, SubIndex := 16#05, Value := SpeedRange_1000FullstepsPerSecond);
-
-	StepperTerminal_RestoreDefaultParameters : CoeParameterUdint := (Index := 16#1011, SubIndex := 16#01, Value := 16#64616F6C);	
 	StepperTerminal_MotorFullsteps : CoeParameterUint := (Index := 16#8010, SubIndex := 16#06, Value := 200);
 	
 	StepperTerminal_MicrostepsPerFullstep : UINT := 64;

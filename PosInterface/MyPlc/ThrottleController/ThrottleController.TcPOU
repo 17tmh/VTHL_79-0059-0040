@@ -61,7 +61,6 @@ VAR
 	_StTorqueHandler : StepperTerminalTorqueHandler;
 	
 	_StCoeAccessor : TerminalCoeAccessor;
-	eid : UDINT;
 END_VAR
 
 VAR_OUTPUT
@@ -97,10 +96,7 @@ VAR_OUTPUT
 	
 END_VAR]]></Declaration>
     <Implementation>
-      <ST><![CDATA[eid := _ErrorHelperNew.GetManagedErrorIdRecursion(ADR(_StCoeAccessor.Error));
-
-
-CASE _State OF
+      <ST><![CDATA[CASE _State OF
 
 	ThrottleControllerState.Undefined:
 		;

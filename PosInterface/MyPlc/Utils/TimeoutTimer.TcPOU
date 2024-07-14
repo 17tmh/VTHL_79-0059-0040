@@ -15,11 +15,11 @@ END_VAR]]></Declaration>
 VAR_INPUT
 	bInitRetains : BOOL; // if TRUE, the retain variables are initialized (warm start / cold start)
 	bInCopyCode : BOOL;  // if TRUE, the instance afterwards gets moved into the copy code (online change)
-	TimeToTimeout : TIME;
+	Timeout : TIME;
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_Timer.PT := TimeToTimeout;]]></ST>
+        <ST><![CDATA[_Timer.PT := Timeout;]]></ST>
       </Implementation>
     </Method>
     <Property Name="HasTimeout" Id="{4e25416a-21a6-01b9-26d9-53b22222220c}">

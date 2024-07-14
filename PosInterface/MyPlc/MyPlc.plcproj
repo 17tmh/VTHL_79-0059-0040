@@ -156,6 +156,9 @@
     <Compile Include="Utils\MultiStateManager.TcPOU">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Utils\MultiStateManagerSimple.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Utils\NoOp.TcPOU">
       <SubType>Code</SubType>
     </Compile>

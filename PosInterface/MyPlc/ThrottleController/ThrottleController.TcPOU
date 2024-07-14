@@ -38,6 +38,7 @@ END_VAR
 
 VAR
 	_InitManager : MultiStateManager;
+	_CalibrateManager : MultiStateManagerSimple;
 END_VAR
 
 VAR_INPUT
@@ -138,6 +139,87 @@ UpdateOutput();
 
 HealthCheck();]]></ST>
     </Implementation>
+    <Method Name="Calibrate" Id="{b7f91b6d-523e-0fb1-0bb3-383a77c36a45}">
+      <Declaration><![CDATA[METHOD Calibrate
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE _State OF
+	ThrottleControllerState.ReadyForCalibration:
+		_State := ThrottleControllerState.Calibrating;
+		
+	ThrottleControllerState.Calibrating:
+		CASE _CalibrateManager.State OF
+			1:
+				_StEnableHandler.Enable();
+				IF _StEnableHandler.State = StepperTerminalControllerState.DoneEnable THEN
+					_StEnableHandler.Acknowledge();
+					_CalibrateManager.Next();
+				END_IF
+			2: 
+				_StTravelCommander.SetCalibrated();
+				IF _StTravelCommander.State = StepperTerminalControllerState.DoneSetCalibrated THEN
+					_StTravelCommander.Acknowledge();
+					_CalibrateManager.Next();
+				END_IF
+			3:
+				_StCounterHandler.SetCounter(_ParameterHandler.Calibration_SetCounter);
+				IF _StCounterHandler.State = StepperTerminalControllerState.DoneSetCounter THEN
+					_StCounterHandler.Acknowledge();
+					_CalibrateManager.Next();
+				END_IF
+			4: 
+				_StTorqueHandler.Reduce();
+				IF _StTorqueHandler.State = StepperTerminalControllerState.DoneReduce THEN
+					_StTorqueHandler.Acknowledge();
+					_CalibrateManager.Next();
+				END_IF
+			5:
+				_CalibrateManager.WaitShort();
+			6:
+				;
+				
+		END_CASE
+		
+	// 1: Enable
+	// 2: SetCalibrated
+	// 3: Set counter
+	// 4: Reduce torque
+	// 5: Wait
+	// Calibrate step1 move negatoive
+	// Wait
+	// Torque back to normal
+	// Wait
+	// Calibrate step2 move positive
+	// Wait
+	// 
+	// Set counter
+	
+	
+	
+//		_InitManager.Run();
+//		CASE _InitManager.State OF
+//			1:
+//				InitStepperTerminalModules();
+//				_ErrorHelper.Init(TRUE,
+//								  _ParameterHandler.ErrorId_ThrottleController_Offset,
+//								  _ParameterHandler.ErrorId_ThrottleController_BitShiftLeft);
+//			2:
+//				_InitManager.Deactivate();
+//				_ParameterHandler.WriteCoeParameters(_StCoeAccessor);
+//				IF _ParameterHandler.WriteCoeParametersDone THEN
+//					_InitManager.Activate();
+//					_State := ThrottleControllerState.ReadyForCalibration;
+//				END_IF
+//		END_CASE
+		
+//		IF _StCoeAccessor.State = TerminalCoeAccessorState.Error THEN
+//			_ErrorHelper.SetError(_ErrorInit, ADR(_StCoeAccessor.Error));
+//			_State := ThrottleControllerState.Error;
+//			// Enter state error where stuff is resetted
+//		END_IF
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="HealthCheck" Id="{d891d5fe-65ac-0c9b-2368-8369b15a6d3d}">
       <Declaration><![CDATA[METHOD PRIVATE HealthCheck
 ]]></Declaration>
@@ -162,10 +244,11 @@ Globals._Assert.IsTrue(_StTorqueHandler.IsInValidState());
 		CASE _InitManager.State OF
 			1:
 				InitStepperTerminalModules();
+			2:
 				_ErrorHelper.Init(TRUE,
 								  _ParameterHandler.ErrorId_ThrottleController_Offset,
 								  _ParameterHandler.ErrorId_ThrottleController_BitShiftLeft);
-			2:
+			3:
 				_InitManager.Deactivate();
 				_ParameterHandler.WriteCoeParameters(_StCoeAccessor);
 				IF _ParameterHandler.WriteCoeParametersDone THEN

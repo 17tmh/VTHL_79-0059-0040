@@ -6,6 +6,9 @@
 VAR
 	_State : INT := 0;
 	_Mode : (Active, Idle) := Active;
+	
+	_WaitTimerShort : TimeoutTimer(Globals.Time1Second);
+	_WaitTimerLong : TimeoutTimer(Globals.Time5Seconds);
 END_VAR
 ]]></Declaration>
     <Implementation>
@@ -51,6 +54,72 @@ END_IF
           <ST><![CDATA[State := _State;]]></ST>
         </Implementation>
       </Get>
+    </Property>
+    <Method Name="WaitLong" Id="{31709966-bcea-072c-0f44-b457e7ddae31}">
+      <Declaration><![CDATA[METHOD WaitLong]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[Deactivate();
+
+IF _WaitTimerLong.WasStarted THEN
+	_WaitTimerLong.Run();
+ELSE
+	_WaitTimerLong.Start();
+END_IF
+
+IF _WaitTimerLong.HasTimeout THEN
+	Activate();
+END_IF
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="WaitShort" Id="{a85a19b8-b891-032d-1446-0321a6bb5f88}">
+      <Declaration><![CDATA[METHOD WaitShort]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[Deactivate();
+
+IF _WaitTimerShort.WasStarted THEN
+	_WaitTimerShort.Run();
+ELSE
+	_WaitTimerShort.Start();
+END_IF
+
+IF _WaitTimerShort.HasTimeout THEN
+	Activate();
+END_IF
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="WaitTimeLong" Id="{909d45cc-99d0-0872-0408-425970e25104}">
+      <Declaration><![CDATA[PROPERTY WaitTimeLong : TIME]]></Declaration>
+      <Get Name="Get" Id="{06fa7735-586f-0857-0663-492aa5a38a62}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[WaitTimeLong := _WaitTimerLong.Timeout;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{4e23e55c-7f20-00ce-25e5-29fd7bd42134}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_WaitTimerLong.Timeout := WaitTimeLong;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="WaitTimeShort" Id="{a3d5be8a-b8a5-0b57-0ef7-81203bca6606}">
+      <Declaration><![CDATA[PROPERTY WaitTimeShort : TIME]]></Declaration>
+      <Get Name="Get" Id="{e6df830f-bc9b-0dd5-24ee-92c8c0e58e89}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[WaitTimeShort := _WaitTimerShort.Timeout;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{5eb21952-ff6c-0b90-273e-5c641dcbcb65}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_WaitTimerShort.Timeout := WaitTimeShort;]]></ST>
+        </Implementation>
+      </Set>
     </Property>
   </POU>
 </TcPlcObject>

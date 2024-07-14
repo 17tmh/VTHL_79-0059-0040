@@ -139,11 +139,7 @@ SUPER^.IsInValidState() OR
       </Implementation>
     </Method>
     <Method Name="Reduce" Id="{1285df6e-2101-096f-0b4b-4ae70097884b}">
-      <Declaration><![CDATA[METHOD PUBLIC Reduce
-
-VAR_INPUT
-	SetCounterValue : UDINT;
-END_VAR]]></Declaration>
+      <Declaration><![CDATA[METHOD PUBLIC Reduce]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF
 
@@ -167,11 +163,7 @@ END_CASE]]></ST>
       </Implementation>
     </Method>
     <Method Name="UseDefault" Id="{98828995-1aba-0f45-278d-b326d667a0aa}">
-      <Declaration><![CDATA[METHOD PUBLIC UseDefault
-
-VAR_INPUT
-	SetCounterValue : UDINT;
-END_VAR]]></Declaration>
+      <Declaration><![CDATA[METHOD PUBLIC UseDefault]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF
 

@@ -20,6 +20,11 @@ END_VAR
 
 VAR
 	InitInput : BoolInputManager;
+	ResetInput : BoolInputManager;
+	CalibrateInput : BoolInputManager;
+	RecalibrateInput : BoolInputManager;
+	RunInput : BoolInputManager;
+	StopInput : BoolInputManager;
 END_VAR
 
 VAR_INPUT
@@ -106,7 +111,7 @@ VAR_OUTPUT
 	
 END_VAR]]></Declaration>
     <Implementation>
-      <ST><![CDATA[InitInput.Update(Init);
+      <ST><![CDATA[UpdateInput();
 
 CASE _State OF
 
@@ -115,9 +120,11 @@ CASE _State OF
 		
 	ThrottleControllerState.Idle:
 		IF InitInput.IsTrue THEN
-			ExecuteInit();
+			_State := ThrottleControllerState.Initializing;
 		END_IF
-		
+	
+	ThrottleControllerState.Initializing:
+		;
 	
 END_CASE
 
@@ -198,6 +205,17 @@ _State := ThrottleControllerState.Idle;
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IsUndefined := _State = ThrottleControllerState.Undefined;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="UpdateInput" Id="{b4aeeae4-19de-0577-2b10-543008e97e9f}">
+      <Declaration><![CDATA[METHOD PRIVATE UpdateInput]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[InitInput.Update(Init);
+ResetInput.Update(Reset);
+CalibrateInput.Update(Calibrate);
+RecalibrateInput.Update(Recalibrate);
+RunInput.Update(Run);
+StopInput.Update(Stop);]]></ST>
       </Implementation>
     </Method>
     <Method Name="UpdateOutput" Id="{c280e8aa-d00e-0ae8-3286-b4b78db9db6e}">

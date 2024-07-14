@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="BoolInputManager" Id="{8b1550bb-f5c5-0178-2779-730f7c13d0a5}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK BoolInputManager
+
+VAR
+	_Value : BOOL;
+	_RisingEdgeDetector : R_TRIG;
+	_FallingEdgeDetector : F_TRIG;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Property Name="HasFallingEdge" Id="{4adc2440-41d2-0cc9-0c0a-179821abc521}">
+      <Declaration><![CDATA[PROPERTY HasFallingEdge : BOOL]]></Declaration>
+      <Get Name="Get" Id="{6bd92ba3-a6af-029a-0b42-5bd7ea1bf96a}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[HasFallingEdge := _FallingEdgeDetector.Q]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="HasRisingEdge" Id="{70f495a5-e015-0bcd-119a-a6f8274d086c}">
+      <Declaration><![CDATA[PROPERTY HasRisingEdge : BOOL]]></Declaration>
+      <Get Name="Get" Id="{f2ecdbce-51e1-0153-07d1-0ffeb20f374e}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[HasRisingEdge := _RisingEdgeDetector.Q]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Method Name="Update" Id="{cef3e5b0-58bc-007f-053c-d31ed39a9a55}">
+      <Declaration><![CDATA[METHOD Update
+
+VAR_INPUT
+	Input : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_Value := Input;
+_RisingEdgeDetector(CLK := Input);
+_FallingEdgeDetector(CLK := Input);]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="Value" Id="{7f6019ac-2749-0912-25cc-8b96fd943944}">
+      <Declaration><![CDATA[PROPERTY Value : BOOL]]></Declaration>
+      <Get Name="Get" Id="{1f0f3870-5457-0ab4-04e2-be92b5b64180}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Value := _Value;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+  </POU>
+</TcPlcObject>

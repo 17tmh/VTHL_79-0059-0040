@@ -135,6 +135,9 @@
     <Compile Include="Utils\IEmpty.TcIO">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Utils\BoolInputManager.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Utils\MultiGateManager\MultiGateManager.TcPOU">
       <SubType>Code</SubType>
     </Compile>

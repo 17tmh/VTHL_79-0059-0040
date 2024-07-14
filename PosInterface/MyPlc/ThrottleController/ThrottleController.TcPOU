@@ -27,6 +27,15 @@ VAR
 	StopInput : BoolInputManager;
 END_VAR
 
+VAR
+	_StEnableHandler : StepperTerminalEnableHandler;
+	_StTravelCommander : StepperTerminalTravelCommander;
+	_StCounterHandler : StepperTerminalCounterHandler;
+	_StErrorHandler : StepperTerminalErrorHandler;
+	_StTorqueHandler : StepperTerminalTorqueHandler;
+	_StCoeAccessor : TerminalCoeAccessor;
+END_VAR
+
 VAR_INPUT
 	Enable : BOOL;
 	Disable : BOOL;
@@ -68,15 +77,7 @@ VAR
 	_StepperTerminalEthercatSlaveAddress : UINT;
 END_VAR
 
-VAR
-	_StEnableHandler : StepperTerminalEnableHandler;
-	_StTravelCommander : StepperTerminalTravelCommander;
-	_StCounterHandler : StepperTerminalCounterHandler;
-	_StErrorHandler : StepperTerminalErrorHandler;
-	_StTorqueHandler : StepperTerminalTorqueHandler;
-	
-	_StCoeAccessor : TerminalCoeAccessor;
-END_VAR
+
 
 VAR_OUTPUT
 	StepperTerminalReset : BOOL;
@@ -145,7 +146,19 @@ UpdateOutput();]]></ST>
 END_CASE
 
 
-_StEnableHandler.Init(TRUE,
+InitStepperTerminalModules();
+
+_ErrorHelper.Init(TRUE,
+					_ParameterHandler.ErrorId_ThrottleController_Offset,
+					_ParameterHandler.ErrorId_ThrottleController_BitShiftLeft);
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="InitStepperTerminalModules" Id="{b895e247-fae0-0185-0fce-aff3a4670245}">
+      <Declaration><![CDATA[METHOD PRIVATE InitStepperTerminalModules]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_StEnableHandler.Init(TRUE,
 					_ParameterHandler.ErrorId_StEnableHandler_Offset,	
 					_ParameterHandler.ErrorId_StepperTerminal_BitShiftLeft);
 					
@@ -170,10 +183,6 @@ _StCoeAccessor.Init(TRUE,
 					_ParameterHandler.ErrorId_StCoeAccessor_Offset,
 					_ParameterHandler.ErrorId_StepperTerminal_BitShiftLeft,
 					_StepperTerminalEthercatMasterNetId, _StepperTerminalEthercatSlaveAddress);
-
-_ErrorHelper.Init(TRUE,
-					_ParameterHandler.ErrorId_ThrottleController_Offset,
-					_ParameterHandler.ErrorId_ThrottleController_BitShiftLeft);
 
 ]]></ST>
       </Implementation>

@@ -8,8 +8,6 @@ VAR
 END_VAR
 
 VAR CONSTANT
-	_TimeoutDefault : TIME := T#5000MS;
-
 	_Yes : INT := 0;
 	_No : INT := 1;
 	_Waiting : INT := 2;

@@ -69,9 +69,11 @@ VAR_INPUT
 	_RunFalling : F_TRIG;
 END_VAR
 
-VAR
-	_State : ThrottleControllerState := ThrottleControllerState.Undefined;	
-	
+VAR_OUTPUT
+	State : ThrottleControllerState := ThrottleControllerState.Undefined;	
+END_VAR
+
+VAR	
 	_ErrorHelper : ErrorHelper;
 	_ParameterHandler : ThrottleControllerParameterHandler;
 	
@@ -163,9 +165,9 @@ HealthCheck();]]></ST>
 // 13: SetCounter
 // 14: Stop]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE _State OF
+        <ST><![CDATA[CASE State OF
 	ThrottleControllerState.ReadyForCalibration:
-		_State := ThrottleControllerState.Calibrating;
+		State := ThrottleControllerState.Calibrating;
 		
 	ThrottleControllerState.Calibrating:
 		CASE _CalibrateManager.State OF
@@ -236,7 +238,7 @@ HealthCheck();]]></ST>
 			14:
 				_StTravelCommander.StopPositioning();
 
-				_State := ThrottleControllerState.Ready;
+				State := ThrottleControllerState.Ready;
 		END_CASE
 		
 		
@@ -244,25 +246,25 @@ HealthCheck();]]></ST>
 		
 		IF _StEnableHandler.State = StepperTerminalControllerState.Error THEN
 			_ErrorHelper.SetError(_ErrorCalibrate, ADR(_StEnableHandler.Error));
-			_State := ThrottleControllerState.Error; 
+			State := ThrottleControllerState.Error; 
 			// Enter state error where stuff is resetted
 		END_IF
 		
 		IF _StTravelCommander.State = StepperTerminalControllerState.Error THEN
 			_ErrorHelper.SetError(_ErrorCalibrate, ADR(_StTravelCommander.Error));
-			_State := ThrottleControllerState.Error; 
+			State := ThrottleControllerState.Error; 
 			// Enter state error where stuff is resetted
 		END_IF
 		
 		IF _StCounterHandler.State = StepperTerminalControllerState.Error THEN
 			_ErrorHelper.SetError(_ErrorCalibrate, ADR(_StCounterHandler.Error));
-			_State := ThrottleControllerState.Error; 
+			State := ThrottleControllerState.Error; 
 			// Enter state error where stuff is resetted
 		END_IF
 		
 		IF _StTorqueHandler.State = StepperTerminalControllerState.Error THEN
 			_ErrorHelper.SetError(_ErrorCalibrate, ADR(_StTorqueHandler.Error));
-			_State := ThrottleControllerState.Error; 
+			State := ThrottleControllerState.Error; 
 			// Enter state error where stuff is resetted
 		END_IF		
 		
@@ -285,9 +287,9 @@ Globals._Assert.IsTrue(_StTorqueHandler.IsInValidState());
     <Method Name="Init" Id="{7a22a1ba-4d34-0b6f-12b2-26a15563ae11}">
       <Declaration><![CDATA[METHOD PRIVATE Init]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE _State OF
+        <ST><![CDATA[CASE State OF
 	ThrottleControllerState.Idle:
-		_State := ThrottleControllerState.Initializing;
+		State := ThrottleControllerState.Initializing;
 		
 	ThrottleControllerState.Initializing:
 		_InitManager.Run();
@@ -303,13 +305,13 @@ Globals._Assert.IsTrue(_StTorqueHandler.IsInValidState());
 				_ParameterHandler.WriteCoeParameters(_StCoeAccessor);
 				IF _ParameterHandler.WriteCoeParametersDone THEN
 					_InitManager.Activate();
-					_State := ThrottleControllerState.ReadyForCalibration;
+					State := ThrottleControllerState.ReadyForCalibration;
 				END_IF
 		END_CASE
 		
 		IF _StCoeAccessor.State = TerminalCoeAccessorState.Error THEN
 			_ErrorHelper.SetError(_ErrorInit, ADR(_StCoeAccessor.Error));
-			_State := ThrottleControllerState.Error;
+			State := ThrottleControllerState.Error;
 			// Enter state error where stuff is resetted
 		END_IF
 END_CASE
@@ -368,7 +370,7 @@ IF IsUndefined() THEN
 	_StepperTerminalEthercatMasterNetId := StepperTerminalEthercatMasterNetId;
 	_StepperTerminalEthercatSlaveAddress := StepperTerminalEthercatSlaveAddress;
 
-	_State := ThrottleControllerState.Idle;
+	State := ThrottleControllerState.Idle;
 END_IF
 
 
@@ -379,17 +381,17 @@ END_IF
       <Declaration><![CDATA[METHOD PRIVATE IsUndefined : BOOL
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[IsUndefined := _State = ThrottleControllerState.Undefined;]]></ST>
+        <ST><![CDATA[IsUndefined := State = ThrottleControllerState.Undefined;]]></ST>
       </Implementation>
     </Method>
     <Method Name="Run" Id="{b9947750-5084-09be-37e6-0b33165b83a3}">
       <Declaration><![CDATA[METHOD PRIVATE Run
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE _State OF
+        <ST><![CDATA[CASE State OF
 	ThrottleControllerState.Ready:
 		_StTravelCommander.StartPositioning();
-		_State := ThrottleControllerState.Positioning;
+		State := ThrottleControllerState.Positioning;
 		
 	ThrottleControllerState.Positioning:
 		_StTravelCommander.RunPositioning(_ParameterHandler.CounterFromThrottlePosition(ThrottlePositionTarget),
@@ -403,10 +405,10 @@ END_CASE
       <Declaration><![CDATA[METHOD PRIVATE Stop
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE _State OF
+        <ST><![CDATA[CASE State OF
 	ThrottleControllerState.Positioning:
 		_StTravelCommander.StopPositioning();
-		_State := ThrottleControllerState.Ready;
+		State := ThrottleControllerState.Ready;
 END_CASE
 ]]></ST>
       </Implementation>

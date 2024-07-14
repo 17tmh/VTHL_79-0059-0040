@@ -126,6 +126,18 @@ _StepperTerminal := StepperTerminal;
 ]]></ST>
       </Implementation>
     </Method>
+    <Method Name="IsInValidState" Id="{ab0af845-639d-004b-2ce1-6edd99a28f00}">
+      <Declaration><![CDATA[METHOD PROTECTED IsInValidState : BOOL]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IsInValidState :=
+SUPER^.IsInValidState() OR
+(_State = StepperTerminalControllerState.BusyReduce) OR
+(_State = StepperTerminalControllerState.DoneReduce) OR
+(_State = StepperTerminalControllerState.BusyUseDefault) OR
+(_State = StepperTerminalControllerState.DoneUseDefault);
+]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="Reduce" Id="{1285df6e-2101-096f-0b4b-4ae70097884b}">
       <Declaration><![CDATA[METHOD PUBLIC Reduce
 

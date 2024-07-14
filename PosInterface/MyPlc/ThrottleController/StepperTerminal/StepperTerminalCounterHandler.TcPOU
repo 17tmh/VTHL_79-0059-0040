@@ -103,6 +103,16 @@ _StepperTerminal := StepperTerminal;
 ]]></ST>
       </Implementation>
     </Method>
+    <Method Name="IsInValidState" Id="{acb4be84-e9e4-0da0-1cbe-707ea59352dc}">
+      <Declaration><![CDATA[METHOD PROTECTED IsInValidState : BOOL]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IsInValidState :=
+SUPER^.IsInValidState() OR
+(_State = StepperTerminalControllerState.BusySetCounter) OR
+(_State = StepperTerminalControllerState.DoneSetCounter);
+]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="Reset" Id="{e27f193e-4835-0629-1545-e456866dbce2}">
       <Declaration><![CDATA[METHOD Reset
 ]]></Declaration>

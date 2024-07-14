@@ -100,6 +100,19 @@ _State := StepperTerminalControllerState.Injected;
 ]]></ST>
       </Implementation>
     </Method>
+    <Method Name="IsInValidState" Id="{1083c862-71e2-0c56-0f2a-276e9aaba257}">
+      <Declaration><![CDATA[METHOD PROTECTED IsInValidState : BOOL]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IsInValidState :=
+SUPER^.IsInValidState() OR
+(_State = StepperTerminalControllerState.BusySetCalibrated) OR
+(_State = StepperTerminalControllerState.DoneSetCalibrated) OR
+(_State = StepperTerminalControllerState.BusyClearCalibrated) OR
+(_State = StepperTerminalControllerState.DoneClearCalibrated) OR
+(_State = StepperTerminalControllerState.Positioning);
+]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="ResetTerminal" Id="{5527f75d-c04d-0eff-132f-c4a9d4808246}">
       <Declaration><![CDATA[METHOD ResetTerminal
 ]]></Declaration>

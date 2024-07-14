@@ -5,6 +5,7 @@
 
 VAR
 	_State : MultiGateManagerState;
+	_UseStartedState : BOOL := FALSE;
 END_VAR
 
 VAR CONSTANT
@@ -72,6 +73,21 @@ IsTrueBeforeTimeout := _Waiting;
           <ST><![CDATA[State := _State;]]></ST>
         </Implementation>
       </Get>
+    </Property>
+    <Property Name="UseStartedState" Id="{dc787a3e-b0cb-0357-2bce-f33926013b9b}">
+      <Declaration><![CDATA[PROPERTY UseStartedState : BOOL]]></Declaration>
+      <Get Name="Get" Id="{1648a5a4-755a-0f5b-3fb3-49450fc23b2d}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[UseStartedState := _UseStartedState;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{aa11a8d0-bee2-079e-360b-3a056de9735f}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_UseStartedState := UseStartedState;]]></ST>
+        </Implementation>
+      </Set>
     </Property>
   </POU>
 </TcPlcObject>

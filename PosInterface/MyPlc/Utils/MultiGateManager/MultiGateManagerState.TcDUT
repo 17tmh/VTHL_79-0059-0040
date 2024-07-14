@@ -6,6 +6,7 @@
 TYPE MultiGateManagerState :
 (
 	Idle,
+	Started,
 	
 	Gate1Okay,
 	Gate1Waiting,

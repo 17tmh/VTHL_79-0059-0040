@@ -59,7 +59,7 @@ VAR
 	_StateInitializing : ThrottleControllerState;
 	_StateCalibrating : ThrottleControllerState;	
 	
-	_ErrorHelperNew : ErrorHelperNew;
+	_ErrorHelper : ErrorHelper;
 	_ParameterHandler : ThrottleControllerParameterHandler;
 	
 	_StepperTerminal : IStepperTerminalAccessFull;
@@ -164,7 +164,7 @@ _StCoeAccessor.Init(TRUE,
 					_ParameterHandler.ErrorId_StepperTerminal_BitShiftLeft,
 					_StepperTerminalEthercatMasterNetId, _StepperTerminalEthercatSlaveAddress);
 
-_ErrorHelperNew.Init(TRUE,
+_ErrorHelper.Init(TRUE,
 					_ParameterHandler.ErrorId_ThrottleController_Offset,
 					_ParameterHandler.ErrorId_ThrottleController_BitShiftLeft);
 

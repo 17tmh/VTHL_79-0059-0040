@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="ErrorHelperNew" Id="{cf47a3ac-9efb-0658-1a65-6b7d869acff1}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK ErrorHelperNew
+  <POU Name="ErrorHelper" Id="{cf47a3ac-9efb-0658-1a65-6b7d869acff1}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK ErrorHelper
 
 VAR
 	_ErrorIdOffset : UDINT := 0;

@@ -5,7 +5,7 @@
 
 VAR
 	_State : StepperTerminalControllerState;
-	_ErrorHelper : ErrorHelperNew;
+	_ErrorHelper : ErrorHelper;
 END_VAR
 
 VAR_OUTPUT

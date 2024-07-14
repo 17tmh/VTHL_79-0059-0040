@@ -14,7 +14,7 @@ VAR
 	
 	_State : TerminalCoeAccessorState;
 	
-	_ErrorHelper : ErrorHelperNew;
+	_ErrorHelper : ErrorHelper;
 END_VAR
 
 VAR_OUTPUT

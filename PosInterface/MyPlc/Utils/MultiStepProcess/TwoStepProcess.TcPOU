@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <POU Name="TwoStepProcess" Id="{20ed1d65-70c0-0465-381b-cf1c8c3ac339}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK TwoStepProcess EXTENDS MultiStepProcess
+    <Declaration><![CDATA[FUNCTION_BLOCK TwoStepProcess EXTENDS MultiGateProcessManager
 
 VAR
 	_Step1 : ProcessStep;
@@ -36,25 +36,25 @@ VAR
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[IF (_State = MultiStepProcessState.Idle) OR (_State = MultiStepProcessState.Step1Waiting) THEN
+        <ST><![CDATA[IF (_State = MultiGateProcessManagerState.Idle) OR (_State = MultiGateProcessManagerState.Gate1Waiting) THEN
 	Result := IsTrueBeforeTimeout(Step1Requirement, _Step1);
 	CASE Result OF
 		_Yes:
-			_State := MultiStepProcessState.Step1Okay;
+			_State := MultiGateProcessManagerState.Gate1Okay;
 		_No:
-			_State := MultiStepProcessState.Step1Timeout;
+			_State := MultiGateProcessManagerState.Gate1Timeout;
 		_Waiting:
-			_State := MultiStepProcessState.Step1Waiting;	
+			_State := MultiGateProcessManagerState.Gate1Waiting;	
 	END_CASE
-ELSIF (_State = MultiStepProcessState.Step1Okay) OR (_State = MultiStepProcessState.Step2Waiting) THEN
+ELSIF (_State = MultiGateProcessManagerState.Gate1Okay) OR (_State = MultiGateProcessManagerState.Gate2Waiting) THEN
 	Result := IsTrueBeforeTimeout(Step2Requirement, _Step2);
 	CASE Result OF
 		_Yes:
-			_State := MultiStepProcessState.Step2Okay;
+			_State := MultiGateProcessManagerState.Gate2Okay;
 		_No:
-			_State := MultiStepProcessState.Step2Timeout;
+			_State := MultiGateProcessManagerState.Gate2Timeout;
 		_Waiting:
-			_State := MultiStepProcessState.Step2Waiting;		
+			_State := MultiGateProcessManagerState.Gate2Waiting;		
 	END_CASE
 END_IF
 ]]></ST>

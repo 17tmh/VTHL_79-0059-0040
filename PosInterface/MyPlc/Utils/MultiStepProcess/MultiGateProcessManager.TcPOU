@@ -1,10 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="MultiStepProcess" Id="{f3663a56-e50c-056b-2eab-35be3286ff4c}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK ABSTRACT MultiStepProcess
+  <POU Name="MultiGateProcessManager" Id="{f3663a56-e50c-056b-2eab-35be3286ff4c}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK ABSTRACT MultiGateProcessManager
 
 VAR
-	_State : MultiStepProcessState;
+	_State : MultiGateProcessManagerState;
 END_VAR
 
 VAR CONSTANT
@@ -21,7 +21,7 @@ END_VAR]]></Declaration>
       <Declaration><![CDATA[METHOD PROTECTED EnterStateIdle
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_State := MultiStepProcessState.Idle;]]></ST>
+        <ST><![CDATA[_State := MultiGateProcessManagerState.Idle;]]></ST>
       </Implementation>
     </Method>
     <Method Name="IsTrueBeforeTimeout" Id="{58033dce-41b9-05c2-0c7b-9fe0547f407a}">
@@ -67,7 +67,7 @@ IsTrueBeforeTimeout := _Waiting;
       </Implementation>
     </Method>
     <Property Name="State" Id="{029b4917-5910-01d4-1c27-d59ec849ae10}">
-      <Declaration><![CDATA[PROPERTY State : MultiStepProcessState]]></Declaration>
+      <Declaration><![CDATA[PROPERTY State : MultiGateProcessManagerState]]></Declaration>
       <Get Name="Get" Id="{391cf2c2-0d1f-0ce6-09fa-b6c4b95820b0}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>

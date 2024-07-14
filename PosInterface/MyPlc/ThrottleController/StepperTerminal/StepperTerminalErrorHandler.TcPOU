@@ -114,12 +114,12 @@ _State := StepperTerminalControllerState.Injected;
 		Verify(_ResetProcess.State);
 		
 		CASE _ResetProcess.State OF
-			MultiStepProcessState.Step1Okay:
+			MultiGateProcessManagerState.Gate1Okay:
 				_StepperTerminal.Reset := TRUE;
-			MultiStepProcessState.Step2Okay:
+			MultiGateProcessManagerState.Gate2Okay:
 				_StepperTerminal.Reset := FALSE;
 				_State := StepperTerminalControllerState.DoneResetTerminal;
-			MultiStepProcessState.Step2Timeout:
+			MultiGateProcessManagerState.Gate2Timeout:
 				EnterStateError(_ErrorFailedToReset);
 		END_CASE
 
@@ -129,14 +129,14 @@ END_CASE]]></ST>
     <Method Name="Verify" Id="{97870d67-fcce-09bd-3e33-bb0bb9699a30}">
       <Declaration><![CDATA[METHOD PRIVATE Verify
 VAR_INPUT
-	State : MultiStepProcessState;
+	State : MultiGateProcessManagerState;
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(State <> MultiStepProcessState.Idle);
+        <ST><![CDATA[Globals._Assert.IsTrue(State <> MultiGateProcessManagerState.Idle);
 
-Globals._Assert.IsTrue(State <> MultiStepProcessState.Step1Timeout);
-Globals._Assert.IsTrue(State <> MultiStepProcessState.Step1Waiting);]]></ST>
+Globals._Assert.IsTrue(State <> MultiGateProcessManagerState.Gate1Timeout);
+Globals._Assert.IsTrue(State <> MultiGateProcessManagerState.Gate1Waiting);]]></ST>
       </Implementation>
     </Method>
     <Method Name="VerifyHasNoError" Id="{2d6b657f-62a5-0622-2c5f-31692259911a}">

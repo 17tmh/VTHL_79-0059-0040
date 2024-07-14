@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <POU Name="FourStepProcess" Id="{6d8a4623-c085-0d41-1674-91c279f2cecf}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK FourStepProcess EXTENDS MultiStepProcess
+    <Declaration><![CDATA[FUNCTION_BLOCK FourStepProcess EXTENDS MultiGateProcessManager
 
 VAR
 	_Step1 : ProcessStep;
@@ -44,45 +44,45 @@ VAR
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[IF (_State = MultiStepProcessState.Idle) OR (_State = MultiStepProcessState.Step1Waiting) THEN
+        <ST><![CDATA[IF (_State = MultiGateProcessManagerState.Idle) OR (_State = MultiGateProcessManagerState.Gate1Waiting) THEN
 	Result := IsTrueBeforeTimeout(Step1Requirement, _Step1);
 	CASE Result OF
 		_Yes:
-			_State := MultiStepProcessState.Step1Okay;
+			_State := MultiGateProcessManagerState.Gate1Okay;
 		_No:
-			_State := MultiStepProcessState.Step1Timeout;
+			_State := MultiGateProcessManagerState.Gate1Timeout;
 		_Waiting:
-			_State := MultiStepProcessState.Step1Waiting;		
+			_State := MultiGateProcessManagerState.Gate1Waiting;		
 	END_CASE
-ELSIF (_State = MultiStepProcessState.Step1Okay) OR (_State = MultiStepProcessState.Step2Waiting) THEN
+ELSIF (_State = MultiGateProcessManagerState.Gate1Okay) OR (_State = MultiGateProcessManagerState.Gate2Waiting) THEN
 	Result := IsTrueBeforeTimeout(Step2Requirement, _Step2);
 	CASE Result OF
 		_Yes:
-			_State := MultiStepProcessState.Step2Okay;
+			_State := MultiGateProcessManagerState.Gate2Okay;
 		_No:
-			_State := MultiStepProcessState.Step2Timeout;
+			_State := MultiGateProcessManagerState.Gate2Timeout;
 		_Waiting:
-			_State := MultiStepProcessState.Step2Waiting;		
+			_State := MultiGateProcessManagerState.Gate2Waiting;		
 	END_CASE
-ELSIF (_State = MultiStepProcessState.Step2Okay) OR (_State = MultiStepProcessState.Step3Waiting) THEN
+ELSIF (_State = MultiGateProcessManagerState.Gate2Okay) OR (_State = MultiGateProcessManagerState.Gate3Waiting) THEN
 	Result := IsTrueBeforeTimeout(Step3Requirement, _Step3);
 	CASE Result OF
 		_Yes:
-			_State := MultiStepProcessState.Step3Okay;
+			_State := MultiGateProcessManagerState.Gate3Okay;
 		_No:
-			_State := MultiStepProcessState.Step3Timeout;
+			_State := MultiGateProcessManagerState.Gate3Timeout;
 		_Waiting:
-			_State := MultiStepProcessState.Step3Waiting;		
+			_State := MultiGateProcessManagerState.Gate3Waiting;		
 	END_CASE
-ELSIF (_State = MultiStepProcessState.Step3Okay) OR (_State = MultiStepProcessState.Step4Waiting) THEN
+ELSIF (_State = MultiGateProcessManagerState.Gate3Okay) OR (_State = MultiGateProcessManagerState.Gate4Waiting) THEN
 	Result := IsTrueBeforeTimeout(Step4Requirement, _Step4);
 	CASE Result OF
 		_Yes:
-			_State := MultiStepProcessState.Step4Okay;
+			_State := MultiGateProcessManagerState.Gate4Okay;
 		_No:
-			_State := MultiStepProcessState.Step4Timeout;
+			_State := MultiGateProcessManagerState.Gate4Timeout;
 		_Waiting:
-			_State := MultiStepProcessState.Step4Waiting;		
+			_State := MultiGateProcessManagerState.Gate4Waiting;		
 	END_CASE
 END_IF
 ]]></ST>

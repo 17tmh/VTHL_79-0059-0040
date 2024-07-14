@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="MultiGateProcessManagerState" Id="{bed7a7f6-8623-0263-395f-dbf0f02a99dd}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE MultiGateProcessManagerState :
+(
+	Idle,
+	
+	Gate1Okay,
+	Gate1Waiting,
+	Gate1Timeout,
+	
+	Gate2Okay,
+	Gate2Waiting,
+	Gate2Timeout,
+	
+	Gate3Okay,
+	Gate3Waiting,
+	Gate3Timeout,
+	
+	Gate4Okay,
+	Gate4Waiting,
+	Gate4Timeout
+);
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

@@ -143,11 +143,11 @@ END_VAR]]></Declaration>
 		_ReduceProcess.Run(TRUE, _StepperTerminal.HasTorqueReduced);
 		
 		CASE _ReduceProcess.State OF
-			MultiGateProcessManagerState.Gate1Okay:
+			MultiGateManagerState.Gate1Okay:
 				_StepperTerminal.ReduceTorque := TRUE;
-			MultiGateProcessManagerState.Gate2Okay:
+			MultiGateManagerState.Gate2Okay:
 				_State := StepperTerminalControllerState.DoneReduce;
-			MultiGateProcessManagerState.Gate2Timeout:
+			MultiGateManagerState.Gate2Timeout:
 				EnterStateError(_ErrorFailedReduce);
 		END_CASE
 	
@@ -171,11 +171,11 @@ END_VAR]]></Declaration>
 		_UseDefaultProcess.Run(TRUE, NOT _StepperTerminal.HasTorqueReduced);
 		
 		CASE _UseDefaultProcess.State OF
-			MultiGateProcessManagerState.Gate1Okay:
+			MultiGateManagerState.Gate1Okay:
 				_StepperTerminal.ReduceTorque := FALSE;
-			MultiGateProcessManagerState.Gate2Okay:
+			MultiGateManagerState.Gate2Okay:
 				_State := StepperTerminalControllerState.DoneUseDefault;
-			MultiGateProcessManagerState.Gate2Timeout:
+			MultiGateManagerState.Gate2Timeout:
 				EnterStateError(_ErrorFailedUseDefault);
 		END_CASE
 	

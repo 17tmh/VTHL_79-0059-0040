@@ -104,16 +104,16 @@ END_VAR]]></Declaration>
 		_ClearCalibratedProcess.Run(_StepperTerminal.IsReadyToExecute, NOT _StepperTerminal.IsCalibrated);
 		
 		CASE _ClearCalibratedProcess.State OF
-			MultiGateProcessManagerState.Gate1Okay:
+			MultiGateManagerState.Gate1Okay:
 				_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.CLEAR_CALIBRATION;
 				_StepperTerminal.Execute := TRUE;
-			MultiGateProcessManagerState.Gate2Okay:
+			MultiGateManagerState.Gate2Okay:
 				_StepperTerminal.Execute := FALSE;
 				_State := StepperTerminalControllerState.DoneClearCalibrated;
 			
-			MultiGateProcessManagerState.Gate1Timeout:
+			MultiGateManagerState.Gate1Timeout:
 				EnterStateError(_ErrorNotReadyToExecute);
-			MultiGateProcessManagerState.Gate2Timeout:
+			MultiGateManagerState.Gate2Timeout:
 				EnterStateError(_ErrorFailedToClearCalibrated);			
 		END_CASE
 
@@ -238,16 +238,16 @@ IF _StatePositioning = Active THEN
 							NOT _StepperTerminal.IsBusy,
 							_StepperTerminal.IsInTarget);
 ELSE
-	Globals._Assert.IsTrue(_PositioningProcess.State = MultiGateProcessManagerState.Idle);
+	Globals._Assert.IsTrue(_PositioningProcess.State = MultiGateManagerState.Idle);
 END_IF
 		
 CASE _PositioningProcess.State OF
 	
-	MultiGateProcessManagerState.Gate1Okay:
+	MultiGateManagerState.Gate1Okay:
 		SetRunParameters(TargetPosition, Velocity, Acceleration);
 		_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE;
 		_StepperTerminal.Execute := TRUE;
-	MultiGateProcessManagerState.Gate3Waiting:
+	MultiGateManagerState.Gate3Waiting:
 		IF _PositioningUpdatedWhileBusy THEN
 			_PositioningUpdatedWhileBusy := FALSE;
 			_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE;
@@ -256,7 +256,7 @@ CASE _PositioningProcess.State OF
 			_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.ABSOLUTE_CHANGE;
 			_PositioningUpdatedWhileBusy := TRUE;
 		END_IF
-	MultiGateProcessManagerState.Gate4Okay:
+	MultiGateManagerState.Gate4Okay:
 		_StepperTerminal.Execute := FALSE;
 		_StepperTerminal.StartType:= EL70x1_PositioningInterfaceStartType.IDLE;
 		_PositioningUpdatedWhileBusy := FALSE;
@@ -266,11 +266,11 @@ CASE _PositioningProcess.State OF
 		ELSE
 			_StatePositioning := Active;
 		END_IF
-		MultiGateProcessManagerState.Gate1Timeout:
+		MultiGateManagerState.Gate1Timeout:
 		EnterStateError(_ErrorNotReadyToExecute);
-	MultiGateProcessManagerState.Gate2Timeout:
+	MultiGateManagerState.Gate2Timeout:
 		EnterStateError(_ErrorRunning);
-	MultiGateProcessManagerState.Gate4Timeout:
+	MultiGateManagerState.Gate4Timeout:
 		EnterStateError(_ErrorRunning);	
 END_CASE
 
@@ -292,16 +292,16 @@ END_CASE
 								  _StepperTerminal.IsCalibrated);
 		
 		CASE _SetCalibratedProcess.State OF
-			MultiGateProcessManagerState.Gate1Okay:
+			MultiGateManagerState.Gate1Okay:
 				_StepperTerminal.StartType := EL70x1_PositioningInterfaceStartType.SET_CALIBRATION;
 				_StepperTerminal.Execute := TRUE;
-			MultiGateProcessManagerState.Gate2Okay:
+			MultiGateManagerState.Gate2Okay:
 				_StepperTerminal.Execute := FALSE;
 				_State := StepperTerminalControllerState.DoneSetCalibrated;
 			
-			MultiGateProcessManagerState.Gate1Timeout:
+			MultiGateManagerState.Gate1Timeout:
 				EnterStateError(_ErrorNotReadyToExecute);
-			MultiGateProcessManagerState.Gate2Timeout:
+			MultiGateManagerState.Gate2Timeout:
 				EnterStateError(_ErrorFailedToSetCalibrated);		
 		END_CASE
 		

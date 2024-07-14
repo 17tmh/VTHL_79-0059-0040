@@ -141,12 +141,12 @@ END_VAR]]></Declaration>
 		_SetCounterProcess.Run(TRUE, _StepperTerminal.CounterValue = _SetCounterValueStored);
 		
 		CASE _SetCounterProcess.State OF
-			MultiGateProcessManagerState.Gate1Okay:
+			MultiGateManagerState.Gate1Okay:
 				_StepperTerminal.SetCounterValue := _SetCounterValueStored;
 				_StepperTerminal.SetCounter := TRUE;
-			MultiGateProcessManagerState.Gate2Okay:
+			MultiGateManagerState.Gate2Okay:
 				_State := StepperTerminalControllerState.DoneSetCounter;
-			MultiGateProcessManagerState.Gate2Timeout:
+			MultiGateManagerState.Gate2Timeout:
 				EnterStateError(_ErrorFailedSettingCounter);
 		END_CASE
 	

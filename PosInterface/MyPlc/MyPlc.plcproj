@@ -135,7 +135,7 @@
     <Compile Include="Utils\IEmpty.TcIO">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\MultiStepProcess\MultiGateProcessManager.TcPOU">
+    <Compile Include="Utils\MultiStepProcess\MultiGateManager.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\LinearEquation.TcPOU">
@@ -150,7 +150,7 @@
     <Compile Include="Utils\NoOp.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\MultiStepProcess\MultiGateProcessManagerState.TcDUT">
+    <Compile Include="Utils\MultiStepProcess\MultiGateManagerState.TcDUT">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\MultiStepProcess\TwoStepProcess.TcPOU">

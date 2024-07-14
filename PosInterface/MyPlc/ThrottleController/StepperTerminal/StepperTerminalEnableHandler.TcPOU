@@ -68,11 +68,11 @@ END_VAR
 		_DisableProcess.Run(TRUE, NOT _StepperTerminal.IsReady);
 		
 		CASE _DisableProcess.State OF
-			MultiGateProcessManagerState.Gate1Okay:
+			MultiGateManagerState.Gate1Okay:
 				_StepperTerminal.Enable := FALSE;
-			MultiGateProcessManagerState.Gate2Okay:
+			MultiGateManagerState.Gate2Okay:
 				_State := StepperTerminalControllerState.DoneDisable;
-			MultiGateProcessManagerState.Gate2Timeout:
+			MultiGateManagerState.Gate2Timeout:
 				EnterStateError(_ErrorDisableFailed);
 		END_CASE
 	
@@ -92,13 +92,13 @@ END_CASE]]></ST>
 		_EnableProcess.Run(_StepperTerminal.IsReadyToEnable, _StepperTerminal.IsReady);
 		
 		CASE _EnableProcess.State OF
-			MultiGateProcessManagerState.Gate1Okay:
+			MultiGateManagerState.Gate1Okay:
 				_StepperTerminal.Enable := TRUE;
-			MultiGateProcessManagerState.Gate1Timeout:
+			MultiGateManagerState.Gate1Timeout:
 				EnterStateError(_ErrorNotReadyToEnable);
-			MultiGateProcessManagerState.Gate2Okay:
+			MultiGateManagerState.Gate2Okay:
 				_State := StepperTerminalControllerState.DoneEnable;
-			MultiGateProcessManagerState.Gate2Timeout:
+			MultiGateManagerState.Gate2Timeout:
 				EnterStateError(_ErrorEnableFailed);
 		END_CASE
 	

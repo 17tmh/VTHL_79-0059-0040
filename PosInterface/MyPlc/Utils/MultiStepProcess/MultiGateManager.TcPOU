@@ -28,32 +28,32 @@ END_VAR]]></Declaration>
       <Declaration><![CDATA[METHOD PROTECTED IsTrueBeforeTimeout : INT
 VAR_INPUT
 	Condition : BOOL;
-	Step : REFERENCE TO GateHelper;
+	Gate : REFERENCE TO GateHelper;
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(__ISVALIDREF(Step));
+        <ST><![CDATA[Globals._Assert.IsTrue(__ISVALIDREF(Gate));
 
 IF Condition THEN
 	IsTrueBeforeTimeout := _Yes;
 	RETURN;
-ELSIF NOT Step.TimeoutEnabled THEN
+ELSIF NOT Gate.TimeoutEnabled THEN
 	IsTrueBeforeTimeout := _Waiting;
 	RETURN;
 END_IF
 	
-IF Step.Timer.WasStarted THEN
-	Step.Timer.Run();
+IF Gate.Timer.WasStarted THEN
+	Gate.Timer.Run();
 ELSE
-	Step.Timer.Start();
+	Gate.Timer.Start();
 END_IF
 	
-IF Step.Timer.HasTimeout THEN
+IF Gate.Timer.HasTimeout THEN
 	IsTrueBeforeTimeout := _No;
 	RETURN;
 END_IF
 
-Step.CyclesWaiting := Step.CyclesWaiting + 1;
+Gate.CyclesWaiting := Gate.CyclesWaiting + 1;
 IsTrueBeforeTimeout := _Waiting;
 ]]></ST>
       </Implementation>

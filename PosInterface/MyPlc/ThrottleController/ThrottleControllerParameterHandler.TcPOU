@@ -36,8 +36,8 @@ VAR_OUTPUT // Open for change
 END_VAR
 
 VAR_OUTPUT CONSTANT // Unlikely/impossible to be changed
-	StepperTerminal_SpeedRange : CoeParameterByte := (Index := 16#8012, SubIndex := 16#05, Value := SpeedRange_1000FullstepsPerSecond);
 	StepperTerminal_MotorFullsteps : CoeParameterUint := (Index := 16#8010, SubIndex := 16#06, Value := 200);
+	StepperTerminal_SpeedRange : CoeParameterByte := (Index := 16#8012, SubIndex := 16#05, Value := SpeedRange_1000FullstepsPerSecond);
 	
 	StepperTerminal_MicrostepsPerFullstep : UINT := 64;
 	
@@ -59,9 +59,163 @@ VAR CONSTANT
 	SpeedRange_1000FullstepsPerSecond : BYTE := 0;
 	SpeedRange_2000FullstepsPerSecond : BYTE := 1;
 	SpeedRange_4000FullstepsPerSecond : BYTE := 2;
+END_VAR
+
+VAR
+	_WriteCoeParametersManager : MultiStateManager;
+	_WriteCoeParametersDone : BOOL;
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
+    <Method Name="Reset" Id="{c807cdc0-581e-06e8-3c03-29d8a59756be}">
+      <Declaration><![CDATA[METHOD Reset
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_WriteCoeParametersManager.Reset();
+_WriteCoeParametersDone := FALSE;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="WriteBool" Id="{d4fc3510-7d6f-015d-075b-ede395d9a435}">
+      <Declaration><![CDATA[METHOD PRIVATE WriteBool
+VAR_INPUT
+	CoeAccessor : REFERENCE TO TerminalCoeAccessor;
+	Index : WORD;
+	SubIndex: BYTE;
+	Value : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_WriteCoeParametersManager.Deactivate();
+CoeAccessor.WriteBool(Index, SubIndex, Value);
+IF CoeAccessor.CanAcknowledge THEN
+	CoeAccessor.Acknowledge();
+	_WriteCoeParametersManager.Activate();
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="WriteByte" Id="{220cf2df-c153-0b39-3b92-a246925de979}">
+      <Declaration><![CDATA[METHOD PRIVATE WriteByte
+VAR_INPUT
+	CoeAccessor : REFERENCE TO TerminalCoeAccessor;
+	Index : WORD;
+	SubIndex: BYTE;
+	Value : BYTE;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_WriteCoeParametersManager.Deactivate();
+CoeAccessor.WriteByte(Index, SubIndex, Value);
+IF CoeAccessor.CanAcknowledge THEN
+	CoeAccessor.Acknowledge();
+	_WriteCoeParametersManager.Activate();
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="WriteCoeParameters" Id="{f49c4866-8280-0918-1a21-8041de12a23d}">
+      <Declaration><![CDATA[METHOD WriteCoeParameters
+VAR_INPUT
+	CoeAccessor : REFERENCE TO TerminalCoeAccessor;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_WriteCoeParametersManager.Run();
+
+CASE _WriteCoeParametersManager.State OF
+	1:
+		WriteBool(CoeAccessor, StepperTerminal_InvertMotorPolarity.Index,
+							   StepperTerminal_InvertMotorPolarity.SubIndex,
+							   StepperTerminal_InvertMotorPolarity.Value);
+	2:
+		WriteUint(CoeAccessor, StepperTerminal_MaximalCurrent.Index,
+							   StepperTerminal_MaximalCurrent.SubIndex,
+							   StepperTerminal_MaximalCurrent.Value);
+	3:
+		WriteUint(CoeAccessor, StepperTerminal_ReducedCurrent.Index,
+							   StepperTerminal_ReducedCurrent.SubIndex,
+							   StepperTerminal_ReducedCurrent.Value);
+	4:
+		WriteUint(CoeAccessor, StepperTerminal_NominalVoltage.Index,
+							   StepperTerminal_NominalVoltage.SubIndex,
+							   StepperTerminal_NominalVoltage.Value);
+	5:
+		WriteUint(CoeAccessor, StepperTerminal_CurrentController_Kp.Index,
+							   StepperTerminal_CurrentController_Kp.SubIndex,
+							   StepperTerminal_CurrentController_Kp.Value);
+	6:
+		WriteUint(CoeAccessor, StepperTerminal_CurrentController_Ki.Index,
+							   StepperTerminal_CurrentController_Ki.SubIndex,
+							   StepperTerminal_CurrentController_Ki.Value);
+	7:
+		WriteUint(CoeAccessor, StepperTerminal_CurrentController_Ka.Index,
+							   StepperTerminal_CurrentController_Ka.SubIndex,
+							   StepperTerminal_CurrentController_Ka.Value);	
+	8:
+		WriteUint(CoeAccessor, StepperTerminal_CurrentController_Kd.Index,
+							   StepperTerminal_CurrentController_Kd.SubIndex,
+							   StepperTerminal_CurrentController_Kd.Value);
+	9:
+		WriteUint(CoeAccessor, StepperTerminal_SpeedController_Kp.Index,
+							   StepperTerminal_SpeedController_Kp.SubIndex,
+							   StepperTerminal_SpeedController_Kp.Value);
+	10:
+		WriteUint(CoeAccessor, StepperTerminal_SpeedController_Ki.Index,
+							   StepperTerminal_SpeedController_Ki.SubIndex,
+							   StepperTerminal_SpeedController_Ki.Value);
+	11:
+		WriteUint(CoeAccessor, StepperTerminal_SpeedController_Ka.Index,
+							   StepperTerminal_SpeedController_Ka.SubIndex,
+							   StepperTerminal_SpeedController_Ka.Value);	
+	12:
+		WriteUint(CoeAccessor, StepperTerminal_SpeedController_Kd.Index,
+							   StepperTerminal_SpeedController_Kd.SubIndex,
+							   StepperTerminal_SpeedController_Kd.Value);
+	13:
+		WriteUint(CoeAccessor, StepperTerminal_TargetWindow.Index,
+							   StepperTerminal_TargetWindow.SubIndex,
+							   StepperTerminal_TargetWindow.Value);
+	14:
+		WriteUint(CoeAccessor, StepperTerminal_MotorFullsteps.Index,
+							   StepperTerminal_MotorFullsteps.SubIndex,
+							   StepperTerminal_MotorFullsteps.Value);
+	15:
+		WriteByte(CoeAccessor, StepperTerminal_SpeedRange.Index,
+							   StepperTerminal_SpeedRange.SubIndex,
+							   StepperTerminal_SpeedRange.Value);
+		
+		_WriteCoeParametersDone := TRUE;
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="WriteCoeParametersDone" Id="{52afbf6b-c4bc-0ed8-01b9-1a12cd6d2414}">
+      <Declaration><![CDATA[PROPERTY WriteCoeParametersDone : BOOL]]></Declaration>
+      <Get Name="Get" Id="{03698420-d243-0183-2fbf-a636e658e8b2}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[WriteCoeParametersDone := _WriteCoeParametersDone;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Method Name="WriteUint" Id="{bba698f6-c3ef-018e-21b4-9100dab9277c}">
+      <Declaration><![CDATA[METHOD PRIVATE WriteUint
+VAR_INPUT
+	CoeAccessor : REFERENCE TO TerminalCoeAccessor;
+	Index : WORD;
+	SubIndex: BYTE;
+	Value : Uint;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_WriteCoeParametersManager.Deactivate();
+CoeAccessor.WriteUint(Index, SubIndex, Value);
+IF CoeAccessor.CanAcknowledge THEN
+	CoeAccessor.Acknowledge();
+	_WriteCoeParametersManager.Activate();
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
   </POU>
 </TcPlcObject>

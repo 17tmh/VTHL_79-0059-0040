@@ -160,16 +160,16 @@ Globals._Assert.IsTrue(_StTorqueHandler.IsInValidState());
 	ThrottleControllerState.Initializing:
 		_InitManager.Run();
 		CASE _InitManager.State OF
-			1: InitStepperTerminalModules();
-			2: _ErrorHelper.Init(TRUE,
-					_ParameterHandler.ErrorId_ThrottleController_Offset,
-					_ParameterHandler.ErrorId_ThrottleController_BitShiftLeft);
-			3: _InitManager.Deactivate();
-			   _StCoeAccessor.WriteBool(_ParameterHandler.StepperTerminal_InvertMotorPolarity.Index,
-				   						_ParameterHandler.StepperTerminal_InvertMotorPolarity.SubIndex,
-										_ParameterHandler.StepperTerminal_InvertMotorPolarity.Value);
-				IF _StCoeAccessor.CanAcknowledge THEN
-					_StCoeAccessor.Acknowledge();
+			1:
+				InitStepperTerminalModules();
+			2:
+				_ErrorHelper.Init(TRUE,
+				_ParameterHandler.ErrorId_ThrottleController_Offset,
+				_ParameterHandler.ErrorId_ThrottleController_BitShiftLeft);
+			3:
+				_InitManager.Deactivate();
+				_ParameterHandler.WriteCoeParameters(_StCoeAccessor);
+				IF _ParameterHandler.WriteCoeParametersDone THEN
 					_InitManager.Activate();
 				END_IF
 			4: ;

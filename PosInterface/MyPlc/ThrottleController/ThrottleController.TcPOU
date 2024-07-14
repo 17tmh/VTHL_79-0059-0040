@@ -143,7 +143,27 @@ HealthCheck();]]></ST>
       <Declaration><![CDATA[METHOD Calibrate
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE _State OF
+        <ST><![CDATA[// 1: Enable
+// 2: SetCalibrated
+// 3: SetCounter
+// 4: Reduce
+// 5: Wait (short)
+// 6: Start, Position negative (Calibration Step 1)
+// 7: Wait (short)
+// 8: VerifyCounterValue
+// 9: Torque
+
+
+// Wait
+// Torque back to normal
+// Wait
+// Calibrate step2 move positive
+// Wait
+// 
+// Set counter
+
+
+CASE _State OF
 	ThrottleControllerState.ReadyForCalibration:
 		_State := ThrottleControllerState.Calibrating;
 		
@@ -176,23 +196,10 @@ HealthCheck();]]></ST>
 			5:
 				_CalibrateManager.WaitShort();
 			6:
-				;
+				_StTorqueHandler.Reduce();
 				
 		END_CASE
-		
-	// 1: Enable
-	// 2: SetCalibrated
-	// 3: Set counter
-	// 4: Reduce torque
-	// 5: Wait
-	// Calibrate step1 move negatoive
-	// Wait
-	// Torque back to normal
-	// Wait
-	// Calibrate step2 move positive
-	// Wait
-	// 
-	// Set counter
+
 	
 	
 	

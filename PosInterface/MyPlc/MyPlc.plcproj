@@ -135,7 +135,7 @@
     <Compile Include="Utils\IEmpty.TcIO">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\MultiStepProcess\MultiGateManager.TcPOU">
+    <Compile Include="Utils\MultiGateManager\MultiGateManager.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\LinearEquation.TcPOU">
@@ -144,19 +144,19 @@
     <Compile Include="PlcTask.TcTTO">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\MultiStepProcess\GateHelper.TcDUT">
+    <Compile Include="Utils\MultiGateManager\GateHelper.TcDUT">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\NoOp.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\MultiStepProcess\MultiGateManagerState.TcDUT">
+    <Compile Include="Utils\MultiGateManager\MultiGateManagerState.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\MultiStepProcess\TwoGateManager.TcPOU">
+    <Compile Include="Utils\MultiGateManager\TwoGateManager.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\MultiStepProcess\FourGateManager.TcPOU">
+    <Compile Include="Utils\MultiGateManager\FourGateManager.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\TerminalCoeAccessor.TcPOU">
@@ -186,7 +186,7 @@
     <Folder Include="ThrottleController" />
     <Folder Include="ThrottleController\StepperTerminal" />
     <Folder Include="Utils" />
-    <Folder Include="Utils\MultiStepProcess" />
+    <Folder Include="Utils\MultiGateManager" />
     <Folder Include="VISUs" />
   </ItemGroup>
   <ItemGroup>

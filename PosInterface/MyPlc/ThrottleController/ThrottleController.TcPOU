@@ -155,12 +155,10 @@ Globals._Assert.IsTrue(_StTorqueHandler.IsInValidState());
 		_State := ThrottleControllerState.Initializing;
 		
 	ThrottleControllerState.Initializing:
-		;
+		InitStepperTerminalModules();
 		
 END_CASE
 
-
-InitStepperTerminalModules();
 
 _ErrorHelper.Init(TRUE,
 					_ParameterHandler.ErrorId_ThrottleController_Offset,
@@ -239,6 +237,15 @@ END_IF
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IsUndefined := _State = ThrottleControllerState.Undefined;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ThrottleControllerCoeHelper" Id="{28ae5f54-b9de-06a9-17ae-75e3400d29aa}">
+      <Declaration><![CDATA[METHOD ThrottleControllerCoeHelper : BOOL
+VAR_INPUT
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
       </Implementation>
     </Method>
     <Method Name="UpdateInput" Id="{b4aeeae4-19de-0577-2b10-543008e97e9f}">

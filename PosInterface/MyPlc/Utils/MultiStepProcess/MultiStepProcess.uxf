@@ -38,17 +38,14 @@ bg=green</panel_attributes>
   <element>
     <id>UMLNote</id>
     <coordinates>
-      <x>560</x>
-      <y>40</y>
+      <x>170</x>
+      <y>580</y>
       <w>320</w>
-      <h>110</h>
+      <h>80</h>
     </coordinates>
-    <panel_attributes>TimeoutStep1 = T#0MS
+    <panel_attributes>Zeor-timouts are allowed:
+TimeoutStep1 = T#0MS
 TimeoutStep2 = T#0MS
-...are allowed!
-
-Okay- and Timeout-states must typically
-be handled differently from Waiting-states.
 
 bg=orange</panel_attributes>
     <additional_attributes/>
@@ -317,7 +314,7 @@ Reset()</panel_attributes>
   <element>
     <id>UMLNote</id>
     <coordinates>
-      <x>460</x>
+      <x>600</x>
       <y>580</y>
       <w>270</w>
       <h>80</h>

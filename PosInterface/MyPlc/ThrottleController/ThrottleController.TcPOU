@@ -12,8 +12,8 @@ END_VAR
 VAR_INPUT
 	Init : BOOL;
 	Reset : BOOL;
+	ResetHard : BOOL;
 	Calibrate : BOOL;
-	Recalibrate : BOOL;
 	Run : BOOL;
 	Stop : BOOL;
 	
@@ -23,8 +23,8 @@ END_VAR
 VAR
 	InitInput : BoolInputManager;
 	ResetInput : BoolInputManager;
+	ResetHardInput : BoolInputManager;
 	CalibrateInput : BoolInputManager;
-	RecalibrateInput : BoolInputManager;
 	RunInput : BoolInputManager;
 	StopInput : BoolInputManager;
 END_VAR
@@ -43,34 +43,10 @@ VAR
 	_CalibrateManager : MultiStateManagerSimple;
 END_VAR
 
-VAR_INPUT
-	Enable : BOOL;
-	Disable : BOOL;
-	
-	SetCalibrated : BOOL;	
-	ClearCalibrated : BOOL;
-
-	ResetTravelCommander : BOOL;
-	
-	SetMaxCurrent : BOOL;
-	SetReducedCurrent : BOOL;
-	
-	MaxCurrent : UINT := 2800;
-	ReducedCurrent : UINT := 1400;
-	
-	SetCounter : BOOL;
-	Counter : UDINT;
-
-
-    Vel : INT := 1000;
-	Acc : UINT := 50;
-	
-	_RunRising : R_TRIG;
-	_RunFalling : F_TRIG;
-END_VAR
-
 VAR_OUTPUT
-	State : ThrottleControllerState := ThrottleControllerState.Undefined;	
+	State : ThrottleControllerState := ThrottleControllerState.Undefined;
+	
+	ThrottlePositionActual : UDINT;
 END_VAR
 
 VAR	
@@ -78,7 +54,6 @@ VAR
 	_ParameterHandler : ThrottleControllerParameterHandler;
 	
 	_StepperTerminal : IStepperTerminalAccessFull;
-	
 	_StepperTerminalEthercatMasterNetId : T_AmsNetId;
 	_StepperTerminalEthercatSlaveAddress : UINT;
 END_VAR
@@ -118,30 +93,9 @@ VAR_OUTPUT
 	
 	StepperTerminalSetCounter : BOOL;
 	StepperTerminalSetCounterValue : UDINT;
-	
-END_VAR
-
-VAR_OUTPUT
-	ThrottlePositionActual : UDINT;
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[UpdateInput();
-
-//CASE _State OF
-
-//	ThrottleControllerState.Undefined:
-//		Inject(StepperTerminal, StepperTerminalEthercatMasterNetId, StepperTerminalEthercatSlaveAddress);
-		
-//	ThrottleControllerState.Idle:
-//		IF InitInput.IsTrue THEN
-//			_State := ThrottleControllerState.Initializing;
-//		END_IF
-	
-//	ThrottleControllerState.Initializing:
-//		;
-	
-//END_CASE
-
 
 
 UpdateOutput();
@@ -272,6 +226,25 @@ HealthCheck();]]></ST>
 END_CASE]]></ST>
       </Implementation>
     </Method>
+    <Method Name="EnterStateIdle" Id="{69aaf42f-e30b-073b-3001-8a99ccd5d710}">
+      <Declaration><![CDATA[METHOD EnterStateIdle : BOOL
+
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[InitStepperTerminalModules();
+
+_ErrorHelper.Init(TRUE,
+				  _ParameterHandler.ErrorId_ThrottleController_Offset,
+				  _ParameterHandler.ErrorId_ThrottleController_BitShiftLeft);
+
+_ParameterHandler.Reset();
+				  
+_InitManager.Reset();
+_CalibrateManager.Reset();
+				  
+State := ThrottleControllerState.Idle;]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="HealthCheck" Id="{d891d5fe-65ac-0c9b-2368-8369b15a6d3d}">
       <Declaration><![CDATA[METHOD PRIVATE HealthCheck
 ]]></Declaration>
@@ -300,7 +273,7 @@ Globals._Assert.IsTrue(_StTorqueHandler.IsInValidState());
 								  _ParameterHandler.ErrorId_ThrottleController_Offset,
 								  _ParameterHandler.ErrorId_ThrottleController_BitShiftLeft);
 				_ParameterHandler.InitTransformers();
-			3:
+			2:
 				_InitManager.Deactivate();
 				_ParameterHandler.WriteCoeParameters(_StCoeAccessor);
 				IF _ParameterHandler.WriteCoeParametersDone THEN
@@ -361,16 +334,16 @@ IF IsUndefined() THEN
 
 	_StepperTerminal := StepperTerminal;
 
-	_StEnableHandler.Inject(StepperTerminal := _StepperTerminal);
-	_StTravelCommander.Inject(StepperTerminal := _StepperTerminal);
-	_StCounterHandler.Inject(StepperTerminal := _StepperTerminal);
-	_StErrorHandler.Inject(StepperTerminal := _StepperTerminal);
-	_StTorqueHandler.Inject(StepperTerminal := _StepperTerminal);
+	_StEnableHandler.Inject(StepperTerminal);
+	_StTravelCommander.Inject(StepperTerminal);
+	_StCounterHandler.Inject(StepperTerminal);
+	_StErrorHandler.Inject(StepperTerminal);
+	_StTorqueHandler.Inject(StepperTerminal);
 
 	_StepperTerminalEthercatMasterNetId := StepperTerminalEthercatMasterNetId;
 	_StepperTerminalEthercatSlaveAddress := StepperTerminalEthercatSlaveAddress;
 
-	State := ThrottleControllerState.Idle;
+	EnterStateIdle();
 END_IF
 
 
@@ -418,8 +391,8 @@ END_CASE
       <Implementation>
         <ST><![CDATA[InitInput.Update(Init);
 ResetInput.Update(Reset);
+ResetHardInput.Update(ResetHard);
 CalibrateInput.Update(Calibrate);
-RecalibrateInput.Update(Recalibrate);
 RunInput.Update(Run);
 StopInput.Update(Stop);]]></ST>
       </Implementation>

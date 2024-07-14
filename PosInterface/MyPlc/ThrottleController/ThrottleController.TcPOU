@@ -59,8 +59,14 @@ VAR
 END_VAR
 
 VAR CONSTANT
-	_ErrorInit : ErrorInternal := (Id := 1, Message := 'Error in initialization');
-	_ErrorCalibrate : ErrorInternal := (Id := 1, Message := 'Error in calibration');
+	_ErrorInit : ErrorInternal := (Id := 1, Message := 'Error in initialization process');
+	_ErrorCalibrate : ErrorInternal := (Id := 1, Message := 'Error in calibration process');
+	_ErrorRun : ErrorInternal := (Id := 1, Message := 'Error while positioning');
+	
+	_ErrorLostInit : ErrorInternal := (Id := 1, Message := 'Error missing init input during initialization');
+	_ErrorLostCalibrate : ErrorInternal := (Id := 1, Message := 'Error missing calibrate input during calibration');
+	
+	_ErrorInvalidTarget : ErrorInternal := (Id := 1, Message := 'Error invalid input for ThrottlePositionTarget');
 END_VAR
 
 VAR_OUTPUT
@@ -422,6 +428,8 @@ END_IF
 	EnterStateIdle();
 	RETURN;
 END_IF
+
+//If _StErrorHandler.Init
 
 
 

@@ -150,6 +150,9 @@
     <Compile Include="Utils\MultiGateManager\GateHelper.TcDUT">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Utils\MultiGateManager\OneGateManager.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Utils\NoOp.TcPOU">
       <SubType>Code</SubType>
     </Compile>

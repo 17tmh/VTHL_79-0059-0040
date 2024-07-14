@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="OneGateManager" Id="{87a9c426-a205-0d37-0a6b-be408d3361e6}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK OneGateManager EXTENDS MultiGateManager
+
+VAR
+	_Gate1 : GateHelper;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+    <Method Name="EnterStateIdle" Id="{576389e3-3059-00ea-2b22-3784646c5a3f}">
+      <Declaration><![CDATA[METHOD PROTECTED EnterStateIdle
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_Gate1.Timer.Reset();
+
+_Gate1.CyclesWaiting := 0;
+
+SUPER^.EnterStateIdle();]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Run" Id="{41ba361a-544e-0872-37be-d1fb2774fa88}">
+      <Declaration><![CDATA[METHOD Run
+
+VAR_INPUT
+	Step1Requirement : BOOL;
+	Step2Requirement : BOOL;
+END_VAR
+
+VAR
+	Result : INT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF HandledStartedState() THEN
+	RETURN;
+END_IF
+
+IF (_State = _RunFromThisState) OR (_State = MultiGateManagerState.Gate1Waiting) THEN
+	Result := IsTrueBeforeTimeout(Step1Requirement, _Gate1);
+	CASE Result OF
+		_Yes:
+			_State := MultiGateManagerState.Gate1Okay;
+		_No:
+			_State := MultiGateManagerState.Gate1Timeout;
+		_Waiting:
+			_State := MultiGateManagerState.Gate1Waiting;	
+	END_CASE
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="TimeoutGate1" Id="{d442bd81-31f9-01ee-0d05-a6c617573514}">
+      <Declaration><![CDATA[PROPERTY TimeoutGate1 : TIME]]></Declaration>
+      <Get Name="Get" Id="{65362b98-0733-0719-1d2c-99cba2bb15ab}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[TimeoutGate1 := _Gate1.Timer.Timeout;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{df34eaf0-a27a-0cda-390b-8b3f687013a0}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_Gate1.Timer.Timeout := TimeoutGate1;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="TimeoutGate1IsEnabled" Id="{6c2dd2fe-01ba-01e1-02d2-3649ca56f2fc}">
+      <Declaration><![CDATA[PROPERTY TimeoutGate1IsEnabled : BOOL]]></Declaration>
+      <Get Name="Get" Id="{dcf1f865-ef6f-00c9-1e80-e4d790d0f678}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[TimeoutGate1IsEnabled := _Gate1.TimeoutEnabled;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{92ea73b6-3738-0ccd-0aff-00853a6ddc6a}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_Gate1.TimeoutEnabled := TimeoutGate1IsEnabled;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+  </POU>
+</TcPlcObject>

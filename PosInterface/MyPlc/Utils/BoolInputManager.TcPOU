@@ -17,7 +17,7 @@ END_VAR
       <Get Name="Get" Id="{6bd92ba3-a6af-029a-0b42-5bd7ea1bf96a}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[HasFallingEdge := _FallingEdgeDetector.Q]]></ST>
+          <ST><![CDATA[HasFallingEdge := _FallingEdgeDetector.Q;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -26,7 +26,25 @@ END_VAR
       <Get Name="Get" Id="{f2ecdbce-51e1-0153-07d1-0ffeb20f374e}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[HasRisingEdge := _RisingEdgeDetector.Q]]></ST>
+          <ST><![CDATA[HasRisingEdge := _RisingEdgeDetector.Q;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="IsFalse" Id="{ef13cd61-652f-0d98-0ffc-9acd474f2a5e}">
+      <Declaration><![CDATA[PROPERTY IsFalse : BOOL]]></Declaration>
+      <Get Name="Get" Id="{f95a9ba2-14ae-0a49-1b36-94ae0e48e4fb}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[IsFalse := NOT _Value;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="IsTrue" Id="{7f6019ac-2749-0912-25cc-8b96fd943944}">
+      <Declaration><![CDATA[PROPERTY IsTrue : BOOL]]></Declaration>
+      <Get Name="Get" Id="{1f0f3870-5457-0ab4-04e2-be92b5b64180}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[IsTrue := _Value;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -43,14 +61,5 @@ _RisingEdgeDetector(CLK := Input);
 _FallingEdgeDetector(CLK := Input);]]></ST>
       </Implementation>
     </Method>
-    <Property Name="Value" Id="{7f6019ac-2749-0912-25cc-8b96fd943944}">
-      <Declaration><![CDATA[PROPERTY Value : BOOL]]></Declaration>
-      <Get Name="Get" Id="{1f0f3870-5457-0ab4-04e2-be92b5b64180}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[Value := _Value;]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
   </POU>
 </TcPlcObject>

@@ -18,6 +18,10 @@ VAR_INPUT
 	Stop : BOOL;
 END_VAR
 
+VAR
+	InitInput : BoolInputManager;
+END_VAR
+
 VAR_INPUT
 	Enable : BOOL;
 	Disable : BOOL;
@@ -102,7 +106,9 @@ VAR_OUTPUT
 	
 END_VAR]]></Declaration>
     <Implementation>
-      <ST><![CDATA[CASE _State OF
+      <ST><![CDATA[InitInput.Update(Init);
+
+CASE _State OF
 
 	ThrottleControllerState.Undefined:
 		Inject(StepperTerminal, StepperTerminalEthercatMasterNetId, StepperTerminalEthercatSlaveAddress);

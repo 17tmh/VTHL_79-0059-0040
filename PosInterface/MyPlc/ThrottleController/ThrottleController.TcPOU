@@ -142,9 +142,7 @@ HealthCheck();]]></ST>
     </Implementation>
     <Method Name="Calibrate" Id="{b7f91b6d-523e-0fb1-0bb3-383a77c36a45}">
       <Declaration><![CDATA[METHOD Calibrate
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[// 1: Enable
+// 1: Enable
 // 2: SetCalibrated
 // 3: SetCounter
 // 4: Torque low (Reduce)
@@ -157,9 +155,9 @@ HealthCheck();]]></ST>
 // 11: Start, Position postive (Calibration Step 2)
 // 12: Wait (long)
 // 13: SetCounter
-// 14: Stop
-
-CASE _State OF
+// 14: Stop]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE _State OF
 	ThrottleControllerState.ReadyForCalibration:
 		_State := ThrottleControllerState.Calibrating;
 		
@@ -235,6 +233,9 @@ CASE _State OF
 				_State := ThrottleControllerState.Ready;
 		END_CASE
 		
+		
+		
+		
 		IF _StEnableHandler.State = StepperTerminalControllerState.Error THEN
 			_ErrorHelper.SetError(_ErrorCalibrate, ADR(_StEnableHandler.Error));
 			_State := ThrottleControllerState.Error; 
@@ -259,8 +260,7 @@ CASE _State OF
 			// Enter state error where stuff is resetted
 		END_IF		
 		
-		
-		
+
 END_CASE]]></ST>
       </Implementation>
     </Method>

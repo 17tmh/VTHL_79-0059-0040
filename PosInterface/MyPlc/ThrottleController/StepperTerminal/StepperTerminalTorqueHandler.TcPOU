@@ -136,14 +136,13 @@ END_VAR]]></Declaration>
         <ST><![CDATA[CASE _State OF
 
 	StepperTerminalControllerState.Idle:
-		_State := StepperTerminalControllerState.BusySetCounter;
+		_State := StepperTerminalControllerState.BusyReduce;
 
 	StepperTerminalControllerState.BusyReduce:
 
 		_ReduceManager.Run(_StepperTerminal.HasTorqueReduced);
 		
 		CASE _ReduceManager.State OF
-			
 			MultiGateManagerState.Started:
 				_StepperTerminal.ReduceTorque := TRUE;
 			MultiGateManagerState.Gate1Okay:

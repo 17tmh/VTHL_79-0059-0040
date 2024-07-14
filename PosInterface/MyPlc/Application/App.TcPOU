@@ -10,6 +10,10 @@ VAR
 END_VAR
 
 VAR
+	ResetEncoder : BOOL;
+END_VAR
+
+VAR
 	Brake AT %Q*: BOOL := TRUE;	
 	_StepperTerminal_EL7031_0030 : EL7031_0030_PositioningInterfaceWithInfoData;
 	_StepperTerminal_EL7041: EL7041_PositioningInterfaceWithInfoData;
@@ -39,16 +43,13 @@ END_VAR
 	IsFirstCycle := FALSE;
 	
 	_Blinky.Init();				   
-	
-	_EncoderController.Init(EncoderTerminal := _EncoderTerminal_EL5101);
+	_EncoderController.Inject(EncoderTerminal := _EncoderTerminal_EL5101);
 	
 	TargetPosition := Positions[PositionIndex];	
 END_IF
 
 _Blinky.Run();
 Output := _Blinky.SignalWhenOn;
-
-
 
 IF Run THEN
 	PositionTimer(IN:=TRUE);
@@ -66,9 +67,9 @@ _ThrottleController(StepperTerminal := _StepperTerminal_EL7031_0030,
 
 					Pos := TargetPosition);
 
+_EncoderController(ResetEncoder := ResetEncoder,
+				   StepperTerminalCounterValue := _ThrottleController.StepperTerminalCounterValue);
 
-_EncoderController();
-_EncoderController.UpdateOutput();
 ]]></ST>
     </Implementation>
     <Method Name="UpdatePositionIndex" Id="{a5d6f9cb-c60c-09eb-2c8e-d746650ee0f3}">

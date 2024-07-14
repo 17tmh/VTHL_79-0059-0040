@@ -9,8 +9,8 @@ VAR
     _SupportPoint2_x : LREAL;
     _SupportPoint2_y : LREAL;	
 
-    _Slope : LREAL;
-    _YIntercept : LREAL;
+    _Slope : LREAL := 1.0;
+    _YIntercept : LREAL := 0.0;
 END_VAR
 ]]></Declaration>
     <Implementation>

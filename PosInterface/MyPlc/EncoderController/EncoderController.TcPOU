@@ -5,6 +5,7 @@
 
 VAR_INPUT
 	ResetEncoder : BOOL;
+	StepperTerminalCounterValue : UDINT;
 END_VAR
 
 VAR
@@ -14,12 +15,10 @@ VAR
 	_ScaledCounterValueHelper : LinearEquation;
 END_VAR
 
-VAR
-	StepperTerminalCalibrationValue : UDINT := 0;
-	StepperTerimanlStepsPerRotation : UDINT := 12800;
-	
-	EncoderCalibrationValue: UINT := 1000;
-	EncoderStepsPerRotation: UDINT := 4000;
+VAR 
+	EncoderResetCounterValue: UINT := 1000;
+	EncoderIncrementsPerRotation: UDINT := 4000;
+	StepperTerimanlMicrostepsPerRotation : UDINT := 12800;
 END_VAR
 
 VAR_OUTPUT
@@ -28,10 +27,18 @@ VAR_OUTPUT
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[IF ResetEncoder THEN
-	IF _CounterHandler.SetCounter(EncoderCalibrationValue) = TRUE THEN
+	IF _CounterHandler.SetCounter(EncoderResetCounterValue) = TRUE THEN
 		ResetEncoder := FALSE;
+		
+		ConfigScaledCounterValue(
+			Point1_Encoder := UINT_TO_LREAL(EncoderResetCounterValue),
+			Point1_Scaled := UDINT_TO_LREAL(StepperTerminalCounterValue),
+			Point2_Encoder := UDINT_TO_LREAL(EncoderResetCounterValue + EncoderIncrementsPerRotation),
+			Point2_Scaled := UDINT_TO_LREAL(StepperTerminalCounterValue + StepperTerimanlMicrostepsPerRotation));
 	END_IF
-END_IF]]></ST>
+END_IF
+
+UpdateOutput();]]></ST>
     </Implementation>
     <Method Name="ConfigScaledCounterValue" Id="{d2e0d3f0-745b-06cf-0c97-c0deb6e7de40}">
       <Declaration><![CDATA[METHOD ConfigScaledCounterValue : BOOL
@@ -50,23 +57,18 @@ END_VAR
     SupportPoint2_y := Point2_Scaled);]]></ST>
       </Implementation>
     </Method>
-    <Method Name="Init" Id="{e7e28220-804f-0a11-1aee-08639d58ee87}">
-      <Declaration><![CDATA[METHOD Init : BOOL
+    <Method Name="Inject" Id="{e7e28220-804f-0a11-1aee-08639d58ee87}">
+      <Declaration><![CDATA[METHOD Inject : BOOL
 VAR_INPUT
 	EncoderTerminal : IEncoderTerminal;
 END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[Globals._Assert.IsValidInterfaceVariable(EncoderTerminal);
+
 _EncoderTerminal := EncoderTerminal;
 
-_CounterHandler.Init(EncoderTerminal);
-
-ConfigScaledCounterValue(
-	Point1_Encoder := UINT_TO_LREAL(EncoderCalibrationValue),
-	Point1_Scaled := UDINT_TO_LREAL(StepperTerminalCalibrationValue),
-	Point2_Encoder := UDINT_TO_LREAL(EncoderCalibrationValue + EncoderStepsPerRotation),
-	Point2_Scaled := UDINT_TO_LREAL(StepperTerminalCalibrationValue + StepperTerimanlStepsPerRotation));]]></ST>
+_CounterHandler.Init(EncoderTerminal);]]></ST>
       </Implementation>
     </Method>
     <Method Name="UpdateOutput" Id="{0e0823d3-cb11-0e66-3778-077c0c1018d6}">

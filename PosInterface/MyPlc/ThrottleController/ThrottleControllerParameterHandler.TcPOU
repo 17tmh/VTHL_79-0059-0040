@@ -41,7 +41,7 @@ VAR_OUTPUT CONSTANT // Unlikely/impossible to be changed
 	
 	StepperTerminal_MicrostepsPerFullstep : UINT := 64;
 	
-	MicrostepsPerRevolution : UINT := StepperTerminal_MotorFullsteps.Value * StepperTerminal_MicrostepsPerFullstep;
+	MicrostepsPerRotation : UINT := StepperTerminal_MotorFullsteps.Value * StepperTerminal_MicrostepsPerFullstep;
 
 	ErrorId_ThrottleController_Offset : UINT := 16#00000000;
 	ErrorId_ThrottleController_BitShiftLeft : BYTE := 8;

@@ -81,6 +81,7 @@ END_VAR
 
 VAR CONSTANT
 	_ErrorInit : ErrorInternal := (Id := 1, Message := 'Error in initialization');
+	_ErrorCalibrate : ErrorInternal := (Id := 1, Message := 'Error in calibration');
 END_VAR
 
 VAR_OUTPUT
@@ -146,22 +147,17 @@ HealthCheck();]]></ST>
         <ST><![CDATA[// 1: Enable
 // 2: SetCalibrated
 // 3: SetCounter
-// 4: Reduce
+// 4: Torque low (Reduce)
 // 5: Wait (short)
 // 6: Start, Position negative (Calibration Step 1)
-// 7: Wait (short)
+// 7: Wait (long)
 // 8: VerifyCounterValue
-// 9: Torque
-
-
-// Wait
-// Torque back to normal
-// Wait
-// Calibrate step2 move positive
-// Wait
-// 
-// Set counter
-
+// 9: Torque hight (UseDefault)
+// 10: Wait (short)
+// 11: Start, Position postive (Calibration Step 2)
+// 12: Wait (long)
+// 13: SetCounter
+// 14: Stop
 
 CASE _State OF
 	ThrottleControllerState.ReadyForCalibration:
@@ -196,34 +192,75 @@ CASE _State OF
 			5:
 				_CalibrateManager.WaitShort();
 			6:
-				_StTorqueHandler.Reduce();
-				
-		END_CASE
+				_StTravelCommander.StartPositioning();
+				_StTravelCommander.RunPositioning(
+					_ParameterHandler.CalibrationPhase1Position,
+					_ParameterHandler.VelocityCalibrating,
+					_ParameterHandler.AccelerationCalibrating);
+				IF NOT _StTravelCommander.PositioningIsActive THEN
+					_CalibrateManager.Next();
+				END_IF
+			7:
+				_CalibrateManager.WaitLong();
+			8:
+				_StCounterHandler.VerifyCounterValue(_ParameterHandler.CalibrationPhase1Position);
+				_CalibrateManager.Next();
+			9:
+				_StTorqueHandler.UseDefault();
+				IF _StTorqueHandler.State = StepperTerminalControllerState.DoneUseDefault THEN
+					_StTorqueHandler.Acknowledge();
+					_CalibrateManager.Next();
+				END_IF
+			10:
+				_CalibrateManager.WaitShort();
+			11:
+				_StTravelCommander.RunPositioning(
+					_ParameterHandler.CalibrationPhase2Position,
+					_ParameterHandler.VelocityCalibrating,
+					_ParameterHandler.AccelerationCalibrating);
+				IF NOT _StTravelCommander.PositioningIsActive THEN
+					_CalibrateManager.Next();
+				END_IF
+			12:
+				_CalibrateManager.WaitLong();
+			13:
+				_StCounterHandler.SetCounter(_ParameterHandler.Calibration_SetCounter);
+				IF _StCounterHandler.State = StepperTerminalControllerState.DoneSetCounter THEN
+					_StCounterHandler.Acknowledge();
+					_CalibrateManager.Next();
+				END_IF
+			14:
+				_StTravelCommander.StopPositioning();
 
-	
-	
-	
-//		_InitManager.Run();
-//		CASE _InitManager.State OF
-//			1:
-//				InitStepperTerminalModules();
-//				_ErrorHelper.Init(TRUE,
-//								  _ParameterHandler.ErrorId_ThrottleController_Offset,
-//								  _ParameterHandler.ErrorId_ThrottleController_BitShiftLeft);
-//			2:
-//				_InitManager.Deactivate();
-//				_ParameterHandler.WriteCoeParameters(_StCoeAccessor);
-//				IF _ParameterHandler.WriteCoeParametersDone THEN
-//					_InitManager.Activate();
-//					_State := ThrottleControllerState.ReadyForCalibration;
-//				END_IF
-//		END_CASE
+				_State := ThrottleControllerState.Ready;
+		END_CASE
 		
-//		IF _StCoeAccessor.State = TerminalCoeAccessorState.Error THEN
-//			_ErrorHelper.SetError(_ErrorInit, ADR(_StCoeAccessor.Error));
-//			_State := ThrottleControllerState.Error;
-//			// Enter state error where stuff is resetted
-//		END_IF
+		IF _StEnableHandler.State = StepperTerminalControllerState.Error THEN
+			_ErrorHelper.SetError(_ErrorCalibrate, ADR(_StEnableHandler.Error));
+			_State := ThrottleControllerState.Error; 
+			// Enter state error where stuff is resetted
+		END_IF
+		
+		IF _StTravelCommander.State = StepperTerminalControllerState.Error THEN
+			_ErrorHelper.SetError(_ErrorCalibrate, ADR(_StTravelCommander.Error));
+			_State := ThrottleControllerState.Error; 
+			// Enter state error where stuff is resetted
+		END_IF
+		
+		IF _StCounterHandler.State = StepperTerminalControllerState.Error THEN
+			_ErrorHelper.SetError(_ErrorCalibrate, ADR(_StCounterHandler.Error));
+			_State := ThrottleControllerState.Error; 
+			// Enter state error where stuff is resetted
+		END_IF
+		
+		IF _StTorqueHandler.State = StepperTerminalControllerState.Error THEN
+			_ErrorHelper.SetError(_ErrorCalibrate, ADR(_StTorqueHandler.Error));
+			_State := ThrottleControllerState.Error; 
+			// Enter state error where stuff is resetted
+		END_IF		
+		
+		
+		
 END_CASE]]></ST>
       </Implementation>
     </Method>

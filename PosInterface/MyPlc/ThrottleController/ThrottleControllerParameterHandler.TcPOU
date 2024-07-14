@@ -23,16 +23,16 @@ VAR_OUTPUT // Open for change
   StepperTerminal_TargetWindow : CoeParameterUint := (Index := 16#8020, SubIndex := 16#0B, Value := 10);
   
   AccelerationCalibrating : UINT := 100;
-  VelocityCalibrating : UINT := 1000;
+  VelocityCalibrating : INT := 1000;
   
   AccelerationPositioning : UINT := 20;
   VelocityPositioning : INT := 5000;
  
-  CalibrationPhase1_MoveMicrostepsNegative : UINT := 12800;
-  CalibrationPhase2_MoveMicrostepsPositive : UINT := 100;
+  CalibrationPhase1_MoveMicrostepsNegative : UDINT := 12800;
+  CalibrationPhase2_MoveMicrostepsPositive : UDINT := 100;
   
-  Calibration_SetCounter : UINT := 20000;
-  MaxMicrostepsToMoveWhilePositioning : UINT := 12800 / 2;
+  Calibration_SetCounter : UDINT := 20000;
+  MaxMicrostepsToMoveWhilePositioning : UDINT := 12800 / 2;
 END_VAR
 
 VAR_OUTPUT CONSTANT // Unlikely/impossible to be changed
@@ -68,6 +68,24 @@ END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
+    <Property Name="CalibrationPhase1Position" Id="{153cea2e-b2ab-0e3f-2986-6739d1ed4f31}">
+      <Declaration><![CDATA[PROPERTY CalibrationPhase1Position : UDINT]]></Declaration>
+      <Get Name="Get" Id="{2f061a1e-1bdb-07d4-2c8e-b9b81849241e}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CalibrationPhase1Position := Calibration_SetCounter - CalibrationPhase1_MoveMicrostepsNegative;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="CalibrationPhase2Position" Id="{822a9e53-7ae7-09bf-063c-eda683fa147a}">
+      <Declaration><![CDATA[PROPERTY CalibrationPhase2Position : UDINT]]></Declaration>
+      <Get Name="Get" Id="{f733ff28-81b4-038c-1d61-6ef0c675a7f5}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CalibrationPhase2Position := CalibrationPhase1Position + CalibrationPhase2_MoveMicrostepsPositive;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Method Name="Reset" Id="{c807cdc0-581e-06e8-3c03-29d8a59756be}">
       <Declaration><![CDATA[METHOD Reset
 ]]></Declaration>

@@ -225,6 +225,15 @@ SUPER^.IsInValidState() OR
 <= _TargetWindow;]]></ST>
       </Implementation>
     </Method>
+    <Property Name="PositioningIsActive" Id="{585f6cc0-abf9-0d22-258f-b52e81bb20ed}">
+      <Declaration><![CDATA[PROPERTY PositioningIsActive : BOOL]]></Declaration>
+      <Get Name="Get" Id="{20faa405-7a4b-01bd-3386-8a936ce3cbcd}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[PositioningIsActive := _StatePositioning = Active;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Method Name="RunPositioning" Id="{0735b381-a26e-0e1b-29cb-c2dac2c35322}">
       <Declaration><![CDATA[METHOD RunPositioning
 

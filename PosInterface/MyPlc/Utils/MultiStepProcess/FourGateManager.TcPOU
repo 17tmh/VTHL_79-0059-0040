@@ -4,10 +4,10 @@
     <Declaration><![CDATA[FUNCTION_BLOCK FourGateManager EXTENDS MultiGateManager
 
 VAR
-	_Step1 : GateHelper;
-	_Step2 : GateHelper;
-	_Step3 : GateHelper;
-	_Step4 : GateHelper;
+	_Gate1 : GateHelper;
+	_Gate2 : GateHelper;
+	_Gate3 : GateHelper;
+	_Gate4 : GateHelper;
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
@@ -16,15 +16,15 @@ END_VAR]]></Declaration>
       <Declaration><![CDATA[METHOD PROTECTED EnterStateIdle
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_Step1.Timer.Reset();
-_Step2.Timer.Reset();
-_Step3.Timer.Reset();
-_Step4.Timer.Reset();
+        <ST><![CDATA[_Gate1.Timer.Reset();
+_Gate2.Timer.Reset();
+_Gate3.Timer.Reset();
+_Gate4.Timer.Reset();
 
-_Step1.CyclesWaiting := 0;
-_Step2.CyclesWaiting := 0;
-_Step3.CyclesWaiting := 0;
-_Step4.CyclesWaiting := 0;
+_Gate1.CyclesWaiting := 0;
+_Gate2.CyclesWaiting := 0;
+_Gate3.CyclesWaiting := 0;
+_Gate4.CyclesWaiting := 0;
 
 SUPER^.EnterStateIdle();]]></ST>
       </Implementation>
@@ -45,7 +45,7 @@ END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF (_State = MultiGateManagerState.Idle) OR (_State = MultiGateManagerState.Gate1Waiting) THEN
-	Result := IsTrueBeforeTimeout(Step1Requirement, _Step1);
+	Result := IsTrueBeforeTimeout(Step1Requirement, _Gate1);
 	CASE Result OF
 		_Yes:
 			_State := MultiGateManagerState.Gate1Okay;
@@ -55,7 +55,7 @@ END_VAR
 			_State := MultiGateManagerState.Gate1Waiting;		
 	END_CASE
 ELSIF (_State = MultiGateManagerState.Gate1Okay) OR (_State = MultiGateManagerState.Gate2Waiting) THEN
-	Result := IsTrueBeforeTimeout(Step2Requirement, _Step2);
+	Result := IsTrueBeforeTimeout(Step2Requirement, _Gate2);
 	CASE Result OF
 		_Yes:
 			_State := MultiGateManagerState.Gate2Okay;
@@ -65,7 +65,7 @@ ELSIF (_State = MultiGateManagerState.Gate1Okay) OR (_State = MultiGateManagerSt
 			_State := MultiGateManagerState.Gate2Waiting;		
 	END_CASE
 ELSIF (_State = MultiGateManagerState.Gate2Okay) OR (_State = MultiGateManagerState.Gate3Waiting) THEN
-	Result := IsTrueBeforeTimeout(Step3Requirement, _Step3);
+	Result := IsTrueBeforeTimeout(Step3Requirement, _Gate3);
 	CASE Result OF
 		_Yes:
 			_State := MultiGateManagerState.Gate3Okay;
@@ -75,7 +75,7 @@ ELSIF (_State = MultiGateManagerState.Gate2Okay) OR (_State = MultiGateManagerSt
 			_State := MultiGateManagerState.Gate3Waiting;		
 	END_CASE
 ELSIF (_State = MultiGateManagerState.Gate3Okay) OR (_State = MultiGateManagerState.Gate4Waiting) THEN
-	Result := IsTrueBeforeTimeout(Step4Requirement, _Step4);
+	Result := IsTrueBeforeTimeout(Step4Requirement, _Gate4);
 	CASE Result OF
 		_Yes:
 			_State := MultiGateManagerState.Gate4Okay;
@@ -93,13 +93,13 @@ END_IF
       <Get Name="Get" Id="{41a66414-a85b-03ae-2cff-aaf368ab3470}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeoutStep1 := _Step1.Timer.Timeout;]]></ST>
+          <ST><![CDATA[TimeoutStep1 := _Gate1.Timer.Timeout;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{023be904-43ba-0d4e-1762-74e61ff4328e}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_Step1.Timer.Timeout := TimeoutStep1;]]></ST>
+          <ST><![CDATA[_Gate1.Timer.Timeout := TimeoutStep1;]]></ST>
         </Implementation>
       </Set>
     </Property>
@@ -108,13 +108,13 @@ END_IF
       <Get Name="Get" Id="{6c72308b-29ad-0420-11aa-f93a48b02b27}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeoutStep1IsEnabled := _Step1.TimeoutEnabled;]]></ST>
+          <ST><![CDATA[TimeoutStep1IsEnabled := _Gate1.TimeoutEnabled;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{57abebf3-5d9c-041b-0cb9-1ab405e5d7ac}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_Step1.TimeoutEnabled := TimeoutStep1IsEnabled;]]></ST>
+          <ST><![CDATA[_Gate1.TimeoutEnabled := TimeoutStep1IsEnabled;]]></ST>
         </Implementation>
       </Set>
     </Property>
@@ -123,13 +123,13 @@ END_IF
       <Get Name="Get" Id="{f0479f2b-733f-0376-0e9a-b525bf0f337f}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeoutStep2 := _Step2.Timer.Timeout;]]></ST>
+          <ST><![CDATA[TimeoutStep2 := _Gate2.Timer.Timeout;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{e176f847-6a4b-0903-2cc7-93b8625da128}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_Step2.Timer.Timeout := TimeoutStep2;]]></ST>
+          <ST><![CDATA[_Gate2.Timer.Timeout := TimeoutStep2;]]></ST>
         </Implementation>
       </Set>
     </Property>
@@ -138,13 +138,13 @@ END_IF
       <Get Name="Get" Id="{576a8ab2-9dbc-0b50-25c2-472b458afc00}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeoutStep2IsEnabled := _Step2.TimeoutEnabled;]]></ST>
+          <ST><![CDATA[TimeoutStep2IsEnabled := _Gate2.TimeoutEnabled;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{580ea7ea-5ae9-0f42-37e5-50593f958558}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_Step2.TimeoutEnabled := TimeoutStep2IsEnabled;]]></ST>
+          <ST><![CDATA[_Gate2.TimeoutEnabled := TimeoutStep2IsEnabled;]]></ST>
         </Implementation>
       </Set>
     </Property>
@@ -153,13 +153,13 @@ END_IF
       <Get Name="Get" Id="{e5d12db1-fa89-0668-15af-d7b3528ccbbe}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeoutStep3 := _Step3.Timer.Timeout;]]></ST>
+          <ST><![CDATA[TimeoutStep3 := _Gate3.Timer.Timeout;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{201b1fdf-7ee8-00c3-3b86-7d582e31c509}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_Step3.Timer.Timeout := TimeoutStep3;]]></ST>
+          <ST><![CDATA[_Gate3.Timer.Timeout := TimeoutStep3;]]></ST>
         </Implementation>
       </Set>
     </Property>
@@ -168,13 +168,13 @@ END_IF
       <Get Name="Get" Id="{8e345ffc-dcbe-0514-3539-e1e2a6040d47}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeoutStep3IsEnabled := _Step3.TimeoutEnabled;]]></ST>
+          <ST><![CDATA[TimeoutStep3IsEnabled := _Gate3.TimeoutEnabled;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{e7a82818-4f82-0fde-3a2b-e242daae34b5}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_Step3.TimeoutEnabled := TimeoutStep3IsEnabled;]]></ST>
+          <ST><![CDATA[_Gate3.TimeoutEnabled := TimeoutStep3IsEnabled;]]></ST>
         </Implementation>
       </Set>
     </Property>
@@ -183,13 +183,13 @@ END_IF
       <Get Name="Get" Id="{22d5d441-547b-033f-1bd3-3f79422b8d07}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeoutStep4 := _Step4.Timer.Timeout;]]></ST>
+          <ST><![CDATA[TimeoutStep4 := _Gate4.Timer.Timeout;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{1a6ee4b4-4b19-0c22-0a22-d219bdc5ac9c}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_Step4.Timer.Timeout := TimeoutStep4;]]></ST>
+          <ST><![CDATA[_Gate4.Timer.Timeout := TimeoutStep4;]]></ST>
         </Implementation>
       </Set>
     </Property>
@@ -198,13 +198,13 @@ END_IF
       <Get Name="Get" Id="{b0f9c9c7-ea77-0e47-1656-86833af6ce95}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeoutStep4IsEnabled := _Step4.TimeoutEnabled;]]></ST>
+          <ST><![CDATA[TimeoutStep4IsEnabled := _Gate4.TimeoutEnabled;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{e20e8ea8-68f0-078d-1b14-4f99922679e0}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_Step4.TimeoutEnabled := TimeoutStep4IsEnabled;]]></ST>
+          <ST><![CDATA[_Gate4.TimeoutEnabled := TimeoutStep4IsEnabled;]]></ST>
         </Implementation>
       </Set>
     </Property>

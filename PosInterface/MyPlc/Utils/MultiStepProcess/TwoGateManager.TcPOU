@@ -4,8 +4,8 @@
     <Declaration><![CDATA[FUNCTION_BLOCK TwoGateManager EXTENDS MultiGateManager
 
 VAR
-	_Step1 : GateHelper;
-	_Step2 : GateHelper;
+	_Gate1 : GateHelper;
+	_Gate2 : GateHelper;
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
@@ -14,11 +14,11 @@ END_VAR]]></Declaration>
       <Declaration><![CDATA[METHOD PROTECTED EnterStateIdle
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_Step1.Timer.Reset();
-_Step2.Timer.Reset();
+        <ST><![CDATA[_Gate1.Timer.Reset();
+_Gate2.Timer.Reset();
 
-_Step1.CyclesWaiting := 0;
-_Step2.CyclesWaiting := 0;
+_Gate1.CyclesWaiting := 0;
+_Gate2.CyclesWaiting := 0;
 
 SUPER^.EnterStateIdle();]]></ST>
       </Implementation>
@@ -37,7 +37,7 @@ END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF (_State = MultiGateManagerState.Idle) OR (_State = MultiGateManagerState.Gate1Waiting) THEN
-	Result := IsTrueBeforeTimeout(Step1Requirement, _Step1);
+	Result := IsTrueBeforeTimeout(Step1Requirement, _Gate1);
 	CASE Result OF
 		_Yes:
 			_State := MultiGateManagerState.Gate1Okay;
@@ -47,7 +47,7 @@ END_VAR
 			_State := MultiGateManagerState.Gate1Waiting;	
 	END_CASE
 ELSIF (_State = MultiGateManagerState.Gate1Okay) OR (_State = MultiGateManagerState.Gate2Waiting) THEN
-	Result := IsTrueBeforeTimeout(Step2Requirement, _Step2);
+	Result := IsTrueBeforeTimeout(Step2Requirement, _Gate2);
 	CASE Result OF
 		_Yes:
 			_State := MultiGateManagerState.Gate2Okay;
@@ -65,13 +65,13 @@ END_IF
       <Get Name="Get" Id="{152a9a88-c356-0dd1-221d-b00f17dd2268}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeoutStep1 := _Step1.Timer.Timeout;]]></ST>
+          <ST><![CDATA[TimeoutStep1 := _Gate1.Timer.Timeout;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{641dd8e0-135e-0491-2a9e-5a5d6b480f0c}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_Step1.Timer.Timeout := TimeoutStep1;]]></ST>
+          <ST><![CDATA[_Gate1.Timer.Timeout := TimeoutStep1;]]></ST>
         </Implementation>
       </Set>
     </Property>
@@ -80,13 +80,13 @@ END_IF
       <Get Name="Get" Id="{45e426d3-5c55-0fc4-307a-70a2cdb9df23}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeoutStep1IsEnabled := _Step1.TimeoutEnabled;]]></ST>
+          <ST><![CDATA[TimeoutStep1IsEnabled := _Gate1.TimeoutEnabled;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{6a3745b0-deb3-0668-393a-edaddf2e3fee}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_Step1.TimeoutEnabled := TimeoutStep1IsEnabled;]]></ST>
+          <ST><![CDATA[_Gate1.TimeoutEnabled := TimeoutStep1IsEnabled;]]></ST>
         </Implementation>
       </Set>
     </Property>
@@ -95,13 +95,13 @@ END_IF
       <Get Name="Get" Id="{11d56ce3-b50a-0d28-2342-5396444c75c3}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeoutStep2 := _Step2.Timer.Timeout;]]></ST>
+          <ST><![CDATA[TimeoutStep2 := _Gate2.Timer.Timeout;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{6d3485d7-1961-0aec-2674-945ab35bbfff}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_Step2.Timer.Timeout := TimeoutStep2;]]></ST>
+          <ST><![CDATA[_Gate2.Timer.Timeout := TimeoutStep2;]]></ST>
         </Implementation>
       </Set>
     </Property>
@@ -110,13 +110,13 @@ END_IF
       <Get Name="Get" Id="{a2400241-8880-04d2-020f-b063bed3e965}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeoutStep2IsEnabled := _Step2.TimeoutEnabled;]]></ST>
+          <ST><![CDATA[TimeoutStep2IsEnabled := _Gate2.TimeoutEnabled;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{0c1cd2ae-5eee-0f33-2407-2411bab4c3f6}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_Step2.TimeoutEnabled := TimeoutStep2IsEnabled;]]></ST>
+          <ST><![CDATA[_Gate2.TimeoutEnabled := TimeoutStep2IsEnabled;]]></ST>
         </Implementation>
       </Set>
     </Property>

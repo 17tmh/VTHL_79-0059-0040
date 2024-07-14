@@ -171,6 +171,7 @@ Globals._Assert.IsTrue(_StTorqueHandler.IsInValidState());
 				_ParameterHandler.WriteCoeParameters(_StCoeAccessor);
 				IF _ParameterHandler.WriteCoeParametersDone THEN
 					_InitManager.Activate();
+					_State := ThrottleControllerState.ReadyForCalibration;
 				END_IF
 		END_CASE
 		

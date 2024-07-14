@@ -86,7 +86,7 @@ _State := StepperTerminalControllerState.Injected;
       </Implementation>
     </Method>
     <Method Name="IsInValidState" Id="{6dc8c1de-4498-0832-1aef-b19521e60f50}">
-      <Declaration><![CDATA[METHOD PROTECTED IsInValidState : BOOL]]></Declaration>
+      <Declaration><![CDATA[METHOD IsInValidState : BOOL]]></Declaration>
       <Implementation>
         <ST><![CDATA[IsInValidState := 
 (_State = StepperTerminalControllerState.Undefined) OR

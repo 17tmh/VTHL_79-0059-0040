@@ -131,8 +131,22 @@ END_VAR]]></Declaration>
 
 
 
-UpdateOutput();]]></ST>
+UpdateOutput();
+
+HealthCheck();]]></ST>
     </Implementation>
+    <Method Name="HealthCheck" Id="{d891d5fe-65ac-0c9b-2368-8369b15a6d3d}">
+      <Declaration><![CDATA[METHOD PRIVATE HealthCheck
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[Globals._Assert.IsTrue(_StEnableHandler.IsInValidState());
+Globals._Assert.IsTrue(_StTravelCommander.IsInValidState());
+Globals._Assert.IsTrue(_StCounterHandler.IsInValidState());
+Globals._Assert.IsTrue(_StErrorHandler.IsInValidState());
+Globals._Assert.IsTrue(_StTorqueHandler.IsInValidState());
+]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="Init" Id="{7a22a1ba-4d34-0b6f-12b2-26a15563ae11}">
       <Declaration><![CDATA[METHOD PRIVATE Init]]></Declaration>
       <Implementation>

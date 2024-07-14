@@ -206,7 +206,7 @@ _StepperTerminal := StepperTerminal;
       </Implementation>
     </Method>
     <Method Name="IsInValidState" Id="{6e72a000-1fa1-0270-1a86-66a57af71a78}">
-      <Declaration><![CDATA[METHOD PROTECTED IsInValidState : BOOL]]></Declaration>
+      <Declaration><![CDATA[METHOD IsInValidState : BOOL]]></Declaration>
       <Implementation>
         <ST><![CDATA[IsInValidState :=
 SUPER^.IsInValidState() OR

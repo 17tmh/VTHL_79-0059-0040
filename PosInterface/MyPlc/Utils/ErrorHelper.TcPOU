@@ -21,7 +21,8 @@ END_VAR]]></Declaration>
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_HasError := FALSE;
-_Error.ModuleError := ErrorNone;
+_Error.ModuleErrorId := ErrorNone.Id;
+_Error.ModuleErrorMessage := ErrorNone.Message;
 _Error.SubmoduleError := 0;]]></ST>
       </Implementation>
     </Method>
@@ -42,9 +43,9 @@ VAR_INPUT
 END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF Error^.HasManagedId AND Error^.SubmoduleError <> 0 THEN
-	GetManagedErrorIdRecursion := Error^.ModuleError.Id + THIS^.GetManagedErrorIdRecursion(Error^.SubmoduleError);
+	GetManagedErrorIdRecursion := Error^.ModuleErrorId + THIS^.GetManagedErrorIdRecursion(Error^.SubmoduleError);
 ELSIF Error^.HasManagedId THEN
-	GetManagedErrorIdRecursion := Error^.ModuleError.Id;
+	GetManagedErrorIdRecursion := Error^.ModuleErrorId;
 ELSE
 	GetManagedErrorIdRecursion := 0;
 END_IF
@@ -61,6 +62,7 @@ END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_Error.HasManagedId := HasManagedErrorId;
+
 _ErrorIdOffset := ErrorIdOffset;
 _ErrorIdBitShiftLeft := ErrorIdBitShiftLeft;
 
@@ -94,8 +96,8 @@ END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[_HasError := TRUE;
 
-_Error.ModuleError.Id := SHL(_ErrorIdOffset + ModuleError.Id, _ErrorIdBitShiftLeft);
-_Error.ModuleError.Message := ModuleError.Message;
+_Error.ModuleErrorId := SHL(_ErrorIdOffset + ModuleError.Id, _ErrorIdBitShiftLeft);
+_Error.ModuleErrorMessage := ModuleError.Message;
 
 IF SubmoduleError <> 0 THEN
 	_Error.SubmoduleError := SubmoduleError;

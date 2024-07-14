@@ -14,7 +14,7 @@ END_VAR]]></Declaration>
       <ST><![CDATA[GetManagedErrorIdIteration := 0;
 
 IF Error.HasManagedId THEN
-	GetManagedErrorIdIteration := Error.ModuleError.Id;
+	GetManagedErrorIdIteration := Error.ModuleErrorId;
 ELSE
 	RETURN;
 END_IF
@@ -23,7 +23,7 @@ _ErrorTmp := Error.SubmoduleError;
 
 WHILE _ErrorTmp <> 0 DO
 	IF _ErrorTmp^.HasManagedId THEN
-		GetManagedErrorIdIteration := GetManagedErrorIdIteration + _ErrorTmp^.ModuleError.Id;
+		GetManagedErrorIdIteration := GetManagedErrorIdIteration + _ErrorTmp^.ModuleErrorId;
 	ELSE
 		RETURN;
 	END_IF

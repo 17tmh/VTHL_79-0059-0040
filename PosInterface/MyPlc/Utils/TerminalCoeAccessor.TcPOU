@@ -22,8 +22,8 @@ VAR_OUTPUT
 END_VAR
 
 VAR
-	_ErrorCoESdoWriterError : ErrorFull := (ModuleError := (Message := 'Error ID from FB_EcCoESdoWrite'));
-	_ErrorCoESdoReaderError : ErrorFull := (ModuleError := (Message := 'Error ID from FB_EcCoeSdoRead'));
+	_ErrorCoESdoWriterError : ErrorFull := (ModuleErrorMessage := 'Error ID from FB_EcCoESdoWrite');
+	_ErrorCoESdoReaderError : ErrorFull := (ModuleErrorMessage := 'Error ID from FB_EcCoeSdoRead');
 END_VAR
 
 VAR CONSTANT
@@ -155,8 +155,8 @@ _BufferUint := 0;
 _BufferByte := 0;
 _BufferUdint := 0;
 
-_ErrorCoESdoWriterError.ModuleError.Id := 0;
-_ErrorCoESdoReaderError.ModuleError.Id := 0;
+_ErrorCoESdoWriterError.ModuleErrorId := 0;
+_ErrorCoESdoReaderError.ModuleErrorId := 0;
 
 _ErrorHelper.ClearError();
 Error := _ErrorHelper.Error;
@@ -215,7 +215,7 @@ END_VAR]]></Declaration>
 		_CoESdoReader(bExecute := TRUE);
 		IF NOT _CoESdoReader.bBusy THEN
 			IF _CoESdoReader.bError THEN
-				_ErrorCoESdoReaderError.ModuleError.Id := _CoESdoReader.nErrId;
+				_ErrorCoESdoReaderError.ModuleErrorId := _CoESdoReader.nErrId;
 				EnterStateError(_ErrorReadingFailed, ADR(_ErrorCoESdoReaderError));
 			ELSE
 				EnterStateDone();
@@ -317,7 +317,7 @@ END_VAR]]></Declaration>
 		_CoESdoWriter(bExecute := TRUE);
 		IF NOT _CoESdoWriter.bBusy THEN
 			IF _CoESdoWriter.bError THEN
-				_ErrorCoESdoWriterError.ModuleError.Id := _CoESdoWriter.nErrId;
+				_ErrorCoESdoWriterError.ModuleErrorId := _CoESdoWriter.nErrId;
 				EnterStateError(_ErrorWritingFailed, ADR(_ErrorCoESdoWriterError));
 			ELSE
 				EnterStateDone();

@@ -141,7 +141,7 @@ UpdateOutput();
 HealthCheck();]]></ST>
     </Implementation>
     <Method Name="Calibrate" Id="{b7f91b6d-523e-0fb1-0bb3-383a77c36a45}">
-      <Declaration><![CDATA[METHOD Calibrate
+      <Declaration><![CDATA[METHOD PRIVATE Calibrate
 // 1: Enable
 // 2: SetCalibrated
 // 3: SetCounter
@@ -377,7 +377,7 @@ END_IF
       </Implementation>
     </Method>
     <Method Name="Run" Id="{b9947750-5084-09be-37e6-0b33165b83a3}">
-      <Declaration><![CDATA[METHOD Run
+      <Declaration><![CDATA[METHOD PRIVATE Run
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF
@@ -394,7 +394,7 @@ END_CASE
       </Implementation>
     </Method>
     <Method Name="Stop" Id="{9e7c4fb6-8deb-086c-01f6-f2f2b5d4b8d3}">
-      <Declaration><![CDATA[METHOD Stop
+      <Declaration><![CDATA[METHOD PRIVATE Stop
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _State OF

@@ -4,6 +4,12 @@
     <Declaration><![CDATA[FUNCTION_BLOCK ThrottleController
 
 VAR_INPUT
+	StepperTerminal : IStepperTerminalAccessFull;
+	StepperTerminalEthercatMasterNetId : T_AmsNetId;
+	StepperTerminalEthercatSlaveAddress : UINT;
+END_VAR
+
+VAR_INPUT
 	Init : BOOL;
 	Reset : BOOL;
 	Calibrate : BOOL;
@@ -99,7 +105,8 @@ END_VAR]]></Declaration>
       <ST><![CDATA[CASE _State OF
 
 	ThrottleControllerState.Undefined:
-		;
+		Inject(StepperTerminal, StepperTerminalEthercatMasterNetId, StepperTerminalEthercatSlaveAddress);
+		_State := ThrottleControllerState.Injected;
 		
 	ThrottleControllerState.Injected:
 		IF Init THEN
@@ -110,97 +117,6 @@ END_VAR]]></Declaration>
 END_CASE
 
 
-//IF Reset THEN
-//	IF _StErrorHandler.CanResetTerminal THEN
-//		_StErrorHandler.ResetTerminal();
-//	ELSIF _StErrorHandler.State = StepperTerminalControllerState.DoneResetTerminal THEN
-//		_StErrorHandler.Acknowledge();
-//		Reset := FALSE;
-//	END_IF
-//END_IF
-
-//IF SetMaxCurrent THEN
-//	IF _StCoeAccessor.CanWrite THEN
-//		_StCoeAccessor.WriteUint(16#8010, 16#01, MaxCurrent);
-//	ELSIF _StCoeAccessor.State = TerminalCoeAccessorState.Done THEN
-//		_StCoeAccessor.Acknowledge();
-//		SetMaxCurrent := FALSE;
-//	END_IF
-//END_IF
-
-//IF SetReducedCurrent THEN
-//	IF _StCoeAccessor.CanWrite THEN
-//		_StCoeAccessor.WriteUint(16#8010, 16#02, ReducedCurrent);
-//	ELSIF _StCoeAccessor.State = TerminalCoeAccessorState.Done THEN
-//		_StCoeAccessor.Acknowledge();
-//		SetReducedCurrent := FALSE;
-//	END_IF
-//END_IF
-
-
-//IF Enable THEN
-//	_StEnableHandler.Enable();
-//	CASE _StEnableHandler.State OF
-//		StepperTerminalControllerState.DoneEnable:
-//			_StEnableHandler.Acknowledge();
-//			Enable := FALSE;
-//	END_CASE
-//END_IF
-
-//IF Disable THEN
-//	_StEnableHandler.Disable();
-//	CASE _StEnableHandler.State OF
-//		StepperTerminalControllerState.DoneDisable:
-//			_StEnableHandler.Acknowledge();
-//			Disable := FALSE;
-//	END_CASE
-//END_IF
-
-//IF SetCounter THEN
-//	IF _StCounterHandler.CanSetCounter THEN
-//		_StCounterHandler.SetCounter(Counter);
-//	END_IF
-	
-//	IF _StCounterHandler.State = StepperTerminalControllerState.DoneSetCounter THEN
-//		_StCounterHandler.Acknowledge();
-//		SetCounter := FALSE;
-//	END_IF
-	
-//END_IF
-
-//IF SetCalibrated THEN
-//	IF _StTravelCommander.CanSetCalibrated THEN
-//		_StTravelCommander.SetCalibrated();
-//	ELSIF _StTravelCommander.State = StepperTerminalControllerState.DoneSetCalibrated THEN
-//		_StTravelCommander.Acknowledge();
-//		SetCalibrated := FALSE;
-//	END_IF
-//END_IF
-
-//IF ClearCalibrated THEN
-//	IF _StTravelCommander.CanClearCalibrated THEN
-//		_StTravelCommander.ClearCalibrated();
-//	ELSIF _StTravelCommander.State = StepperTerminalControllerState.DoneClearCalibrated THEN
-//		_StTravelCommander.Acknowledge();
-//		ClearCalibrated := FALSE;
-//	END_IF
-//END_IF
-
-//_RunRising(CLK := Run);
-//_RunFalling(CLK := Run);
-
-//IF _RunRising.Q THEN
-//	_StTravelCommander.StartPositioning();
-//ELSIF _RunFalling.Q THEN
-//	_StTravelCommander.StopPositioning();
-//ELSIF Run THEN
-//	_StTravelCommander.RunPositioning(Pos, Vel, Acc);
-//END_IF
-
-//IF ResetTravelCommander THEN
-//	_StTravelCommander.Reset();
-//	ResetTravelCommander := FALSE;
-//END_IF
 
 UpdateOutput();]]></ST>
     </Implementation>
@@ -244,7 +160,7 @@ _ErrorHelperNew.Init(TRUE,
       </Implementation>
     </Method>
     <Method Name="Inject" Id="{73d5404b-5155-0ef8-2cd7-50d1e264a048}">
-      <Declaration><![CDATA[METHOD Inject
+      <Declaration><![CDATA[METHOD PRIVATE Inject
 
 VAR_INPUT
 	StepperTerminal : IStepperTerminalAccessFull;
@@ -255,23 +171,18 @@ END_VAR
       <Implementation>
         <ST><![CDATA[Globals._Assert.IsTrue(IsUndefined());
 
-IF IsUndefined() THEN
-	Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
+Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
 
-	_StepperTerminal := StepperTerminal;
+_StepperTerminal := StepperTerminal;
 
-	_StEnableHandler.Inject(StepperTerminal := _StepperTerminal);
-	_StTravelCommander.Inject(StepperTerminal := _StepperTerminal);
-	_StCounterHandler.Inject(StepperTerminal := _StepperTerminal);
-	_StErrorHandler.Inject(StepperTerminal := _StepperTerminal);
-	_StTorqueHandler.Inject(StepperTerminal := _StepperTerminal);
+_StEnableHandler.Inject(StepperTerminal := _StepperTerminal);
+_StTravelCommander.Inject(StepperTerminal := _StepperTerminal);
+_StCounterHandler.Inject(StepperTerminal := _StepperTerminal);
+_StErrorHandler.Inject(StepperTerminal := _StepperTerminal);
+_StTorqueHandler.Inject(StepperTerminal := _StepperTerminal);
 
-	_StepperTerminalEthercatMasterNetId := StepperTerminalEthercatMasterNetId;
-	_StepperTerminalEthercatSlaveAddress := StepperTerminalEthercatSlaveAddress;
-	
-	_State := ThrottleControllerState.Injected;
-END_IF
-
+_StepperTerminalEthercatMasterNetId := StepperTerminalEthercatMasterNetId;
+_StepperTerminalEthercatSlaveAddress := StepperTerminalEthercatSlaveAddress;
 ]]></ST>
       </Implementation>
     </Method>

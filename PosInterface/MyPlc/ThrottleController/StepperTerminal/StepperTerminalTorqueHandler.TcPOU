@@ -5,8 +5,8 @@
 
 VAR
 	_StepperTerminal : IStepperTerminalAccessTorqueHandler;
-    _ReduceManager : TwoGateManager;
-	_UseDefaultManager : TwoGateManager;
+    _ReduceManager : OneGateManager;
+	_UseDefaultManager : OneGateManager;
 END_VAR
 
 VAR CONSTANT
@@ -101,11 +101,11 @@ _ErrorHelper.Init(HasManagedErrorId, ErrorIdOffset, ErrorIdBitShiftLeft);
 	
 _StepperTerminal.ReduceTorque := FALSE;
 
-_ReduceManager.TimeoutGate1 := Globals.TimeZero;
-_ReduceManager.TimeoutGate2 := Globals.Time1Second;
-		
-_UseDefaultManager.TimeoutGate1 := Globals.TimeZero;
-_UseDefaultManager.TimeoutGate2 := Globals.Time1Second;
+_ReduceManager.UseStartedState := TRUE;
+_ReduceManager.TimeoutGate1 := Globals.Time1Second;
+
+_UseDefaultManager.UseStartedState := TRUE;		
+_UseDefaultManager.TimeoutGate1 := Globals.Time1Second;
 		
 EnterStateIdle();
 
@@ -140,14 +140,15 @@ END_VAR]]></Declaration>
 
 	StepperTerminalControllerState.BusyReduce:
 
-		_ReduceManager.Run(TRUE, _StepperTerminal.HasTorqueReduced);
+		_ReduceManager.Run(_StepperTerminal.HasTorqueReduced);
 		
 		CASE _ReduceManager.State OF
-			MultiGateManagerState.Gate1Okay:
+			
+			MultiGateManagerState.Started:
 				_StepperTerminal.ReduceTorque := TRUE;
-			MultiGateManagerState.Gate2Okay:
+			MultiGateManagerState.Gate1Okay:
 				_State := StepperTerminalControllerState.DoneReduce;
-			MultiGateManagerState.Gate2Timeout:
+			MultiGateManagerState.Gate1Timeout:
 				EnterStateError(_ErrorFailedReduce);
 		END_CASE
 	
@@ -168,14 +169,14 @@ END_VAR]]></Declaration>
 
 	StepperTerminalControllerState.BusyUseDefault:
 
-		_UseDefaultManager.Run(TRUE, NOT _StepperTerminal.HasTorqueReduced);
+		_UseDefaultManager.Run(NOT _StepperTerminal.HasTorqueReduced);
 		
 		CASE _UseDefaultManager.State OF
-			MultiGateManagerState.Gate1Okay:
+			MultiGateManagerState.Started:
 				_StepperTerminal.ReduceTorque := FALSE;
-			MultiGateManagerState.Gate2Okay:
+			MultiGateManagerState.Gate1Okay:
 				_State := StepperTerminalControllerState.DoneUseDefault;
-			MultiGateManagerState.Gate2Timeout:
+			MultiGateManagerState.Gate1Timeout:
 				EnterStateError(_ErrorFailedUseDefault);
 		END_CASE
 	

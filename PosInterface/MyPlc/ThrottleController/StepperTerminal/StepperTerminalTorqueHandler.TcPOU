@@ -101,11 +101,11 @@ _ErrorHelper.Init(HasManagedErrorId, ErrorIdOffset, ErrorIdBitShiftLeft);
 	
 _StepperTerminal.ReduceTorque := FALSE;
 
-_ReduceProcess.TimeoutStep1 := Globals.TimeZero;
-_ReduceProcess.TimeoutStep2 := Globals.Time1Second;
+_ReduceProcess.TimeoutGate1 := Globals.TimeZero;
+_ReduceProcess.TimeoutGate2 := Globals.Time1Second;
 		
-_UseDefaultProcess.TimeoutStep1 := Globals.TimeZero;
-_UseDefaultProcess.TimeoutStep2 := Globals.Time1Second;
+_UseDefaultProcess.TimeoutGate1 := Globals.TimeZero;
+_UseDefaultProcess.TimeoutGate2 := Globals.Time1Second;
 		
 EnterStateIdle();
 

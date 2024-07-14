@@ -142,11 +142,11 @@ _ErrorHelper.Init(HasManagedErrorId, ErrorIdOffset, ErrorIdBitShiftLeft);
 
 _StepperTerminal.Enable := FALSE;
 
-_EnableProcess.TimeoutStep1 := Globals.TimeZero;
-_EnableProcess.TimeoutStep2 := Globals.Time1Second;
+_EnableProcess.TimeoutGate1 := Globals.TimeZero;
+_EnableProcess.TimeoutGate2 := Globals.Time1Second;
 
-_DisableProcess.TimeoutStep1 := Globals.TimeZero;
-_DisableProcess.TimeoutStep2 := Globals.Time1Second;
+_DisableProcess.TimeoutGate1 := Globals.TimeZero;
+_DisableProcess.TimeoutGate2 := Globals.Time1Second;
 
 EnterStateIdle();
 ]]></ST>

@@ -60,63 +60,63 @@ END_IF
 ]]></ST>
       </Implementation>
     </Method>
-    <Property Name="TimeoutStep1" Id="{4c535b0c-2ae3-086e-2867-a24a8e7e623d}">
-      <Declaration><![CDATA[PROPERTY TimeoutStep1 : TIME]]></Declaration>
+    <Property Name="TimeoutGate1" Id="{4c535b0c-2ae3-086e-2867-a24a8e7e623d}">
+      <Declaration><![CDATA[PROPERTY TimeoutGate1 : TIME]]></Declaration>
       <Get Name="Get" Id="{152a9a88-c356-0dd1-221d-b00f17dd2268}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeoutStep1 := _Gate1.Timer.Timeout;]]></ST>
+          <ST><![CDATA[TimeoutGate1 := _Gate1.Timer.Timeout;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{641dd8e0-135e-0491-2a9e-5a5d6b480f0c}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_Gate1.Timer.Timeout := TimeoutStep1;]]></ST>
+          <ST><![CDATA[_Gate1.Timer.Timeout := TimeoutGate1;]]></ST>
         </Implementation>
       </Set>
     </Property>
-    <Property Name="TimeoutStep1IsEnabled" Id="{745b06da-832d-0a5b-16c6-9a5de5bb5462}">
-      <Declaration><![CDATA[PROPERTY TimeoutStep1IsEnabled : BOOL]]></Declaration>
+    <Property Name="TimeoutGate1IsEnabled" Id="{745b06da-832d-0a5b-16c6-9a5de5bb5462}">
+      <Declaration><![CDATA[PROPERTY TimeoutGate1IsEnabled : BOOL]]></Declaration>
       <Get Name="Get" Id="{45e426d3-5c55-0fc4-307a-70a2cdb9df23}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeoutStep1IsEnabled := _Gate1.TimeoutEnabled;]]></ST>
+          <ST><![CDATA[TimeoutGate1IsEnabled := _Gate1.TimeoutEnabled;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{6a3745b0-deb3-0668-393a-edaddf2e3fee}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_Gate1.TimeoutEnabled := TimeoutStep1IsEnabled;]]></ST>
+          <ST><![CDATA[_Gate1.TimeoutEnabled := TimeoutGate1IsEnabled;]]></ST>
         </Implementation>
       </Set>
     </Property>
-    <Property Name="TimeoutStep2" Id="{5cad659c-6391-072d-0600-12c722a8f4b2}">
-      <Declaration><![CDATA[PROPERTY TimeoutStep2 : TIME]]></Declaration>
+    <Property Name="TimeoutGate2" Id="{5cad659c-6391-072d-0600-12c722a8f4b2}">
+      <Declaration><![CDATA[PROPERTY TimeoutGate2 : TIME]]></Declaration>
       <Get Name="Get" Id="{11d56ce3-b50a-0d28-2342-5396444c75c3}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeoutStep2 := _Gate2.Timer.Timeout;]]></ST>
+          <ST><![CDATA[TimeoutGate2 := _Gate2.Timer.Timeout;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{6d3485d7-1961-0aec-2674-945ab35bbfff}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_Gate2.Timer.Timeout := TimeoutStep2;]]></ST>
+          <ST><![CDATA[_Gate2.Timer.Timeout := TimeoutGate2;]]></ST>
         </Implementation>
       </Set>
     </Property>
-    <Property Name="TimeoutStep2IsEnabled" Id="{091715ad-6314-0dae-250a-18f94fd1d131}">
-      <Declaration><![CDATA[PROPERTY TimeoutStep2IsEnabled : BOOL]]></Declaration>
+    <Property Name="TimeoutGate2IsEnabled" Id="{091715ad-6314-0dae-250a-18f94fd1d131}">
+      <Declaration><![CDATA[PROPERTY TimeoutGate2IsEnabled : BOOL]]></Declaration>
       <Get Name="Get" Id="{a2400241-8880-04d2-020f-b063bed3e965}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[TimeoutStep2IsEnabled := _Gate2.TimeoutEnabled;]]></ST>
+          <ST><![CDATA[TimeoutGate2IsEnabled := _Gate2.TimeoutEnabled;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{0c1cd2ae-5eee-0f33-2407-2411bab4c3f6}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_Gate2.TimeoutEnabled := TimeoutStep2IsEnabled;]]></ST>
+          <ST><![CDATA[_Gate2.TimeoutEnabled := TimeoutGate2IsEnabled;]]></ST>
         </Implementation>
       </Set>
     </Property>

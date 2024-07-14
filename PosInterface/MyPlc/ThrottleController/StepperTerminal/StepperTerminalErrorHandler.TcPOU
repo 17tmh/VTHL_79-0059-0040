@@ -77,8 +77,8 @@ END_VAR]]></Declaration>
 
 _ErrorHelper.Init(HasManagedErrorId, ErrorIdOffset, ErrorIdBitShiftLeft);
 
-_ResetProcess.TimeoutStep1 := Globals.TimeZero;
-_ResetProcess.TimeoutStep2 := Globals.Time1Second;
+_ResetProcess.TimeoutGate1 := Globals.TimeZero;
+_ResetProcess.TimeoutGate2 := Globals.Time1Second;
 		
 EnterStateIdle();]]></ST>
       </Implementation>

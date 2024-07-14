@@ -97,6 +97,7 @@ END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[UpdateInput();
 
+Main();
 
 UpdateOutput();
 
@@ -226,12 +227,67 @@ HealthCheck();]]></ST>
 END_CASE]]></ST>
       </Implementation>
     </Method>
+    <Property Name="CanCalibrate" Id="{d01f9d92-9c1a-0e81-1934-28c4bb659056}">
+      <Declaration><![CDATA[PROPERTY PRIVATE CanCalibrate : BOOL]]></Declaration>
+      <Get Name="Get" Id="{2c469692-8251-0a2e-1fc7-fd4d907a95e7}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanCalibrate := (State = ThrottleControllerState.ReadyForCalibration) OR (State = ThrottleControllerState.Calibrating);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="CanInit" Id="{6144d58c-1bf6-015f-01f1-ae0548d0f383}">
+      <Declaration><![CDATA[PROPERTY PRIVATE CanInit : BOOL]]></Declaration>
+      <Get Name="Get" Id="{17c8bd98-6f59-0c02-1446-9ec096008ce0}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanInit := (State = ThrottleControllerState.Idle) OR (State = ThrottleControllerState.Initializing);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="CanReset" Id="{4c6bc28b-15e8-0e7f-2259-7f0477a6afa0}">
+      <Declaration><![CDATA[PROPERTY PRIVATE CanReset : BOOL]]></Declaration>
+      <Get Name="Get" Id="{d723d19c-36de-0b76-1839-555658f4714b}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanReset := (State = ThrottleControllerState.Error);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="CanRun" Id="{08171862-4066-01ff-2674-96a0293ffadf}">
+      <Declaration><![CDATA[PROPERTY PRIVATE CanRun : BOOL]]></Declaration>
+      <Get Name="Get" Id="{95023924-d772-09cf-3f68-dda0ada00dfe}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanRun := (State = ThrottleControllerState.Ready) OR (State = ThrottleControllerState.Positioning);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="CanStop" Id="{df05f191-ff24-0452-15c4-449f928c36e8}">
+      <Declaration><![CDATA[PROPERTY PRIVATE CanStop : BOOL]]></Declaration>
+      <Get Name="Get" Id="{39df3e53-1fe6-0510-3625-66ab99a843a0}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanStop := (State = ThrottleControllerState.Positioning);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Method Name="EnterStateError" Id="{474bafb0-ebed-0ef1-3305-ea2bb4da2f9e}">
+      <Declaration><![CDATA[METHOD EnterStateError : BOOL
+
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="EnterStateIdle" Id="{69aaf42f-e30b-073b-3001-8a99ccd5d710}">
       <Declaration><![CDATA[METHOD EnterStateIdle : BOOL
 
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[InitStepperTerminalModules();
+        <ST><![CDATA[Globals._Assert.IsTrue(NOT IsUndefined());
+
+InitStepperTerminalModules();
 
 _ErrorHelper.Init(TRUE,
 				  _ParameterHandler.ErrorId_ThrottleController_Offset,
@@ -343,6 +399,7 @@ IF IsUndefined() THEN
 	_StepperTerminalEthercatMasterNetId := StepperTerminalEthercatMasterNetId;
 	_StepperTerminalEthercatSlaveAddress := StepperTerminalEthercatSlaveAddress;
 
+	State := ThrottleControllerState.Idle;
 	EnterStateIdle();
 END_IF
 
@@ -355,6 +412,22 @@ END_IF
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IsUndefined := State = ThrottleControllerState.Undefined;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Main" Id="{9c030a66-f002-0b69-3787-31b13e352917}">
+      <Declaration><![CDATA[METHOD PRIVATE Main
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF ResetHardInput.HasRisingEdge THEN
+	EnterStateIdle();
+	RETURN;
+END_IF
+
+
+
+
+
+]]></ST>
       </Implementation>
     </Method>
     <Method Name="Run" Id="{b9947750-5084-09be-37e6-0b33165b83a3}">

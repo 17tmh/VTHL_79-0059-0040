@@ -36,7 +36,11 @@ VAR
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[IF (_State = MultiGateManagerState.Idle) OR (_State = MultiGateManagerState.Gate1Waiting) THEN
+        <ST><![CDATA[IF HandledStartedState() THEN
+	RETURN;
+END_IF
+
+IF (_State = _RunFromThisState) OR (_State = MultiGateManagerState.Gate1Waiting) THEN
 	Result := IsTrueBeforeTimeout(Step1Requirement, _Gate1);
 	CASE Result OF
 		_Yes:

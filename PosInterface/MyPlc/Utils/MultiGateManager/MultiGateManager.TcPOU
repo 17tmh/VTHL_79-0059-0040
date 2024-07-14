@@ -5,7 +5,9 @@
 
 VAR
 	_State : MultiGateManagerState;
+	
 	_UseStartedState : BOOL := FALSE;
+	_RunFromThisState : MultiGateManagerState := MultiGateManagerState.Idle;
 END_VAR
 
 VAR CONSTANT
@@ -21,6 +23,19 @@ END_VAR]]></Declaration>
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_State := MultiGateManagerState.Idle;]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="HandledStartedState" Id="{f7410417-1603-0dc5-2650-b7944f0f5fb2}">
+      <Declaration><![CDATA[METHOD HandledStartedState : BOOL
+
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF _State = MultiGateManagerState.Idle AND _UseStartedState THEN
+	_State := MultiGateManagerState.Started;
+	HandledStartedState := TRUE;
+ELSE
+	HandledStartedState := FALSE;
+END_IF]]></ST>
       </Implementation>
     </Method>
     <Method Name="IsTrueBeforeTimeout" Id="{58033dce-41b9-05c2-0c7b-9fe0547f407a}">
@@ -85,7 +100,13 @@ IsTrueBeforeTimeout := _Waiting;
       <Set Name="Set" Id="{aa11a8d0-bee2-079e-360b-3a056de9735f}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_UseStartedState := UseStartedState;]]></ST>
+          <ST><![CDATA[_UseStartedState := UseStartedState;
+
+if _UseStartedState then
+	_RunFromThisState := MultiGateManagerState.Started;
+ELSE
+	_RunFromThisState := MultiGateManagerState.Idle;
+END_IF]]></ST>
         </Implementation>
       </Set>
     </Property>

@@ -376,6 +376,35 @@ END_IF
         <ST><![CDATA[IsUndefined := _State = ThrottleControllerState.Undefined;]]></ST>
       </Implementation>
     </Method>
+    <Method Name="Run" Id="{b9947750-5084-09be-37e6-0b33165b83a3}">
+      <Declaration><![CDATA[METHOD Run
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE _State OF
+	ThrottleControllerState.Ready:
+		_StTravelCommander.StartPositioning();
+		_State := ThrottleControllerState.Positioning;
+		
+	ThrottleControllerState.Positioning:
+		_StTravelCommander.RunPositioning(Pos,
+										  _ParameterHandler.VelocityPositioning,
+										  _ParameterHandler.AccelerationPositioning);
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Stop" Id="{9e7c4fb6-8deb-086c-01f6-f2f2b5d4b8d3}">
+      <Declaration><![CDATA[METHOD Stop
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE _State OF
+	ThrottleControllerState.Positioning:
+		_StTravelCommander.StopPositioning();
+		_State := ThrottleControllerState.Ready;
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="UpdateInput" Id="{b4aeeae4-19de-0577-2b10-543008e97e9f}">
       <Declaration><![CDATA[METHOD PRIVATE UpdateInput]]></Declaration>
       <Implementation>

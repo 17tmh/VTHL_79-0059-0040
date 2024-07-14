@@ -185,7 +185,7 @@ valign=top
       <x>684</x>
       <y>405</y>
       <w>387</w>
-      <h>126</h>
+      <h>117</h>
     </coordinates>
     <panel_attributes>Error
 -
@@ -214,13 +214,13 @@ valign=top
     <id>Relation</id>
     <coordinates>
       <x>1008</x>
-      <y>522</y>
+      <y>513</y>
       <w>108</w>
-      <h>90</h>
+      <h>99</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 In case of error</panel_attributes>
-    <additional_attributes>10.0;80.0;10.0;10.0</additional_attributes>
+    <additional_attributes>10.0;90.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>

@@ -31,7 +31,7 @@
       <w>260</w>
       <h>40</h>
     </coordinates>
-    <panel_attributes>MultiStepProcess  
+    <panel_attributes>MultiGateManager
 bg=green</panel_attributes>
     <additional_attributes/>
   </element>
@@ -86,7 +86,7 @@ Run()</panel_attributes>
       <w>100</w>
       <h>60</h>
     </coordinates>
-    <panel_attributes>Step1Waiting
+    <panel_attributes>Gate1Waiting
 -
 
 
@@ -102,7 +102,7 @@ valign=top
       <w>100</w>
       <h>60</h>
     </coordinates>
-    <panel_attributes>Step1Okay
+    <panel_attributes>Gate1Okay
 -
 
 
@@ -141,7 +141,7 @@ Run() [Loop]</panel_attributes>
       <w>100</w>
       <h>60</h>
     </coordinates>
-    <panel_attributes>Step1Timeout
+    <panel_attributes>Gate1Timeout
 -
 
 
@@ -168,7 +168,7 @@ bg=red</panel_attributes>
       <w>100</w>
       <h>60</h>
     </coordinates>
-    <panel_attributes>Step2Waiting
+    <panel_attributes>Gate2Waiting
 -
 
 
@@ -184,7 +184,7 @@ valign=top
       <w>100</w>
       <h>60</h>
     </coordinates>
-    <panel_attributes>Step2Okay
+    <panel_attributes>Gate2Okay
 -
 
 
@@ -223,7 +223,7 @@ Run() [Loop]</panel_attributes>
       <w>100</w>
       <h>60</h>
     </coordinates>
-    <panel_attributes>Step2Timeout
+    <panel_attributes>Gate2Timeout
 -
 
 

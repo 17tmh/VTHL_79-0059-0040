@@ -132,8 +132,8 @@ END_CASE
 
 UpdateOutput();]]></ST>
     </Implementation>
-    <Method Name="ExecuteInit" Id="{7a22a1ba-4d34-0b6f-12b2-26a15563ae11}">
-      <Declaration><![CDATA[METHOD ExecuteInit //todo private
+    <Method Name="Init" Id="{7a22a1ba-4d34-0b6f-12b2-26a15563ae11}">
+      <Declaration><![CDATA[METHOD Init //todo private
 VAR
 	ErrorId_Offset_StEnableHandler: INT;
 END_VAR]]></Declaration>

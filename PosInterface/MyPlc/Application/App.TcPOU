@@ -38,11 +38,7 @@ END_VAR
       <ST><![CDATA[IF IsFirstCycle THEN
 	IsFirstCycle := FALSE;
 	
-	_Blinky.Init();
-	
-
-	
-	_ThrottleController.ExecuteInit();						   
+	_Blinky.Init();				   
 	
 	_EncoderController.Init(EncoderTerminal := _EncoderTerminal_EL5101);
 	

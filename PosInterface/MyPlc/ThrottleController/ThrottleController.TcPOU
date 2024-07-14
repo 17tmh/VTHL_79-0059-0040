@@ -164,17 +164,14 @@ Globals._Assert.IsTrue(_StTorqueHandler.IsInValidState());
 				InitStepperTerminalModules();
 			2:
 				_ErrorHelper.Init(TRUE,
-				_ParameterHandler.ErrorId_ThrottleController_Offset,
-				_ParameterHandler.ErrorId_ThrottleController_BitShiftLeft);
+								  _ParameterHandler.ErrorId_ThrottleController_Offset,
+								  _ParameterHandler.ErrorId_ThrottleController_BitShiftLeft);
 			3:
 				_InitManager.Deactivate();
 				_ParameterHandler.WriteCoeParameters(_StCoeAccessor);
 				IF _ParameterHandler.WriteCoeParametersDone THEN
 					_InitManager.Activate();
 				END_IF
-			4: ;
-			5: ;
-				
 		END_CASE
 		
 		IF _StCoeAccessor.State = TerminalCoeAccessorState.Error THEN

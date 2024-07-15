@@ -319,7 +319,7 @@ StepperTerminal</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>279</x>
-      <y>783</y>
+      <y>765</y>
       <w>189</w>
       <h>36</h>
     </coordinates>
@@ -331,7 +331,7 @@ Init</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>279</x>
-      <y>837</y>
+      <y>783</y>
       <w>189</w>
       <h>36</h>
     </coordinates>
@@ -343,7 +343,7 @@ Calibrate</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>279</x>
-      <y>873</y>
+      <y>801</y>
       <w>189</w>
       <h>36</h>
     </coordinates>
@@ -355,7 +355,7 @@ Run</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>279</x>
-      <y>855</y>
+      <y>819</y>
       <w>189</w>
       <h>36</h>
     </coordinates>
@@ -367,7 +367,7 @@ Stop</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>279</x>
-      <y>801</y>
+      <y>837</y>
       <w>189</w>
       <h>36</h>
     </coordinates>
@@ -506,7 +506,7 @@ ResetHard()</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>279</x>
-      <y>819</y>
+      <y>855</y>
       <w>189</w>
       <h>36</h>
     </coordinates>

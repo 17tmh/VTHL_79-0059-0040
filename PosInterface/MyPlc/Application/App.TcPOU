@@ -25,11 +25,11 @@ VAR
 	_ThrottlePositionTarget : UDINT;
 
 	_Init : BOOL;
+	_Calibrate : BOOL;
+	_Run : BOOL;
+	_Stop : BOOL;
 	_Reset: BOOL;
 	_ResetHard: BOOL;
-	_Calibrate : BOOL;
-	_Stop : BOOL;
-	_Run : BOOL;
 END_VAR
 
 VAR
@@ -58,11 +58,11 @@ _ThrottleController(StepperTerminal := _StepperTerminal_EL7031_0030,
 					StepperTerminalEthercatSlaveAddress := _StepperTerminalEthercatSlaveAddress,
 					ThrottlePositionTarget := _ThrottlePositionTarget,
 					Init := _Init,
-					Reset := _Reset,
-					ResetHard := _ResetHard,
 					Calibrate := _Calibrate,
 					Run := _Run,
-					Stop := _Stop);
+					Stop := _Stop,
+					Reset := _Reset,
+					ResetHard := _ResetHard);
 
 _EncoderController(ResetEncoder := _ResetEncoder,
 				   StepperTerminalCounterValue := _ThrottleController.StepperTerminalCounterValue);

@@ -7,17 +7,16 @@ VAR_INPUT
 	StepperTerminal : IStepperTerminalAccessFull;
 	StepperTerminalEthercatMasterNetId : T_AmsNetId;
 	StepperTerminalEthercatSlaveAddress : UINT;
-END_VAR
+	
+	ThrottlePositionTarget : UDINT;	
 
-VAR_INPUT
 	Init : BOOL;
-	Reset : BOOL;
-	ResetHard : BOOL;
 	Calibrate : BOOL;
 	Run : BOOL;
 	Stop : BOOL;
+	Reset : BOOL;
+	ResetHard : BOOL;
 	
-	ThrottlePositionTarget : UDINT;
 END_VAR
 
 VAR

@@ -23,7 +23,10 @@ END_VAR
     <Method Name="Reset" Id="{da7f0d7f-b0e0-0076-0d84-961de87d9d52}">
       <Declaration><![CDATA[METHOD Reset]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_State := 1;]]></ST>
+        <ST><![CDATA[_State := 1;
+
+_WaitTimerShort.Reset();
+_WaitTimerLong.Reset();]]></ST>
       </Implementation>
     </Method>
     <Property Name="State" Id="{be02b9f3-f2d2-0544-2d18-9515d3e29463}">
@@ -45,6 +48,7 @@ ELSE
 END_IF
 
 IF _WaitTimerLong.HasTimeout THEN
+	_WaitTimerLong.Reset();
 	Next();
 END_IF
 
@@ -61,6 +65,7 @@ ELSE
 END_IF
 
 IF _WaitTimerShort.HasTimeout THEN
+	_WaitTimerShort.Reset();
 	Next();
 END_IF
 

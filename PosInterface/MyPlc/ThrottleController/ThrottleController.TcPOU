@@ -39,7 +39,7 @@ VAR
 END_VAR
 
 VAR
-	_InitManager : MultiStateManager;
+	_InitManager : MultiStateManagerSimple;
 	_CalibrateManager : MultiStateManagerSimple;
 END_VAR
 
@@ -244,7 +244,6 @@ END_CASE]]></ST>
 		State := ThrottleControllerState.Initializing;
 		
 	ThrottleControllerState.Initializing:
-		_InitManager.Run();
 		CASE _InitManager.State OF
 			1:
 				InitStepperTerminalModules();
@@ -252,20 +251,21 @@ END_CASE]]></ST>
 								  _ParameterHandler.ErrorId_ThrottleController_Offset,
 								  _ParameterHandler.ErrorId_ThrottleController_BitShiftLeft);
 				_ParameterHandler.InitTransformers();
+				_InitManager.Next();
 			2:
-				_InitManager.Deactivate();
 				_ParameterHandler.WriteCoeParameters(_StCoeAccessor);
 				IF _ParameterHandler.WriteCoeParametersDone THEN
-					_InitManager.Activate();
-					State := ThrottleControllerState.ReadyForCalibration;
+					_InitManager.Next();
 				END_IF
+			3:  _InitManager.WaitShort();
+			4:  State := ThrottleControllerState.ReadyForCalibration;
 		END_CASE
 		
-		IF _StCoeAccessor.State = TerminalCoeAccessorState.Error THEN
-			_ErrorHelper.SetError(_ErrorInit, ADR(_StCoeAccessor.Error));
-			State := ThrottleControllerState.Error;
-			// Enter state error where stuff is resetted
-		END_IF
+//		IF _StCoeAccessor.State = TerminalCoeAccessorState.Error THEN
+//			_ErrorHelper.SetError(_ErrorInit, ADR(_StCoeAccessor.Error));
+//			State := ThrottleControllerState.Error;
+//			// Enter state error where stuff is resetted
+//		END_IF
 END_CASE
 ]]></ST>
       </Implementation>

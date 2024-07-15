@@ -220,8 +220,7 @@ SUPER^.IsInValidState() OR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IsReallyInTargetWindow := 
-(ABS(UDINT_TO_UINT(_StepperTerminal.TargetPosition)
-   - UDINT_TO_UINT(_StepperTerminal.CounterValue)))
+ABS(UDINT_TO_DINT(_StepperTerminal.TargetPosition) - UDINT_TO_DINT(_StepperTerminal.CounterValue))
 <= _TargetWindow;]]></ST>
       </Implementation>
     </Method>

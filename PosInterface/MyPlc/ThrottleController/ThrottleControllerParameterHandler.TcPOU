@@ -45,7 +45,15 @@ VAR_OUTPUT CONSTANT // Unlikely/impossible to be changed
 	StepperTerminal_MicrostepsPerFullstep : UINT := 64;
 	
 	MicrostepsPerRotation : UINT := StepperTerminal_MotorFullsteps.Value * StepperTerminal_MicrostepsPerFullstep;
+END_VAR
 
+VAR CONSTANT
+	SpeedRange_1000FullstepsPerSecond : BYTE := 0;
+	SpeedRange_2000FullstepsPerSecond : BYTE := 1;
+	SpeedRange_4000FullstepsPerSecond : BYTE := 2;
+END_VAR
+
+VAR_OUTPUT CONSTANT
 	ErrorId_ThrottleController_Offset : UINT := 16#00000000;
 	ErrorId_ThrottleController_BitShiftLeft : BYTE := 8;
 
@@ -56,12 +64,6 @@ VAR_OUTPUT CONSTANT // Unlikely/impossible to be changed
 	ErrorId_StTorqueHandler_Offset : UINT := 16#00000050;
 	ErrorId_StCoeAccessor_Offset   : UINT := 16#00000060;
 	ErrorId_StepperTerminal_BitShiftLeft : BYTE := 0;	
-END_VAR
-
-VAR CONSTANT
-	SpeedRange_1000FullstepsPerSecond : BYTE := 0;
-	SpeedRange_2000FullstepsPerSecond : BYTE := 1;
-	SpeedRange_4000FullstepsPerSecond : BYTE := 2;
 END_VAR
 
 VAR

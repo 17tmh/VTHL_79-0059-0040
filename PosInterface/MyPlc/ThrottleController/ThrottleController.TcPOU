@@ -16,7 +16,6 @@ VAR_INPUT
 	Stop : BOOL;
 	Reset : BOOL;
 	ResetHard : BOOL;
-	
 END_VAR
 
 VAR
@@ -29,6 +28,10 @@ VAR
 END_VAR
 
 VAR
+	_StepperTerminal : IStepperTerminalAccessFull;
+	_StepperTerminalEthercatMasterNetId : T_AmsNetId;
+	_StepperTerminalEthercatSlaveAddress : UINT;	
+
 	_StEnableHandler : StepperTerminalEnableHandler;
 	_StTravelCommander : StepperTerminalTravelCommander;
 	_StCounterHandler : StepperTerminalCounterHandler;
@@ -52,10 +55,6 @@ END_VAR
 VAR	
 	_ErrorHelper : ErrorHelper;
 	_ParameterHandler : ThrottleControllerParameterHandler;
-	
-	_StepperTerminal : IStepperTerminalAccessFull;
-	_StepperTerminalEthercatMasterNetId : T_AmsNetId;
-	_StepperTerminalEthercatSlaveAddress : UINT;
 END_VAR
 
 VAR CONSTANT

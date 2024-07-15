@@ -165,35 +165,6 @@ HealthCheck();]]></ST>
 
 				State := ThrottleControllerState.Ready;
 		END_CASE
-		
-		
-		
-		
-//		IF _StEnableHandler.State = StepperTerminalControllerState.Error THEN
-//			_ErrorHelper.SetError(_ErrorCalibrate, ADR(_StEnableHandler.Error));
-//			State := ThrottleControllerState.Error; 
-//			// Enter state error where stuff is resetted
-//		END_IF
-		
-//		IF _StTravelCommander.State = StepperTerminalControllerState.Error THEN
-//			_ErrorHelper.SetError(_ErrorCalibrate, ADR(_StTravelCommander.Error));
-//			State := ThrottleControllerState.Error; 
-//			// Enter state error where stuff is resetted
-//		END_IF
-		
-//		IF _StCounterHandler.State = StepperTerminalControllerState.Error THEN
-//			_ErrorHelper.SetError(_ErrorCalibrate, ADR(_StCounterHandler.Error));
-//			State := ThrottleControllerState.Error; 
-//			// Enter state error where stuff is resetted
-//		END_IF
-		
-//		IF _StTorqueHandler.State = StepperTerminalControllerState.Error THEN
-//			_ErrorHelper.SetError(_ErrorCalibrate, ADR(_StTorqueHandler.Error));
-//			State := ThrottleControllerState.Error; 
-//			// Enter state error where stuff is resetted
-//		END_IF		
-		
-
 END_CASE]]></ST>
       </Implementation>
     </Method>
@@ -221,12 +192,6 @@ END_CASE]]></ST>
 			3:  _InitManager.WaitShort();
 			4:  State := ThrottleControllerState.ReadyForCalibration;
 		END_CASE
-		
-//		IF _StCoeAccessor.State = TerminalCoeAccessorState.Error THEN
-//			_ErrorHelper.SetError(_ErrorInit, ADR(_StCoeAccessor.Error));
-//			State := ThrottleControllerState.Error;
-//			// Enter state error where stuff is resetted
-//		END_IF
 END_CASE
 ]]></ST>
       </Implementation>
@@ -447,7 +412,6 @@ _StCoeAccessor.Init(TRUE,
 	_StErrorHandler.VerifyHasNoError();
 	IF _StErrorHandler.State = StepperTerminalControllerState.Error THEN
 		EnterStateError(_ErrorNormalOperationStepperTerminalError, ADR(_StErrorHandler.Error));
-		RETURN;
 	END_IF
 END_IF
 

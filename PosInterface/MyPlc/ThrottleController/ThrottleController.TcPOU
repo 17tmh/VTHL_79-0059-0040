@@ -55,12 +55,9 @@ VAR_OUTPUT
 END_VAR
 
 VAR CONSTANT
-	_ErrorInit : ErrorInternal := (Id := 1, Message := 'Error in initialization process');
-	_ErrorCalibrate : ErrorInternal := (Id := 1, Message := 'Error in calibration process');
-	_ErrorRun : ErrorInternal := (Id := 1, Message := 'Error while positioning');
-	_ErrorLostInit : ErrorInternal := (Id := 1, Message := 'Error missing init input during initialization');
-	_ErrorLostCalibrate : ErrorInternal := (Id := 1, Message := 'Error missing calibrate input during calibration');
-	_ErrorInvalidTarget : ErrorInternal := (Id := 1, Message := 'Error invalid input for ThrottlePositionTarget');
+	_ErrorLostInit : ErrorInternal := (Id := 1, Message := 'Init interrupted before completion');
+	_ErrorLostCalibrate : ErrorInternal := (Id := 2, Message := 'Calibrate interrupted before completion');
+	_ErrorInvalidThrottlePositionTarget : ErrorInternal := (Id := 3, Message := 'Input ThrottlePositionTarget is invalid');
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[UpdateInput();
@@ -348,7 +345,10 @@ END_CASE
     <Method Name="EnterStateError" Id="{474bafb0-ebed-0ef1-3305-ea2bb4da2f9e}">
       <Declaration><![CDATA[METHOD EnterStateError : BOOL
 
-]]></Declaration>
+VAR_INPUT
+	InputError : ErrorInternal;
+	SubmoduleError : POINTER TO ErrorFull;
+END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[]]></ST>
       </Implementation>
@@ -418,81 +418,33 @@ _StCoeAccessor.Init(TRUE,
 ]]></ST>
       </Implementation>
     </Method>
-    <Method Name="IsUndefined" Id="{d151efe5-5843-02d6-2868-7d2cee5746f7}">
+    <Method Name="IsUndefined" Id="{7dae98a3-a29b-095e-3cb4-97ee7651adb2}">
       <Declaration><![CDATA[METHOD PRIVATE IsUndefined : BOOL
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IsUndefined := State = ThrottleControllerState.Undefined;]]></ST>
       </Implementation>
     </Method>
+    <Property Name="IsValidThrottlePositionTarget" Id="{a3c03626-e185-04fb-1a0d-66bb5b2fb46a}">
+      <Declaration><![CDATA[PROPERTY PRIVATE IsValidThrottlePositionTarget : BOOL]]></Declaration>
+      <Get Name="Get" Id="{1cc0ad6d-aa6f-0dd0-3597-edde898f537e}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[IsValidThrottlePositionTarget :=
+(ThrottlePositionTarget >= _ParameterHandler.ThrotlePositionMin) OR
+(ThrottlePositionTarget <= _ParameterHandler.ThrotlePositionMax);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Method Name="Main" Id="{9c030a66-f002-0b69-3787-31b13e352917}">
       <Declaration><![CDATA[METHOD PRIVATE Main
-
-VAR_INST
-	_EnterIdle : BOOL;
-	_ResetErrorHandler : BOOL;
-	_Go : BOOL;
-END_VAR]]></Declaration>
+]]></Declaration>
       <Implementation>
-        <ST><![CDATA[IF IsUndefined() THEN
-	_Inject();
-	RETURN;
-END_IF
-
-IF CanInit THEN
-	IF InitInput.IsTrue THEN
-		_Init();
-	ELSIF InitInput.HasFallingEdge THEN
-		;
-		// Error lost INIT interrupted
-	END_IF
-	RETURN;
-END_IF
-
-IF CanCalibrate THEN
-	IF CalibrateInput.IsTrue THEN
-		_Calibrate();
-	ELSIF CalibrateInput.HasFallingEdge THEN
-		;
-		// Error calibration inerrupted
-		
-	END_IF
-	RETURN;
-END_IF
-
-IF CanRun THEN
-	IF RunInput.IsTrue THEN
-		_Run();
-	ELSIF RunInput.HasFallingEdge THEN
-		_Stop();
-	END_IF
-	RETURN;
-END_IF
+        <ST><![CDATA[NormalOperation();
 
 
-IF _StErrorHandler.CanVerifyHasNoError AND NOT CanInit THEN
-	_StErrorHandler.VerifyHasNoError();
-END_IF
-
-//IF _ResetErrorHandler THEN
-//	IF _StErrorHandler.CanReset THEN
-//		_StErrorHandler.Reset();
-//		_ResetErrorHandler := FALSE;
-//	END_IF
-//END_IF
-
-IF _EnterIdle THEN
-	EnterStateIdle();
-	_EnterIdle := FALSE;
-END_IF
-
-//IF CanRun AND _Go THEN
-//	_Run();
-//END_IF
-
-//IF ResetHardInput.HasRisingEdge THEN
-//	EnterStateIdle();
-//	RETURN;
+//IF _StErrorHandler.CanVerifyHasNoError AND NOT CanInit THEN
+//	_StErrorHandler.VerifyHasNoError();
 //END_IF
 
 
@@ -505,6 +457,48 @@ Globals._Assert.IsTrue(_StCoeAccessor.Error.ModuleErrorId = 0);
 
 
 
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="NormalOperation" Id="{c2ec4154-7bee-0609-1ab6-afbe52fc5610}">
+      <Declaration><![CDATA[METHOD PRIVATE NormalOperation
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF IsUndefined() THEN
+	_Inject();
+	RETURN;
+END_IF
+
+IF CanInit THEN
+	IF InitInput.IsTrue THEN
+		_Init();
+	ELSIF InitInput.HasFallingEdge THEN
+		EnterStateError(_ErrorLostInit, 0);
+	END_IF
+	RETURN;
+END_IF
+
+IF CanCalibrate THEN
+	IF CalibrateInput.IsTrue THEN
+		_Calibrate();
+	ELSIF CalibrateInput.HasFallingEdge THEN
+		EnterStateError(_ErrorLostCalibrate, 0);
+	END_IF
+	RETURN;
+END_IF
+
+IF CanRun THEN
+	IF RunInput.IsTrue THEN
+		IF NOT IsValidThrottlePositionTarget THEN
+			EnterStateError(_ErrorInvalidThrottlePositionTarget, 0);
+		ELSE
+			_Run();
+		END_IF
+	ELSIF RunInput.HasFallingEdge THEN
+		_Stop();
+	END_IF
+	RETURN;
+END_IF
 ]]></ST>
       </Implementation>
     </Method>

@@ -477,8 +477,6 @@ END_CASE
     </Method>
     <Method Name="Test" Id="{2b825a58-f0ea-06ea-3a2e-209e926fe3d3}">
       <Declaration><![CDATA[METHOD PRIVATE Test
-VAR_INPUT
-END_VAR
 
 VAR_INST
 	_Reset : BOOL;

@@ -4,8 +4,8 @@
   <element>
     <id>UMLSpecialState</id>
     <coordinates>
-      <x>108</x>
-      <y>72</y>
+      <x>117</x>
+      <y>81</y>
       <w>18</w>
       <h>18</h>
     </coordinates>
@@ -15,8 +15,8 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>108</x>
-      <y>81</y>
+      <x>117</x>
+      <y>90</y>
       <w>27</w>
       <h>63</h>
     </coordinates>
@@ -26,8 +26,8 @@
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>477</x>
-      <y>126</y>
+      <x>486</x>
+      <y>135</y>
       <w>117</w>
       <h>72</h>
     </coordinates>
@@ -42,8 +42,8 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>54</x>
-      <y>126</y>
+      <x>63</x>
+      <y>135</y>
       <w>126</w>
       <h>72</h>
     </coordinates>
@@ -60,8 +60,8 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>396</x>
-      <y>144</y>
+      <x>405</x>
+      <y>153</y>
       <w>99</w>
       <h>36</h>
     </coordinates>
@@ -72,8 +72,8 @@ Init()</panel_attributes>
   <element>
     <id>UMLNote</id>
     <coordinates>
-      <x>189</x>
-      <y>36</y>
+      <x>198</x>
+      <y>45</y>
       <w>207</w>
       <h>36</h>
     </coordinates>
@@ -84,8 +84,8 @@ bg=green</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>585</x>
-      <y>144</y>
+      <x>594</x>
+      <y>153</y>
       <w>117</w>
       <h>36</h>
     </coordinates>
@@ -96,8 +96,8 @@ Init() [Loop]</panel_attributes>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>684</x>
-      <y>126</y>
+      <x>693</x>
+      <y>135</y>
       <w>153</w>
       <h>72</h>
     </coordinates>
@@ -113,8 +113,8 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>927</x>
-      <y>126</y>
+      <x>936</x>
+      <y>135</y>
       <w>153</w>
       <h>81</h>
     </coordinates>
@@ -128,8 +128,8 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>828</x>
-      <y>144</y>
+      <x>837</x>
+      <y>153</y>
       <w>117</w>
       <h>36</h>
     </coordinates>
@@ -140,8 +140,8 @@ Calibrate()</panel_attributes>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1071</x>
-      <y>144</y>
+      <x>1080</x>
+      <y>153</y>
       <w>126</w>
       <h>36</h>
     </coordinates>
@@ -152,8 +152,8 @@ Calibrate() [Loop]</panel_attributes>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>1179</x>
-      <y>126</y>
+      <x>1188</x>
+      <y>135</y>
       <w>153</w>
       <h>72</h>
     </coordinates>
@@ -168,10 +168,10 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>522</x>
+      <x>594</x>
       <y>252</y>
-      <w>441</w>
-      <h>117</h>
+      <w>243</w>
+      <h>63</h>
     </coordinates>
     <panel_attributes>Error
 -
@@ -184,10 +184,10 @@ valign=top
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>243</x>
-      <y>108</y>
+      <x>252</x>
+      <y>117</y>
       <w>1170</w>
-      <h>342</h>
+      <h>270</h>
     </coordinates>
     <panel_attributes/>
     <additional_attributes/>
@@ -195,20 +195,20 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>720</x>
-      <y>360</y>
+      <x>729</x>
+      <y>306</y>
       <w>108</w>
-      <h>108</h>
+      <h>99</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 In case of error</panel_attributes>
-    <additional_attributes>10.0;100.0;10.0;10.0</additional_attributes>
+    <additional_attributes>10.0;90.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>1179</x>
-      <y>270</y>
+      <x>1188</x>
+      <y>252</y>
       <w>153</w>
       <h>72</h>
     </coordinates>
@@ -223,57 +223,57 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1278</x>
-      <y>189</y>
+      <x>1287</x>
+      <y>198</y>
       <w>54</w>
-      <h>99</h>
+      <h>72</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Run()</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;90.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;60.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1233</x>
+      <y>315</y>
+      <w>90</w>
+      <h>72</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Run()
+[Loop]</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;50.0;80.0;50.0;80.0;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>1224</x>
-      <y>333</y>
-      <w>90</w>
-      <h>90</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-Run()
-[Loop]</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;70.0;80.0;70.0;80.0;10.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1215</x>
-      <y>189</y>
+      <y>198</y>
       <w>63</w>
-      <h>99</h>
+      <h>72</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Stop()</panel_attributes>
-    <additional_attributes>10.0;90.0;10.0;10.0</additional_attributes>
+    <additional_attributes>10.0;60.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>396</x>
+      <x>405</x>
       <y>270</y>
-      <w>144</w>
+      <w>207</w>
       <h>36</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Reset()</panel_attributes>
-    <additional_attributes>140.0;20.0;10.0;20.0</additional_attributes>
+    <additional_attributes>210.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>171</x>
-      <y>144</y>
+      <x>180</x>
+      <y>153</y>
       <w>135</w>
       <h>36</h>
     </coordinates>
@@ -285,7 +285,7 @@ Inject()</panel_attributes>
     <id>UMLState</id>
     <coordinates>
       <x>477</x>
-      <y>540</y>
+      <y>639</y>
       <w>216</w>
       <h>306</h>
     </coordinates>
@@ -301,7 +301,7 @@ valign=top
     <id>Relation</id>
     <coordinates>
       <x>216</x>
-      <y>567</y>
+      <y>666</y>
       <w>279</w>
       <h>36</h>
     </coordinates>
@@ -313,7 +313,7 @@ StepperTerminal</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>216</x>
-      <y>684</y>
+      <y>783</y>
       <w>279</w>
       <h>36</h>
     </coordinates>
@@ -325,7 +325,7 @@ Init [BOOL]</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>216</x>
-      <y>702</y>
+      <y>801</y>
       <w>279</w>
       <h>36</h>
     </coordinates>
@@ -337,7 +337,7 @@ Calibrate [BOOL]</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>216</x>
-      <y>720</y>
+      <y>819</y>
       <w>279</w>
       <h>36</h>
     </coordinates>
@@ -349,7 +349,7 @@ Run [BOOL]</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>216</x>
-      <y>738</y>
+      <y>837</y>
       <w>279</w>
       <h>36</h>
     </coordinates>
@@ -361,7 +361,7 @@ Reset [BOOL]</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>684</x>
-      <y>567</y>
+      <y>666</y>
       <w>234</w>
       <h>36</h>
     </coordinates>
@@ -373,7 +373,7 @@ StepperTerminalData</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>684</x>
-      <y>657</y>
+      <y>756</y>
       <w>234</w>
       <h>36</h>
     </coordinates>
@@ -385,7 +385,7 @@ State [ENUM]</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>684</x>
-      <y>765</y>
+      <y>864</y>
       <w>234</w>
       <h>36</h>
     </coordinates>
@@ -397,7 +397,7 @@ Error</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>684</x>
-      <y>747</y>
+      <y>846</y>
       <w>234</w>
       <h>36</h>
     </coordinates>
@@ -409,7 +409,7 @@ ErrorID</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>216</x>
-      <y>585</y>
+      <y>684</y>
       <w>279</w>
       <h>36</h>
     </coordinates>
@@ -421,7 +421,7 @@ StepperTerminalEthercatMasterNetId</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>216</x>
-      <y>603</y>
+      <y>702</y>
       <w>279</w>
       <h>36</h>
     </coordinates>
@@ -433,7 +433,7 @@ StepperTerminalEthercatSlaveAddress</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>684</x>
-      <y>729</y>
+      <y>828</y>
       <w>234</w>
       <h>36</h>
     </coordinates>
@@ -445,7 +445,7 @@ HasError [BOOL]</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>216</x>
-      <y>648</y>
+      <y>747</y>
       <w>279</w>
       <h>36</h>
     </coordinates>
@@ -456,8 +456,8 @@ ThrottlePositionTarget [UDINT]</panel_attributes>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>288</x>
-      <y>126</y>
+      <x>297</x>
+      <y>135</y>
       <w>117</w>
       <h>72</h>
     </coordinates>
@@ -474,20 +474,20 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>333</x>
+      <x>342</x>
       <y>315</y>
       <w>90</w>
-      <h>153</h>
+      <h>90</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 ResetHard()</panel_attributes>
-    <additional_attributes>10.0;150.0;10.0;10.0</additional_attributes>
+    <additional_attributes>10.0;80.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>216</x>
-      <y>756</y>
+      <y>855</y>
       <w>279</w>
       <h>36</h>
     </coordinates>
@@ -499,7 +499,7 @@ ResetHard [BOOL]</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>684</x>
-      <y>675</y>
+      <y>774</y>
       <w>234</w>
       <h>36</h>
     </coordinates>
@@ -511,7 +511,7 @@ StateName [STRING]</panel_attributes>
     <id>UMLNote</id>
     <coordinates>
       <x>1080</x>
-      <y>522</y>
+      <y>621</y>
       <w>288</w>
       <h>243</h>
     </coordinates>
@@ -535,7 +535,7 @@ bg=orange</panel_attributes>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>288</x>
+      <x>297</x>
       <y>252</y>
       <w>117</w>
       <h>72</h>
@@ -553,13 +553,13 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>333</x>
-      <y>189</y>
+      <x>342</x>
+      <y>198</y>
       <w>144</w>
-      <h>81</h>
+      <h>72</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 Reset() / ResetHard()</panel_attributes>
-    <additional_attributes>10.0;70.0;10.0;10.0</additional_attributes>
+    <additional_attributes>10.0;60.0;10.0;10.0</additional_attributes>
   </element>
 </diagram>

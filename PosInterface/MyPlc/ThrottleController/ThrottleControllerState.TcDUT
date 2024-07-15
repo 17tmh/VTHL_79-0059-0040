@@ -13,7 +13,8 @@ TYPE ThrottleControllerState :
 	Calibrating,
 	Ready,
 	Positioning,
-	Error
+	Error,
+	Resetting
 );
 END_TYPE
 ]]></Declaration>

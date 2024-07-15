@@ -297,6 +297,18 @@ END_IF
 ]]></ST>
       </Implementation>
     </Method>
+    <Method Name="_Reset" Id="{df5c38ca-add2-0232-1c7d-7daf387759ae}">
+      <Declaration><![CDATA[METHOD PRIVATE _Reset]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="_ResetHard" Id="{9affbe2e-198e-0038-0299-3b139751bcbc}">
+      <Declaration><![CDATA[METHOD PRIVATE _ResetHard]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="_Run" Id="{b9947750-5084-09be-37e6-0b33165b83a3}">
       <Declaration><![CDATA[METHOD PRIVATE _Run
 ]]></Declaration>

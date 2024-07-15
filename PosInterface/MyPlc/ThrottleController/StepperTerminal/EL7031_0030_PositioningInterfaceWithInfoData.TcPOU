@@ -172,13 +172,13 @@ END_VAR
       <Get Name="Get" Id="{fe8e46b3-1fdc-0f37-0e5c-2c88f54c71d8}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[Reset := Data.MDP5001_300_511_703_704_Output.MDP5001_703_STM_Control_Reduce_torque;]]></ST>
+          <ST><![CDATA[ReduceTorque := Data.MDP5001_300_511_703_704_Output.MDP5001_703_STM_Control_Reduce_torque;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{9976433d-1a01-0568-0c64-69210d114114}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[Data.MDP5001_300_511_703_704_Output.MDP5001_703_STM_Control_Reduce_torque := Reset;]]></ST>
+          <ST><![CDATA[Data.MDP5001_300_511_703_704_Output.MDP5001_703_STM_Control_Reduce_torque := ReduceTorque;]]></ST>
         </Implementation>
       </Set>
     </Property>

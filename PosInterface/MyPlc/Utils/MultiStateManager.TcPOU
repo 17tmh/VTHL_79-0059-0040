@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <POU Name="MultiStateManagerSimple" Id="{cce8b69e-958a-0c89-06ca-28c77906350f}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK MultiStateManagerSimple
+  <POU Name="MultiStateManager" Id="{cce8b69e-958a-0c89-06ca-28c77906350f}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK MultiStateManager
 
 VAR
 	_State : INT := 1;

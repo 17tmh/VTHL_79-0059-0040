@@ -5,7 +5,7 @@
     <id>UMLSpecialState</id>
     <coordinates>
       <x>270</x>
-      <y>130</y>
+      <y>120</y>
       <w>20</w>
       <h>20</h>
     </coordinates>
@@ -16,12 +16,12 @@
     <id>Relation</id>
     <coordinates>
       <x>270</x>
-      <y>140</y>
+      <y>130</y>
       <w>30</w>
-      <h>160</h>
+      <h>170</h>
     </coordinates>
     <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;140.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;150.0</additional_attributes>
   </element>
   <element>
     <id>UMLNote</id>
@@ -43,7 +43,7 @@ bg=green</panel_attributes>
       <w>140</w>
       <h>60</h>
     </coordinates>
-    <panel_attributes>State = 0
+    <panel_attributes>State = 1
 -
 
 
@@ -56,35 +56,19 @@ valign=top
     <coordinates>
       <x>340</x>
       <y>290</y>
-      <w>110</w>
+      <w>130</w>
       <h>40</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-Run()</panel_attributes>
-    <additional_attributes>10.0;20.0;90.0;20.0</additional_attributes>
+Next()</panel_attributes>
+    <additional_attributes>10.0;20.0;110.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>430</x>
+      <x>450</x>
       <y>280</y>
-      <w>100</w>
-      <h>60</h>
-    </coordinates>
-    <panel_attributes>State = 1
--
-
-
-valign=top
-</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
-    <id>UMLState</id>
-    <coordinates>
-      <x>620</x>
-      <y>280</y>
-      <w>100</w>
+      <w>160</w>
       <h>60</h>
     </coordinates>
     <panel_attributes>State = 2
@@ -96,44 +80,9 @@ valign=top
     <additional_attributes/>
   </element>
   <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>910</x>
-      <y>290</y>
-      <w>170</w>
-      <h>40</h>
-    </coordinates>
-    <panel_attributes>lt=.&gt;
-Run()</panel_attributes>
-    <additional_attributes>10.0;20.0;150.0;20.0</additional_attributes>
-  </element>
-  <element>
     <id>UMLState</id>
     <coordinates>
-      <x>130</x>
-      <y>160</y>
-      <w>1340</w>
-      <h>410</h>
-    </coordinates>
-    <panel_attributes/>
-    <additional_attributes/>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>280</x>
-      <y>330</y>
-      <w>70</w>
-      <h>260</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-Reset()</panel_attributes>
-    <additional_attributes>10.0;240.0;10.0;10.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLState</id>
-    <coordinates>
-      <x>820</x>
+      <x>680</x>
       <y>280</y>
       <w>100</w>
       <h>60</h>
@@ -149,109 +98,128 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1290</x>
-      <y>320</y>
-      <w>90</w>
-      <h>70</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-Run()</panel_attributes>
-    <additional_attributes>70.0;10.0;70.0;50.0;10.0;50.0;10.0;10.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLState</id>
-    <coordinates>
-      <x>180</x>
-      <y>200</y>
-      <w>910</w>
-      <h>300</h>
-    </coordinates>
-    <panel_attributes>Active
--
-
-
-valign=top
-</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
-    <id>UMLState</id>
-    <coordinates>
-      <x>1240</x>
-      <y>200</y>
-      <w>190</w>
-      <h>300</h>
-    </coordinates>
-    <panel_attributes>Idle
--
-
-
-valign=top
-</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>520</x>
-      <y>290</y>
-      <w>120</w>
-      <h>40</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-Run()</panel_attributes>
-    <additional_attributes>10.0;20.0;100.0;20.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>710</x>
+      <x>950</x>
       <y>290</y>
       <w>130</w>
       <h>40</h>
     </coordinates>
-    <panel_attributes>lt=-&gt;
-Run()</panel_attributes>
+    <panel_attributes>lt=.&gt;
+Next()</panel_attributes>
     <additional_attributes>10.0;20.0;110.0;20.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1080</x>
-      <y>230</y>
-      <w>180</w>
-      <h>40</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-Deactivate()</panel_attributes>
-    <additional_attributes>10.0;20.0;160.0;20.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1080</x>
-      <y>300</y>
-      <w>180</w>
-      <h>40</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-Activate()</panel_attributes>
-    <additional_attributes>160.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>1280</x>
-      <y>270</y>
+      <x>130</x>
+      <y>210</y>
+      <w>980</w>
+      <h>270</h>
+    </coordinates>
+    <panel_attributes/>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>280</x>
+      <y>330</y>
+      <w>70</w>
+      <h>170</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Reset()</panel_attributes>
+    <additional_attributes>10.0;150.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLState</id>
+    <coordinates>
+      <x>860</x>
+      <y>280</y>
       <w>100</w>
       <h>60</h>
     </coordinates>
-    <panel_attributes>State
+    <panel_attributes>State = 4
 -
 
 
 valign=top
 </panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>600</x>
+      <y>290</y>
+      <w>100</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Next()</panel_attributes>
+    <additional_attributes>10.0;20.0;80.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>770</x>
+      <y>290</y>
+      <w>110</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+Next()</panel_attributes>
+    <additional_attributes>10.0;20.0;90.0;20.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>480</x>
+      <y>330</y>
+      <w>90</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+</panel_attributes>
+    <additional_attributes>70.0;90.0;10.0;90.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>540</x>
+      <y>330</y>
+      <w>100</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+WaitLong()</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;90.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>540</x>
+      <y>330</y>
+      <w>230</w>
+      <h>130</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+If WaitTimeLong
+has run out
+</panel_attributes>
+    <additional_attributes>10.0;90.0;210.0;90.0;210.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates>
+      <x>600</x>
+      <y>40</y>
+      <w>220</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>WaitLong() / WaitShort()
+can be called in any state.
+
+bg=orange</panel_attributes>
     <additional_attributes/>
   </element>
 </diagram>

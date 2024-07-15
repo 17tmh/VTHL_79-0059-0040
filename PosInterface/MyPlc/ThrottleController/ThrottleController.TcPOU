@@ -39,8 +39,8 @@ VAR
 END_VAR
 
 VAR
-	_InitManager : MultiStateManagerSimple;
-	_CalibrateManager : MultiStateManagerSimple;
+	_InitManager : MultiStateManager;
+	_CalibrateManager : MultiStateManager;
 END_VAR
 
 VAR_OUTPUT

@@ -65,7 +65,7 @@ VAR CONSTANT
 END_VAR
 
 VAR
-	_WriteCoeParametersManager : MultiStateManagerSimple;
+	_WriteCoeParametersManager : MultiStateManager;
 	_WriteCoeParametersDone : BOOL;
 END_VAR
 

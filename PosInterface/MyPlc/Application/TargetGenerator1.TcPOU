@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="TargetGenerator1" Id="{4541dfe9-c10b-0a03-36d5-42fd7bc82dd0}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK TargetGenerator1
+
+VAR
+	Program1 : BOOL;
+	PositionTimer: TON := (PT := T#500MS);
+	Positions : ARRAY[PositionIndexMin..PositionIndexMax] OF UINT := [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000];
+	PositionIndex : INT := PositionIndexMin;
+END_VAR
+
+VAR CONSTANT
+	PositionIndexMin : INT  := 0;
+	PositionIndexMax : INT  := 7;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[TargetPosition := Positions[PositionIndex];	
+
+IF Program1 THEN
+	PositionTimer(IN:=TRUE);
+
+	IF PositionTimer.Q THEN
+		PositionTimer(IN:=FALSE);
+		PositionTimer(IN:=TRUE);
+		UpdateTargetPosition();
+	END_IF
+END_IF]]></ST>
+    </Implementation>
+    <Method Name="UpdatePositionIndex" Id="{b1dc9329-53ef-09a8-0c9b-a59c3f632e03}">
+      <Declaration><![CDATA[METHOD PRIVATE UpdatePositionIndex
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[PositionIndex := PositionIndex + 1;
+
+IF PositionIndex > PositionIndexMax  THEN
+	PositionIndex := PositionIndexMin;
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="UpdateTargetPosition" Id="{c2df04bf-d3de-03dd-1bca-c86b5ecf62e4}">
+      <Declaration><![CDATA[METHOD PRIVATE UpdateTargetPosition
+
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[UpdatePositionIndex();
+
+TargetPosition := Positions[PositionIndex];]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

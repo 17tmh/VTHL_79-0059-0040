@@ -338,7 +338,7 @@
                       <l n="VisualElemMemberList" t="VisualElemMemberCollection" cet="VisualElemMember">
                         <o>
                           <v n="Id">1186196937L</v>
-                          <v n="Value">"MAIN._App.ResetEncoder"</v>
+                          <v n="Value">"MAIN._App._ResetEncoder"</v>
                         </o>
                       </l>
                     </o>

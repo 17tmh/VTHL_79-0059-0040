@@ -889,7 +889,7 @@
 		</DataType>
 	</DataTypes>
 	<Project GUID="{BFCF4CC2-E790-405A-8405-8B4B46865037}" Name="MyPlc" PrjFilePath="..\..\MyPlc\MyPlc.plcproj" TmcFilePath="..\..\MyPlc\MyPlc.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" SymbolicMapping="true">
-		<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="MyPlc\MyPlc.tmc" TmcHash="{2108943C-4AD4-3613-C751-D8CD87B387D3}">
+		<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="MyPlc\MyPlc.tmc" TmcHash="{8D21CCFA-80E7-D8E9-57C9-C945C785D35D}">
 			<Name>MyPlc Instance</Name>
 			<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
 			<Vars VarGrpType="1">
@@ -910,11 +910,11 @@
 			<Vars VarGrpType="2" AreaNo="1">
 				<Name>PlcTask Outputs</Name>
 				<Var>
-					<Name>MAIN._App.Output</Name>
+					<Name>MAIN._App._BlinkyOutput</Name>
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
-					<Name>MAIN._App.Brake</Name>
+					<Name>MAIN._App._Brake</Name>
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
@@ -980,8 +980,8 @@
 				<Link VarA="PlcTask Outputs^MAIN._App._StepperTerminal_EL7041.Data.MDP5001_511_703_704_Output^MDP5001_704_POS_Control_Velocity" VarB="POS Control^Velocity"/>
 			</OwnerB>
 			<OwnerB Name="TIID^Device 1 (EtherCAT)^Term 1 (EK1200)^Term 3 (EL2008)">
-				<Link VarA="PlcTask Outputs^MAIN._App.Brake" VarB="Channel 2^Output" Size="1"/>
-				<Link VarA="PlcTask Outputs^MAIN._App.Output" VarB="Channel 1^Output" Size="1"/>
+				<Link VarA="PlcTask Outputs^MAIN._App._BlinkyOutput" VarB="Channel 1^Output" Size="1"/>
+				<Link VarA="PlcTask Outputs^MAIN._App._Brake" VarB="Channel 2^Output" Size="1"/>
 			</OwnerB>
 			<OwnerB Name="TIID^Device 1 (EtherCAT)^Term 1 (EK1200)^Term 5 (EL5101)">
 				<Link VarA="PlcTask Inputs^MAIN._App._EncoderTerminal_EL5101.Data.MDP5001_511_Input^MDP5001_511_ENC_Status_compact_Counter_value" VarB="ENC Status compact^Counter value"/>

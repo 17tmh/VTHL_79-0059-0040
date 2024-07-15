@@ -4,94 +4,77 @@
     <Declaration><![CDATA[FUNCTION_BLOCK App
 
 VAR
-	Output AT %Q*: BOOL;
+	_IsFirstCycle: BOOL := TRUE;
+
+	_BlinkyOutput AT %Q*: BOOL;
 	_Blinky : BinarySignalGenerator;
-	IsFirstCycle: BOOL := TRUE;
+	Init: BOOL;
 END_VAR
 
 VAR
-	ResetEncoder : BOOL;
-END_VAR
-
-VAR
-	Brake AT %Q*: BOOL := TRUE;	
+	_Brake AT %Q*: BOOL := TRUE;
+	
 	_StepperTerminal_EL7031_0030 : EL7031_0030_PositioningInterfaceWithInfoData;
 	_StepperTerminal_EL7041: EL7041_PositioningInterfaceWithInfoData;
+	
+	_StepperTerminalEthercatMasterNetId : T_AmsNetId := '5.88.77.194.2.1';
+	_StepperTerminalEthercatSlaveAddress : UINT := 1005;
+	
 	_ThrottleController : ThrottleController;
+	
+	_ThrottlePositionTarget : UDINT;
+
+	_Init : BOOL;
+	_Reset: BOOL;
+	_ResetHard: BOOL;
+	_Calibrate : BOOL;
+	_Stop : BOOL;
+	_Run : BOOL;
 END_VAR
 
 VAR
 	_EncoderTerminal_EL5101: EL5101_Standard16Bit;
 	_EncoderController : EncoderController;
+
+	_ResetEncoder : BOOL;
 END_VAR
 
-VAR
-	Run : BOOL;
-	TargetPosition : UINT;
-	PositionTimer: TON := (PT := T#500MS);
-	Positions : ARRAY[PositionIndexMin..PositionIndexMax] OF UINT := [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000];
-	PositionIndex : INT := PositionIndexMin;
-END_VAR
 
-VAR CONSTANT
-	PositionIndexMin : INT  := 0;
-	PositionIndexMax : INT  := 7;
-END_VAR
+
+
 ]]></Declaration>
     <Implementation>
-      <ST><![CDATA[IF IsFirstCycle THEN
-	IsFirstCycle := FALSE;
+      <ST><![CDATA[IF _IsFirstCycle THEN
+	_IsFirstCycle := FALSE;
 	
-	_Blinky.Init();				   
+	_Blinky.Init();		   
 	_EncoderController.Inject(EncoderTerminal := _EncoderTerminal_EL5101);
-	
-	TargetPosition := Positions[PositionIndex];	
 END_IF
 
-_Blinky.Run();
-Output := _Blinky.SignalWhenOn;
-
-IF Run THEN
-	PositionTimer(IN:=TRUE);
-
-	IF PositionTimer.Q THEN
-		PositionTimer(IN:=FALSE);
-		PositionTimer(IN:=TRUE);
-		UpdateTargetPosition();
-	END_IF
-END_IF
+RunBlinky();
 
 _ThrottleController(StepperTerminal := _StepperTerminal_EL7031_0030,
-					StepperTerminalEthercatMasterNetId := '5.88.77.194.2.1',
-					StepperTerminalEthercatSlaveAddress := 1005,
+					StepperTerminalEthercatMasterNetId := _StepperTerminalEthercatMasterNetId,
+					StepperTerminalEthercatSlaveAddress := _StepperTerminalEthercatSlaveAddress,
+					ThrottlePositionTarget := _ThrottlePositionTarget,
+					Init := _Init,
+					Reset := _Reset,
+					ResetHard := _ResetHard,
+					Calibrate := _Calibrate,
+					Run := _Run,
+					Stop := _Stop);
 
-					ThrottlePositionTarget := TargetPosition);
-
-_EncoderController(ResetEncoder := ResetEncoder,
+_EncoderController(ResetEncoder := _ResetEncoder,
 				   StepperTerminalCounterValue := _ThrottleController.StepperTerminalCounterValue);
-
 ]]></ST>
     </Implementation>
-    <Method Name="UpdatePositionIndex" Id="{a5d6f9cb-c60c-09eb-2c8e-d746650ee0f3}">
-      <Declaration><![CDATA[METHOD PRIVATE UpdatePositionIndex
+    <Method Name="RunBlinky" Id="{4e7ef9e2-c273-0d64-070b-45924c9f65c1}">
+      <Declaration><![CDATA[METHOD PRIVATE RunBlinky
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[PositionIndex := PositionIndex + 1;
-
-IF PositionIndex > PositionIndexMax  THEN
-	PositionIndex := PositionIndexMin;
-END_IF
+        <ST><![CDATA[_Blinky.Run();
+_BlinkyOutput := _Blinky.SignalWhenOn;
 ]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="UpdateTargetPosition" Id="{0e6e2d2a-5abe-0636-2ee4-6719ea2918e7}">
-      <Declaration><![CDATA[METHOD PRIVATE UpdateTargetPosition
-
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[UpdatePositionIndex();
-
-TargetPosition := Positions[PositionIndex];]]></ST>
       </Implementation>
     </Method>
   </POU>

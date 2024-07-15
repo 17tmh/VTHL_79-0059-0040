@@ -182,9 +182,9 @@
             </o>
           </l>
           <l n="Languages" t="ArrayList" />
-          <v n="GuidInit">{bdd47eb8-cbc1-410f-b8f7-455a74804771}</v>
-          <v n="GuidReInit">{3d785873-aa6d-4454-a759-2c00c0992b0a}</v>
-          <v n="GuidExitX">{70e924c8-b409-416b-8e6a-21c8e9332f3a}</v>
+          <v n="GuidInit">{94826531-a0b1-4ca0-af6f-84aee1180da9}</v>
+          <v n="GuidReInit">{2be9368a-954f-46b7-8ac8-ce15ab139ffe}</v>
+          <v n="GuidExitX">{a0a6bb8d-78a9-4510-9e8e-4bfbc7d06867}</v>
         </o>
       </Data>
       <TypeList>

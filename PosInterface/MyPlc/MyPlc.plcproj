@@ -27,6 +27,9 @@
     <Compile Include="Application\MAIN.TcPOU">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Application\TargetGenerator1.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="EncoderController\EncoderController.TcPOU">
       <SubType>Code</SubType>
     </Compile>

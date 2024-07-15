@@ -464,27 +464,27 @@ _StCoeAccessor.Init(TRUE,
       <Declaration><![CDATA[METHOD PRIVATE Main
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[IF IsInNormalOperation THEN
-	IF _StErrorHandler.CanVerifyHasNoError AND NOT CanInit THEN
-		_StErrorHandler.VerifyHasNoError();
-		IF _StErrorHandler.State = StepperTerminalControllerState.Error THEN
-			EnterStateError(_ErrorNormalOperationStepperTerminalError, ADR(_StErrorHandler.Error));
-			RETURN;
-		END_IF
-	END_IF
+        <ST><![CDATA[//IF IsInNormalOperation THEN
+//	IF _StErrorHandler.CanVerifyHasNoError AND NOT CanInit THEN
+//		_StErrorHandler.VerifyHasNoError();
+//		IF _StErrorHandler.State = StepperTerminalControllerState.Error THEN
+//			EnterStateError(_ErrorNormalOperationStepperTerminalError, ADR(_StErrorHandler.Error));
+//			RETURN;
+//		END_IF
+//	END_IF
 	
-	IF ExpectMotorIsEnabled THEN
-		IF _StEnableHandler.CanVerifyIsEnabled THEN
-			_StEnableHandler.VerifyIsEnabled();
-			IF _StEnableHandler.State = StepperTerminalControllerState.Error THEN
-				EnterStateError(_ErrorNormalOperationLostEnable, ADR(_StEnableHandler.Error));
-			END_IF
-			RETURN;
-		END_IF
-	END_IF
+//	IF ExpectMotorIsEnabled THEN
+//		IF _StEnableHandler.CanVerifyIsEnabled THEN
+//			_StEnableHandler.VerifyIsEnabled();
+//			IF _StEnableHandler.State = StepperTerminalControllerState.Error THEN
+//				EnterStateError(_ErrorNormalOperationLostEnable, ADR(_StEnableHandler.Error));
+//			END_IF
+//			RETURN;
+//		END_IF
+//	END_IF
 
 	NormalOperation();
-END_IF
+//END_IF
 
 
 

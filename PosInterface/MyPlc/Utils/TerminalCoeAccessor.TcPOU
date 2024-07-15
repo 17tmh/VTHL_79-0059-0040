@@ -15,6 +15,9 @@ VAR
 	_State : TerminalCoeAccessorState;
 	
 	_ErrorHelper : ErrorHelper;
+	
+	_WriteCounter : UDINT;
+	_ReadCounter : UDINT;
 END_VAR
 
 VAR_OUTPUT
@@ -190,6 +193,9 @@ _CoESdoWriter.nSlaveAddr := EthercatSlaveAddress;
 _CoESdoReader.sNetId := EthercatMasterNetId;
 _CoESdoReader.nSlaveAddr := EthercatSlaveAddress;
 
+_WriteCounter := 0;
+_ReadCounter := 0;
+
 EnterStateIdle();
 ]]></ST>
       </Implementation>
@@ -225,6 +231,7 @@ END_VAR]]></Declaration>
 				_ErrorCoESdoReaderError.ModuleErrorId := _CoESdoReader.nErrId;
 				EnterStateError(_ErrorReadingFailed, ADR(_ErrorCoESdoReaderError));
 			ELSE
+				_ReadCounter := _ReadCounter + 1;
 				EnterStateDone();
 			END_IF
 		END_IF	
@@ -327,6 +334,7 @@ END_VAR]]></Declaration>
 				_ErrorCoESdoWriterError.ModuleErrorId := _CoESdoWriter.nErrId;
 				EnterStateError(_ErrorWritingFailed, ADR(_ErrorCoESdoWriterError));
 			ELSE
+				_WriteCounter := _WriteCounter + 1;
 				EnterStateDone();
 			END_IF
 		END_IF

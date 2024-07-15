@@ -198,8 +198,7 @@ END_VAR
 13: WriteUint(CoeAccessor, StepperTerminal_TargetWindow);
 14: WriteUint(CoeAccessor, StepperTerminal_MotorFullsteps);
 15:	WriteByte(CoeAccessor, StepperTerminal_SpeedRange);
-	
-	_WriteCoeParametersDone := TRUE;
+16: _WriteCoeParametersDone := TRUE;
 	
 END_CASE]]></ST>
       </Implementation>

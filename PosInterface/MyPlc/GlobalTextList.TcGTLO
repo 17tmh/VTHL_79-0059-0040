@@ -16,6 +16,11 @@
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>
+              <v n="TextID">"890"</v>
+              <v n="TextDefault">"%u"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
               <v n="TextID">"142"</v>
               <v n="TextDefault">"Act Pos %d"</v>
               <l n="LanguageTexts" t="ArrayList" />
@@ -153,6 +158,11 @@
             <o>
               <v n="TextID">"946"</v>
               <v n="TextDefault">"ThrottleController State"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"715"</v>
+              <v n="TextDefault">"ThrottlePositionActual"</v>
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>

@@ -208,29 +208,29 @@ HealthCheck();]]></ST>
 		
 		
 		
-		IF _StEnableHandler.State = StepperTerminalControllerState.Error THEN
-			_ErrorHelper.SetError(_ErrorCalibrate, ADR(_StEnableHandler.Error));
-			State := ThrottleControllerState.Error; 
-			// Enter state error where stuff is resetted
-		END_IF
+//		IF _StEnableHandler.State = StepperTerminalControllerState.Error THEN
+//			_ErrorHelper.SetError(_ErrorCalibrate, ADR(_StEnableHandler.Error));
+//			State := ThrottleControllerState.Error; 
+//			// Enter state error where stuff is resetted
+//		END_IF
 		
-		IF _StTravelCommander.State = StepperTerminalControllerState.Error THEN
-			_ErrorHelper.SetError(_ErrorCalibrate, ADR(_StTravelCommander.Error));
-			State := ThrottleControllerState.Error; 
-			// Enter state error where stuff is resetted
-		END_IF
+//		IF _StTravelCommander.State = StepperTerminalControllerState.Error THEN
+//			_ErrorHelper.SetError(_ErrorCalibrate, ADR(_StTravelCommander.Error));
+//			State := ThrottleControllerState.Error; 
+//			// Enter state error where stuff is resetted
+//		END_IF
 		
-		IF _StCounterHandler.State = StepperTerminalControllerState.Error THEN
-			_ErrorHelper.SetError(_ErrorCalibrate, ADR(_StCounterHandler.Error));
-			State := ThrottleControllerState.Error; 
-			// Enter state error where stuff is resetted
-		END_IF
+//		IF _StCounterHandler.State = StepperTerminalControllerState.Error THEN
+//			_ErrorHelper.SetError(_ErrorCalibrate, ADR(_StCounterHandler.Error));
+//			State := ThrottleControllerState.Error; 
+//			// Enter state error where stuff is resetted
+//		END_IF
 		
-		IF _StTorqueHandler.State = StepperTerminalControllerState.Error THEN
-			_ErrorHelper.SetError(_ErrorCalibrate, ADR(_StTorqueHandler.Error));
-			State := ThrottleControllerState.Error; 
-			// Enter state error where stuff is resetted
-		END_IF		
+//		IF _StTorqueHandler.State = StepperTerminalControllerState.Error THEN
+//			_ErrorHelper.SetError(_ErrorCalibrate, ADR(_StTorqueHandler.Error));
+//			State := ThrottleControllerState.Error; 
+//			// Enter state error where stuff is resetted
+//		END_IF		
 		
 
 END_CASE]]></ST>
@@ -458,6 +458,7 @@ _StCoeAccessor.Init(TRUE,
 VAR_INST
 	_EnterIdle : BOOL;
 	_ResetErrorHandler : BOOL;
+	_Go : BOOL;
 END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF IsUndefined() THEN
@@ -465,7 +466,7 @@ END_VAR]]></Declaration>
 	RETURN;
 END_IF
 
-IF CanInit THEN
+IF CanInit AND _Go THEN
 	_Init();
 END_IF
 
@@ -485,6 +486,9 @@ IF _EnterIdle THEN
 	_EnterIdle := FALSE;
 END_IF
 
+IF CanCalibrate THEN
+	_Calibrate();
+END_IF
 
 //IF ResetHardInput.HasRisingEdge THEN
 //	EnterStateIdle();

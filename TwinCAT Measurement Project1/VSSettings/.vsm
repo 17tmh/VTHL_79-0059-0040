@@ -14,12 +14,6 @@
           <FileName></FileName>
           <Children>
             <Node>
-              <Title>EncoderControllerScaledCounterValue</Title>
-              <Expanded>False</Expanded>
-              <FileName></FileName>
-              <Children />
-            </Node>
-            <Node>
               <Title>StepperTerminalAcceleration</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
@@ -50,6 +44,18 @@
               <Children />
             </Node>
             <Node>
+              <Title>StepperTerminalHasError</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+            <Node>
+              <Title>StepperTerminalHasTorqueReduced</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+            <Node>
               <Title>StepperTerminalHasWarning</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
@@ -63,12 +69,6 @@
             </Node>
             <Node>
               <Title>StepperTerminalIsCalibrated</Title>
-              <Expanded>False</Expanded>
-              <FileName></FileName>
-              <Children />
-            </Node>
-            <Node>
-              <Title>StepperTerminalHasError</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
               <Children />
@@ -93,6 +93,18 @@
             </Node>
             <Node>
               <Title>StepperTerminalIsReadyToExecute</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+            <Node>
+              <Title>StepperTerminalReduceTorque</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+            <Node>
+              <Title>StepperTerminalReset</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
               <Children />
@@ -143,26 +155,14 @@
         </Node>
         <Node>
           <Title>YT Chart</Title>
-          <Expanded>False</Expanded>
+          <Expanded>True</Expanded>
           <FileName></FileName>
           <Children>
             <Node>
               <Title>Axis Group</Title>
-              <Expanded>True</Expanded>
+              <Expanded>False</Expanded>
               <FileName></FileName>
               <Children>
-                <Node>
-                  <Title>EncoderControllerScaledCounterValue</Title>
-                  <Expanded>False</Expanded>
-                  <FileName></FileName>
-                  <Children />
-                </Node>
-                <Node>
-                  <Title>StepperTerminalTargetPosition</Title>
-                  <Expanded>False</Expanded>
-                  <FileName></FileName>
-                  <Children />
-                </Node>
                 <Node>
                   <Title>Time Marker</Title>
                   <Expanded>False</Expanded>
@@ -179,28 +179,28 @@
             </Node>
             <Node>
               <Title>Axis Group (1)</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+            <Node>
+              <Title>Axis Group (2)</Title>
               <Expanded>True</Expanded>
               <FileName></FileName>
               <Children>
                 <Node>
-                  <Title>StepperTerminalHasError</Title>
+                  <Title>StepperTerminalReduceTorque</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />
                 </Node>
                 <Node>
-                  <Title>StepperTerminalHasWarning</Title>
+                  <Title>StepperTerminalHasTorqueReduced</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />
                 </Node>
               </Children>
-            </Node>
-            <Node>
-              <Title>Axis Group (2)</Title>
-              <Expanded>False</Expanded>
-              <FileName></FileName>
-              <Children />
             </Node>
             <Node>
               <Title>Axis Group (3)</Title>

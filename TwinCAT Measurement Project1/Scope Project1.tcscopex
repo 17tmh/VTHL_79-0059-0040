@@ -28,7 +28,7 @@
   <KeepPreviousImageExports>true</KeepPreviousImageExports>
   <Layout>&lt;?xml version="1.0" encoding="utf-16"?&gt;
 &lt;Layout&gt;
-  &lt;Window Guid="e35cda87-c41a-4da1-99a8-575760e860a1" LastFocused="133655065020423601" DockedSize="200" PopupSize="0" FloatingLocation="-1, -1" FloatingSize="550, 400" LastOpenDockSituation="Document" LastFixedDockSituation="Document" LastFixedDockLocation="Right" LastFloatingWindowGuid="00000000-0000-0000-0000-000000000000" LastDockContainerCount="0" LastDockContainerIndex="0" DockedWorkingSize="250, 400" DockedWindowGroupGuid="00000000-0000-0000-0000-000000000000" DockedIndexInWindowGroup="0" DockedSplitPath="0" DocumentWorkingSize="250, 400" DocumentWindowGroupGuid="a0e5020e-bc1b-4e4c-95bf-83a93da12d80" DocumentIndexInWindowGroup="0" DocumentSplitPath="0" FloatingWorkingSize="250, 400" FloatingWindowGroupGuid="00000000-0000-0000-0000-000000000000" FloatingIndexInWindowGroup="0" FloatingSplitPath="0" /&gt;
+  &lt;Window Guid="e35cda87-c41a-4da1-99a8-575760e860a1" LastFocused="133655096778545855" DockedSize="200" PopupSize="0" FloatingLocation="-1, -1" FloatingSize="550, 400" LastOpenDockSituation="Document" LastFixedDockSituation="Document" LastFixedDockLocation="Right" LastFloatingWindowGuid="00000000-0000-0000-0000-000000000000" LastDockContainerCount="0" LastDockContainerIndex="0" DockedWorkingSize="250, 400" DockedWindowGroupGuid="00000000-0000-0000-0000-000000000000" DockedIndexInWindowGroup="0" DockedSplitPath="0" DocumentWorkingSize="250, 400" DocumentWindowGroupGuid="a0e5020e-bc1b-4e4c-95bf-83a93da12d80" DocumentIndexInWindowGroup="0" DocumentSplitPath="0" FloatingWorkingSize="250, 400" FloatingWindowGroupGuid="00000000-0000-0000-0000-000000000000" FloatingIndexInWindowGroup="0" FloatingSplitPath="0" /&gt;
   &lt;DocumentContainer Dock="5"&gt;
     &lt;SplitLayoutSystem WorkingSize="250, 400" SplitMode="0"&gt;
       &lt;ControlLayoutSystem WorkingSize="250, 400" Guid="a0e5020e-bc1b-4e4c-95bf-83a93da12d80" Collapsed="0" SelectedControl="e35cda87-c41a-4da1-99a8-575760e860a1"&gt;
@@ -83,7 +83,7 @@
           <ForceOversampling>false</ForceOversampling>
           <Guid>cb6e5452-e892-452d-a362-e6af555f8d0c</Guid>
           <IndexGroup>16448</IndexGroup>
-          <IndexOffset>1888104</IndexOffset>
+          <IndexOffset>1949488</IndexOffset>
           <IsHistorical>false</IsHistorical>
           <Name>EncoderControllerScaledCounterValue</Name>
           <Oversample>0</Oversample>
@@ -165,7 +165,7 @@
           <ForceOversampling>false</ForceOversampling>
           <Guid>cedd4590-86b9-4dce-b65d-b5178cd801ff</Guid>
           <IndexGroup>16448</IndexGroup>
-          <IndexOffset>1887845</IndexOffset>
+          <IndexOffset>1949229</IndexOffset>
           <IsHistorical>false</IsHistorical>
           <Name>StepperTerminalEnable</Name>
           <Oversample>0</Oversample>
@@ -247,7 +247,7 @@
           <ForceOversampling>false</ForceOversampling>
           <Guid>d7e0a575-d760-4be6-9c2d-5d7c6cd0016a</Guid>
           <IndexGroup>16448</IndexGroup>
-          <IndexOffset>1887846</IndexOffset>
+          <IndexOffset>1949230</IndexOffset>
           <IsHistorical>false</IsHistorical>
           <Name>StepperTerminalExecute</Name>
           <Oversample>0</Oversample>
@@ -329,7 +329,7 @@
           <ForceOversampling>false</ForceOversampling>
           <Guid>1345cd77-4917-4f3a-8898-488ae3f71bd9</Guid>
           <IndexGroup>16448</IndexGroup>
-          <IndexOffset>1887849</IndexOffset>
+          <IndexOffset>1949233</IndexOffset>
           <IsHistorical>false</IsHistorical>
           <Name>StepperTerminalHasError</Name>
           <Oversample>0</Oversample>
@@ -411,7 +411,7 @@
           <ForceOversampling>false</ForceOversampling>
           <Guid>847191e6-7ea1-4c06-ad8a-7ce18d5de77c</Guid>
           <IndexGroup>16448</IndexGroup>
-          <IndexOffset>1887850</IndexOffset>
+          <IndexOffset>1949234</IndexOffset>
           <IsHistorical>false</IsHistorical>
           <Name>StepperTerminalHasWarning</Name>
           <Oversample>0</Oversample>
@@ -493,7 +493,7 @@
           <ForceOversampling>false</ForceOversampling>
           <Guid>8d993250-74e9-4c00-9681-513fd4543149</Guid>
           <IndexGroup>16448</IndexGroup>
-          <IndexOffset>1887851</IndexOffset>
+          <IndexOffset>1949235</IndexOffset>
           <IsHistorical>false</IsHistorical>
           <Name>StepperTerminalIsBusy</Name>
           <Oversample>0</Oversample>
@@ -575,7 +575,7 @@
           <ForceOversampling>false</ForceOversampling>
           <Guid>367eee43-a54e-469c-88fe-d03862d34ecb</Guid>
           <IndexGroup>16448</IndexGroup>
-          <IndexOffset>1887852</IndexOffset>
+          <IndexOffset>1949236</IndexOffset>
           <IsHistorical>false</IsHistorical>
           <Name>StepperTerminalIsInTarget</Name>
           <Oversample>0</Oversample>
@@ -657,7 +657,7 @@
           <ForceOversampling>false</ForceOversampling>
           <Guid>4a0077e7-88ea-457b-8962-563fa877cca4</Guid>
           <IndexGroup>16448</IndexGroup>
-          <IndexOffset>1887853</IndexOffset>
+          <IndexOffset>1949237</IndexOffset>
           <IsHistorical>false</IsHistorical>
           <Name>StepperTerminalIsReadyToExecute</Name>
           <Oversample>0</Oversample>
@@ -739,7 +739,7 @@
           <ForceOversampling>false</ForceOversampling>
           <Guid>e88cb9e9-03a5-4df6-bfbe-0e1e2d4fafd4</Guid>
           <IndexGroup>16448</IndexGroup>
-          <IndexOffset>1887854</IndexOffset>
+          <IndexOffset>1949238</IndexOffset>
           <IsHistorical>false</IsHistorical>
           <Name>StepperTerminalIsReady</Name>
           <Oversample>0</Oversample>
@@ -821,7 +821,7 @@
           <ForceOversampling>false</ForceOversampling>
           <Guid>cf331f26-2c5c-43d6-b47a-958f473b8d27</Guid>
           <IndexGroup>16448</IndexGroup>
-          <IndexOffset>1887855</IndexOffset>
+          <IndexOffset>1949239</IndexOffset>
           <IsHistorical>false</IsHistorical>
           <Name>StepperTerminalIsCalibrated</Name>
           <Oversample>0</Oversample>
@@ -903,7 +903,7 @@
           <ForceOversampling>false</ForceOversampling>
           <Guid>bf8ecab9-b5e2-42e7-9156-63baee4e1290</Guid>
           <IndexGroup>16448</IndexGroup>
-          <IndexOffset>1887856</IndexOffset>
+          <IndexOffset>1949240</IndexOffset>
           <IsHistorical>false</IsHistorical>
           <Name>StepperTerminalIsReadyToEnable</Name>
           <Oversample>0</Oversample>
@@ -985,7 +985,7 @@
           <ForceOversampling>false</ForceOversampling>
           <Guid>23938cd9-c734-4273-b780-abfb7aca5890</Guid>
           <IndexGroup>16448</IndexGroup>
-          <IndexOffset>1887860</IndexOffset>
+          <IndexOffset>1949244</IndexOffset>
           <IsHistorical>false</IsHistorical>
           <Name>StepperTerminalVirtualAxisPosition</Name>
           <Oversample>0</Oversample>
@@ -1067,7 +1067,7 @@
           <ForceOversampling>false</ForceOversampling>
           <Guid>37ee2f94-2990-4441-ac91-90e443993397</Guid>
           <IndexGroup>16448</IndexGroup>
-          <IndexOffset>1887864</IndexOffset>
+          <IndexOffset>1949248</IndexOffset>
           <IsHistorical>false</IsHistorical>
           <Name>StepperTerminalVirtualAxisVelocity</Name>
           <Oversample>0</Oversample>
@@ -1149,7 +1149,7 @@
           <ForceOversampling>false</ForceOversampling>
           <Guid>b2a78a9e-eb2b-4ace-9c65-1305918b3f50</Guid>
           <IndexGroup>16448</IndexGroup>
-          <IndexOffset>1887868</IndexOffset>
+          <IndexOffset>1949252</IndexOffset>
           <IsHistorical>false</IsHistorical>
           <Name>StepperTerminalCounterValue</Name>
           <Oversample>0</Oversample>
@@ -1231,7 +1231,7 @@
           <ForceOversampling>false</ForceOversampling>
           <Guid>f06d41ed-8e74-4ed8-849c-7edff3b9c6ca</Guid>
           <IndexGroup>16448</IndexGroup>
-          <IndexOffset>1887872</IndexOffset>
+          <IndexOffset>1949256</IndexOffset>
           <IsHistorical>false</IsHistorical>
           <Name>StepperTerminalStartType</Name>
           <Oversample>0</Oversample>
@@ -1313,7 +1313,7 @@
           <ForceOversampling>false</ForceOversampling>
           <Guid>00e5b3ef-b870-4656-870a-4ee5a6bd5735</Guid>
           <IndexGroup>16448</IndexGroup>
-          <IndexOffset>1887876</IndexOffset>
+          <IndexOffset>1949260</IndexOffset>
           <IsHistorical>false</IsHistorical>
           <Name>StepperTerminalTargetPosition</Name>
           <Oversample>0</Oversample>
@@ -1395,7 +1395,7 @@
           <ForceOversampling>false</ForceOversampling>
           <Guid>4b1e0999-2632-47e1-99ae-5eec4ba470a8</Guid>
           <IndexGroup>16448</IndexGroup>
-          <IndexOffset>1887880</IndexOffset>
+          <IndexOffset>1949264</IndexOffset>
           <IsHistorical>false</IsHistorical>
           <Name>StepperTerminalVelocity</Name>
           <Oversample>0</Oversample>
@@ -1477,7 +1477,7 @@
           <ForceOversampling>false</ForceOversampling>
           <Guid>cb3fc1b4-1970-43b9-9c11-ba7bd093ded2</Guid>
           <IndexGroup>16448</IndexGroup>
-          <IndexOffset>1887882</IndexOffset>
+          <IndexOffset>1949266</IndexOffset>
           <IsHistorical>false</IsHistorical>
           <Name>StepperTerminalAcceleration</Name>
           <Oversample>0</Oversample>
@@ -1559,7 +1559,7 @@
           <ForceOversampling>false</ForceOversampling>
           <Guid>ceebda26-94ca-4638-974e-7c51ab8b5bc9</Guid>
           <IndexGroup>16448</IndexGroup>
-          <IndexOffset>1887884</IndexOffset>
+          <IndexOffset>1949268</IndexOffset>
           <IsHistorical>false</IsHistorical>
           <Name>StepperTerminalDeceleration</Name>
           <Oversample>0</Oversample>
@@ -1641,7 +1641,7 @@
           <ForceOversampling>false</ForceOversampling>
           <Guid>17e5aca7-7a9f-4a0e-9910-7907fc4aa3eb</Guid>
           <IndexGroup>16448</IndexGroup>
-          <IndexOffset>1887886</IndexOffset>
+          <IndexOffset>1949270</IndexOffset>
           <IsHistorical>false</IsHistorical>
           <Name>StepperTerminalSetCounter</Name>
           <Oversample>0</Oversample>
@@ -1723,7 +1723,7 @@
           <ForceOversampling>false</ForceOversampling>
           <Guid>dcfdf8b6-024d-4924-98df-722c6d104f23</Guid>
           <IndexGroup>16448</IndexGroup>
-          <IndexOffset>1887888</IndexOffset>
+          <IndexOffset>1949272</IndexOffset>
           <IsHistorical>false</IsHistorical>
           <Name>StepperTerminalSetCounterValue</Name>
           <Oversample>0</Oversample>
@@ -1906,7 +1906,7 @@
                   <ShowTitle>true</ShowTitle>
                   <SortPriority>100</SortPriority>
                   <SubMember />
-                  <TimePosition>133655048873910000</TimePosition>
+                  <TimePosition>133655087248100000</TimePosition>
                   <Title>Time Marker</Title>
                   <ValuePrecision>4</ValuePrecision>
                   <Visible>true</Visible>
@@ -1930,7 +1930,7 @@
                   <ShowTitle>true</ShowTitle>
                   <SortPriority>100</SortPriority>
                   <SubMember />
-                  <TimePosition>133655048873910000</TimePosition>
+                  <TimePosition>133655087248100000</TimePosition>
                   <Title>Time Marker (1)</Title>
                   <ValuePrecision>4</ValuePrecision>
                   <Visible>true</Visible>
@@ -2378,6 +2378,114 @@
                       <SortPriority>100</SortPriority>
                       <TimeShift>0</TimeShift>
                       <Title>TimeShiftStyle_144</Title>
+                    </TimeShiftStyle>
+                  </SubMember>
+                  <Title>ChannelStyle_140</Title>
+                  <Visible>true</Visible>
+                </ChannelStyle>
+              </SubMember>
+              <Title>Channel_136</Title>
+            </Channel>
+            <Channel AssemblyName="TwinCAT.Measurement.Scope.API.Model">
+              <Comment />
+              <DisplayColor>-16711936</DisplayColor>
+              <Enabled>true</Enabled>
+              <Guid>85109e3c-e4ed-4a13-a490-46687f1fd2f4</Guid>
+              <Name>StepperTerminalHasWarning</Name>
+              <SortPriority>11</SortPriority>
+              <SubMember>
+                <AcquisitionInterpreter AssemblyName="TwinCAT.Measurement.Scope.API.Model">
+                  <AcquisitionGUID>847191e6-7ea1-4c06-ad8a-7ce18d5de77c</AcquisitionGUID>
+                  <BitMask>18446744073709551615</BitMask>
+                  <Comment />
+                  <DisplayColor>Black</DisplayColor>
+                  <Guid>f068aceb-133c-4199-a64e-484d590d366c</Guid>
+                  <Name>Y: StepperTerminalHasWarning</Name>
+                  <Offset>0</Offset>
+                  <ResultingUnit>
+                    <Transformation>
+                      <BaseUnitValue>0</BaseUnitValue>
+                      <Name>None</Name>
+                      <ScaleFactor>1</ScaleFactor>
+                      <SourceUnitPrefix>none</SourceUnitPrefix>
+                      <SourceUnitString />
+                      <Symbol>1</Symbol>
+                      <TargetUnitString />
+                      <TargetUnitValue>0</TargetUnitValue>
+                    </Transformation>
+                    <Unit>
+                      <BaseUnitString />
+                      <BaseUnitValue>0</BaseUnitValue>
+                      <NameExtension />
+                      <Offset>0</Offset>
+                      <Prefix>none</Prefix>
+                      <ReturnText> (None) </ReturnText>
+                      <ScaleFactor>1</ScaleFactor>
+                      <Symbol></Symbol>
+                    </Unit>
+                    <UnitOffsetResult>0</UnitOffsetResult>
+                    <UnitScaleResult>1</UnitScaleResult>
+                    <UserUnit>
+                      <BaseName>UnitOfOne</BaseName>
+                      <BaseUnitString />
+                      <BaseUnitValue>0</BaseUnitValue>
+                      <Name>None</Name>
+                      <NameExtension />
+                      <Offset>0</Offset>
+                      <Prefix>none</Prefix>
+                      <ScaleFactor>1</ScaleFactor>
+                      <Symbol></Symbol>
+                      <UserPrefix>none</UserPrefix>
+                    </UserUnit>
+                  </ResultingUnit>
+                  <ScaleFactor>1</ScaleFactor>
+                  <ShortInfo />
+                  <SortPriority>2</SortPriority>
+                  <SubMember />
+                  <Title>AcquisitionInterpreter_138</Title>
+                  <Usage>Y</Usage>
+                </AcquisitionInterpreter>
+                <ChannelStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
+                  <Comment />
+                  <DisplayColor>Black</DisplayColor>
+                  <Guid>7a01962f-0c1a-4db9-ac8c-ef6c026fac9a</Guid>
+                  <Name>Channel Style (3)</Name>
+                  <SortPriority>100</SortPriority>
+                  <SubMember>
+                    <SeriesStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
+                      <Antialias>true</Antialias>
+                      <Comment />
+                      <DisplayColor>-16711936</DisplayColor>
+                      <FillColor>838926080</FillColor>
+                      <FillMode>FromHorizontalZero</FillMode>
+                      <Guid>6445496a-7e10-49c3-a4bd-7d88d4dd5331</Guid>
+                      <LineWidth>1</LineWidth>
+                      <MarkColor>-16711936</MarkColor>
+                      <MarkSize>2</MarkSize>
+                      <MarkState>Auto</MarkState>
+                      <Name>Series Style (3)</Name>
+                      <SeriesType>Line</SeriesType>
+                      <SortPriority>100</SortPriority>
+                      <Title>SeriesStyle_142</Title>
+                    </SeriesStyle>
+                    <MinMaxStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
+                      <Comment />
+                      <DisplayColor>Black</DisplayColor>
+                      <Guid>315a3efc-0ec0-4db9-82bd-aadcdf208033</Guid>
+                      <Name>Min/Max Style (3)</Name>
+                      <ShowMax>false</ShowMax>
+                      <ShowMin>false</ShowMin>
+                      <SortPriority>100</SortPriority>
+                      <Title>MinMaxStyle_149</Title>
+                    </MinMaxStyle>
+                    <TimeShiftStyle AssemblyName="TwinCAT.Measurement.Scope.API.Model">
+                      <Comment />
+                      <DisplayColor>Black</DisplayColor>
+                      <Guid>2af6b581-48d2-4f00-bfa1-e067a9ecbe06</Guid>
+                      <Name>TimeShiftStyle_150</Name>
+                      <SortPriority>100</SortPriority>
+                      <TimeShift>0</TimeShift>
+                      <Title>TimeShiftStyle_150</Title>
                     </TimeShiftStyle>
                   </SubMember>
                   <Title>ChannelStyle_140</Title>

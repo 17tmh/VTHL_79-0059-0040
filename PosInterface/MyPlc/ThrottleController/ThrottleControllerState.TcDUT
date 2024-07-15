@@ -3,6 +3,7 @@
   <DUT Name="ThrottleControllerState" Id="{803af479-6baf-0b74-0fb3-c00778a8249a}">
     <Declaration><![CDATA[{attribute 'qualified_only'}
 {attribute 'strict'}
+{attribute 'to_string'}
 TYPE ThrottleControllerState :
 (
 	Undefined,

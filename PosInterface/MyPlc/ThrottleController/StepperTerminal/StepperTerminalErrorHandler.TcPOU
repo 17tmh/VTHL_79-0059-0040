@@ -105,11 +105,8 @@ _State := StepperTerminalControllerState.Injected;
       <Implementation>
         <ST><![CDATA[IsInValidState :=
 SUPER^.IsInValidState() OR
-(_State = StepperTerminalControllerState.BusySetCalibrated) OR
-(_State = StepperTerminalControllerState.DoneSetCalibrated) OR
-(_State = StepperTerminalControllerState.BusyClearCalibrated) OR
-(_State = StepperTerminalControllerState.DoneClearCalibrated) OR
-(_State = StepperTerminalControllerState.Positioning);
+(_State = StepperTerminalControllerState.BusyResetTerminal) OR
+(_State = StepperTerminalControllerState.DoneResetTerminal);
 ]]></ST>
       </Implementation>
     </Method>

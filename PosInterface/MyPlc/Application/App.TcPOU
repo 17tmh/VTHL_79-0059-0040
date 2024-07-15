@@ -75,7 +75,7 @@ _ThrottleController(StepperTerminal := _StepperTerminal_EL7031_0030,
 					ResetHard := _ResetHard);
 
 _EncoderController(ResetEncoder := _ResetEncoder,
-				   StepperTerminalCounterValue := _ThrottleController.StepperTerminalCounterValue);
+				   StepperTerminalCounterValue := _ThrottleController.StepperTerminalData.Input_CounterValue);
 ]]></ST>
     </Implementation>
     <Method Name="RunBlinky" Id="{4e7ef9e2-c273-0d64-070b-45924c9f65c1}">

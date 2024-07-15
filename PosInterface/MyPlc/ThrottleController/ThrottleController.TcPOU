@@ -46,6 +46,8 @@ VAR
 END_VAR
 
 VAR_OUTPUT
+	StepperTerminalData : StepperTerminalFullData;
+	
 	State : ThrottleControllerState := ThrottleControllerState.Undefined;
 	StateName : STRING;
 	
@@ -66,38 +68,6 @@ VAR CONSTANT
 	_ErrorLostCalibrate : ErrorInternal := (Id := 1, Message := 'Error missing calibrate input during calibration');
 	
 	_ErrorInvalidTarget : ErrorInternal := (Id := 1, Message := 'Error invalid input for ThrottlePositionTarget');
-END_VAR
-
-VAR_OUTPUT
-	StepperTerminalReset : BOOL;
-	StepperTerminalEnable : BOOL;
-	StepperTerminalExecute : BOOL;
-	StepperTerminalReduceTorque : BOOL;
-	
-	StepperTerminalHasTorqueReduced : BOOL;
-	StepperTerminalHasError : BOOL;
-	StepperTerminalHasWarning : BOOL;
-	StepperTerminalIsBusy : BOOL;
-	StepperTerminalIsInTarget : BOOL;
-	StepperTerminalIsReadyToExecute : BOOL;
-	StepperTerminalIsReady : BOOL;
-	
-	StepperTerminalIsCalibrated : BOOL;
-	StepperTerminalIsReadyToEnable : BOOL;
-	
-	StepperTerminalVirtualAxisPosition : UDINT;
-	StepperTerminalVirtualAxisVelocity : DINT;
-	
-	StepperTerminalCounterValue : UDINT;
-	
-	StepperTerminalStartType : EL70x1_PositioningInterfaceStartType;
-	StepperTerminalTargetPosition : UDINT;
-	StepperTerminalVelocity : INT;
-	StepperTerminalAcceleration : UINT;
-	StepperTerminalDeceleration : UINT;
-	
-	StepperTerminalSetCounter : BOOL;
-	StepperTerminalSetCounterValue : UDINT;
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[UpdateInput();
@@ -658,38 +628,30 @@ StopInput.Update(Stop);]]></ST>
       <Declaration><![CDATA[METHOD PRIVATE UpdateOutput
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[StepperTerminalReset := _StepperTerminal.Reset;
-StepperTerminalEnable := _StepperTerminal.Enable;
-StepperTerminalExecute := _StepperTerminal.Execute;
-StepperTerminalReduceTorque := _StepperTerminal.ReduceTorque;
+        <ST><![CDATA[StepperTerminalData.Input_IsReady := _StepperTerminal.IsReady;
+StepperTerminalData.Input_HasError := _StepperTerminal.HasError;
+StepperTerminalData.Input_HasWarning := _StepperTerminal.HasWarning;
+StepperTerminalData.Input_IsCalibrated := _StepperTerminal.IsCalibrated;
+StepperTerminalData.Input_IsBusy := _StepperTerminal.IsBusy;
+StepperTerminalData.Input_IsInTarget := _StepperTerminal.IsInTarget;
+StepperTerminalData.Input_IsReadyToEnable := _StepperTerminal.IsReadyToEnable;
+StepperTerminalData.Input_IsReadyToExecute := _StepperTerminal.IsReadyToExecute;
+StepperTerminalData.Input_HasTorqueReduced := _StepperTerminal.HasTorqueReduced;
+StepperTerminalData.Input_CounterValue := _StepperTerminal.CounterValue;
+StepperTerminalData.Input_VirtualAxisPosition := _StepperTerminal.VirtualAxisPosition;
+StepperTerminalData.Input_VirtualAxisVelocity := _StepperTerminal.VirtualAxisVelocity;
 
-StepperTerminalHasTorqueReduced := _StepperTerminal.HasTorqueReduced;
-StepperTerminalHasError := _StepperTerminal.HasError;
-StepperTerminalHasWarning := _StepperTerminal.HasWarning;
-StepperTerminalIsInTarget := _StepperTerminal.IsInTarget;
-StepperTerminalIsBusy := _StepperTerminal.IsBusy;
-StepperTerminalIsReadyToExecute := _StepperTerminal.IsReadyToExecute;
-StepperTerminalIsReady := _StepperTerminal.IsReady;
-
-StepperTerminalVirtualAxisPosition := _StepperTerminal.VirtualAxisPosition;
-StepperTerminalVirtualAxisVelocity := _StepperTerminal.VirtualAxisVelocity;
-
-StepperTerminalCounterValue := _StepperTerminal.CounterValue;
-
-StepperTerminalTargetPosition := _StepperTerminal.TargetPosition;
-StepperTerminalVelocity := _StepperTerminal.Velocity;
-
-StepperTerminalStartType := _StepperTerminal.StartType;
-
-StepperTerminalAcceleration := _StepperTerminal.Acceleration;
-StepperTerminalDeceleration := _StepperTerminal.Deceleration;
-	
-StepperTerminalIsCalibrated := _StepperTerminal.IsCalibrated;
-StepperTerminalIsReadyToEnable := _StepperTerminal.IsReadyToEnable;
-
-StepperTerminalSetCounter := _StepperTerminal.SetCounter;
-StepperTerminalSetCounterValue := _StepperTerminal.SetCounterValue;
-
+StepperTerminalData.Output_Enable := _StepperTerminal.Enable;
+StepperTerminalData.Output_Reset := _StepperTerminal.Reset;
+StepperTerminalData.Output_SetCounter := _StepperTerminal.SetCounter;
+StepperTerminalData.Output_SetCounterValue := _StepperTerminal.SetCounterValue;
+StepperTerminalData.Output_Execute := _StepperTerminal.Execute;
+StepperTerminalData.Output_StartType := _StepperTerminal.StartType;
+StepperTerminalData.Output_ReduceTorque := _StepperTerminal.ReduceTorque;
+StepperTerminalData.Output_TargetPosition := _StepperTerminal.TargetPosition;
+StepperTerminalData.Ootput_Velocity := _StepperTerminal.Velocity;
+StepperTerminalData.Output_Acceleration := _StepperTerminal.Acceleration;
+StepperTerminalData.Output_Deceleration := _StepperTerminal.Deceleration;
 
 StateName := TO_STRING(State);
 

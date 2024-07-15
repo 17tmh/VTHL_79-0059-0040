@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="StepperTerminalFullData" Id="{a078ab43-73a9-042d-0379-bd5803566b50}">
+    <Declaration><![CDATA[TYPE StepperTerminalFullData :
+STRUCT
+	Input_IsReady : BOOL;
+	Input_HasError : BOOL;
+	Input_HasWarning : BOOL;
+	Input_IsCalibrated : BOOL;
+	Input_IsBusy : BOOL;
+	Input_IsInTarget : BOOL;
+	Input_IsReadyToEnable : BOOL;
+	Input_IsReadyToExecute : BOOL;
+	Input_HasTorqueReduced : BOOL;
+	Input_CounterValue : UDINT;
+	Input_VirtualAxisPosition : UDINT;
+	Input_VirtualAxisVelocity : INT;
+
+	Output_Enable : BOOL;
+	Output_Reset : BOOL;
+	Output_SetCounter : BOOL;
+	Output_SetCounterValue : UDINT;
+	Output_Execute : BOOL;
+	Output_StartType : EL70x1_PositioningInterfaceStartType;
+	Output_ReduceTorque : BOOL;
+	Output_TargetPosition : UDINT;
+	Ootput_Velocity : INT;
+	Output_Acceleration : UINT;
+	Output_Deceleration : UINT;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

@@ -57,6 +57,9 @@
     <Compile Include="ThrottleController\CoeParameterBool.TcDUT">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="ThrottleController\StepperTerminal\StepperTerminalFullData.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="ThrottleController\ThrottleControllerParameterHandler.TcPOU">
       <SubType>Code</SubType>
     </Compile>

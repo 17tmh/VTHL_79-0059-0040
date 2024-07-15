@@ -490,6 +490,10 @@ IF CanCalibrate THEN
 	_Calibrate();
 END_IF
 
+IF CanRun AND _Go THEN
+	_Run();
+END_IF
+
 //IF ResetHardInput.HasRisingEdge THEN
 //	EnterStateIdle();
 //	RETURN;

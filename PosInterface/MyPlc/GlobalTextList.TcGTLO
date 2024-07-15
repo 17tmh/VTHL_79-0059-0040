@@ -66,6 +66,11 @@
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>
+              <v n="TextID">"139"</v>
+              <v n="TextDefault">"asdf"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
               <v n="TextID">"427"</v>
               <v n="TextDefault">"Encoder %d"</v>
               <l n="LanguageTexts" t="ArrayList" />
@@ -108,6 +113,11 @@
             <o>
               <v n="TextID">"475"</v>
               <v n="TextDefault">"moveon"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"871"</v>
+              <v n="TextDefault">"Reset Encoder"</v>
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>

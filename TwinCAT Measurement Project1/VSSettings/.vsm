@@ -14,13 +14,19 @@
           <FileName></FileName>
           <Children>
             <Node>
-              <Title>StepperTerminalAcceleration</Title>
+              <Title>EncoderControllerScaledCounterValue</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
               <Children />
             </Node>
             <Node>
               <Title>StepperTerminalCounterValue</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+            <Node>
+              <Title>StepperTerminalAcceleration</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
               <Children />
@@ -160,9 +166,33 @@
           <Children>
             <Node>
               <Title>Axis Group</Title>
-              <Expanded>False</Expanded>
+              <Expanded>True</Expanded>
               <FileName></FileName>
               <Children>
+                <Node>
+                  <Title>StepperTerminalCounterValue</Title>
+                  <Expanded>False</Expanded>
+                  <FileName></FileName>
+                  <Children />
+                </Node>
+                <Node>
+                  <Title>StepperTerminalVirtualAxisPosition</Title>
+                  <Expanded>False</Expanded>
+                  <FileName></FileName>
+                  <Children />
+                </Node>
+                <Node>
+                  <Title>StepperTerminalTargetPosition</Title>
+                  <Expanded>False</Expanded>
+                  <FileName></FileName>
+                  <Children />
+                </Node>
+                <Node>
+                  <Title>EncoderControllerScaledCounterValue</Title>
+                  <Expanded>False</Expanded>
+                  <FileName></FileName>
+                  <Children />
+                </Node>
                 <Node>
                   <Title>Time Marker</Title>
                   <Expanded>False</Expanded>
@@ -185,28 +215,40 @@
             </Node>
             <Node>
               <Title>Axis Group (2)</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+            <Node>
+              <Title>Axis Group (3)</Title>
               <Expanded>True</Expanded>
               <FileName></FileName>
               <Children>
                 <Node>
-                  <Title>StepperTerminalReduceTorque</Title>
+                  <Title>StepperTerminalHasWarning</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />
                 </Node>
                 <Node>
-                  <Title>StepperTerminalHasTorqueReduced</Title>
+                  <Title>StepperTerminalIsInTarget</Title>
+                  <Expanded>False</Expanded>
+                  <FileName></FileName>
+                  <Children />
+                </Node>
+                <Node>
+                  <Title>StepperTerminalIsReadyToExecute</Title>
+                  <Expanded>False</Expanded>
+                  <FileName></FileName>
+                  <Children />
+                </Node>
+                <Node>
+                  <Title>StepperTerminalIsBusy</Title>
                   <Expanded>False</Expanded>
                   <FileName></FileName>
                   <Children />
                 </Node>
               </Children>
-            </Node>
-            <Node>
-              <Title>Axis Group (3)</Title>
-              <Expanded>False</Expanded>
-              <FileName></FileName>
-              <Children />
             </Node>
           </Children>
         </Node>

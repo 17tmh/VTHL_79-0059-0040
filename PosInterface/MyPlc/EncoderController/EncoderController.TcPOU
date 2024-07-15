@@ -16,7 +16,10 @@ VAR
 END_VAR
 
 VAR 
-	EncoderResetCounterValue: UINT := 1000;
+	_ResetEncoderInput : BoolInputManager;
+	_ResetEncoderInternal : BOOL;
+
+	EncoderResetCounterValue: UINT := 30000;
 	EncoderIncrementsPerRotation: UDINT := 4000;
 	StepperTerimanlMicrostepsPerRotation : UDINT := 12800;
 END_VAR
@@ -26,9 +29,16 @@ VAR_OUTPUT
 	EncoderControllerScaledCounterValue : DINT;
 END_VAR]]></Declaration>
     <Implementation>
-      <ST><![CDATA[IF ResetEncoder THEN
+      <ST><![CDATA[_ResetEncoderInput.Update(ResetEncoder);
+
+IF _ResetEncoderInput.HasRisingEdge THEN
+	_ResetEncoderInternal := TRUE;
+END_IF
+
+
+IF _ResetEncoderInternal THEN
 	IF _CounterHandler.SetCounter(EncoderResetCounterValue) = TRUE THEN
-		ResetEncoder := FALSE;
+		_ResetEncoderInternal := FALSE;
 		
 		ConfigScaledCounterValue(
 			Point1_Encoder := UINT_TO_LREAL(EncoderResetCounterValue),

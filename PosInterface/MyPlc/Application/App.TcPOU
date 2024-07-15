@@ -39,6 +39,10 @@ VAR
 	_ResetEncoder : BOOL;
 END_VAR
 
+VAR
+	_TargetGenerator1 : TargetGenerator1;
+	_TargetGenerator1Run : BOOL;
+END_VAR
 
 
 
@@ -52,6 +56,12 @@ END_VAR
 END_IF
 
 RunBlinky();
+
+_TargetGenerator1(Run := _TargetGenerator1Run);
+
+IF _TargetGenerator1Run THEN
+	_ThrottlePositionTarget := _TargetGenerator1.Target;
+END_IF
 
 _ThrottleController(StepperTerminal := _StepperTerminal_EL7031_0030,
 					StepperTerminalEthercatMasterNetId := _StepperTerminalEthercatMasterNetId,

@@ -151,6 +151,11 @@
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>
+              <v n="TextID">"584"</v>
+              <v n="TextDefault">"RunGenerator 1"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
               <v n="TextID">"374"</v>
               <v n="TextDefault">"Scaled Enc %d"</v>
               <l n="LanguageTexts" t="ArrayList" />
@@ -208,6 +213,11 @@
             <o>
               <v n="TextID">"715"</v>
               <v n="TextDefault">"ThrottlePositionActual"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"400"</v>
+              <v n="TextDefault">"ThrottlePositionTarget"</v>
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>

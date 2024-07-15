@@ -377,18 +377,6 @@ _CalibrateManager.Reset();
 State := ThrottleControllerState.Idle;]]></ST>
       </Implementation>
     </Method>
-    <Property Name="ExpectMotorIsEnabled" Id="{776ddfd8-7416-0d13-3dfe-190454fbe727}">
-      <Declaration><![CDATA[PROPERTY PRIVATE ExpectMotorIsEnabled : BOOL]]></Declaration>
-      <Get Name="Get" Id="{f498934d-6b9c-023f-230c-b1e6809dabc4}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[ExpectMotorIsEnabled :=
-(State = ThrottleControllerState.Calibrating) OR
-(State = ThrottleControllerState.Ready) OR
-(State = ThrottleControllerState.Positioning);]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
     <Method Name="HealthCheck" Id="{d891d5fe-65ac-0c9b-2368-8369b15a6d3d}">
       <Declaration><![CDATA[METHOD PRIVATE HealthCheck
 ]]></Declaration>
@@ -433,15 +421,6 @@ _StCoeAccessor.Init(TRUE,
 ]]></ST>
       </Implementation>
     </Method>
-    <Property Name="IsInNormalOperation" Id="{4b375a87-dfce-0678-2b80-815205c9235f}">
-      <Declaration><![CDATA[PROPERTY PRIVATE IsInNormalOperation : BOOL]]></Declaration>
-      <Get Name="Get" Id="{f373a406-10bc-0e0f-2800-10f54cc06a06}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[IsInNormalOperation := IsUndefined() OR CanInit OR CanCalibrate OR CanRun;]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
     <Method Name="IsUndefined" Id="{7dae98a3-a29b-095e-3cb4-97ee7651adb2}">
       <Declaration><![CDATA[METHOD PRIVATE IsUndefined : BOOL
 ]]></Declaration>
@@ -464,31 +443,15 @@ _StCoeAccessor.Init(TRUE,
       <Declaration><![CDATA[METHOD PRIVATE Main
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[//IF IsInNormalOperation THEN
-//	IF _StErrorHandler.CanVerifyHasNoError AND NOT CanInit THEN
-//		_StErrorHandler.VerifyHasNoError();
-//		IF _StErrorHandler.State = StepperTerminalControllerState.Error THEN
-//			EnterStateError(_ErrorNormalOperationStepperTerminalError, ADR(_StErrorHandler.Error));
-//			RETURN;
-//		END_IF
-//	END_IF
-	
-//	IF ExpectMotorIsEnabled THEN
-//		IF _StEnableHandler.CanVerifyIsEnabled THEN
-//			_StEnableHandler.VerifyIsEnabled();
-//			IF _StEnableHandler.State = StepperTerminalControllerState.Error THEN
-//				EnterStateError(_ErrorNormalOperationLostEnable, ADR(_StEnableHandler.Error));
-//			END_IF
-//			RETURN;
-//		END_IF
-//	END_IF
+        <ST><![CDATA[IF _StErrorHandler.CanVerifyHasNoError AND NOT CanInit THEN
+	_StErrorHandler.VerifyHasNoError();
+	IF _StErrorHandler.State = StepperTerminalControllerState.Error THEN
+		EnterStateError(_ErrorNormalOperationStepperTerminalError, ADR(_StErrorHandler.Error));
+		RETURN;
+	END_IF
+END_IF
 
-	NormalOperation();
-//END_IF
-
-
-
-
+NormalOperation();
 
 
 

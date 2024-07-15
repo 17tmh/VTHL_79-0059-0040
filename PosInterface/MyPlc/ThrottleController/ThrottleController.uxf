@@ -508,31 +508,6 @@ StateName [STRING]</panel_attributes>
     <additional_attributes>10.0;20.0;240.0;20.0</additional_attributes>
   </element>
   <element>
-    <id>UMLNote</id>
-    <coordinates>
-      <x>1080</x>
-      <y>621</y>
-      <w>288</w>
-      <h>243</h>
-    </coordinates>
-    <panel_attributes>Stepper under power in states:
-
-*Calibrating*
-*Ready*
-*Positioning*
-
---
-
-Change parameters only in state
-
-*Idle*
-
---
-
-bg=orange</panel_attributes>
-    <additional_attributes/>
-  </element>
-  <element>
     <id>UMLState</id>
     <coordinates>
       <x>297</x>
@@ -561,5 +536,33 @@ valign=top
     <panel_attributes>lt=-&gt;
 Reset() / ResetHard()</panel_attributes>
     <additional_attributes>10.0;60.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates>
+      <x>1098</x>
+      <y>468</y>
+      <w>288</w>
+      <h>243</h>
+    </coordinates>
+    <panel_attributes>Motor will be enabled during state
+
+*Calibrating*
+
+Motor will be constantly enabled during states
+
+*Ready*
+*Positioning*
+
+--
+
+Change parameters only in state
+
+*Idle*
+
+--
+
+bg=orange</panel_attributes>
+    <additional_attributes/>
   </element>
 </diagram>

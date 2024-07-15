@@ -354,18 +354,6 @@ Run [BOOL]</panel_attributes>
       <h>36</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-Stop [BOOL]</panel_attributes>
-    <additional_attributes>10.0;20.0;290.0;20.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>216</x>
-      <y>756</y>
-      <w>279</w>
-      <h>36</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
 Reset [BOOL]</panel_attributes>
     <additional_attributes>10.0;20.0;290.0;20.0</additional_attributes>
   </element>
@@ -486,7 +474,7 @@ valign=top
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>306</x>
+      <x>333</x>
       <y>315</y>
       <w>90</w>
       <h>153</h>
@@ -499,7 +487,7 @@ ResetHard()</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>216</x>
-      <y>774</y>
+      <y>756</y>
       <w>279</w>
       <h>36</h>
     </coordinates>

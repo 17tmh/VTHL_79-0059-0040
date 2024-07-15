@@ -27,7 +27,6 @@ VAR
 	_Init : BOOL;
 	_Calibrate : BOOL;
 	_Run : BOOL;
-	_Stop : BOOL;
 	_Reset: BOOL;
 	_ResetHard: BOOL;
 END_VAR
@@ -70,7 +69,6 @@ _ThrottleController(StepperTerminal := _StepperTerminal_EL7031_0030,
 					Init := _Init,
 					Calibrate := _Calibrate,
 					Run := _Run,
-					Stop := _Stop,
 					Reset := _Reset,
 					ResetHard := _ResetHard);
 

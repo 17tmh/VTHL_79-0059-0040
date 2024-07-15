@@ -13,7 +13,6 @@ VAR_INPUT
 	Init : BOOL;
 	Calibrate : BOOL;
 	Run : BOOL;
-	Stop : BOOL;
 	Reset : BOOL;
 	ResetHard : BOOL;
 END_VAR
@@ -24,7 +23,6 @@ VAR
 	ResetHardInput : BoolInputManager;
 	CalibrateInput : BoolInputManager;
 	RunInput : BoolInputManager;
-	StopInput : BoolInputManager;
 END_VAR
 
 VAR
@@ -41,6 +39,8 @@ VAR
 END_VAR
 
 VAR
+	_ErrorHelper : ErrorHelper;
+	_ParameterHandler : ThrottleControllerParameterHandler;
 	_InitManager : MultiStateManager;
 	_CalibrateManager : MultiStateManager;
 END_VAR
@@ -54,19 +54,12 @@ VAR_OUTPUT
 	ThrottlePositionActual : UDINT;
 END_VAR
 
-VAR	
-	_ErrorHelper : ErrorHelper;
-	_ParameterHandler : ThrottleControllerParameterHandler;
-END_VAR
-
 VAR CONSTANT
 	_ErrorInit : ErrorInternal := (Id := 1, Message := 'Error in initialization process');
 	_ErrorCalibrate : ErrorInternal := (Id := 1, Message := 'Error in calibration process');
 	_ErrorRun : ErrorInternal := (Id := 1, Message := 'Error while positioning');
-	
 	_ErrorLostInit : ErrorInternal := (Id := 1, Message := 'Error missing init input during initialization');
 	_ErrorLostCalibrate : ErrorInternal := (Id := 1, Message := 'Error missing calibrate input during calibration');
-	
 	_ErrorInvalidTarget : ErrorInternal := (Id := 1, Message := 'Error invalid input for ThrottlePositionTarget');
 END_VAR]]></Declaration>
     <Implementation>
@@ -446,33 +439,56 @@ END_VAR]]></Declaration>
 	RETURN;
 END_IF
 
-IF CanInit AND _Go THEN
-	_Init();
+IF CanInit THEN
+	IF InitInput.IsTrue THEN
+		_Init();
+	ELSIF InitInput.HasFallingEdge THEN
+		;
+		// Error lost INIT interrupted
+	END_IF
+	RETURN;
 END_IF
+
+IF CanCalibrate THEN
+	IF CalibrateInput.IsTrue THEN
+		_Calibrate();
+	ELSIF CalibrateInput.HasFallingEdge THEN
+		;
+		// Error calibration inerrupted
+		
+	END_IF
+	RETURN;
+END_IF
+
+IF CanRun THEN
+	IF RunInput.IsTrue THEN
+		_Run();
+	ELSIF RunInput.HasFallingEdge THEN
+		_Stop();
+	END_IF
+	RETURN;
+END_IF
+
 
 IF _StErrorHandler.CanVerifyHasNoError AND NOT CanInit THEN
 	_StErrorHandler.VerifyHasNoError();
 END_IF
 
-IF _ResetErrorHandler THEN
-	IF _StErrorHandler.CanReset THEN
-		_StErrorHandler.Reset();
-		_ResetErrorHandler := FALSE;
-	END_IF
-END_IF
+//IF _ResetErrorHandler THEN
+//	IF _StErrorHandler.CanReset THEN
+//		_StErrorHandler.Reset();
+//		_ResetErrorHandler := FALSE;
+//	END_IF
+//END_IF
 
 IF _EnterIdle THEN
 	EnterStateIdle();
 	_EnterIdle := FALSE;
 END_IF
 
-IF CanCalibrate THEN
-	_Calibrate();
-END_IF
-
-IF CanRun AND _Go THEN
-	_Run();
-END_IF
+//IF CanRun AND _Go THEN
+//	_Run();
+//END_IF
 
 //IF ResetHardInput.HasRisingEdge THEN
 //	EnterStateIdle();
@@ -620,8 +636,7 @@ END_IF]]></ST>
 ResetInput.Update(Reset);
 ResetHardInput.Update(ResetHard);
 CalibrateInput.Update(Calibrate);
-RunInput.Update(Run);
-StopInput.Update(Stop);]]></ST>
+RunInput.Update(Run);]]></ST>
       </Implementation>
     </Method>
     <Method Name="UpdateOutput" Id="{c280e8aa-d00e-0ae8-3286-b4b78db9db6e}">

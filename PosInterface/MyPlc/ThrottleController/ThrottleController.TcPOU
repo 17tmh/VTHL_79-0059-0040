@@ -105,6 +105,8 @@ END_VAR]]></Declaration>
 
 Main();
 
+Test();
+
 UpdateOutput();
 
 HealthCheck();]]></ST>
@@ -424,10 +426,16 @@ END_IF
       <Declaration><![CDATA[METHOD PRIVATE Main
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[IF ResetHardInput.HasRisingEdge THEN
-	EnterStateIdle();
+        <ST><![CDATA[IF IsUndefined() THEN
+	Inject();
 	RETURN;
 END_IF
+
+
+//IF ResetHardInput.HasRisingEdge THEN
+//	EnterStateIdle();
+//	RETURN;
+//END_IF
 
 //If _StErrorHandler.Init
 
@@ -465,6 +473,129 @@ END_CASE
 		State := ThrottleControllerState.Ready;
 END_CASE
 ]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Test" Id="{2b825a58-f0ea-06ea-3a2e-209e926fe3d3}">
+      <Declaration><![CDATA[METHOD PRIVATE Test
+VAR_INPUT
+END_VAR
+
+VAR_INST
+	_Reset : BOOL;
+	_SetMaxCurrent : BOOL;
+	_SetReducedCurrent : BOOL;
+	_Enable : BOOL;
+	_Disable : BOOL;
+	_SetCounter : BOOL;
+	_SetCalibrated : BOOL;
+	_ClearCalibrated : BOOL;
+	_Run : BOOL;
+	_ResetTravelCommander : BOOL;
+	
+	_Counter : UDINT := 2000;
+	
+	_MaxCurrent : UINT := 2666;
+	_ReducedCurrent : UINT := 1333;
+	
+	_Pos : UDINT := 5000;
+	_Vel : INT := 1000;
+	_Acc : UINT := 50;
+	
+	_RunRising : R_TRIG;
+	_RunFalling : F_TRIG;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF _Reset THEN
+	IF _StErrorHandler.CanResetTerminal THEN
+		_StErrorHandler.ResetTerminal();
+	ELSIF _StErrorHandler.State = StepperTerminalControllerState.DoneResetTerminal THEN
+		_StErrorHandler.Acknowledge();
+		_Reset := FALSE;
+	END_IF
+END_IF
+
+IF _SetMaxCurrent THEN
+	IF _StCoeAccessor.CanWrite THEN
+		_StCoeAccessor.WriteUint(16#8010, 16#01, _MaxCurrent);
+	ELSIF _StCoeAccessor.State = TerminalCoeAccessorState.Done THEN
+		_StCoeAccessor.Acknowledge();
+		_SetMaxCurrent := FALSE;
+	END_IF
+END_IF
+
+IF _SetReducedCurrent THEN
+	IF _StCoeAccessor.CanWrite THEN
+		_StCoeAccessor.WriteUint(16#8010, 16#02, _ReducedCurrent);
+	ELSIF _StCoeAccessor.State = TerminalCoeAccessorState.Done THEN
+		_StCoeAccessor.Acknowledge();
+		_SetReducedCurrent := FALSE;
+	END_IF
+END_IF
+
+
+IF _Enable THEN
+	_StEnableHandler.Enable();
+	CASE _StEnableHandler.State OF
+		StepperTerminalControllerState.DoneEnable:
+			_StEnableHandler.Acknowledge();
+			_Enable := FALSE;
+	END_CASE
+END_IF
+
+IF _Disable THEN
+	_StEnableHandler.Disable();
+	CASE _StEnableHandler.State OF
+		StepperTerminalControllerState.DoneDisable:
+			_StEnableHandler.Acknowledge();
+			_Disable := FALSE;
+	END_CASE
+END_IF
+
+IF _SetCounter THEN
+	IF _StCounterHandler.CanSetCounter THEN
+		_StCounterHandler.SetCounter(_Counter);
+	END_IF
+	
+	IF _StCounterHandler.State = StepperTerminalControllerState.DoneSetCounter THEN
+		_StCounterHandler.Acknowledge();
+		_SetCounter := FALSE;
+	END_IF
+	
+END_IF
+
+IF _SetCalibrated THEN
+	IF _StTravelCommander.CanSetCalibrated THEN
+		_StTravelCommander.SetCalibrated();
+	ELSIF _StTravelCommander.State = StepperTerminalControllerState.DoneSetCalibrated THEN
+		_StTravelCommander.Acknowledge();
+		_SetCalibrated := FALSE;
+	END_IF
+END_IF
+
+IF _ClearCalibrated THEN
+	IF _StTravelCommander.CanClearCalibrated THEN
+		_StTravelCommander.ClearCalibrated();
+	ELSIF _StTravelCommander.State = StepperTerminalControllerState.DoneClearCalibrated THEN
+		_StTravelCommander.Acknowledge();
+		_ClearCalibrated := FALSE;
+	END_IF
+END_IF
+
+_RunRising(CLK := _Run);
+_RunFalling(CLK := _Run);
+
+IF _RunRising.Q THEN
+	_StTravelCommander.StartPositioning();
+ELSIF _RunFalling.Q THEN
+	_StTravelCommander.StopPositioning();
+ELSIF _Run THEN
+	_StTravelCommander.RunPositioning(_Pos, _Vel, _Acc);
+END_IF
+
+IF _ResetTravelCommander THEN
+	_StTravelCommander.Reset();
+	_ResetTravelCommander := FALSE;
+END_IF]]></ST>
       </Implementation>
     </Method>
     <Method Name="UpdateInput" Id="{b4aeeae4-19de-0577-2b10-543008e97e9f}">

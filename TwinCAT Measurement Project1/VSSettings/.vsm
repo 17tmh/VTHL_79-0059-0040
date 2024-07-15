@@ -50,12 +50,6 @@
               <Children />
             </Node>
             <Node>
-              <Title>StepperTerminalHasError</Title>
-              <Expanded>False</Expanded>
-              <FileName></FileName>
-              <Children />
-            </Node>
-            <Node>
               <Title>StepperTerminalHasWarning</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
@@ -69,6 +63,12 @@
             </Node>
             <Node>
               <Title>StepperTerminalIsCalibrated</Title>
+              <Expanded>False</Expanded>
+              <FileName></FileName>
+              <Children />
+            </Node>
+            <Node>
+              <Title>StepperTerminalHasError</Title>
               <Expanded>False</Expanded>
               <FileName></FileName>
               <Children />
@@ -179,9 +179,16 @@
             </Node>
             <Node>
               <Title>Axis Group (1)</Title>
-              <Expanded>False</Expanded>
+              <Expanded>True</Expanded>
               <FileName></FileName>
-              <Children />
+              <Children>
+                <Node>
+                  <Title>StepperTerminalHasError</Title>
+                  <Expanded>False</Expanded>
+                  <FileName></FileName>
+                  <Children />
+                </Node>
+              </Children>
             </Node>
             <Node>
               <Title>Axis Group (2)</Title>

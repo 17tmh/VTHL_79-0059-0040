@@ -150,9 +150,6 @@
     <Compile Include="Utils\MultiGateManager\OneGateManager.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\MultiStateManager.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="Utils\MultiStateManagerSimple.TcPOU">
       <SubType>Code</SubType>
     </Compile>

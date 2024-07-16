@@ -67,9 +67,9 @@ END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[UpdateInput();
 
-//Main();
+Main();
 
-Test();
+//Test();
 
 UpdateOutput();
 
@@ -206,9 +206,9 @@ END_CASE
       <Declaration><![CDATA[METHOD PRIVATE _Inject
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(IsUndefined());
+        <ST><![CDATA[Globals._Assert.IsTrue(CanInject);
 
-IF IsUndefined() THEN
+IF CanInject THEN
 	Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
 
 	_StepperTerminal := StepperTerminal;
@@ -222,7 +222,6 @@ IF IsUndefined() THEN
 	_StepperTerminalEthercatMasterNetId := StepperTerminalEthercatMasterNetId;
 	_StepperTerminalEthercatSlaveAddress := StepperTerminalEthercatSlaveAddress;
 
-	State := ThrottleControllerState.Idle;
 	EnterStateIdle();
 END_IF
 
@@ -233,7 +232,7 @@ END_IF
     <Method Name="_Reset" Id="{df5c38ca-add2-0232-1c7d-7daf387759ae}">
       <Declaration><![CDATA[METHOD PRIVATE _Reset]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(State = ThrottleControllerState.Error);
+        <ST><![CDATA[Globals._Assert.IsTrue(CanReset);
 
 ResetInternal();]]></ST>
       </Implementation>
@@ -241,7 +240,7 @@ ResetInternal();]]></ST>
     <Method Name="_ResetHard" Id="{9affbe2e-198e-0038-0299-3b139751bcbc}">
       <Declaration><![CDATA[METHOD PRIVATE _ResetHard]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(NOT IsUndefined);
+        <ST><![CDATA[Globals._Assert.IsTrue(CanResetHard);
 
 ResetInternal();]]></ST>
       </Implementation>
@@ -270,7 +269,20 @@ END_CASE
       <Get Name="Get" Id="{2c469692-8251-0a2e-1fc7-fd4d907a95e7}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[CanCalibrate := (State = ThrottleControllerState.ReadyForCalibration) OR (State = ThrottleControllerState.Calibrating);]]></ST>
+          <ST><![CDATA[CanCalibrate :=
+(State = ThrottleControllerState.ReadyForCalibration) OR
+(State = ThrottleControllerState.Calibrating);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="CanEnterStateIdle" Id="{eb84e5d1-3685-0b03-0acd-952a32d5c6ed}">
+      <Declaration><![CDATA[PROPERTY PRIVATE CanEnterStateIdle : BOOL]]></Declaration>
+      <Get Name="Get" Id="{b9ffc438-27ac-0310-19ac-af19372bece5}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanEnterStateIdle :=
+(State = ThrottleControllerState.Undefined) OR
+(State = ThrottleControllerState.Resetting);]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -279,7 +291,18 @@ END_CASE
       <Get Name="Get" Id="{17c8bd98-6f59-0c02-1446-9ec096008ce0}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[CanInit := (State = ThrottleControllerState.Idle) OR (State = ThrottleControllerState.Initializing);]]></ST>
+          <ST><![CDATA[CanInit :=
+(State = ThrottleControllerState.Idle) OR
+(State = ThrottleControllerState.Initializing);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="CanInject" Id="{dd23fa3a-92bf-042b-368d-900c7a2bfa5c}">
+      <Declaration><![CDATA[PROPERTY PRIVATE CanInject : BOOL]]></Declaration>
+      <Get Name="Get" Id="{49323b50-3acc-0ab7-1a09-32e89795b819}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanInject := (State = ThrottleControllerState.Undefined);]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -292,12 +315,23 @@ END_CASE
         </Implementation>
       </Get>
     </Property>
+    <Property Name="CanResetHard" Id="{0e130c98-f0e4-02fc-0cf1-31a16f1d7df3}">
+      <Declaration><![CDATA[PROPERTY PRIVATE CanResetHard : BOOL]]></Declaration>
+      <Get Name="Get" Id="{8d4067a5-6814-0c19-2def-9097d1fb4699}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanResetHard := NOT (State = ThrottleControllerState.Undefined);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Property Name="CanRun" Id="{08171862-4066-01ff-2674-96a0293ffadf}">
       <Declaration><![CDATA[PROPERTY PRIVATE CanRun : BOOL]]></Declaration>
       <Get Name="Get" Id="{95023924-d772-09cf-3f68-dda0ada00dfe}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[CanRun := (State = ThrottleControllerState.Ready) OR (State = ThrottleControllerState.Positioning);]]></ST>
+          <ST><![CDATA[CanRun :=
+(State = ThrottleControllerState.Ready) OR
+(State = ThrottleControllerState.Positioning);]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -311,22 +345,22 @@ END_CASE
       </Get>
     </Property>
     <Method Name="EnterStateError" Id="{474bafb0-ebed-0ef1-3305-ea2bb4da2f9e}">
-      <Declaration><![CDATA[METHOD EnterStateError : BOOL
+      <Declaration><![CDATA[METHOD PRIVATE EnterStateError : BOOL
 
 VAR_INPUT
 	InputError : ErrorInternal;
 	SubmoduleError : POINTER TO ErrorFull;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[]]></ST>
+        <ST><![CDATA[State := ThrottleControllerState.Error;]]></ST>
       </Implementation>
     </Method>
     <Method Name="EnterStateIdle" Id="{69aaf42f-e30b-073b-3001-8a99ccd5d710}">
-      <Declaration><![CDATA[METHOD EnterStateIdle : BOOL
+      <Declaration><![CDATA[METHOD PRIVATE EnterStateIdle : BOOL
 
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(NOT IsUndefined());
+        <ST><![CDATA[Globals._Assert.IsTrue(CanEnterStateIdle);
 
 InitStepperTerminalModules();
 
@@ -387,13 +421,6 @@ _StCoeAccessor.Init(TRUE,
 ]]></ST>
       </Implementation>
     </Method>
-    <Method Name="IsUndefined" Id="{7dae98a3-a29b-095e-3cb4-97ee7651adb2}">
-      <Declaration><![CDATA[METHOD PRIVATE IsUndefined : BOOL
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[IsUndefined := State = ThrottleControllerState.Undefined;]]></ST>
-      </Implementation>
-    </Method>
     <Property Name="IsValidThrottlePositionTarget" Id="{a3c03626-e185-04fb-1a0d-66bb5b2fb46a}">
       <Declaration><![CDATA[PROPERTY PRIVATE IsValidThrottlePositionTarget : BOOL]]></Declaration>
       <Get Name="Get" Id="{1cc0ad6d-aa6f-0dd0-3597-edde898f537e}">
@@ -409,12 +436,12 @@ _StCoeAccessor.Init(TRUE,
       <Declaration><![CDATA[METHOD PRIVATE Main
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[IF _StErrorHandler.CanVerifyHasNoError AND NOT CanInit THEN
-	_StErrorHandler.VerifyHasNoError();
-	IF _StErrorHandler.HasError THEN
-		EnterStateError(_ErrorNormalOperationStepperTerminalError, ADR(_StErrorHandler.Error));
-	END_IF
-END_IF
+        <ST><![CDATA[//IF _StErrorHandler.CanVerifyHasNoError AND NOT CanInit THEN
+//	_StErrorHandler.VerifyHasNoError();
+//	IF _StErrorHandler.HasError THEN
+//		EnterStateError(_ErrorNormalOperationStepperTerminalError, ADR(_StErrorHandler.Error));
+//	END_IF
+//END_IF
 
 NormalOperation();
 
@@ -436,7 +463,7 @@ Globals._Assert.IsTrue(_StCoeAccessor.Error.ModuleErrorId = 0);
       <Declaration><![CDATA[METHOD PRIVATE NormalOperation
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[IF IsUndefined() THEN
+        <ST><![CDATA[IF CanInject THEN
 	_Inject();
 ELSIF CanInit THEN
 	IF InitInput.IsTrue THEN
@@ -457,7 +484,7 @@ ELSIF CanRun THEN
 		ELSE
 			_Run();
 		END_IF
-	ELSIF RunInput.HasFallingEdge THEN
+	ELSIF CanStop AND RunInput.HasFallingEdge THEN
 		Stop();
 	END_IF
 END_IF
@@ -519,7 +546,7 @@ VAR_INST
 	RunFalling_Inst : F_TRIG;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[IF IsUndefined() THEN
+        <ST><![CDATA[IF CanInject THEN
 	_Inject();
 	State := ThrottleControllerState.ManualTest;
 END_IF

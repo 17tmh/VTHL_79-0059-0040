@@ -19,10 +19,10 @@ END_VAR
 
 VAR
 	InitInput : BoolInputManager;
-	ResetInput : BoolInputManager;
-	ResetHardInput : BoolInputManager;
 	CalibrateInput : BoolInputManager;
 	RunInput : BoolInputManager;
+	ResetInput : BoolInputManager;
+	ResetHardInput : BoolInputManager;
 END_VAR
 
 VAR
@@ -45,6 +45,8 @@ VAR
 	_InitializingManager : MultiStateManager;
 	_CalibratingManager : MultiStateManager;
 	_ResettingManager : MultiStateManager;
+	
+	_ResettingIsActive : BOOL;
 END_VAR
 
 VAR_OUTPUT
@@ -380,6 +382,8 @@ _ParameterHandler.Reset();
 _InitializingManager.Reset();
 _CalibratingManager.Reset();
 _ResettingManager.Reset();
+
+_ResettingIsActive := FALSE;
 				  
 State := ThrottleControllerState.Idle;]]></ST>
       </Implementation>
@@ -441,6 +445,10 @@ _StCoeAccessor.Init(TRUE,
     </Property>
     <Method Name="Main" Id="{9c030a66-f002-0b69-3787-31b13e352917}">
       <Declaration><![CDATA[METHOD PRIVATE Main
+
+VAR_INST
+	Reset_Terminal: BOOl;
+END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[//IF _StErrorHandler.CanVerifyHasNoError AND NOT CanInit THEN
@@ -450,7 +458,19 @@ _StCoeAccessor.Init(TRUE,
 //	END_IF
 //END_IF
 
-NormalOperation();
+IF Reset_Terminal THEN
+	_StErrorHandler.ResetTerminal();
+	IF _StErrorHandler.CanAcknowledge THEN
+		_StErrorHandler.Acknowledge();
+		Reset_Terminal := FALSE;
+	END_IF
+END_IF
+
+IF CanResetHard AND (ResetHardInput.HasRisingEdge OR _ResettingIsActive) THEN
+		_ResetHard();
+ELSE
+	NormalOperation();
+END_IF
 
 
 
@@ -503,19 +523,24 @@ END_IF
       <Implementation>
         <ST><![CDATA[CASE _ResettingManager.State OF
 	1:
+		_ResettingIsActive := TRUE;
 		State := ThrottleControllerState.Resetting;
 		_StEnableHandler.DisableUnconditionally();
 		_ResettingManager.Next();
 	2:
+		_ResettingManager.WaitShort();
+	3:
 		ClearPossibleErrorInStErrorHandler();
 		_ResettingManager.Next();
-	3:
+	4:
 		_StErrorHandler.ResetTerminal();
 		IF _StErrorHandler.CanAcknowledge THEN
 			_StErrorHandler.Acknowledge();
 			_ResettingManager.Next();
 		END_IF
-	4:
+	5:
+		_ResettingManager.WaitShort();
+	6:
 		EnterStateIdle();
 END_CASE]]></ST>
       </Implementation>

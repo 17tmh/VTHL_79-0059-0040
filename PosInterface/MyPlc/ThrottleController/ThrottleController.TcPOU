@@ -98,25 +98,25 @@ HealthCheck();]]></ST>
 		CASE _CalibrateManager.State OF
 			1:
 				_StEnableHandler.Enable();
-				IF _StEnableHandler.State = StepperTerminalControllerState.DoneEnable THEN
+				IF _StEnableHandler.CanAcknowledge THEN
 					_StEnableHandler.Acknowledge();
 					_CalibrateManager.Next();
 				END_IF
 			2: 
 				_StTravelCommander.SetCalibrated();
-				IF _StTravelCommander.State = StepperTerminalControllerState.DoneSetCalibrated THEN
+				IF _StTravelCommander.CanAcknowledge THEN
 					_StTravelCommander.Acknowledge();
 					_CalibrateManager.Next();
 				END_IF
 			3:
 				_StCounterHandler.SetCounter(_ParameterHandler.Calibration_SetCounter);
-				IF _StCounterHandler.State = StepperTerminalControllerState.DoneSetCounter THEN
+				IF _StCounterHandler.CanAcknowledge THEN
 					_StCounterHandler.Acknowledge();
 					_CalibrateManager.Next();
 				END_IF
 			4: 
 				_StTorqueHandler.Reduce();
-				IF _StTorqueHandler.State = StepperTerminalControllerState.DoneReduce THEN
+				IF _StTorqueHandler.CanAcknowledge THEN
 					_StTorqueHandler.Acknowledge();
 					_CalibrateManager.Next();
 				END_IF
@@ -138,7 +138,7 @@ HealthCheck();]]></ST>
 				_CalibrateManager.Next();
 			9:
 				_StTorqueHandler.UseDefault();
-				IF _StTorqueHandler.State = StepperTerminalControllerState.DoneUseDefault THEN
+				IF _StTorqueHandler.CanAcknowledge THEN
 					_StTorqueHandler.Acknowledge();
 					_CalibrateManager.Next();
 				END_IF
@@ -156,7 +156,7 @@ HealthCheck();]]></ST>
 				_CalibrateManager.WaitLong();
 			13:
 				_StCounterHandler.SetCounter(_ParameterHandler.Calibration_SetCounter);
-				IF _StCounterHandler.State = StepperTerminalControllerState.DoneSetCounter THEN
+				IF _StCounterHandler.CanAcknowledge THEN
 					_StCounterHandler.Acknowledge();
 					_CalibrateManager.Next();
 				END_IF

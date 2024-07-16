@@ -217,7 +217,7 @@ CASE State OF
 END_CASE
 
 IF _ParameterHandler.WriteCoeParametersDuringInitialization AND _StCoeAccessor.HasError THEN
-	EnterStateError(_ErrorDuringResetting, ADR(_StErrorHandler.Error));
+	EnterStateError(_ErrorDuringInitializing, ADR(_StCoeAccessor.Error));
 END_IF
 ]]></ST>
       </Implementation>
@@ -301,6 +301,8 @@ END_IF]]></ST>
       <Implementation>
         <ST><![CDATA[Globals._Assert.IsTrue(CanRun);
 
+_StEnableHandler.VerifyIsEnabled();
+
 CASE State OF
 	ThrottleControllerState.Ready:
 		_StTravelCommander.StartPositioning();
@@ -311,6 +313,12 @@ CASE State OF
 										  _ParameterHandler.VelocityPositioning,
 										  _ParameterHandler.AccelerationPositioning);
 END_CASE
+
+IF _StEnableHandler.HasError THEN
+	EnterStateError(_ErrorDuringPositioningOrReady, ADR(_StEnableHandler.Error));
+ELSIF _StTravelCommander.HasError THEN
+	EnterStateError(_ErrorDuringPositioningOrReady, ADR(_StTravelCommander.Error));
+END_IF
 ]]></ST>
       </Implementation>
     </Method>

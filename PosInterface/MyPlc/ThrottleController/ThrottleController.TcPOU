@@ -150,6 +150,11 @@ CASE State OF
 				_CalibratingManager.Wait2();
 			_CalibratingManager.State08:
 				_StCounterHandler.VerifyCounterValue(_ParameterHandler.CalibrationPhase1Position);
+				
+				IF _StCounterHandler.HasError THEN
+					NoOp();
+				END_IF
+				
 				_CalibratingManager.Next();
 			_CalibratingManager.State09:
 				_StTorqueHandler.UseDefault();
@@ -602,8 +607,12 @@ ELSIF CanResetHard AND _ResetHardInput.HasRisingEdge THEN
 	_ResetHard();
 	Globals._Assert.IsFalse(_CollectErrorWasCalled);
 ELSIF _ResetHardInput.IsFalse THEN
-	IF CanReset AND _ResetInput.HasRisingEdge THEN
-		_Reset();
+	IF CanReset THEN
+		IF _ResetInput.HasRisingEdge THEN
+			_Reset();
+		ELSE
+			; // Stay in state ERROR
+		END_IF
 		Globals._Assert.IsFalse(_CollectErrorWasCalled);
 	ELSE
 		NormalOperation();

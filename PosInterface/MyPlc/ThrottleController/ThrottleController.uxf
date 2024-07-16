@@ -66,7 +66,7 @@ valign=top
       <h>36</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-Init()</panel_attributes>
+_Init()</panel_attributes>
     <additional_attributes>10.0;20.0;90.0;20.0</additional_attributes>
   </element>
   <element>
@@ -90,7 +90,7 @@ bg=green</panel_attributes>
       <h>36</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-Init() [Loop]</panel_attributes>
+_Init() [Loop]</panel_attributes>
     <additional_attributes>10.0;20.0;110.0;20.0</additional_attributes>
   </element>
   <element>
@@ -134,7 +134,7 @@ valign=top
       <h>36</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-Calibrate()</panel_attributes>
+_Calibrate()</panel_attributes>
     <additional_attributes>10.0;20.0;110.0;20.0</additional_attributes>
   </element>
   <element>
@@ -146,7 +146,7 @@ Calibrate()</panel_attributes>
       <h>36</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-Calibrate() [Loop]</panel_attributes>
+_Calibrate() [Loop]</panel_attributes>
     <additional_attributes>10.0;20.0;160.0;20.0</additional_attributes>
   </element>
   <element>
@@ -225,11 +225,11 @@ valign=top
     <coordinates>
       <x>1404</x>
       <y>198</y>
-      <w>54</w>
+      <w>63</w>
       <h>72</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-Run()</panel_attributes>
+_Run()</panel_attributes>
     <additional_attributes>10.0;10.0;10.0;60.0</additional_attributes>
   </element>
   <element>
@@ -241,7 +241,7 @@ Run()</panel_attributes>
       <h>72</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-Run()
+_Run()
 [Loop]</panel_attributes>
     <additional_attributes>10.0;10.0;10.0;50.0;80.0;50.0;80.0;10.0</additional_attributes>
   </element>
@@ -254,7 +254,7 @@ Run()
       <h>72</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-Stop()</panel_attributes>
+_Stop()</panel_attributes>
     <additional_attributes>10.0;60.0;10.0;10.0</additional_attributes>
   </element>
   <element>
@@ -266,7 +266,7 @@ Stop()</panel_attributes>
       <h>36</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-Reset()</panel_attributes>
+_Reset()</panel_attributes>
     <additional_attributes>210.0;20.0;10.0;20.0</additional_attributes>
   </element>
   <element>
@@ -278,7 +278,7 @@ Reset()</panel_attributes>
       <h>36</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-Inject()</panel_attributes>
+_Inject()</panel_attributes>
     <additional_attributes>10.0;20.0;130.0;20.0</additional_attributes>
   </element>
   <element>
@@ -476,11 +476,11 @@ valign=top
     <coordinates>
       <x>423</x>
       <y>315</y>
-      <w>90</w>
+      <w>99</w>
       <h>90</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-ResetHard()</panel_attributes>
+_ResetHard()</panel_attributes>
     <additional_attributes>10.0;80.0;10.0;10.0</additional_attributes>
   </element>
   <element>
@@ -530,11 +530,11 @@ valign=top
     <coordinates>
       <x>423</x>
       <y>198</y>
-      <w>153</w>
+      <w>162</w>
       <h>72</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-ResetInternal() [LOOP]</panel_attributes>
+_ResetInternal() [LOOP]</panel_attributes>
     <additional_attributes>10.0;60.0;10.0;10.0</additional_attributes>
   </element>
   <element>

@@ -74,8 +74,6 @@ END_VAR]]></Declaration>
 
 Main();
 
-//Test();
-
 UpdateOutput();
 
 HealthCheck();]]></ST>
@@ -314,6 +312,20 @@ IF _StEnableHandler.HasError THEN
 ELSIF _StTravelCommander.HasError THEN
 	EnterStateError(_ErrorDuringPositioningOrReady, ADR(_StTravelCommander.Error));
 END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="_Stop" Id="{9e7c4fb6-8deb-086c-01f6-f2f2b5d4b8d3}">
+      <Declaration><![CDATA[METHOD PRIVATE _Stop
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[Globals._Assert.IsTrue(CanStop);
+
+CASE State OF
+	ThrottleControllerState.Positioning:
+		_StTravelCommander.StopPositioning();
+		State := ThrottleControllerState.Ready;
+END_CASE
 ]]></ST>
       </Implementation>
     </Method>
@@ -561,52 +573,9 @@ END_IF
 ]]></ST>
       </Implementation>
     </Method>
-    <Method Name="NormalOperation" Id="{c2ec4154-7bee-0609-1ab6-afbe52fc5610}">
-      <Declaration><![CDATA[METHOD PRIVATE NormalOperation
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[IF CanInit THEN
-	IF _InitInput.IsTrue THEN
-		_Init();
-	ELSIF _InitInput.HasFallingEdge THEN
-		EnterStateError(_ErrorLostInit, 0);
-	END_IF
-ELSIF CanCalibrate THEN
-	IF _CalibrateInput.IsTrue THEN
-		_Calibrate();
-	ELSIF _CalibrateInput.HasFallingEdge THEN
-		EnterStateError(_ErrorLostCalibrate, 0);
-	END_IF
-ELSIF CanRun THEN
-	IF _RunInput.IsTrue THEN
-		IF NOT IsValidThrottlePositionTarget THEN
-			EnterStateError(_ErrorInvalidThrottlePositionTarget, 0);
-		ELSE
-			_Run();
-		END_IF
-	ELSIF CanStop AND _RunInput.HasFallingEdge THEN
-		Stop();
-	END_IF
-END_IF
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="Stop" Id="{9e7c4fb6-8deb-086c-01f6-f2f2b5d4b8d3}">
-      <Declaration><![CDATA[METHOD PRIVATE Stop
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(CanStop);
-
-CASE State OF
-	ThrottleControllerState.Positioning:
-		_StTravelCommander.StopPositioning();
-		State := ThrottleControllerState.Ready;
-END_CASE
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="Test" Id="{2b825a58-f0ea-06ea-3a2e-209e926fe3d3}">
-      <Declaration><![CDATA[METHOD PRIVATE Test
+    <Method Name="ManualTest" Id="{2b825a58-f0ea-06ea-3a2e-209e926fe3d3}">
+      <Declaration><![CDATA[//  For manual testingCall, call this method instead of Main(); (in the function block body)
+METHOD PRIVATE ManualTest
 
 VAR_INST
 	Reset_Inst : BOOL;
@@ -721,6 +690,36 @@ ELSIF Run_Inst THEN
 	_StTravelCommander.RunPositioning(Position_Inst, Vel_Inst, Acc_Inst);
 END_IF
 
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="NormalOperation" Id="{c2ec4154-7bee-0609-1ab6-afbe52fc5610}">
+      <Declaration><![CDATA[METHOD PRIVATE NormalOperation
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF CanInit THEN
+	IF _InitInput.IsTrue THEN
+		_Init();
+	ELSIF _InitInput.HasFallingEdge THEN
+		EnterStateError(_ErrorLostInit, 0);
+	END_IF
+ELSIF CanCalibrate THEN
+	IF _CalibrateInput.IsTrue THEN
+		_Calibrate();
+	ELSIF _CalibrateInput.HasFallingEdge THEN
+		EnterStateError(_ErrorLostCalibrate, 0);
+	END_IF
+ELSIF CanRun THEN
+	IF _RunInput.IsTrue THEN
+		IF NOT IsValidThrottlePositionTarget THEN
+			EnterStateError(_ErrorInvalidThrottlePositionTarget, 0);
+		ELSE
+			_Run();
+		END_IF
+	ELSIF CanStop AND _RunInput.HasFallingEdge THEN
+		_Stop();
+	END_IF
+END_IF
 ]]></ST>
       </Implementation>
     </Method>

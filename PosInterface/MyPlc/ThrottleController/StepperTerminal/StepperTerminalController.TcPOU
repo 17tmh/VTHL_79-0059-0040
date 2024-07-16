@@ -10,6 +10,10 @@ END_VAR
 
 VAR_OUTPUT
 	Error : ErrorFull;
+END_VAR
+
+VAR CONSTANT
+	_ErrorFake : ErrorInternal := (Id := 16#F, Message := 'Fake error for testing');
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
@@ -122,6 +126,13 @@ _State := StepperTerminalControllerState.Injected;
         <ST><![CDATA[IF CanReset THEN
 	EnterStateIdle();
 END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ThrowFakeError" Id="{95a753e7-6126-0a4a-0011-7cf51a748043}">
+      <Declaration><![CDATA[METHOD ThrowFakeError
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[EnterStateError(_ErrorFake);]]></ST>
       </Implementation>
     </Method>
   </POU>

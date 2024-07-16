@@ -402,6 +402,17 @@ NOT(
         <ST><![CDATA[_StErrorHandler.Reset();]]></ST>
       </Implementation>
     </Method>
+    <Property Name="CoeErrorsAreExpected" Id="{064df64b-e111-0a36-25fd-2ca5c6137426}">
+      <Declaration><![CDATA[PROPERTY PRIVATE CoeErrorsAreExpected : BOOL]]></Declaration>
+      <Get Name="Get" Id="{2b7be7c5-a5e4-0cd9-29f5-30985df0462d}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CoeErrorsAreExpected :=
+(State = ThrottleControllerState.Idle) AND
+_ParameterHandler.WriteCoeParametersDuringInitialization;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Method Name="EnterStateError" Id="{474bafb0-ebed-0ef1-3305-ea2bb4da2f9e}">
       <Declaration><![CDATA[METHOD PRIVATE EnterStateError : BOOL
 
@@ -512,9 +523,11 @@ _StCoeAccessor.Init(TRUE,
       <Declaration><![CDATA[METHOD PRIVATE Main]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF IsInNormalOperation THEN
-	_StErrorHandler.VerifyHasNoError();
-	IF _StErrorHandler.HasError THEN
-		EnterStateError(_ErrorNormalOperationStepperTerminalError, ADR(_StErrorHandler.Error));
+	IF NOT CoeErrorsAreExpected THEN
+		_StErrorHandler.VerifyHasNoError();
+		IF _StErrorHandler.HasError THEN
+			EnterStateError(_ErrorNormalOperationStepperTerminalError, ADR(_StErrorHandler.Error));
+		END_IF
 	END_IF
 END_IF
 

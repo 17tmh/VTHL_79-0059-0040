@@ -576,7 +576,7 @@ _StCoeAccessor.Init(TRUE,
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
           <ST><![CDATA[IsValidThrottlePositionTarget :=
-(ThrottlePositionTarget >= _ParameterHandler.ThrotlePositionMin) OR
+(ThrottlePositionTarget >= _ParameterHandler.ThrotlePositionMin) AND
 (ThrottlePositionTarget <= _ParameterHandler.ThrotlePositionMax);]]></ST>
         </Implementation>
       </Get>
@@ -600,7 +600,6 @@ ELSIF _ResetHardInput.IsFalse THEN
 		END_IF
 	ELSE
 		NormalOperation();
-
 	END_IF
 END_IF
 ]]></ST>

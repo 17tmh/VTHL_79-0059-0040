@@ -436,29 +436,27 @@ Globals._Assert.IsTrue(_StCoeAccessor.Error.ModuleErrorId = 0);
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF IsUndefined() THEN
+	
 	_Inject();
-	RETURN;
-END_IF
 
-IF CanInit THEN
+ELSIF CanInit THEN
+	
 	IF InitInput.IsTrue THEN
 		_Init();
 	ELSIF InitInput.HasFallingEdge THEN
 		EnterStateError(_ErrorLostInit, 0);
 	END_IF
-	RETURN;
-END_IF
 
-IF CanCalibrate THEN
+ELSIF CanCalibrate THEN
+	
 	IF CalibrateInput.IsTrue THEN
 		_Calibrate();
 	ELSIF CalibrateInput.HasFallingEdge THEN
 		EnterStateError(_ErrorLostCalibrate, 0);
 	END_IF
-	RETURN;
-END_IF
 
-IF CanRun THEN
+ELSIF CanRun THEN
+	
 	IF RunInput.IsTrue THEN
 		IF NOT IsValidThrottlePositionTarget THEN
 			EnterStateError(_ErrorInvalidThrottlePositionTarget, 0);
@@ -468,7 +466,7 @@ IF CanRun THEN
 	ELSIF RunInput.HasFallingEdge THEN
 		_Stop();
 	END_IF
-	RETURN;
+	
 END_IF
 ]]></ST>
       </Implementation>

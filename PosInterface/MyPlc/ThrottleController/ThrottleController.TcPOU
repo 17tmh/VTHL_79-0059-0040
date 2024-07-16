@@ -504,7 +504,7 @@ END_VAR]]></Declaration>
         <ST><![CDATA[IF _Reset THEN
 	IF _StErrorHandler.CanResetTerminal THEN
 		_StErrorHandler.ResetTerminal();
-	ELSIF _StErrorHandler.State = StepperTerminalControllerState.DoneResetTerminal THEN
+	ELSIF _StErrorHandler.CanAcknowledge THEN
 		_StErrorHandler.Acknowledge();
 		_Reset := FALSE;
 	END_IF
@@ -513,7 +513,7 @@ END_IF
 IF _SetMaxCurrent THEN
 	IF _StCoeAccessor.CanWrite THEN
 		_StCoeAccessor.WriteUint(16#8010, 16#01, _MaxCurrent);
-	ELSIF _StCoeAccessor.State = TerminalCoeAccessorState.Done THEN
+	ELSIF _StCoeAccessor.CanAcknowledge THEN
 		_StCoeAccessor.Acknowledge();
 		_SetMaxCurrent := FALSE;
 	END_IF
@@ -522,7 +522,7 @@ END_IF
 IF _SetReducedCurrent THEN
 	IF _StCoeAccessor.CanWrite THEN
 		_StCoeAccessor.WriteUint(16#8010, 16#02, _ReducedCurrent);
-	ELSIF _StCoeAccessor.State = TerminalCoeAccessorState.Done THEN
+	ELSIF _StCoeAccessor.CanAcknowledge THEN
 		_StCoeAccessor.Acknowledge();
 		_SetReducedCurrent := FALSE;
 	END_IF

@@ -294,16 +294,6 @@ END_IF
 		]]></ST>
       </Implementation>
     </Method>
-    <Property Name="State" Id="{c552eec6-afaa-0c31-15cc-228afeaf8fcd}">
-      <Declaration><![CDATA[PROPERTY State : TerminalCoeAccessorState]]></Declaration>
-      <Get Name="Get" Id="{f7618cc1-f1f6-07e9-10d8-d5ebed7a7144}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[State := _State;
-]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
     <Method Name="Write" Id="{b95478f6-1e79-075d-1dbb-8be196749b3f}">
       <Declaration><![CDATA[METHOD PRIVATE Write
 VAR_INPUT

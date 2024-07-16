@@ -4,12 +4,34 @@
     <Declaration><![CDATA[FUNCTION_BLOCK MultiStateManager
 
 VAR
-	_State : INT := 1;
+	_State : UINT := State01_ResetValue;
 	
 	_WaitTimerShort : TimeoutTimer(Globals.Time1Second);
 	_WaitTimerLong : TimeoutTimer(Globals.Time5Seconds);
 END_VAR
-]]></Declaration>
+
+VAR_OUTPUT CONSTANT
+	State01_ResetValue : UINT := 1;
+	State02 : UINT := 2;
+	State03 : UINT := 3;
+	State04 : UINT := 4;
+	State05 : UINT := 5;
+	State06 : UINT := 6;
+	State07 : UINT := 7;
+	State08 : UINT := 8;
+	State09 : UINT := 9;
+	State10 : UINT := 10;
+	State11 : UINT := 11;
+	State12 : UINT := 12;
+	State13 : UINT := 13;
+	State14 : UINT := 14;
+	State15 : UINT := 15;
+	State16 : UINT := 16;
+	State17 : UINT := 17;
+	State18 : UINT := 18;
+	State19 : UINT := 19;
+	State20 : UINT := 20;
+END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
@@ -23,14 +45,14 @@ END_VAR
     <Method Name="Reset" Id="{da7f0d7f-b0e0-0076-0d84-961de87d9d52}">
       <Declaration><![CDATA[METHOD Reset]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_State := 1;
+        <ST><![CDATA[_State := State01_ResetValue;
 
 _WaitTimerShort.Reset();
 _WaitTimerLong.Reset();]]></ST>
       </Implementation>
     </Method>
     <Property Name="State" Id="{be02b9f3-f2d2-0544-2d18-9515d3e29463}">
-      <Declaration><![CDATA[PROPERTY State : INT]]></Declaration>
+      <Declaration><![CDATA[PROPERTY State : UINT]]></Declaration>
       <Get Name="Get" Id="{a03bd219-ea66-0349-2ffa-02b82ab12378}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>

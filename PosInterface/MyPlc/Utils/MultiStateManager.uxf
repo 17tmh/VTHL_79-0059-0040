@@ -38,12 +38,12 @@ bg=green</panel_attributes>
   <element>
     <id>UMLState</id>
     <coordinates>
-      <x>210</x>
+      <x>180</x>
       <y>280</y>
-      <w>140</w>
+      <w>170</w>
       <h>60</h>
     </coordinates>
-    <panel_attributes>State = 1
+    <panel_attributes>State01_ResetValue
 -
 
 
@@ -71,7 +71,7 @@ Next()</panel_attributes>
       <w>160</w>
       <h>60</h>
     </coordinates>
-    <panel_attributes>State = 2
+    <panel_attributes>State02
 -
 
 
@@ -87,7 +87,7 @@ valign=top
       <w>100</w>
       <h>60</h>
     </coordinates>
-    <panel_attributes>State = 3
+    <panel_attributes>State03
 -
 
 
@@ -138,7 +138,7 @@ Reset()</panel_attributes>
       <w>100</w>
       <h>60</h>
     </coordinates>
-    <panel_attributes>State = 4
+    <panel_attributes>State04
 -
 
 

@@ -92,7 +92,9 @@ HealthCheck();]]></ST>
 // 13: SetCounter
 // 14: Stop]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE State OF
+        <ST><![CDATA[Globals._Assert.IsTrue(CanCalibrate);
+
+CASE State OF
 	ThrottleControllerState.ReadyForCalibration:
 		State := ThrottleControllerState.Calibrating;
 		
@@ -173,7 +175,9 @@ END_CASE]]></ST>
     <Method Name="_Init" Id="{7a22a1ba-4d34-0b6f-12b2-26a15563ae11}">
       <Declaration><![CDATA[METHOD PRIVATE _Init]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE State OF
+        <ST><![CDATA[Globals._Assert.IsTrue(CanInit);
+
+CASE State OF
 	ThrottleControllerState.Idle:
 		State := ThrottleControllerState.Initializing;
 		
@@ -229,20 +233,26 @@ END_IF
     <Method Name="_Reset" Id="{df5c38ca-add2-0232-1c7d-7daf387759ae}">
       <Declaration><![CDATA[METHOD PRIVATE _Reset]]></Declaration>
       <Implementation>
-        <ST><![CDATA[]]></ST>
+        <ST><![CDATA[Globals._Assert.IsTrue(State = ThrottleControllerState.Error);
+
+ResetInternal();]]></ST>
       </Implementation>
     </Method>
     <Method Name="_ResetHard" Id="{9affbe2e-198e-0038-0299-3b139751bcbc}">
       <Declaration><![CDATA[METHOD PRIVATE _ResetHard]]></Declaration>
       <Implementation>
-        <ST><![CDATA[]]></ST>
+        <ST><![CDATA[Globals._Assert.IsTrue(NOT IsUndefined);
+
+ResetInternal();]]></ST>
       </Implementation>
     </Method>
     <Method Name="_Run" Id="{b9947750-5084-09be-37e6-0b33165b83a3}">
       <Declaration><![CDATA[METHOD PRIVATE _Run
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE State OF
+        <ST><![CDATA[Globals._Assert.IsTrue(CanRun);
+
+CASE State OF
 	ThrottleControllerState.Ready:
 		_StTravelCommander.StartPositioning();
 		State := ThrottleControllerState.Positioning;
@@ -251,18 +261,6 @@ END_IF
 		_StTravelCommander.RunPositioning(_ParameterHandler.CounterFromThrottlePosition(ThrottlePositionTarget),
 										  _ParameterHandler.VelocityPositioning,
 										  _ParameterHandler.AccelerationPositioning);
-END_CASE
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="_Stop" Id="{9e7c4fb6-8deb-086c-01f6-f2f2b5d4b8d3}">
-      <Declaration><![CDATA[METHOD PRIVATE _Stop
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[CASE State OF
-	ThrottleControllerState.Positioning:
-		_StTravelCommander.StopPositioning();
-		State := ThrottleControllerState.Ready;
 END_CASE
 ]]></ST>
       </Implementation>
@@ -460,9 +458,36 @@ ELSIF CanRun THEN
 			_Run();
 		END_IF
 	ELSIF RunInput.HasFallingEdge THEN
-		_Stop();
+		Stop();
 	END_IF
 END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ResetInternal" Id="{2e6a29a1-0b13-0e4e-0704-a9a2f1180aae}">
+      <Declaration><![CDATA[METHOD PRIVATE ResetInternal]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CASE State OF
+//	ThrottleControllerState.Idle:
+//		State := ThrottleControllerState.Initializing;
+		
+//	ThrottleControllerState.Initializing:
+
+END_CASE
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Stop" Id="{9e7c4fb6-8deb-086c-01f6-f2f2b5d4b8d3}">
+      <Declaration><![CDATA[METHOD PRIVATE Stop
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[Globals._Assert.IsTrue(CanStop);
+
+CASE State OF
+	ThrottleControllerState.Positioning:
+		_StTravelCommander.StopPositioning();
+		State := ThrottleControllerState.Ready;
+END_CASE
 ]]></ST>
       </Implementation>
     </Method>

@@ -45,8 +45,6 @@ VAR
 	_InitializingManager : MultiStateManager;
 	_CalibratingManager : MultiStateManager;
 	_ResettingManager : MultiStateManager;
-	
-	_ResettingIsActive : BOOL;
 END_VAR
 
 VAR_OUTPUT
@@ -223,7 +221,7 @@ IF CanInject THEN
 
 	_StepperTerminalEthercatMasterNetId := StepperTerminalEthercatMasterNetId;
 	_StepperTerminalEthercatSlaveAddress := StepperTerminalEthercatSlaveAddress;
-
+	
 	EnterStateIdle();
 END_IF
 
@@ -236,7 +234,7 @@ END_IF
       <Implementation>
         <ST><![CDATA[Globals._Assert.IsTrue(CanReset);
 
-ResetInternal();]]></ST>
+State := ThrottleControllerState.Resetting;]]></ST>
       </Implementation>
     </Method>
     <Method Name="_ResetHard" Id="{9affbe2e-198e-0038-0299-3b139751bcbc}">
@@ -244,7 +242,9 @@ ResetInternal();]]></ST>
       <Implementation>
         <ST><![CDATA[Globals._Assert.IsTrue(CanResetHard);
 
-ResetInternal();]]></ST>
+_StEnableHandler.DisableUnconditionally();
+
+State := ThrottleControllerState.Resetting;]]></ST>
       </Implementation>
     </Method>
     <Method Name="_Run" Id="{b9947750-5084-09be-37e6-0b33165b83a3}">
@@ -322,7 +322,19 @@ END_CASE
       <Get Name="Get" Id="{8d4067a5-6814-0c19-2def-9097d1fb4699}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[CanResetHard := NOT (State = ThrottleControllerState.Undefined);]]></ST>
+          <ST><![CDATA[CanResetHard :=
+NOT(
+(State = ThrottleControllerState.Undefined) OR
+(State = ThrottleControllerState.Resetting));]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Property Name="CanResetInternal" Id="{88b0b74f-3a86-0350-0e72-77031d2e9056}">
+      <Declaration><![CDATA[PROPERTY PRIVATE CanResetInternal : BOOL]]></Declaration>
+      <Get Name="Get" Id="{7e4a473b-0b03-0ac7-1612-a4ee4890200f}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[CanResetInternal := (State = ThrottleControllerState.Resetting);]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -382,8 +394,6 @@ _ParameterHandler.Reset();
 _InitializingManager.Reset();
 _CalibratingManager.Reset();
 _ResettingManager.Reset();
-
-_ResettingIsActive := FALSE;
 				  
 State := ThrottleControllerState.Idle;]]></ST>
       </Implementation>
@@ -444,12 +454,7 @@ _StCoeAccessor.Init(TRUE,
       </Get>
     </Property>
     <Method Name="Main" Id="{9c030a66-f002-0b69-3787-31b13e352917}">
-      <Declaration><![CDATA[METHOD PRIVATE Main
-
-VAR_INST
-	Reset_Terminal: BOOl;
-END_VAR
-]]></Declaration>
+      <Declaration><![CDATA[METHOD PRIVATE Main]]></Declaration>
       <Implementation>
         <ST><![CDATA[//IF _StErrorHandler.CanVerifyHasNoError AND NOT CanInit THEN
 //	_StErrorHandler.VerifyHasNoError();
@@ -458,21 +463,19 @@ END_VAR
 //	END_IF
 //END_IF
 
-IF Reset_Terminal THEN
-	_StErrorHandler.ResetTerminal();
-	IF _StErrorHandler.CanAcknowledge THEN
-		_StErrorHandler.Acknowledge();
-		Reset_Terminal := FALSE;
+IF CanInject THEN
+	_Inject();
+ELSIF CanResetInternal THEN
+	ResetInternal();
+ELSIF CanResetHard AND ResetHardInput.HasRisingEdge THEN
+	_ResetHard();
+ELSIF ResetHardInput.IsTrue THEN
+	IF CanReset AND ResetInput.HasRisingEdge THEN
+		_Reset();
+	ELSE
+		NormalOperation();
 	END_IF
 END_IF
-
-IF CanResetHard AND (ResetHardInput.HasRisingEdge OR _ResettingIsActive) THEN
-		_ResetHard();
-ELSE
-	NormalOperation();
-END_IF
-
-
 
 Globals._Assert.IsTrue(_StEnableHandler.Error.ModuleErrorId = 0);
 Globals._Assert.IsTrue(_StTravelCommander.Error.ModuleErrorId = 0);
@@ -490,9 +493,7 @@ Globals._Assert.IsTrue(_StCoeAccessor.Error.ModuleErrorId = 0);
       <Declaration><![CDATA[METHOD PRIVATE NormalOperation
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[IF CanInject THEN
-	_Inject();
-ELSIF CanInit THEN
+        <ST><![CDATA[IF CanInit THEN
 	IF InitInput.IsTrue THEN
 		_Init();
 	ELSIF InitInput.HasFallingEdge THEN
@@ -521,26 +522,23 @@ END_IF
     <Method Name="ResetInternal" Id="{2e6a29a1-0b13-0e4e-0704-a9a2f1180aae}">
       <Declaration><![CDATA[METHOD PRIVATE ResetInternal]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE _ResettingManager.State OF
+        <ST><![CDATA[Globals._Assert.IsTrue(CanResetInternal);
+
+CASE _ResettingManager.State OF
 	1:
-		_ResettingIsActive := TRUE;
-		State := ThrottleControllerState.Resetting;
-		_StEnableHandler.DisableUnconditionally();
-		_ResettingManager.Next();
-	2:
 		_ResettingManager.WaitShort();
-	3:
+	2:
 		ClearPossibleErrorInStErrorHandler();
 		_ResettingManager.Next();
-	4:
+	3:
 		_StErrorHandler.ResetTerminal();
 		IF _StErrorHandler.CanAcknowledge THEN
 			_StErrorHandler.Acknowledge();
 			_ResettingManager.Next();
 		END_IF
-	5:
+	4:
 		_ResettingManager.WaitShort();
-	6:
+	5:
 		EnterStateIdle();
 END_CASE]]></ST>
       </Implementation>

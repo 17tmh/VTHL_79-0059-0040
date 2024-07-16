@@ -14,11 +14,15 @@ END_VAR
 VAR
 	_Brake AT %Q*: BOOL := TRUE;
 	
+	_TerminalSelector : (EL7031_0030, EL7041) := EL7031_0030;
+	
 	_StepperTerminal_EL7031_0030 : EL7031_0030_PositioningInterfaceWithInfoData;
 	_StepperTerminal_EL7041: EL7041_PositioningInterfaceWithInfoData;
 	
 	_StepperTerminalEthercatMasterNetId : T_AmsNetId := '5.88.77.194.2.1';
-	_StepperTerminalEthercatSlaveAddress : UINT := 1005;
+	
+	_StepperTerminal_EL7031_0030_EthercatSlaveAddress : UINT := 1005;
+	_StepperTerminal_EL7041_EthercatSlaveAddress : UINT := 1006;
 	
 	_ThrottleController : ThrottleController;
 	
@@ -52,6 +56,17 @@ END_VAR
 	
 	_Blinky.Init();		   
 	_EncoderController.Inject(EncoderTerminal := _EncoderTerminal_EL5101);
+	
+	_ThrottleController.StepperTerminalEthercatMasterNetId := _StepperTerminalEthercatMasterNetId;
+	CASE _TerminalSelector OF
+		EL7031_0030:
+			_ThrottleController.StepperTerminal := _StepperTerminal_EL7031_0030;
+			_ThrottleController.StepperTerminalEthercatSlaveAddress := _StepperTerminal_EL7031_0030_EthercatSlaveAddress;
+		EL7041:
+			_ThrottleController.StepperTerminal := _StepperTerminal_EL7041;
+			_ThrottleController.StepperTerminalEthercatSlaveAddress := _StepperTerminal_EL7041_EthercatSlaveAddress;
+	END_CASE
+	
 END_IF
 
 RunBlinky();
@@ -62,10 +77,7 @@ IF _TargetGenerator1Run THEN
 	_ThrottlePositionTarget := _TargetGenerator1.Target;
 END_IF
 
-_ThrottleController(StepperTerminal := _StepperTerminal_EL7031_0030,
-					StepperTerminalEthercatMasterNetId := _StepperTerminalEthercatMasterNetId,
-					StepperTerminalEthercatSlaveAddress := _StepperTerminalEthercatSlaveAddress,
-					ThrottlePositionTarget := _ThrottlePositionTarget,
+_ThrottleController(ThrottlePositionTarget := _ThrottlePositionTarget,
 					Init := _Init,
 					Calibrate := _Calibrate,
 					Run := _Run,

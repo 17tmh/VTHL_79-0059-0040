@@ -218,6 +218,8 @@ CASE State OF
 				State := ThrottleControllerState.ReadyForCalibration;
 		END_CASE
 END_CASE
+
+CollectErrorInit();
 ]]></ST>
       </Implementation>
     </Method>
@@ -449,7 +451,7 @@ _ParameterHandler.WriteCoeParametersDuringInitialization;]]></ST>
       </Get>
     </Property>
     <Method Name="CollectError" Id="{07181f26-8681-0554-35fd-5989ee75c703}">
-      <Declaration><![CDATA[METHOD CollectError
+      <Declaration><![CDATA[METHOD PRIVATE CollectError
 
 VAR_INPUT
 	InputError : ErrorInternal;
@@ -472,7 +474,7 @@ END_IF
       </Implementation>
     </Method>
     <Method Name="CollectErrorCalibrate" Id="{cb7347f5-c28d-0657-331a-303b04ddaff0}">
-      <Declaration><![CDATA[METHOD CollectErrorCalibrate
+      <Declaration><![CDATA[METHOD PRIVATE CollectErrorCalibrate
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF _StEnableHandler.HasError THEN
@@ -488,7 +490,7 @@ END_IF
       </Implementation>
     </Method>
     <Method Name="CollectErrorInit" Id="{8f79d531-4faf-0aa9-0e01-15591e241ab1}">
-      <Declaration><![CDATA[METHOD CollectErrorInit
+      <Declaration><![CDATA[METHOD PRIVATE CollectErrorInit
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF _ParameterHandler.WriteCoeParametersDuringInitialization AND _StCoeAccessor.HasError THEN
@@ -497,7 +499,7 @@ END_IF]]></ST>
       </Implementation>
     </Method>
     <Method Name="CollectErrorResetInternal" Id="{9374fb48-503c-018f-2692-49ff422fe7a5}">
-      <Declaration><![CDATA[METHOD CollectErrorResetInternal
+      <Declaration><![CDATA[METHOD PRIVATE CollectErrorResetInternal
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF _StErrorHandler.HasError THEN
@@ -506,7 +508,7 @@ END_IF]]></ST>
       </Implementation>
     </Method>
     <Method Name="CollectErrorRun" Id="{6116ca0f-e225-0ac3-0b73-b7ffa2a34e6b}">
-      <Declaration><![CDATA[METHOD CollectErrorRun
+      <Declaration><![CDATA[METHOD PRIVATE CollectErrorRun
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF _StEnableHandler.HasError THEN
@@ -517,7 +519,7 @@ END_IF]]></ST>
       </Implementation>
     </Method>
     <Method Name="CollectErrorStop" Id="{173e8815-f013-0c08-086f-a9663005a88c}">
-      <Declaration><![CDATA[METHOD CollectErrorStop
+      <Declaration><![CDATA[METHOD PRIVATE CollectErrorStop
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[CollectErrorRun();]]></ST>

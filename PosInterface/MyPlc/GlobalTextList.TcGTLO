@@ -21,6 +21,11 @@
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>
+              <v n="TextID">"932"</v>
+              <v n="TextDefault">"0x%x"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
               <v n="TextID">"142"</v>
               <v n="TextDefault">"Act Pos %d"</v>
               <l n="LanguageTexts" t="ArrayList" />
@@ -111,6 +116,16 @@
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>
+              <v n="TextID">"686"</v>
+              <v n="TextDefault">"ErrorId"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"517"</v>
+              <v n="TextDefault">"ErrorMessage"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
               <v n="TextID">"245"</v>
               <v n="TextDefault">"Go"</v>
               <l n="LanguageTexts" t="ArrayList" />
@@ -121,8 +136,18 @@
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>
+              <v n="TextID">"328"</v>
+              <v n="TextDefault">"HasError"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
               <v n="TextID">"664"</v>
               <v n="TextDefault">"Init"</v>
+              <l n="LanguageTexts" t="ArrayList" />
+            </o>
+            <o>
+              <v n="TextID">"752"</v>
+              <v n="TextDefault">"MAIN._App._ThrottleController.ErrorMessage"</v>
               <l n="LanguageTexts" t="ArrayList" />
             </o>
             <o>

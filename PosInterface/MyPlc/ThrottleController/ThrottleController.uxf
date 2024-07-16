@@ -373,7 +373,7 @@ StepperTerminalData</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>684</x>
-      <y>756</y>
+      <y>747</y>
       <w>234</w>
       <h>36</h>
     </coordinates>
@@ -390,19 +390,19 @@ State [ENUM]</panel_attributes>
       <h>36</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-Error</panel_attributes>
+Error [ErrorFull]</panel_attributes>
     <additional_attributes>10.0;20.0;240.0;20.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>684</x>
-      <y>846</y>
+      <y>828</y>
       <w>234</w>
       <h>36</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
-ErrorID</panel_attributes>
+ErrorID [UDINT]</panel_attributes>
     <additional_attributes>10.0;20.0;240.0;20.0</additional_attributes>
   </element>
   <element>
@@ -433,7 +433,7 @@ StepperTerminalEthercatSlaveAddress</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>684</x>
-      <y>828</y>
+      <y>810</y>
       <w>234</w>
       <h>36</h>
     </coordinates>
@@ -499,7 +499,7 @@ ResetHard [BOOL]</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>684</x>
-      <y>774</y>
+      <y>765</y>
       <w>234</w>
       <h>36</h>
     </coordinates>
@@ -564,5 +564,17 @@ Change parameters only in state
 
 bg=orange</panel_attributes>
     <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>684</x>
+      <y>846</y>
+      <w>234</w>
+      <h>36</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+ErrorMessage [STRING]</panel_attributes>
+    <additional_attributes>10.0;20.0;240.0;20.0</additional_attributes>
   </element>
 </diagram>

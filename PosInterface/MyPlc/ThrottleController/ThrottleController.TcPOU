@@ -55,6 +55,7 @@ VAR_OUTPUT
 	
 	Error : ErrorFull;
 	ErrorId : UDINT;
+	ErrorMessage : STRING;
 	HasError : BOOL;
 	
 	ThrottlePositionActual : UDINT;
@@ -743,6 +744,7 @@ ThrottlePositionActual := _ParameterHandler.ThrottlePositionFromCounter(_Stepper
 
 Error := _ErrorHelper.Error;
 ErrorId := _ErrorHelper.ManagedErrorId;
+ErrorMessage := Error.ModuleErrorMessage;
 HasError := ErrorId <> 0;]]></ST>
       </Implementation>
     </Method>

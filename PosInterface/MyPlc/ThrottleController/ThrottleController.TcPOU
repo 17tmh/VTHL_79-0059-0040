@@ -83,20 +83,7 @@ HealthCheck();]]></ST>
     </Implementation>
     <Method Name="_Calibrate" Id="{b7f91b6d-523e-0fb1-0bb3-383a77c36a45}">
       <Declaration><![CDATA[METHOD PRIVATE _Calibrate
-// 1: Enable
-// 2: SetCalibrated
-// 3: SetCounter
-// 4: Torque low (Reduce)
-// 5: Wait (short)
-// 6: Start, Position negative (Calibration Step 1)
-// 7: Wait (long)
-// 8: VerifyCounterValue
-// 9: Torque hight (UseDefault)
-// 10: Wait (short)
-// 11: Start, Position postive (Calibration Step 2)
-// 12: Wait (long)
-// 13: SetCounter
-// 14: Stop]]></Declaration>
+]]></Declaration>
       <Implementation>
         <ST><![CDATA[Globals._Assert.IsTrue(CanCalibrate);
 
@@ -188,7 +175,7 @@ CASE State OF
 END_CASE
 
 CollectError(_ErrorWhileCalibrating);
-//CollectErrorCalibrate();]]></ST>
+]]></ST>
       </Implementation>
     </Method>
     <Method Name="_Init" Id="{7a22a1ba-4d34-0b6f-12b2-26a15563ae11}">
@@ -203,20 +190,7 @@ CASE State OF
 	ThrottleControllerState.Initializing:
 		CASE _InitializingManager.State OF
 			_InitializingManager.State01_ResetValue:
-				_ResettingManager.Timeout1 := _ParameterHandler.ResettingTimout1;
-				_ResettingManager.Timeout2 := _ParameterHandler.ResettingTimout2;
-			
-				_CalibratingManager.Timeout1 := _ParameterHandler.CalibrationTimout1;
-				_CalibratingManager.Timeout2 := _ParameterHandler.CalibrationTimout2;
-				
-				InitStepperTerminalModules();
-				
-				_ErrorHelper.Init(TRUE,
-								  _ParameterHandler.ErrorId_ThrottleController_Offset,
-								  _ParameterHandler.ErrorId_ThrottleController_BitShiftLeft);
-				
-				_ParameterHandler.InitTransformers();
-				
+				InitWithParameters();
 				_InitializingManager.Next();
 			_InitializingManager.State02:
 				IF _ParameterHandler.WriteCoeParametersDuringInitialization THEN
@@ -483,6 +457,8 @@ IF SubmoduleError <> 0 THEN
 	Globals._Assert.IsTrue(SubmoduleError^.ModuleErrorId <> 0);
 END_IF
 
+_StEnableHandler.DisableUnconditionally();
+
 _ErrorHelper.SetError(InputError, SubmoduleError);
 
 State := ThrottleControllerState.Error;]]></ST>
@@ -496,11 +472,9 @@ State := ThrottleControllerState.Error;]]></ST>
         <ST><![CDATA[Globals._Assert.IsTrue(CanEnterStateIdle);
 
 InitStepperTerminalModules();
+InitErrorHelper();
 
-_ErrorHelper.Init(TRUE,
-				  _ParameterHandler.ErrorId_ThrottleController_Offset,
-				  _ParameterHandler.ErrorId_ThrottleController_BitShiftLeft);
-_ErrorHelper.ClearError();
+InitWithParameters();
 
 _ParameterHandler.Reset();
 				  
@@ -523,6 +497,15 @@ Globals._Assert.IsTrue(_StTorqueHandler.IsInValidState());
 ]]></ST>
       </Implementation>
     </Method>
+    <Method Name="InitErrorHelper" Id="{5774be39-c2e4-00f0-30af-f2aab684fd28}">
+      <Declaration><![CDATA[METHOD PRIVATE InitErrorHelper
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_ErrorHelper.Init(TRUE,
+				  _ParameterHandler.ErrorId_ThrottleController_Offset,
+				  _ParameterHandler.ErrorId_ThrottleController_BitShiftLeft);]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="InitStepperTerminalModules" Id="{b895e247-fae0-0185-0fce-aff3a4670245}">
       <Declaration><![CDATA[METHOD PRIVATE InitStepperTerminalModules]]></Declaration>
       <Implementation>
@@ -532,8 +515,7 @@ Globals._Assert.IsTrue(_StTorqueHandler.IsInValidState());
 					
 _StTravelCommander.Init(TRUE,
 						_ParameterHandler.ErrorId_StTravelCommande_Offset,
-						_ParameterHandler.ErrorId_StepperTerminal_BitShiftLeft,
-						TargetWindow := _ParameterHandler.StepperTerminal_TargetWindow.Value);
+						_ParameterHandler.ErrorId_StepperTerminal_BitShiftLeft);
 						
 _StCounterHandler.Init(TRUE,
 						_ParameterHandler.ErrorId_StCounterHandler_Offset,
@@ -552,6 +534,22 @@ _StCoeAccessor.Init(TRUE,
 					_ParameterHandler.ErrorId_StepperTerminal_BitShiftLeft,
 					_StepperTerminalEthercatMasterNetId, _StepperTerminalEthercatSlaveAddress);
 
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="InitWithParameters" Id="{d1e11ba1-b0ad-08a3-3b95-7160ff0276cd}">
+      <Declaration><![CDATA[METHOD PRIVATE InitWithParameters
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_StTravelCommander.TargetWindow := _ParameterHandler.StepperTerminal_TargetWindow.Value;
+
+_ResettingManager.Timeout1 := _ParameterHandler.ResettingTimout1;
+_ResettingManager.Timeout2 := _ParameterHandler.ResettingTimout2;
+
+_CalibratingManager.Timeout1 := _ParameterHandler.CalibrationTimout1;
+_CalibratingManager.Timeout2 := _ParameterHandler.CalibrationTimout2;
+
+_ParameterHandler.InitTransformers();
 ]]></ST>
       </Implementation>
     </Method>
@@ -660,8 +658,7 @@ _StCoeAccessor.Reset();]]></ST>
       </Implementation>
     </Method>
     <Method Name="Testing_Errors" Id="{f6b571e7-17f5-0b8e-2054-828a4e3d6533}">
-      <Declaration><![CDATA[//  For manual testingCall, call this method instead of Main(); (in the function block body)
-METHOD PRIVATE Testing_Errors
+      <Declaration><![CDATA[METHOD PRIVATE Testing_Errors
 
 VAR_INST
 	EnableHander_ThrowError_Inst : BOOL;

@@ -16,6 +16,8 @@ VAR
 END_VAR
 
 VAR CONSTANT
+	_DefaultTargetWindow : UINT := 10;	
+
 	_ErrorNotReadyToExecute : ErrorInternal  := (Id := 1, Message := 'Terminal not ready to execute travel command');
 	_ErrorFailedToSetCalibrated : ErrorInternal  := (Id := 2, Message := 'Failed to set the calibrated bit');
 	_ErrorFailedToClearCalibrated : ErrorInternal  := (Id := 3, Message := 'Failed to clear the calibrated bit');
@@ -164,16 +166,16 @@ END_VAR]]></Declaration>
 
 VAR_INPUT
 	HasManagedErrorId : BOOL;
-	ErrorIdOffset : UINT;
+	ErrorIdOffset : UDINT;
 	ErrorIdBitShiftLeft : BYTE;
-	TargetWindow : UINT;
 END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[Globals._Assert.IsTrue(NOT IsUndefined());
 
 _ErrorHelper.Init(HasManagedErrorId, ErrorIdOffset, ErrorIdBitShiftLeft);
-_TargetWindow := TargetWindow;
+
+_TargetWindow := _DefaultTargetWindow;
 
 _SetCalibratedManager.TimeoutGate1 := Globals.Time1Second;
 _SetCalibratedManager.TimeoutGate2 := Globals.Time1Second;
@@ -365,6 +367,21 @@ END_IF]]></ST>
 END_IF]]></ST>
       </Implementation>
     </Method>
+    <Property Name="TargetWindow" Id="{38084627-42a7-0b11-2940-8d6ab83ccce1}">
+      <Declaration><![CDATA[PROPERTY TargetWindow : UINT]]></Declaration>
+      <Get Name="Get" Id="{a871407d-9085-07cf-33b9-17b8c5460132}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[TargetWindow := _TargetWindow;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{7189eec7-78bf-08ed-1aad-83013201269e}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_TargetWindow := TargetWindow;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
     <Method Name="VerifyIsCalibrated" Id="{4dcb405a-69d6-085b-3ee4-dbb2944ac5bb}">
       <Declaration><![CDATA[METHOD VerifyIsCalibrated]]></Declaration>
       <Implementation>

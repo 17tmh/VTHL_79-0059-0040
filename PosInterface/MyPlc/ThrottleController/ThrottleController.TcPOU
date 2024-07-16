@@ -181,7 +181,8 @@ CASE State OF
 		END_CASE
 END_CASE
 
-CollectErrorCalibrate();]]></ST>
+CollectError(_ErrorDuringCalibrating);
+//CollectErrorCalibrate();]]></ST>
       </Implementation>
     </Method>
     <Method Name="_Init" Id="{7a22a1ba-4d34-0b6f-12b2-26a15563ae11}">
@@ -450,7 +451,7 @@ _ParameterHandler.WriteCoeParametersDuringInitialization;]]></ST>
     <Method Name="CollectError" Id="{07181f26-8681-0554-35fd-5989ee75c703}">
       <Declaration><![CDATA[METHOD CollectError
 
-VAR
+VAR_INPUT
 	InputError : ErrorInternal;
 END_VAR]]></Declaration>
       <Implementation>

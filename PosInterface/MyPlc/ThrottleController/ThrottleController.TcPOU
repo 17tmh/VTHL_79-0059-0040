@@ -247,6 +247,30 @@ _StEnableHandler.DisableUnconditionally();
 State := ThrottleControllerState.Resetting;]]></ST>
       </Implementation>
     </Method>
+    <Method Name="_ResetInternal" Id="{2e6a29a1-0b13-0e4e-0704-a9a2f1180aae}">
+      <Declaration><![CDATA[METHOD PRIVATE _ResetInternal]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[Globals._Assert.IsTrue(CanResetInternal);
+
+CASE _ResettingManager.State OF
+	1:
+		_ResettingManager.WaitShort();
+	2:
+		ClearPossibleErrorInStErrorHandler();
+		_ResettingManager.Next();
+	3:
+		_StErrorHandler.ResetTerminal();
+		IF _StErrorHandler.CanAcknowledge THEN
+			_StErrorHandler.Acknowledge();
+			_ResettingManager.Next();
+		END_IF
+	4:
+		_ResettingManager.WaitShort();
+	5:
+		EnterStateIdle();
+END_CASE]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="_Run" Id="{b9947750-5084-09be-37e6-0b33165b83a3}">
       <Declaration><![CDATA[METHOD PRIVATE _Run
 ]]></Declaration>
@@ -466,10 +490,10 @@ _StCoeAccessor.Init(TRUE,
 IF CanInject THEN
 	_Inject();
 ELSIF CanResetInternal THEN
-	ResetInternal();
+	_ResetInternal();
 ELSIF CanResetHard AND ResetHardInput.HasRisingEdge THEN
 	_ResetHard();
-ELSIF ResetHardInput.IsTrue THEN
+ELSIF ResetHardInput.IsFalse THEN
 	IF CanReset AND ResetInput.HasRisingEdge THEN
 		_Reset();
 	ELSE
@@ -517,30 +541,6 @@ ELSIF CanRun THEN
 	END_IF
 END_IF
 ]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="ResetInternal" Id="{2e6a29a1-0b13-0e4e-0704-a9a2f1180aae}">
-      <Declaration><![CDATA[METHOD PRIVATE ResetInternal]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(CanResetInternal);
-
-CASE _ResettingManager.State OF
-	1:
-		_ResettingManager.WaitShort();
-	2:
-		ClearPossibleErrorInStErrorHandler();
-		_ResettingManager.Next();
-	3:
-		_StErrorHandler.ResetTerminal();
-		IF _StErrorHandler.CanAcknowledge THEN
-			_StErrorHandler.Acknowledge();
-			_ResettingManager.Next();
-		END_IF
-	4:
-		_ResettingManager.WaitShort();
-	5:
-		EnterStateIdle();
-END_CASE]]></ST>
       </Implementation>
     </Method>
     <Method Name="Stop" Id="{9e7c4fb6-8deb-086c-01f6-f2f2b5d4b8d3}">

@@ -287,7 +287,7 @@ CASE _PositioningManager.State OF
 		ELSE
 			_StatePositioning := Active;
 		END_IF
-		MultiGateManagerState.Gate1Timeout:
+	MultiGateManagerState.Gate1Timeout:
 		EnterStateError(_ErrorNotReadyToExecute);
 	MultiGateManagerState.Gate2Timeout:
 		EnterStateError(_ErrorRunning);

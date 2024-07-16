@@ -496,6 +496,7 @@ END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF IsUndefined() THEN
 	_Inject();
+	State := ThrottleControllerState.ManualTest;
 END_IF
 
 IF ResetTravelCommander_Inst THEN

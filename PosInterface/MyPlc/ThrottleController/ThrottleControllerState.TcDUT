@@ -14,7 +14,9 @@ TYPE ThrottleControllerState :
 	Ready,
 	Positioning,
 	Error,
-	Resetting
+	Resetting,
+	
+	ManualTest
 );
 END_TYPE
 ]]></Declaration>

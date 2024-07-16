@@ -200,8 +200,12 @@ CASE State OF
 				_ParameterHandler.InitTransformers();
 				_InitializingManager.Next();
 			2:
-				_ParameterHandler.WriteCoeParameters(_StCoeAccessor);
-				IF _ParameterHandler.WriteCoeParametersDone THEN
+				IF _ParameterHandler.WriteCoeParametersDuringInitialization THEN
+					_ParameterHandler.WriteCoeParameters(_StCoeAccessor);
+					IF _ParameterHandler.WriteCoeParametersDone THEN
+						_InitializingManager.Next();
+					END_IF
+				ELSE
 					_InitializingManager.Next();
 				END_IF
 			3:  _InitializingManager.WaitShort();
@@ -408,7 +412,7 @@ NOT(
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
           <ST><![CDATA[CoeErrorsAreExpected :=
-(State = ThrottleControllerState.Idle) AND
+(State = ThrottleControllerState.Initializing) AND
 _ParameterHandler.WriteCoeParametersDuringInitialization;]]></ST>
         </Implementation>
       </Get>

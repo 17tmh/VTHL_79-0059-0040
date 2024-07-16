@@ -60,12 +60,11 @@ VAR
 END_VAR
 
 VAR CONSTANT
-	_ErrorWhileDoingNothing : ErrorInternal := (Id := 1, Message := 'Error while not doing anything');
+	_ErrorWhileDoingNothing : ErrorInternal := (Id := 1, Message := 'Error while doing nothing');
 	_ErrorWhileInitializing : ErrorInternal := (Id := 2, Message := 'Error while initializing');
 	_ErrorWhileCalibrating : ErrorInternal := (Id := 3, Message := 'Error while calibrating');
-	_ErrorWhilePositioningOrReady : ErrorInternal := (Id := 4, Message := 'Error while positioning or in ready state');
+	_ErrorWhilePositioning : ErrorInternal := (Id := 4, Message := 'Error while positioning');
 	_ErrorWhileResetting : ErrorInternal := (Id := 5, Message := 'Error while resetting');
-	
 	_ErrorLostInit : ErrorInternal := (Id := 6, Message := 'Init interrupted before completion');
 	_ErrorLostCalibrate : ErrorInternal := (Id := 7, Message := 'Calibrate interrupted before completion');
 	_ErrorInvalidThrottlePositionTarget : ErrorInternal := (Id := 8, Message := 'Input ThrottlePositionTarget is invalid');
@@ -297,7 +296,7 @@ CASE State OF
 										  _ParameterHandler.AccelerationPositioning);
 END_CASE
 
-CollectError(_ErrorWhilePositioningOrReady);
+CollectError(_ErrorWhilePositioning);
 ]]></ST>
       </Implementation>
     </Method>
@@ -313,7 +312,7 @@ CASE State OF
 		State := ThrottleControllerState.Ready;
 END_CASE
 
-CollectError(_ErrorWhilePositioningOrReady);]]></ST>
+CollectError(_ErrorWhilePositioning);]]></ST>
       </Implementation>
     </Method>
     <Property Name="CanCalibrate" Id="{d01f9d92-9c1a-0e81-1934-28c4bb659056}">

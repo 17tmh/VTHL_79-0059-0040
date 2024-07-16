@@ -47,9 +47,11 @@ VAR
 	_StCounterHandler : StepperTerminalCounterHandler;
 	_StErrorHandler : StepperTerminalErrorHandler;
 	_StTorqueHandler : StepperTerminalTorqueHandler;
+	
 	_StCoeAccessor : TerminalCoeAccessor;
-
+	
 	_ErrorHelper : ErrorHelper;
+	_CollectErrorWasCalled : BOOL;
 	_ParameterHandler : ThrottleControllerParameterHandler;
 	
 	_InitializingManager : MultiStateManager;
@@ -58,12 +60,11 @@ VAR
 END_VAR
 
 VAR CONSTANT
-	_ErrorNormalOperationStepperTerminalError : ErrorInternal := (Id := 1, Message := 'Stepper terminal error during normal operation');
-	
-	_ErrorDuringInitializing : ErrorInternal := (Id := 2, Message := 'Error during initializing');
-	_ErrorDuringCalibrating : ErrorInternal := (Id := 3, Message := 'Error during calibrating');
-	_ErrorDuringPositioningOrReady : ErrorInternal := (Id := 4, Message := 'Error during positioning or in ready state');
-	_ErrorDuringResetting : ErrorInternal := (Id := 5, Message := 'Error during resetting');
+	_ErrorWhileDoingNothing : ErrorInternal := (Id := 1, Message := 'Error while not doing anything');
+	_ErrorWhileInitializing : ErrorInternal := (Id := 2, Message := 'Error while initializing');
+	_ErrorWhileCalibrating : ErrorInternal := (Id := 3, Message := 'Error while calibrating');
+	_ErrorWhilePositioningOrReady : ErrorInternal := (Id := 4, Message := 'Error while positioning or in ready state');
+	_ErrorWhileResetting : ErrorInternal := (Id := 5, Message := 'Error while resetting');
 	
 	_ErrorLostInit : ErrorInternal := (Id := 6, Message := 'Init interrupted before completion');
 	_ErrorLostCalibrate : ErrorInternal := (Id := 7, Message := 'Calibrate interrupted before completion');
@@ -181,7 +182,7 @@ CASE State OF
 		END_CASE
 END_CASE
 
-CollectError(_ErrorDuringCalibrating);
+CollectError(_ErrorWhileCalibrating);
 //CollectErrorCalibrate();]]></ST>
       </Implementation>
     </Method>
@@ -219,8 +220,7 @@ CASE State OF
 		END_CASE
 END_CASE
 
-CollectErrorInit();
-]]></ST>
+CollectError(_ErrorWhileInitializing);]]></ST>
       </Implementation>
     </Method>
     <Method Name="_Inject" Id="{73d5404b-5155-0ef8-2cd7-50d1e264a048}">
@@ -275,7 +275,7 @@ State := ThrottleControllerState.Resetting;]]></ST>
 
 CASE _ResettingManager.State OF
 	_ResettingManager.State01_ResetValue:
-		ClearPossibleErrorInStErrorHandler();
+		ResetPossibleError();
 		_ResettingManager.Next();
 	_ResettingManager.State02:
 		_ResettingManager.WaitShort();
@@ -291,7 +291,7 @@ CASE _ResettingManager.State OF
 		EnterStateIdle();
 END_CASE
 
-CollectErrorResetInternal();]]></ST>
+CollectError(_ErrorWhileResetting);]]></ST>
       </Implementation>
     </Method>
     <Method Name="_Run" Id="{b9947750-5084-09be-37e6-0b33165b83a3}">
@@ -313,7 +313,7 @@ CASE State OF
 										  _ParameterHandler.AccelerationPositioning);
 END_CASE
 
-CollectErrorRun();
+CollectError(_ErrorWhilePositioningOrReady);
 ]]></ST>
       </Implementation>
     </Method>
@@ -331,13 +331,7 @@ CASE State OF
 		State := ThrottleControllerState.Ready;
 END_CASE
 
-IF _StEnableHandler.HasError THEN
-	EnterStateError(_ErrorDuringPositioningOrReady, ADR(_StEnableHandler.Error));
-ELSIF _StTravelCommander.HasError THEN
-	EnterStateError(_ErrorDuringPositioningOrReady, ADR(_StTravelCommander.Error));
-END_IF
-
-CollectErrorStop();]]></ST>
+CollectError(_ErrorWhilePositioningOrReady);]]></ST>
       </Implementation>
     </Method>
     <Property Name="CanCalibrate" Id="{d01f9d92-9c1a-0e81-1934-28c4bb659056}">
@@ -432,13 +426,6 @@ NOT(
         </Implementation>
       </Get>
     </Property>
-    <Method Name="ClearPossibleErrorInStErrorHandler" Id="{9e5def8e-d174-092c-0924-101add8cd985}">
-      <Declaration><![CDATA[METHOD PRIVATE ClearPossibleErrorInStErrorHandler
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[_StErrorHandler.Reset();]]></ST>
-      </Implementation>
-    </Method>
     <Property Name="CoeErrorsAreExpected" Id="{064df64b-e111-0a36-25fd-2ca5c6137426}">
       <Declaration><![CDATA[PROPERTY PRIVATE CoeErrorsAreExpected : BOOL]]></Declaration>
       <Get Name="Get" Id="{2b7be7c5-a5e4-0cd9-29f5-30985df0462d}">
@@ -457,7 +444,9 @@ VAR_INPUT
 	InputError : ErrorInternal;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[IF _StEnableHandler.HasError THEN
+        <ST><![CDATA[IF _StErrorHandler.HasError THEN
+	EnterStateError(InputError, ADR(_StErrorHandler.Error));
+ELSIF _StEnableHandler.HasError THEN
 	EnterStateError(InputError, ADR(_StEnableHandler.Error));
 ELSIF _StTravelCommander.HasError THEN
 	EnterStateError(InputError, ADR(_StTravelCommander.Error));
@@ -465,64 +454,11 @@ ELSIF _StCounterHandler.HasError THEN
 	EnterStateError(InputError, ADR(_StCounterHandler.Error));
 ELSIF _StTorqueHandler.HasError THEN
 	EnterStateError(InputError, ADR(_StTorqueHandler.Error));
-ELSIF _StErrorHandler.HasError THEN
-	EnterStateError(InputError, ADR(_StErrorHandler.Error));
 ELSIF _StCoeAccessor.HasError THEN
 	EnterStateError(InputError, ADR(_StErrorHandler.Error));
 END_IF
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="CollectErrorCalibrate" Id="{cb7347f5-c28d-0657-331a-303b04ddaff0}">
-      <Declaration><![CDATA[METHOD PRIVATE CollectErrorCalibrate
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[IF _StEnableHandler.HasError THEN
-	EnterStateError(_ErrorDuringCalibrating, ADR(_StEnableHandler.Error));
-ELSIF _StTravelCommander.HasError THEN
-	EnterStateError(_ErrorDuringCalibrating, ADR(_StTravelCommander.Error));
-ELSIF _StCounterHandler.HasError THEN
-	EnterStateError(_ErrorDuringCalibrating, ADR(_StCounterHandler.Error));
-ELSIF _StTorqueHandler.HasError THEN
-	EnterStateError(_ErrorDuringCalibrating, ADR(_StTorqueHandler.Error));
-END_IF
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="CollectErrorInit" Id="{8f79d531-4faf-0aa9-0e01-15591e241ab1}">
-      <Declaration><![CDATA[METHOD PRIVATE CollectErrorInit
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[IF _ParameterHandler.WriteCoeParametersDuringInitialization AND _StCoeAccessor.HasError THEN
-	EnterStateError(_ErrorDuringInitializing, ADR(_StCoeAccessor.Error));
-END_IF]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="CollectErrorResetInternal" Id="{9374fb48-503c-018f-2692-49ff422fe7a5}">
-      <Declaration><![CDATA[METHOD PRIVATE CollectErrorResetInternal
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[IF _StErrorHandler.HasError THEN
-	EnterStateError(_ErrorDuringResetting, ADR(_StErrorHandler.Error));
-END_IF]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="CollectErrorRun" Id="{6116ca0f-e225-0ac3-0b73-b7ffa2a34e6b}">
-      <Declaration><![CDATA[METHOD PRIVATE CollectErrorRun
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[IF _StEnableHandler.HasError THEN
-	EnterStateError(_ErrorDuringPositioningOrReady, ADR(_StEnableHandler.Error));
-ELSIF _StTravelCommander.HasError THEN
-	EnterStateError(_ErrorDuringPositioningOrReady, ADR(_StTravelCommander.Error));
-END_IF]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="CollectErrorStop" Id="{173e8815-f013-0c08-086f-a9663005a88c}">
-      <Declaration><![CDATA[METHOD PRIVATE CollectErrorStop
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[CollectErrorRun();]]></ST>
+
+_CollectErrorWasCalled := TRUE;]]></ST>
       </Implementation>
     </Method>
     <Method Name="EnterStateError" Id="{474bafb0-ebed-0ef1-3305-ea2bb4da2f9e}">
@@ -640,28 +576,40 @@ _StCoeAccessor.Init(TRUE,
     <Method Name="Main" Id="{9c030a66-f002-0b69-3787-31b13e352917}">
       <Declaration><![CDATA[METHOD PRIVATE Main]]></Declaration>
       <Implementation>
-        <ST><![CDATA[IF IsInNormalOperation THEN
+        <ST><![CDATA[_CollectErrorWasCalled := FALSE;
+
+IF IsInNormalOperation THEN
 	_StErrorHandler.VerifyHasNoError();
 	IF CoeErrorsAreExpected THEN
 		_StErrorHandler.Reset();
-	ELSIF _StErrorHandler.HasError THEN
-		EnterStateError(_ErrorNormalOperationStepperTerminalError, ADR(_StErrorHandler.Error));
 	END_IF
 END_IF
 
 IF CanInject THEN
 	_Inject();
+	Globals._Assert.IsFalse(_CollectErrorWasCalled);
 ELSIF CanResetInternal THEN
 	_ResetInternal();
+	Globals._Assert.IsTrue(_CollectErrorWasCalled);
 ELSIF CanResetHard AND _ResetHardInput.HasRisingEdge THEN
 	_ResetHard();
+	Globals._Assert.IsFalse(_CollectErrorWasCalled);
 ELSIF _ResetHardInput.IsFalse THEN
 	IF CanReset AND _ResetInput.HasRisingEdge THEN
 		_Reset();
+		Globals._Assert.IsFalse(_CollectErrorWasCalled);
 	ELSE
 		NormalOperation();
+		
+		IF NOT _CollectErrorWasCalled THEN
+			CollectError(_ErrorWhileDoingNothing);
+		END_IF
+		
+		Globals._Assert.IsTrue(_CollectErrorWasCalled);
 	END_IF
 END_IF
+
+
 ]]></ST>
       </Implementation>
     </Method>
@@ -691,8 +639,20 @@ ELSIF CanRun THEN
 	ELSIF CanStop AND _RunInput.HasFallingEdge THEN
 		_Stop();
 	END_IF
-END_IF
-]]></ST>
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="ResetPossibleError" Id="{9e5def8e-d174-092c-0924-101add8cd985}">
+      <Declaration><![CDATA[METHOD PRIVATE ResetPossibleError
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_StEnableHandler.Reset();
+_StTravelCommander.Reset();
+_StCounterHandler.Reset();
+_StErrorHandler.Reset();
+_StTorqueHandler.Reset();
+
+_StCoeAccessor.Reset();]]></ST>
       </Implementation>
     </Method>
     <Method Name="Testing_Errors" Id="{f6b571e7-17f5-0b8e-2054-828a4e3d6533}">

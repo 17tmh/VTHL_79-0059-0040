@@ -53,6 +53,10 @@ VAR_OUTPUT
 	State : ThrottleControllerState := ThrottleControllerState.Undefined;
 	StateName : STRING;
 	
+	Error : ErrorFull;
+	ErrorId : UDINT;
+	HasError : BOOL;
+	
 	ThrottlePositionActual : UDINT;
 END_VAR
 
@@ -397,7 +401,9 @@ VAR_INPUT
 	SubmoduleError : POINTER TO ErrorFull;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[State := ThrottleControllerState.Error;]]></ST>
+        <ST><![CDATA[_ErrorHelper.SetError(InputError, SubmoduleError);
+
+State := ThrottleControllerState.Error;]]></ST>
       </Implementation>
     </Method>
     <Method Name="EnterStateIdle" Id="{69aaf42f-e30b-073b-3001-8a99ccd5d710}">
@@ -412,6 +418,7 @@ InitStepperTerminalModules();
 _ErrorHelper.Init(TRUE,
 				  _ParameterHandler.ErrorId_ThrottleController_Offset,
 				  _ParameterHandler.ErrorId_ThrottleController_BitShiftLeft);
+_ErrorHelper.ClearError();
 
 _ParameterHandler.Reset();
 				  
@@ -466,6 +473,21 @@ _StCoeAccessor.Init(TRUE,
 ]]></ST>
       </Implementation>
     </Method>
+    <Property Name="IsInNormalOperation" Id="{4886f486-d65c-0213-10b3-121b22708e73}">
+      <Declaration><![CDATA[PROPERTY PRIVATE IsInNormalOperation : BOOL]]></Declaration>
+      <Get Name="Get" Id="{6a730511-ecd4-0d9a-17e1-a2064c27f6bf}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[IsInNormalOperation :=
+(State = ThrottleControllerState.Idle) OR
+(State = ThrottleControllerState.Initializing) OR
+(State = ThrottleControllerState.ReadyForCalibration) OR
+(State = ThrottleControllerState.Calibrating) OR
+(State = ThrottleControllerState.Ready) OR
+(State = ThrottleControllerState.Positioning);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Property Name="IsValidThrottlePositionTarget" Id="{a3c03626-e185-04fb-1a0d-66bb5b2fb46a}">
       <Declaration><![CDATA[PROPERTY PRIVATE IsValidThrottlePositionTarget : BOOL]]></Declaration>
       <Get Name="Get" Id="{1cc0ad6d-aa6f-0dd0-3597-edde898f537e}">
@@ -480,12 +502,12 @@ _StCoeAccessor.Init(TRUE,
     <Method Name="Main" Id="{9c030a66-f002-0b69-3787-31b13e352917}">
       <Declaration><![CDATA[METHOD PRIVATE Main]]></Declaration>
       <Implementation>
-        <ST><![CDATA[//IF _StErrorHandler.CanVerifyHasNoError AND NOT CanInit THEN
-//	_StErrorHandler.VerifyHasNoError();
-//	IF _StErrorHandler.HasError THEN
-//		EnterStateError(_ErrorNormalOperationStepperTerminalError, ADR(_StErrorHandler.Error));
-//	END_IF
-//END_IF
+        <ST><![CDATA[IF IsInNormalOperation THEN
+	_StErrorHandler.VerifyHasNoError();
+	IF _StErrorHandler.HasError THEN
+		EnterStateError(_ErrorNormalOperationStepperTerminalError, ADR(_StErrorHandler.Error));
+	END_IF
+END_IF
 
 IF CanInject THEN
 	_Inject();
@@ -501,12 +523,12 @@ ELSIF ResetHardInput.IsFalse THEN
 	END_IF
 END_IF
 
-Globals._Assert.IsTrue(_StEnableHandler.Error.ModuleErrorId = 0);
-Globals._Assert.IsTrue(_StTravelCommander.Error.ModuleErrorId = 0);
-Globals._Assert.IsTrue(_StCounterHandler.Error.ModuleErrorId = 0);
-Globals._Assert.IsTrue(_StErrorHandler.Error.ModuleErrorId = 0);
-Globals._Assert.IsTrue(_StTorqueHandler.Error.ModuleErrorId = 0);
-Globals._Assert.IsTrue(_StCoeAccessor.Error.ModuleErrorId = 0);
+//Globals._Assert.IsTrue(_StEnableHandler.Error.ModuleErrorId = 0);
+//Globals._Assert.IsTrue(_StTravelCommander.Error.ModuleErrorId = 0);
+//Globals._Assert.IsTrue(_StCounterHandler.Error.ModuleErrorId = 0);
+//Globals._Assert.IsTrue(_StErrorHandler.Error.ModuleErrorId = 0);
+//Globals._Assert.IsTrue(_StTorqueHandler.Error.ModuleErrorId = 0);
+//Globals._Assert.IsTrue(_StCoeAccessor.Error.ModuleErrorId = 0);
 
 
 
@@ -719,7 +741,9 @@ StateName := TO_STRING(State);
 
 ThrottlePositionActual := _ParameterHandler.ThrottlePositionFromCounter(_StepperTerminal.CounterValue);
 
-]]></ST>
+Error := _ErrorHelper.Error;
+ErrorId := _ErrorHelper.ManagedErrorId;
+HasError := ErrorId <> 0;]]></ST>
       </Implementation>
     </Method>
   </POU>

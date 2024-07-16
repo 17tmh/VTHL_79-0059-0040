@@ -344,6 +344,13 @@ END_CASE
         </Implementation>
       </Get>
     </Property>
+    <Method Name="ClearPossibleErrorInStErrorHandler" Id="{9e5def8e-d174-092c-0924-101add8cd985}">
+      <Declaration><![CDATA[METHOD PRIVATE ClearPossibleErrorInStErrorHandler
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_StErrorHandler.Reset();]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="EnterStateError" Id="{474bafb0-ebed-0ef1-3305-ea2bb4da2f9e}">
       <Declaration><![CDATA[METHOD PRIVATE EnterStateError : BOOL
 
@@ -494,14 +501,23 @@ END_IF
     <Method Name="ResetInternal" Id="{2e6a29a1-0b13-0e4e-0704-a9a2f1180aae}">
       <Declaration><![CDATA[METHOD PRIVATE ResetInternal]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CASE State OF
-//	ThrottleControllerState.Idle:
-//		State := ThrottleControllerState.Initializing;
-		
-//	ThrottleControllerState.Initializing:
-
-END_CASE
-]]></ST>
+        <ST><![CDATA[CASE _ResettingManager.State OF
+	1:
+		State := ThrottleControllerState.Resetting;
+		_StEnableHandler.DisableUnconditionally();
+		_ResettingManager.Next();
+	2:
+		ClearPossibleErrorInStErrorHandler();
+		_ResettingManager.Next();
+	3:
+		_StErrorHandler.ResetTerminal();
+		IF _StErrorHandler.CanAcknowledge THEN
+			_StErrorHandler.Acknowledge();
+			_ResettingManager.Next();
+		END_IF
+	4:
+		EnterStateIdle();
+END_CASE]]></ST>
       </Implementation>
     </Method>
     <Method Name="Stop" Id="{9e7c4fb6-8deb-086c-01f6-f2f2b5d4b8d3}">

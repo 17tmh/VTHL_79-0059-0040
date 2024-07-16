@@ -79,8 +79,8 @@ END_VAR
 END_CASE]]></ST>
       </Implementation>
     </Method>
-    <Method Name="DisableHard" Id="{b0a12edc-dfba-08cd-2a35-4405f41b82e2}">
-      <Declaration><![CDATA[METHOD PUBLIC DisableHard
+    <Method Name="DisableUnconditionally" Id="{b0a12edc-dfba-08cd-2a35-4405f41b82e2}">
+      <Declaration><![CDATA[METHOD PUBLIC DisableUnconditionally
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_StepperTerminal.Enable := FALSE;]]></ST>

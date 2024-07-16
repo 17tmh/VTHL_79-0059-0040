@@ -6,8 +6,8 @@
 VAR
 	_State : UINT := State01_ResetValue;
 	
-	_WaitTimerShort : TimeoutTimer(Globals.Time1Second);
-	_WaitTimerLong : TimeoutTimer(Globals.Time5Seconds);
+	_WaitTimer1 : TimeoutTimer(Globals.Time1Second);
+	_WaitTimer2 : TimeoutTimer(Globals.Time5Seconds);
 END_VAR
 
 VAR_OUTPUT CONSTANT
@@ -47,8 +47,8 @@ END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[_State := State01_ResetValue;
 
-_WaitTimerShort.Reset();
-_WaitTimerLong.Reset();]]></ST>
+_WaitTimer1.Reset();
+_WaitTimer2.Reset();]]></ST>
       </Implementation>
     </Method>
     <Property Name="State" Id="{be02b9f3-f2d2-0544-2d18-9515d3e29463}">
@@ -60,69 +60,69 @@ _WaitTimerLong.Reset();]]></ST>
         </Implementation>
       </Get>
     </Property>
-    <Method Name="WaitLong" Id="{b3c0512f-895e-0cc3-3add-8dc8a493a62d}">
-      <Declaration><![CDATA[METHOD WaitLong]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[IF _WaitTimerLong.WasStarted THEN
-	_WaitTimerLong.Run();
-ELSE
-	_WaitTimerLong.Start();
-END_IF
-
-IF _WaitTimerLong.HasTimeout THEN
-	_WaitTimerLong.Reset();
-	Next();
-END_IF
-
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="WaitShort" Id="{3e474bf5-4225-0746-3445-67dd94428348}">
-      <Declaration><![CDATA[METHOD WaitShort]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[IF _WaitTimerShort.WasStarted THEN
-	_WaitTimerShort.Run();
-ELSE
-	_WaitTimerShort.Start();
-END_IF
-
-IF _WaitTimerShort.HasTimeout THEN
-	_WaitTimerShort.Reset();
-	Next();
-END_IF
-
-]]></ST>
-      </Implementation>
-    </Method>
-    <Property Name="WaitTimeLong" Id="{19579d5a-5dfe-07c4-3066-bb8c8f3d2822}">
-      <Declaration><![CDATA[PROPERTY WaitTimeLong : TIME]]></Declaration>
-      <Get Name="Get" Id="{901df5be-99b6-0904-2adb-bb339ed7d0d5}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[WaitTimeLong := _WaitTimerLong.Timeout;]]></ST>
-        </Implementation>
-      </Get>
-      <Set Name="Set" Id="{4163323d-054d-0e36-2cee-8828b597f0e7}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[_WaitTimerLong.Timeout := WaitTimeLong;]]></ST>
-        </Implementation>
-      </Set>
-    </Property>
-    <Property Name="WaitTimeShort" Id="{e301e84b-63c5-0bc8-1d01-7b838883ae23}">
-      <Declaration><![CDATA[PROPERTY WaitTimeShort : TIME]]></Declaration>
+    <Property Name="Timeout1" Id="{e301e84b-63c5-0bc8-1d01-7b838883ae23}">
+      <Declaration><![CDATA[PROPERTY Timeout1 : TIME]]></Declaration>
       <Get Name="Get" Id="{e38baf2e-fbed-0aa0-36c6-f7f4134d9bb5}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[WaitTimeShort := _WaitTimerShort.Timeout;]]></ST>
+          <ST><![CDATA[Timeout1 := _WaitTimer1.Timeout;]]></ST>
         </Implementation>
       </Get>
       <Set Name="Set" Id="{85043789-c15e-088c-0440-3c88d82ce7a7}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_WaitTimerShort.Timeout := WaitTimeShort;]]></ST>
+          <ST><![CDATA[_WaitTimer1.Timeout := Timeout1;]]></ST>
         </Implementation>
       </Set>
     </Property>
+    <Property Name="Timeout2" Id="{19579d5a-5dfe-07c4-3066-bb8c8f3d2822}">
+      <Declaration><![CDATA[PROPERTY Timeout2 : TIME]]></Declaration>
+      <Get Name="Get" Id="{901df5be-99b6-0904-2adb-bb339ed7d0d5}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[Timeout2 := _WaitTimer2.Timeout;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{4163323d-054d-0e36-2cee-8828b597f0e7}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_WaitTimer2.Timeout := Timeout2;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Method Name="Wait1" Id="{3e474bf5-4225-0746-3445-67dd94428348}">
+      <Declaration><![CDATA[METHOD Wait1]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF _WaitTimer1.WasStarted THEN
+	_WaitTimer1.Run();
+ELSE
+	_WaitTimer1.Start();
+END_IF
+
+IF _WaitTimer1.HasTimeout THEN
+	_WaitTimer1.Reset();
+	Next();
+END_IF
+
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Wait2" Id="{b3c0512f-895e-0cc3-3add-8dc8a493a62d}">
+      <Declaration><![CDATA[METHOD Wait2]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF _WaitTimer2.WasStarted THEN
+	_WaitTimer2.Run();
+ELSE
+	_WaitTimer2.Start();
+END_IF
+
+IF _WaitTimer2.HasTimeout THEN
+	_WaitTimer2.Reset();
+	Next();
+END_IF
+
+]]></ST>
+      </Implementation>
+    </Method>
   </POU>
 </TcPlcObject>

@@ -136,7 +136,7 @@ CASE State OF
 					_CalibratingManager.Next();
 				END_IF
 			_CalibratingManager.State05:
-				_CalibratingManager.WaitShort();
+				_CalibratingManager.Wait1();
 			_CalibratingManager.State06:
 				_StTravelCommander.StartPositioning();
 				_StTravelCommander.RunPositioning(
@@ -147,7 +147,7 @@ CASE State OF
 					_CalibratingManager.Next();
 				END_IF
 			_CalibratingManager.State07:
-				_CalibratingManager.WaitLong();
+				_CalibratingManager.Wait2();
 			_CalibratingManager.State08:
 				_StCounterHandler.VerifyCounterValue(_ParameterHandler.CalibrationPhase1Position);
 				_CalibratingManager.Next();
@@ -158,7 +158,7 @@ CASE State OF
 					_CalibratingManager.Next();
 				END_IF
 			_CalibratingManager.State10:
-				_CalibratingManager.WaitShort();
+				_CalibratingManager.Wait1();
 			_CalibratingManager.State11:
 				_StTravelCommander.RunPositioning(
 					_ParameterHandler.CalibrationPhase2Position,
@@ -168,7 +168,7 @@ CASE State OF
 					_CalibratingManager.Next();
 				END_IF
 			_CalibratingManager.State12:
-				_CalibratingManager.WaitLong();
+				_CalibratingManager.Wait2();
 			_CalibratingManager.State13:
 				_StCounterHandler.SetCounter(_ParameterHandler.Calibration_SetCounter);
 				IF _StCounterHandler.CanAcknowledge THEN
@@ -198,11 +198,20 @@ CASE State OF
 	ThrottleControllerState.Initializing:
 		CASE _InitializingManager.State OF
 			_InitializingManager.State01_ResetValue:
+				_ResettingManager.Timeout1 := _ParameterHandler.ResettingTimout1;
+				_ResettingManager.Timeout2 := _ParameterHandler.ResettingTimout2;
+			
+				_CalibratingManager.Timeout1 := _ParameterHandler.CalibrationTimout1;
+				_CalibratingManager.Timeout2 := _ParameterHandler.CalibrationTimout2;
+				
 				InitStepperTerminalModules();
+				
 				_ErrorHelper.Init(TRUE,
 								  _ParameterHandler.ErrorId_ThrottleController_Offset,
 								  _ParameterHandler.ErrorId_ThrottleController_BitShiftLeft);
+				
 				_ParameterHandler.InitTransformers();
+				
 				_InitializingManager.Next();
 			_InitializingManager.State02:
 				IF _ParameterHandler.WriteCoeParametersDuringInitialization THEN
@@ -214,8 +223,6 @@ CASE State OF
 					_InitializingManager.Next();
 				END_IF
 			_InitializingManager.State03:
-				_InitializingManager.WaitShort();
-			_InitializingManager.State04:
 				State := ThrottleControllerState.ReadyForCalibration;
 		END_CASE
 END_CASE
@@ -278,7 +285,7 @@ CASE _ResettingManager.State OF
 		ResetPossibleError();
 		_ResettingManager.Next();
 	_ResettingManager.State02:
-		_ResettingManager.WaitShort();
+		_ResettingManager.Wait1();
 	_ResettingManager.State03:
 		_StErrorHandler.ResetTerminal();
 		IF _StErrorHandler.CanAcknowledge THEN
@@ -286,7 +293,7 @@ CASE _ResettingManager.State OF
 			_ResettingManager.Next();
 		END_IF
 	_ResettingManager.State04:
-		_ResettingManager.WaitShort();
+		_ResettingManager.Wait2();
 	_ResettingManager.State05:
 		EnterStateIdle();
 END_CASE

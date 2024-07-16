@@ -541,9 +541,9 @@ _ResetInternal() [LOOP]</panel_attributes>
     <id>UMLNote</id>
     <coordinates>
       <x>1134</x>
-      <y>486</y>
+      <y>459</y>
       <w>288</w>
-      <h>243</h>
+      <h>396</h>
     </coordinates>
     <panel_attributes>Motor will be enabled during state
 
@@ -553,14 +553,15 @@ Motor will be constantly enabled during states
 
 *Ready*
 *Positioning*
-
 --
-
 Change parameters only in state
 
 *Idle*
-
 --
+Errors are collected in all stated except
+
+*Undefined*
+*Error*
 
 bg=orange</panel_attributes>
     <additional_attributes/>

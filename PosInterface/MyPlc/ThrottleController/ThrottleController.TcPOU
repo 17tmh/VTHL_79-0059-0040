@@ -17,36 +17,6 @@ VAR_INPUT
 	ResetHard : BOOL;
 END_VAR
 
-VAR
-	InitInput : BoolInputManager;
-	CalibrateInput : BoolInputManager;
-	RunInput : BoolInputManager;
-	ResetInput : BoolInputManager;
-	ResetHardInput : BoolInputManager;
-END_VAR
-
-VAR
-	_StepperTerminal : IStepperTerminalAccessFull;
-	_StepperTerminalEthercatMasterNetId : T_AmsNetId;
-	_StepperTerminalEthercatSlaveAddress : UINT;	
-
-	_StEnableHandler : StepperTerminalEnableHandler;
-	_StTravelCommander : StepperTerminalTravelCommander;
-	_StCounterHandler : StepperTerminalCounterHandler;
-	_StErrorHandler : StepperTerminalErrorHandler;
-	_StTorqueHandler : StepperTerminalTorqueHandler;
-	_StCoeAccessor : TerminalCoeAccessor;
-END_VAR
-
-VAR
-	_ErrorHelper : ErrorHelper;
-	_ParameterHandler : ThrottleControllerParameterHandler;
-	
-	_InitializingManager : MultiStateManager;
-	_CalibratingManager : MultiStateManager;
-	_ResettingManager : MultiStateManager;
-END_VAR
-
 VAR_OUTPUT
 	StepperTerminalData : StepperTerminalFullData;
 	
@@ -61,6 +31,32 @@ VAR_OUTPUT
 	ThrottlePositionActual : UDINT;
 END_VAR
 
+VAR
+	_InitInput : BoolInputManager;
+	_CalibrateInput : BoolInputManager;
+	_RunInput : BoolInputManager;
+	_ResetInput : BoolInputManager;
+	_ResetHardInput : BoolInputManager;
+
+	_StepperTerminal : IStepperTerminalAccessFull;
+	_StepperTerminalEthercatMasterNetId : T_AmsNetId;
+	_StepperTerminalEthercatSlaveAddress : UINT;	
+
+	_StEnableHandler : StepperTerminalEnableHandler;
+	_StTravelCommander : StepperTerminalTravelCommander;
+	_StCounterHandler : StepperTerminalCounterHandler;
+	_StErrorHandler : StepperTerminalErrorHandler;
+	_StTorqueHandler : StepperTerminalTorqueHandler;
+	_StCoeAccessor : TerminalCoeAccessor;
+
+	_ErrorHelper : ErrorHelper;
+	_ParameterHandler : ThrottleControllerParameterHandler;
+	
+	_InitializingManager : MultiStateManager;
+	_CalibratingManager : MultiStateManager;
+	_ResettingManager : MultiStateManager;
+END_VAR
+
 VAR CONSTANT
 	_ErrorNormalOperationStepperTerminalError : ErrorInternal := (Id := 1, Message := 'Stepper terminal error during normal operation');
 	
@@ -71,10 +67,7 @@ VAR CONSTANT
 	
 	_ErrorLostInit : ErrorInternal := (Id := 6, Message := 'Init interrupted before completion');
 	_ErrorLostCalibrate : ErrorInternal := (Id := 7, Message := 'Calibrate interrupted before completion');
-	_ErrorInvalidThrottlePositionTarget : ErrorInternal := (Id := 7, Message := 'Input ThrottlePositionTarget is invalid');
-	
-	
-	
+	_ErrorInvalidThrottlePositionTarget : ErrorInternal := (Id := 8, Message := 'Input ThrottlePositionTarget is invalid');
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[UpdateInput();
@@ -112,33 +105,33 @@ CASE State OF
 		
 	ThrottleControllerState.Calibrating:
 		CASE _CalibratingManager.State OF
-			1:
+			_CalibratingManager.State01_ResetValue:
 				_StEnableHandler.Enable();
 				IF _StEnableHandler.CanAcknowledge THEN
 					_StEnableHandler.Acknowledge();
 					_CalibratingManager.Next();
 				END_IF
-			2: 
+			_CalibratingManager.State02: 
 				_StTravelCommander.SetCalibrated();
 				IF _StTravelCommander.CanAcknowledge THEN
 					_StTravelCommander.Acknowledge();
 					_CalibratingManager.Next();
 				END_IF
-			3:
+			_CalibratingManager.State03:
 				_StCounterHandler.SetCounter(_ParameterHandler.Calibration_SetCounter);
 				IF _StCounterHandler.CanAcknowledge THEN
 					_StCounterHandler.Acknowledge();
 					_CalibratingManager.Next();
 				END_IF
-			4: 
+			_CalibratingManager.State04:
 				_StTorqueHandler.Reduce();
 				IF _StTorqueHandler.CanAcknowledge THEN
 					_StTorqueHandler.Acknowledge();
 					_CalibratingManager.Next();
 				END_IF
-			5:
+			_CalibratingManager.State05:
 				_CalibratingManager.WaitShort();
-			6:
+			_CalibratingManager.State06:
 				_StTravelCommander.StartPositioning();
 				_StTravelCommander.RunPositioning(
 					_ParameterHandler.CalibrationPhase1Position,
@@ -147,20 +140,20 @@ CASE State OF
 				IF NOT _StTravelCommander.PositioningIsActive THEN
 					_CalibratingManager.Next();
 				END_IF
-			7:
+			_CalibratingManager.State07:
 				_CalibratingManager.WaitLong();
-			8:
+			_CalibratingManager.State08:
 				_StCounterHandler.VerifyCounterValue(_ParameterHandler.CalibrationPhase1Position);
 				_CalibratingManager.Next();
-			9:
+			_CalibratingManager.State09:
 				_StTorqueHandler.UseDefault();
 				IF _StTorqueHandler.CanAcknowledge THEN
 					_StTorqueHandler.Acknowledge();
 					_CalibratingManager.Next();
 				END_IF
-			10:
+			_CalibratingManager.State10:
 				_CalibratingManager.WaitShort();
-			11:
+			_CalibratingManager.State11:
 				_StTravelCommander.RunPositioning(
 					_ParameterHandler.CalibrationPhase2Position,
 					_ParameterHandler.VelocityCalibrating,
@@ -168,15 +161,15 @@ CASE State OF
 				IF NOT _StTravelCommander.PositioningIsActive THEN
 					_CalibratingManager.Next();
 				END_IF
-			12:
+			_CalibratingManager.State12:
 				_CalibratingManager.WaitLong();
-			13:
+			_CalibratingManager.State13:
 				_StCounterHandler.SetCounter(_ParameterHandler.Calibration_SetCounter);
 				IF _StCounterHandler.CanAcknowledge THEN
 					_StCounterHandler.Acknowledge();
 					_CalibratingManager.Next();
 				END_IF
-			14:
+			_CalibratingManager.State14:
 				_StTravelCommander.StopPositioning();
 
 				State := ThrottleControllerState.Ready;
@@ -195,14 +188,14 @@ CASE State OF
 		
 	ThrottleControllerState.Initializing:
 		CASE _InitializingManager.State OF
-			1:
+			_InitializingManager.State01_ResetValue:
 				InitStepperTerminalModules();
 				_ErrorHelper.Init(TRUE,
 								  _ParameterHandler.ErrorId_ThrottleController_Offset,
 								  _ParameterHandler.ErrorId_ThrottleController_BitShiftLeft);
 				_ParameterHandler.InitTransformers();
 				_InitializingManager.Next();
-			2:
+			_InitializingManager.State02:
 				IF _ParameterHandler.WriteCoeParametersDuringInitialization THEN
 					_ParameterHandler.WriteCoeParameters(_StCoeAccessor);
 					IF _ParameterHandler.WriteCoeParametersDone THEN
@@ -211,8 +204,10 @@ CASE State OF
 				ELSE
 					_InitializingManager.Next();
 				END_IF
-			3:  _InitializingManager.WaitShort();
-			4:  State := ThrottleControllerState.ReadyForCalibration;
+			_InitializingManager.State03:
+				_InitializingManager.WaitShort();
+			_InitializingManager.State04:
+				State := ThrottleControllerState.ReadyForCalibration;
 		END_CASE
 END_CASE
 
@@ -273,20 +268,20 @@ State := ThrottleControllerState.Resetting;]]></ST>
         <ST><![CDATA[Globals._Assert.IsTrue(CanResetInternal);
 
 CASE _ResettingManager.State OF
-	1:
+	_ResettingManager.State01_ResetValue:
 		ClearPossibleErrorInStErrorHandler();
 		_ResettingManager.Next();
-	2:
+	_ResettingManager.State02:
 		_ResettingManager.WaitShort();
-	3:
+	_ResettingManager.State03:
 		_StErrorHandler.ResetTerminal();
 		IF _StErrorHandler.CanAcknowledge THEN
 			_StErrorHandler.Acknowledge();
 			_ResettingManager.Next();
 		END_IF
-	4:
+	_ResettingManager.State04:
 		_ResettingManager.WaitShort();
-	5:
+	_ResettingManager.State05:
 		EnterStateIdle();
 END_CASE
 
@@ -554,10 +549,10 @@ IF CanInject THEN
 	_Inject();
 ELSIF CanResetInternal THEN
 	_ResetInternal();
-ELSIF CanResetHard AND ResetHardInput.HasRisingEdge THEN
+ELSIF CanResetHard AND _ResetHardInput.HasRisingEdge THEN
 	_ResetHard();
-ELSIF ResetHardInput.IsFalse THEN
-	IF CanReset AND ResetInput.HasRisingEdge THEN
+ELSIF _ResetHardInput.IsFalse THEN
+	IF CanReset AND _ResetInput.HasRisingEdge THEN
 		_Reset();
 	ELSE
 		NormalOperation();
@@ -571,25 +566,25 @@ END_IF
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[IF CanInit THEN
-	IF InitInput.IsTrue THEN
+	IF _InitInput.IsTrue THEN
 		_Init();
-	ELSIF InitInput.HasFallingEdge THEN
+	ELSIF _InitInput.HasFallingEdge THEN
 		EnterStateError(_ErrorLostInit, 0);
 	END_IF
 ELSIF CanCalibrate THEN
-	IF CalibrateInput.IsTrue THEN
+	IF _CalibrateInput.IsTrue THEN
 		_Calibrate();
-	ELSIF CalibrateInput.HasFallingEdge THEN
+	ELSIF _CalibrateInput.HasFallingEdge THEN
 		EnterStateError(_ErrorLostCalibrate, 0);
 	END_IF
 ELSIF CanRun THEN
-	IF RunInput.IsTrue THEN
+	IF _RunInput.IsTrue THEN
 		IF NOT IsValidThrottlePositionTarget THEN
 			EnterStateError(_ErrorInvalidThrottlePositionTarget, 0);
 		ELSE
 			_Run();
 		END_IF
-	ELSIF CanStop AND RunInput.HasFallingEdge THEN
+	ELSIF CanStop AND _RunInput.HasFallingEdge THEN
 		Stop();
 	END_IF
 END_IF
@@ -732,11 +727,11 @@ END_IF
     <Method Name="UpdateInput" Id="{b4aeeae4-19de-0577-2b10-543008e97e9f}">
       <Declaration><![CDATA[METHOD PRIVATE UpdateInput]]></Declaration>
       <Implementation>
-        <ST><![CDATA[InitInput.Update(Init);
-ResetInput.Update(Reset);
-ResetHardInput.Update(ResetHard);
-CalibrateInput.Update(Calibrate);
-RunInput.Update(Run);]]></ST>
+        <ST><![CDATA[_InitInput.Update(Init);
+_ResetInput.Update(Reset);
+_ResetHardInput.Update(ResetHard);
+_CalibrateInput.Update(Calibrate);
+_RunInput.Update(Run);]]></ST>
       </Implementation>
     </Method>
     <Method Name="UpdateOutput" Id="{c280e8aa-d00e-0ae8-3286-b4b78db9db6e}">

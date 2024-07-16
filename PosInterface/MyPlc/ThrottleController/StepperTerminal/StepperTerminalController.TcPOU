@@ -48,8 +48,11 @@ VAR_INPUT
 	InputError : ErrorInternal;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_ErrorHelper.SetError(InputError, 0);
+        <ST><![CDATA[Globals._Assert.IsTrue(InputError.Id <> 0);
+
+_ErrorHelper.SetError(InputError, 0);
 Error := _ErrorHelper.Error;
+
 _State := StepperTerminalControllerState.Error;]]></ST>
       </Implementation>
     </Method>
@@ -62,6 +65,15 @@ Error := _ErrorHelper.Error;
 _State := StepperTerminalControllerState.Idle;]]></ST>
       </Implementation>
     </Method>
+    <Property Name="HasError" Id="{dc5ce217-a661-07c8-022a-be6a9c1d39a3}">
+      <Declaration><![CDATA[PROPERTY HasError : BOOL]]></Declaration>
+      <Get Name="Get" Id="{7b7d4fb7-16a8-01e5-3627-626576efee3f}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[HasError := _State = StepperTerminalControllerState.Error;]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
     <Method Name="Inject" Id="{eebdc0b5-8193-0d71-31ca-261fd37f3239}">
       <Declaration><![CDATA[METHOD Inject
 
@@ -112,15 +124,5 @@ _State := StepperTerminalControllerState.Injected;
 END_IF]]></ST>
       </Implementation>
     </Method>
-    <Property Name="State" Id="{70889da1-6ed5-0524-2609-c52a23e666f0}">
-      <Declaration><![CDATA[PROPERTY State : StepperTerminalControllerState]]></Declaration>
-      <Get Name="Get" Id="{8e942b0f-ddbf-034b-38f0-78272102fe58}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[State := _State;
-]]></ST>
-        </Implementation>
-      </Get>
-    </Property>
   </POU>
 </TcPlcObject>

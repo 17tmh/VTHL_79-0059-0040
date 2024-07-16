@@ -410,7 +410,7 @@ _StCoeAccessor.Init(TRUE,
       <Implementation>
         <ST><![CDATA[IF _StErrorHandler.CanVerifyHasNoError AND NOT CanInit THEN
 	_StErrorHandler.VerifyHasNoError();
-	IF _StErrorHandler.State = StepperTerminalControllerState.Error THEN
+	IF _StErrorHandler.HasError THEN
 		EnterStateError(_ErrorNormalOperationStepperTerminalError, ADR(_StErrorHandler.Error));
 	END_IF
 END_IF
@@ -531,47 +531,39 @@ END_IF
 
 IF _Enable THEN
 	_StEnableHandler.Enable();
-	CASE _StEnableHandler.State OF
-		StepperTerminalControllerState.DoneEnable:
-			_StEnableHandler.Acknowledge();
-			_Enable := FALSE;
-	END_CASE
+	IF _StEnableHandler.CanAcknowledge THEN
+		_StEnableHandler.Acknowledge();
+		_Enable := FALSE;
+	END_IF
 END_IF
 
 IF _Disable THEN
 	_StEnableHandler.Disable();
-	CASE _StEnableHandler.State OF
-		StepperTerminalControllerState.DoneDisable:
-			_StEnableHandler.Acknowledge();
-			_Disable := FALSE;
-	END_CASE
+	IF _StEnableHandler.CanAcknowledge THEN
+		_StEnableHandler.Acknowledge();
+		_Disable := FALSE;
+	END_IF
 END_IF
 
 IF _SetCounter THEN
-	IF _StCounterHandler.CanSetCounter THEN
-		_StCounterHandler.SetCounter(_Counter);
-	END_IF
-	
-	IF _StCounterHandler.State = StepperTerminalControllerState.DoneSetCounter THEN
+	_StCounterHandler.SetCounter(_Counter);
+	IF _StCounterHandler.CanAcknowledge THEN
 		_StCounterHandler.Acknowledge();
 		_SetCounter := FALSE;
 	END_IF
-	
 END_IF
 
 IF _SetCalibrated THEN
-	IF _StTravelCommander.CanSetCalibrated THEN
-		_StTravelCommander.SetCalibrated();
-	ELSIF _StTravelCommander.State = StepperTerminalControllerState.DoneSetCalibrated THEN
+	_StTravelCommander.SetCalibrated();
+	IF _StTravelCommander.CanAcknowledge THEN
 		_StTravelCommander.Acknowledge();
 		_SetCalibrated := FALSE;
 	END_IF
 END_IF
 
 IF _ClearCalibrated THEN
-	IF _StTravelCommander.CanClearCalibrated THEN
-		_StTravelCommander.ClearCalibrated();
-	ELSIF _StTravelCommander.State = StepperTerminalControllerState.DoneClearCalibrated THEN
+	_StTravelCommander.ClearCalibrated();
+	IF _StTravelCommander.CanAcknowledge THEN
 		_StTravelCommander.Acknowledge();
 		_ClearCalibrated := FALSE;
 	END_IF

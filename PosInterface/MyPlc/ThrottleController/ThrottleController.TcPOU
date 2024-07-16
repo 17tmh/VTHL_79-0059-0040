@@ -63,11 +63,15 @@ END_VAR
 
 VAR CONSTANT
 	_ErrorNormalOperationStepperTerminalError : ErrorInternal := (Id := 1, Message := 'Stepper terminal error during normal operation');
-	_ErrorNormalOperationLostEnable : ErrorInternal := (Id := 1, Message := 'Lost enable during normal operation');
 	
-	_ErrorLostInit : ErrorInternal := (Id := 1, Message := 'Init interrupted before completion');
-	_ErrorLostCalibrate : ErrorInternal := (Id := 1, Message := 'Calibrate interrupted before completion');
-	_ErrorInvalidThrottlePositionTarget : ErrorInternal := (Id := 1, Message := 'Input ThrottlePositionTarget is invalid');
+//	_ErrorNormalOperationLostEnable : ErrorInternal := (Id := 2, Message := 'Lost enable during normal operation');
+	
+	_ErrorLostInit : ErrorInternal := (Id := 3, Message := 'Init interrupted before completion');
+	_ErrorLostCalibrate : ErrorInternal := (Id := 4, Message := 'Calibrate interrupted before completion');
+	_ErrorInvalidThrottlePositionTarget : ErrorInternal := (Id := 5, Message := 'Input ThrottlePositionTarget is invalid');
+	
+	
+	
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[UpdateInput();
@@ -204,6 +208,10 @@ CASE State OF
 			4:  State := ThrottleControllerState.ReadyForCalibration;
 		END_CASE
 END_CASE
+
+//IF _StErrorHandler.HasError THEN
+//	EnterStateError(_ErrorNormalOperationStepperTerminalError, ADR(_StErrorHandler.Error));
+//END_IF
 ]]></ST>
       </Implementation>
     </Method>
@@ -523,16 +531,6 @@ ELSIF ResetHardInput.IsFalse THEN
 		NormalOperation();
 	END_IF
 END_IF
-
-//Globals._Assert.IsTrue(_StEnableHandler.Error.ModuleErrorId = 0);
-//Globals._Assert.IsTrue(_StTravelCommander.Error.ModuleErrorId = 0);
-//Globals._Assert.IsTrue(_StCounterHandler.Error.ModuleErrorId = 0);
-//Globals._Assert.IsTrue(_StErrorHandler.Error.ModuleErrorId = 0);
-//Globals._Assert.IsTrue(_StTorqueHandler.Error.ModuleErrorId = 0);
-//Globals._Assert.IsTrue(_StCoeAccessor.Error.ModuleErrorId = 0);
-
-
-
 ]]></ST>
       </Implementation>
     </Method>

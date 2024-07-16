@@ -102,6 +102,11 @@ CASE State OF
 		State := ThrottleControllerState.Calibrating;
 		
 	ThrottleControllerState.Calibrating:
+	
+		IF _CalibratingManager.State >= _CalibratingManager.State02 THEN
+			_StEnableHandler.VerifyIsEnabled();
+		END_IF
+	
 		CASE _CalibratingManager.State OF
 			_CalibratingManager.State01_ResetValue:
 				_StEnableHandler.Enable();
@@ -172,7 +177,9 @@ CASE State OF
 
 				State := ThrottleControllerState.Ready;
 		END_CASE
-END_CASE]]></ST>
+END_CASE
+
+CollectErrorCalibrate();]]></ST>
       </Implementation>
     </Method>
     <Method Name="_Init" Id="{7a22a1ba-4d34-0b6f-12b2-26a15563ae11}">
@@ -208,10 +215,6 @@ CASE State OF
 				State := ThrottleControllerState.ReadyForCalibration;
 		END_CASE
 END_CASE
-
-IF _ParameterHandler.WriteCoeParametersDuringInitialization AND _StCoeAccessor.HasError THEN
-	EnterStateError(_ErrorDuringInitializing, ADR(_StCoeAccessor.Error));
-END_IF
 ]]></ST>
       </Implementation>
     </Method>
@@ -283,9 +286,7 @@ CASE _ResettingManager.State OF
 		EnterStateIdle();
 END_CASE
 
-IF _StErrorHandler.HasError THEN
-	EnterStateError(_ErrorDuringResetting, ADR(_StErrorHandler.Error));
-END_IF]]></ST>
+CollectErrorResetInternal();]]></ST>
       </Implementation>
     </Method>
     <Method Name="_Run" Id="{b9947750-5084-09be-37e6-0b33165b83a3}">
@@ -307,11 +308,7 @@ CASE State OF
 										  _ParameterHandler.AccelerationPositioning);
 END_CASE
 
-IF _StEnableHandler.HasError THEN
-	EnterStateError(_ErrorDuringPositioningOrReady, ADR(_StEnableHandler.Error));
-ELSIF _StTravelCommander.HasError THEN
-	EnterStateError(_ErrorDuringPositioningOrReady, ADR(_StTravelCommander.Error));
-END_IF
+CollectErrorRun();
 ]]></ST>
       </Implementation>
     </Method>
@@ -321,12 +318,21 @@ END_IF
       <Implementation>
         <ST><![CDATA[Globals._Assert.IsTrue(CanStop);
 
+_StEnableHandler.VerifyIsEnabled();
+
 CASE State OF
 	ThrottleControllerState.Positioning:
 		_StTravelCommander.StopPositioning();
 		State := ThrottleControllerState.Ready;
 END_CASE
-]]></ST>
+
+IF _StEnableHandler.HasError THEN
+	EnterStateError(_ErrorDuringPositioningOrReady, ADR(_StEnableHandler.Error));
+ELSIF _StTravelCommander.HasError THEN
+	EnterStateError(_ErrorDuringPositioningOrReady, ADR(_StTravelCommander.Error));
+END_IF
+
+CollectErrorStop();]]></ST>
       </Implementation>
     </Method>
     <Property Name="CanCalibrate" Id="{d01f9d92-9c1a-0e81-1934-28c4bb659056}">
@@ -439,6 +445,58 @@ _ParameterHandler.WriteCoeParametersDuringInitialization;]]></ST>
         </Implementation>
       </Get>
     </Property>
+    <Method Name="CollectErrorCalibrate" Id="{cb7347f5-c28d-0657-331a-303b04ddaff0}">
+      <Declaration><![CDATA[METHOD CollectErrorCalibrate
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF _StEnableHandler.HasError THEN
+	EnterStateError(_ErrorDuringCalibrating, ADR(_StEnableHandler.Error));
+ELSIF _StTravelCommander.HasError THEN
+	EnterStateError(_ErrorDuringCalibrating, ADR(_StTravelCommander.Error));
+ELSIF _StCounterHandler.HasError THEN
+	EnterStateError(_ErrorDuringCalibrating, ADR(_StCounterHandler.Error));
+ELSIF _StTorqueHandler.HasError THEN
+	EnterStateError(_ErrorDuringCalibrating, ADR(_StTorqueHandler.Error));
+END_IF
+]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="CollectErrorInit" Id="{8f79d531-4faf-0aa9-0e01-15591e241ab1}">
+      <Declaration><![CDATA[METHOD CollectErrorInit
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF _ParameterHandler.WriteCoeParametersDuringInitialization AND _StCoeAccessor.HasError THEN
+	EnterStateError(_ErrorDuringInitializing, ADR(_StCoeAccessor.Error));
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="CollectErrorResetInternal" Id="{9374fb48-503c-018f-2692-49ff422fe7a5}">
+      <Declaration><![CDATA[METHOD CollectErrorResetInternal
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF _StErrorHandler.HasError THEN
+	EnterStateError(_ErrorDuringResetting, ADR(_StErrorHandler.Error));
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="CollectErrorRun" Id="{6116ca0f-e225-0ac3-0b73-b7ffa2a34e6b}">
+      <Declaration><![CDATA[METHOD CollectErrorRun
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF _StEnableHandler.HasError THEN
+	EnterStateError(_ErrorDuringPositioningOrReady, ADR(_StEnableHandler.Error));
+ELSIF _StTravelCommander.HasError THEN
+	EnterStateError(_ErrorDuringPositioningOrReady, ADR(_StTravelCommander.Error));
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="CollectErrorStop" Id="{173e8815-f013-0c08-086f-a9663005a88c}">
+      <Declaration><![CDATA[METHOD CollectErrorStop
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CollectErrorRun();]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="EnterStateError" Id="{474bafb0-ebed-0ef1-3305-ea2bb4da2f9e}">
       <Declaration><![CDATA[METHOD PRIVATE EnterStateError : BOOL
 

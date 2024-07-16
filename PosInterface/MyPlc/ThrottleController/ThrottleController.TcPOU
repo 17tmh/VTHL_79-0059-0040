@@ -64,11 +64,14 @@ END_VAR
 VAR CONSTANT
 	_ErrorNormalOperationStepperTerminalError : ErrorInternal := (Id := 1, Message := 'Stepper terminal error during normal operation');
 	
-//	_ErrorNormalOperationLostEnable : ErrorInternal := (Id := 2, Message := 'Lost enable during normal operation');
+	_ErrorDuringInitializing : ErrorInternal := (Id := 2, Message := 'Error during initializing');
+	_ErrorDuringCalibrating : ErrorInternal := (Id := 3, Message := 'Error during calibrating');
+	_ErrorDuringPositioningOrReady : ErrorInternal := (Id := 4, Message := 'Error during positioning or in ready state');
+	_ErrorDuringResetting : ErrorInternal := (Id := 5, Message := 'Error during resetting');
 	
-	_ErrorLostInit : ErrorInternal := (Id := 3, Message := 'Init interrupted before completion');
-	_ErrorLostCalibrate : ErrorInternal := (Id := 4, Message := 'Calibrate interrupted before completion');
-	_ErrorInvalidThrottlePositionTarget : ErrorInternal := (Id := 5, Message := 'Input ThrottlePositionTarget is invalid');
+	_ErrorLostInit : ErrorInternal := (Id := 6, Message := 'Init interrupted before completion');
+	_ErrorLostCalibrate : ErrorInternal := (Id := 7, Message := 'Calibrate interrupted before completion');
+	_ErrorInvalidThrottlePositionTarget : ErrorInternal := (Id := 7, Message := 'Input ThrottlePositionTarget is invalid');
 	
 	
 	
@@ -213,9 +216,9 @@ CASE State OF
 		END_CASE
 END_CASE
 
-//IF _StErrorHandler.HasError THEN
-//	EnterStateError(_ErrorNormalOperationStepperTerminalError, ADR(_StErrorHandler.Error));
-//END_IF
+IF _ParameterHandler.WriteCoeParametersDuringInitialization AND _StCoeAccessor.HasError THEN
+	EnterStateError(_ErrorDuringResetting, ADR(_StErrorHandler.Error));
+END_IF
 ]]></ST>
       </Implementation>
     </Method>
@@ -271,10 +274,10 @@ State := ThrottleControllerState.Resetting;]]></ST>
 
 CASE _ResettingManager.State OF
 	1:
-		_ResettingManager.WaitShort();
-	2:
 		ClearPossibleErrorInStErrorHandler();
 		_ResettingManager.Next();
+	2:
+		_ResettingManager.WaitShort();
 	3:
 		_StErrorHandler.ResetTerminal();
 		IF _StErrorHandler.CanAcknowledge THEN
@@ -285,7 +288,11 @@ CASE _ResettingManager.State OF
 		_ResettingManager.WaitShort();
 	5:
 		EnterStateIdle();
-END_CASE]]></ST>
+END_CASE
+
+IF _StErrorHandler.HasError THEN
+	EnterStateError(_ErrorDuringResetting, ADR(_StErrorHandler.Error));
+END_IF]]></ST>
       </Implementation>
     </Method>
     <Method Name="_Run" Id="{b9947750-5084-09be-37e6-0b33165b83a3}">

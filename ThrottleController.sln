@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # TcXaeShell Solution File, Format Version 11.00
 VisualStudioVersion = 15.0.33403.129
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{B1E792BE-AA5F-4E3C-8C82-674BF9C0715B}") = "PosInterface", "PosInterface\PosInterface.tsproj", "{84027F9C-BB89-4D42-94B0-77E9EC9CDC9C}"
+Project("{B1E792BE-AA5F-4E3C-8C82-674BF9C0715B}") = "ThrottleController", "PosInterface\ThrottleController.tsproj", "{84027F9C-BB89-4D42-94B0-77E9EC9CDC9C}"
 EndProject
 Project("{FD9F1D59-E000-42F3-8744-88DE1BE93C06}") = "TwinCAT Measurement Project1", "TwinCAT Measurement Project1\TwinCAT Measurement Project1.tcmproj", "{68A47F10-CB0C-41EF-9927-FB9CA02C63A8}"
 EndProject
@@ -35,6 +35,14 @@ Global
 		{84027F9C-BB89-4D42-94B0-77E9EC9CDC9C}.Release|TwinCAT RT (x64).Build.0 = Release|TwinCAT RT (x64)
 		{84027F9C-BB89-4D42-94B0-77E9EC9CDC9C}.Release|TwinCAT RT (x86).ActiveCfg = Release|TwinCAT RT (x86)
 		{84027F9C-BB89-4D42-94B0-77E9EC9CDC9C}.Release|TwinCAT RT (x86).Build.0 = Release|TwinCAT RT (x86)
+		{68A47F10-CB0C-41EF-9927-FB9CA02C63A8}.Debug|TwinCAT CE7 (ARMV7).ActiveCfg = Debug|TwinCAT CE7 (ARMV7)
+		{68A47F10-CB0C-41EF-9927-FB9CA02C63A8}.Debug|TwinCAT OS (ARMT2).ActiveCfg = Debug|TwinCAT OS (ARMT2)
+		{68A47F10-CB0C-41EF-9927-FB9CA02C63A8}.Debug|TwinCAT RT (x64).ActiveCfg = Debug|TwinCAT RT (x64)
+		{68A47F10-CB0C-41EF-9927-FB9CA02C63A8}.Debug|TwinCAT RT (x86).ActiveCfg = Debug|TwinCAT RT (x86)
+		{68A47F10-CB0C-41EF-9927-FB9CA02C63A8}.Release|TwinCAT CE7 (ARMV7).ActiveCfg = Release|TwinCAT CE7 (ARMV7)
+		{68A47F10-CB0C-41EF-9927-FB9CA02C63A8}.Release|TwinCAT OS (ARMT2).ActiveCfg = Release|TwinCAT OS (ARMT2)
+		{68A47F10-CB0C-41EF-9927-FB9CA02C63A8}.Release|TwinCAT RT (x64).ActiveCfg = Release|TwinCAT RT (x64)
+		{68A47F10-CB0C-41EF-9927-FB9CA02C63A8}.Release|TwinCAT RT (x86).ActiveCfg = Release|TwinCAT RT (x86)
 		{BFCF4CC2-E790-405A-8405-8B4B46865037}.Debug|TwinCAT CE7 (ARMV7).ActiveCfg = Debug|TwinCAT CE7 (ARMV7)
 		{BFCF4CC2-E790-405A-8405-8B4B46865037}.Debug|TwinCAT CE7 (ARMV7).Build.0 = Debug|TwinCAT CE7 (ARMV7)
 		{BFCF4CC2-E790-405A-8405-8B4B46865037}.Debug|TwinCAT OS (ARMT2).ActiveCfg = Debug|TwinCAT OS (ARMT2)
@@ -51,14 +59,6 @@ Global
 		{BFCF4CC2-E790-405A-8405-8B4B46865037}.Release|TwinCAT RT (x64).Build.0 = Release|TwinCAT RT (x64)
 		{BFCF4CC2-E790-405A-8405-8B4B46865037}.Release|TwinCAT RT (x86).ActiveCfg = Release|TwinCAT RT (x86)
 		{BFCF4CC2-E790-405A-8405-8B4B46865037}.Release|TwinCAT RT (x86).Build.0 = Release|TwinCAT RT (x86)
-		{68A47F10-CB0C-41EF-9927-FB9CA02C63A8}.Debug|TwinCAT CE7 (ARMV7).ActiveCfg = Debug|TwinCAT CE7 (ARMV7)
-		{68A47F10-CB0C-41EF-9927-FB9CA02C63A8}.Debug|TwinCAT OS (ARMT2).ActiveCfg = Debug|TwinCAT OS (ARMT2)
-		{68A47F10-CB0C-41EF-9927-FB9CA02C63A8}.Debug|TwinCAT RT (x64).ActiveCfg = Debug|TwinCAT RT (x64)
-		{68A47F10-CB0C-41EF-9927-FB9CA02C63A8}.Debug|TwinCAT RT (x86).ActiveCfg = Debug|TwinCAT RT (x86)
-		{68A47F10-CB0C-41EF-9927-FB9CA02C63A8}.Release|TwinCAT CE7 (ARMV7).ActiveCfg = Release|TwinCAT CE7 (ARMV7)
-		{68A47F10-CB0C-41EF-9927-FB9CA02C63A8}.Release|TwinCAT OS (ARMT2).ActiveCfg = Release|TwinCAT OS (ARMT2)
-		{68A47F10-CB0C-41EF-9927-FB9CA02C63A8}.Release|TwinCAT RT (x64).ActiveCfg = Release|TwinCAT RT (x64)
-		{68A47F10-CB0C-41EF-9927-FB9CA02C63A8}.Release|TwinCAT RT (x86).ActiveCfg = Release|TwinCAT RT (x86)
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

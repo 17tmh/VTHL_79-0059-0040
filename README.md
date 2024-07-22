@@ -11,7 +11,7 @@
 
 ## Overview
 
-![](Doc/ThrottleController_IOs.png)
+![](./Docs/ThrottleController_IOs.png)
 
 - Input:
   - `StepperTerminal`: Function block to implement interface `IStepperTerminal`

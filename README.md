@@ -8,6 +8,7 @@
 ## Tools
 
 - Files with the extension `*.uxf` are opended with the open-source tool`UMLet`: https://www.umlet.com/
+  - This tool needs a Java Runtime Environment (JRE). Get it via software installation workflow.
 
 ## Overview
 

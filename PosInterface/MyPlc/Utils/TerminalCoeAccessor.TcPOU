@@ -349,49 +349,41 @@ END_CASE]]></ST>
     <Method Name="WriteBool" Id="{60029074-23cc-03f6-2370-7ed26790ab9c}">
       <Declaration><![CDATA[METHOD WriteBool
 VAR_INPUT
-	Index : WORD;
-	SubIndex : BYTE;
-	Value : BOOL;
+	Parameter : CoeParameterBool;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_BufferBool := Value;
-Write(Index, SubIndex, ADR(_BufferBool), SIZEOF(_BufferBool));]]></ST>
+        <ST><![CDATA[_BufferBool := Parameter.Value;
+Write(Parameter.Index, Parameter.SubIndex, ADR(_BufferBool), SIZEOF(_BufferBool));]]></ST>
       </Implementation>
     </Method>
     <Method Name="WriteByte" Id="{583711a8-5f3f-0b2d-2585-f1cbdfdca450}">
       <Declaration><![CDATA[METHOD WriteByte
 VAR_INPUT
-	Index : WORD;
-	SubIndex : BYTE;
-	Value : Byte;
+	Parameter : CoeParameterByte;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_BufferByte := Value;
-Write(Index, SubIndex, ADR(_BufferByte), SIZEOF(_BufferByte));]]></ST>
+        <ST><![CDATA[_BufferByte := Parameter.Value;
+Write(Parameter.Index, Parameter.SubIndex, ADR(_BufferByte), SIZEOF(_BufferByte));]]></ST>
       </Implementation>
     </Method>
     <Method Name="WriteUdint" Id="{cc61303f-dcf7-0944-1f68-592789fb3c70}">
       <Declaration><![CDATA[METHOD WriteUdint
 VAR_INPUT
-	Index : WORD;
-	SubIndex : BYTE;
-	Value : UDINT;
+	Parameter : CoeParameterUdint;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_BufferUdint := Value;
-Write(Index, SubIndex, ADR(_BufferUdint), SIZEOF(_BufferUdint));]]></ST>
+        <ST><![CDATA[_BufferUdint := Parameter.Value;
+Write(Parameter.Index, Parameter.SubIndex, ADR(_BufferUdint), SIZEOF(_BufferUdint));]]></ST>
       </Implementation>
     </Method>
     <Method Name="WriteUint" Id="{0b261bd8-52c5-0b38-0bfd-b74c2f9f0986}">
       <Declaration><![CDATA[METHOD WriteUint
 VAR_INPUT
-	Index : WORD;
-	SubIndex : BYTE;
-	Value : UINT;
+	Parameter : CoeParameterUint;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_BufferUint := Value;
-Write(Index, SubIndex, ADR(_BufferUint), SIZEOF(_BufferUint));]]></ST>
+        <ST><![CDATA[_BufferUint := Parameter.Value;
+Write(Parameter.Index, Parameter.SubIndex, ADR(_BufferUint), SIZEOF(_BufferUint));]]></ST>
       </Implementation>
     </Method>
   </POU>

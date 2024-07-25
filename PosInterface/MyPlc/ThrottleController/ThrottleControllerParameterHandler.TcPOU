@@ -157,38 +157,6 @@ END_VAR
         <ST><![CDATA[ThrottlePositionFromCounter := LREAL_TO_UDINT(_ThrottlePositionFromCounterTransformer.y(UDINT_TO_LREAL(Counter)));]]></ST>
       </Implementation>
     </Method>
-    <Method Name="WriteBool" Id="{d4fc3510-7d6f-015d-075b-ede395d9a435}">
-      <Declaration><![CDATA[METHOD PRIVATE WriteBool
-VAR_INPUT
-	CoeAccessor : REFERENCE TO TerminalCoeAccessor;
-	Parameter : CoeParameterBool;
-END_VAR
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[CoeAccessor.WriteBool(Parameter.Index, Parameter.SubIndex, Parameter.Value);
-IF CoeAccessor.CanAcknowledge THEN
-	CoeAccessor.Acknowledge();
-	_WriteCoeParametersManager.Next();
-END_IF
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="WriteByte" Id="{220cf2df-c153-0b39-3b92-a246925de979}">
-      <Declaration><![CDATA[METHOD PRIVATE WriteByte
-VAR_INPUT
-	CoeAccessor : REFERENCE TO TerminalCoeAccessor;
-	Parameter : CoeParameterByte;
-END_VAR
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[CoeAccessor.WriteByte(Parameter.Index, Parameter.SubIndex, Parameter.Value);
-IF CoeAccessor.CanAcknowledge THEN
-	CoeAccessor.Acknowledge();
-	_WriteCoeParametersManager.Next();
-END_IF
-]]></ST>
-      </Implementation>
-    </Method>
     <Method Name="WriteCoeParameters" Id="{f49c4866-8280-0918-1a21-8041de12a23d}">
       <Declaration><![CDATA[METHOD WriteCoeParameters
 VAR_INPUT
@@ -198,24 +166,29 @@ END_VAR
       <Implementation>
         <ST><![CDATA[CASE _WriteCoeParametersManager.State OF
 
-_WriteCoeParametersManager.State01_ResetValue:  WriteBool(CoeAccessor, StepperTerminal_InvertMotorPolarity);
-_WriteCoeParametersManager.State02:             WriteUint(CoeAccessor, StepperTerminal_MaximalCurrent_mA);
-_WriteCoeParametersManager.State03:             WriteUint(CoeAccessor, StepperTerminal_ReducedCurrent_mA);
-_WriteCoeParametersManager.State04:             WriteUint(CoeAccessor, StepperTerminal_NominalVoltage_mV);
-_WriteCoeParametersManager.State05:             WriteUint(CoeAccessor, StepperTerminal_CurrentControllerKp);
-_WriteCoeParametersManager.State06:             WriteUint(CoeAccessor, StepperTerminal_CurrentControllerKi);
-_WriteCoeParametersManager.State07:             WriteUint(CoeAccessor, StepperTerminal_CurrentControllerKa);
-_WriteCoeParametersManager.State08:             WriteUint(CoeAccessor, StepperTerminal_CurrentControllerKd);
-_WriteCoeParametersManager.State09:             WriteUint(CoeAccessor, StepperTerminal_SpeedControllerKp);
-_WriteCoeParametersManager.State10:             WriteUint(CoeAccessor, StepperTerminal_SpeedControllerKi);
-_WriteCoeParametersManager.State11:            	WriteUint(CoeAccessor, StepperTerminal_SpeedControllerKa);
-_WriteCoeParametersManager.State12:            	WriteUint(CoeAccessor, StepperTerminal_SpeedControllerKd);
-_WriteCoeParametersManager.State13:             WriteUint(CoeAccessor, StepperTerminal_TargetWindow_Microsteps);
-_WriteCoeParametersManager.State14:             WriteUint(CoeAccessor, StepperTerminal_MotorFullsteps);
-_WriteCoeParametersManager.State15:            	WriteByte(CoeAccessor, StepperTerminal_SpeedRange);
+_WriteCoeParametersManager.State01_ResetValue:  CoeAccessor.WriteBool(StepperTerminal_InvertMotorPolarity);
+_WriteCoeParametersManager.State02:             CoeAccessor.WriteUint(StepperTerminal_MaximalCurrent_mA);
+_WriteCoeParametersManager.State03:             CoeAccessor.WriteUint(StepperTerminal_ReducedCurrent_mA);
+_WriteCoeParametersManager.State04:             CoeAccessor.WriteUint(StepperTerminal_NominalVoltage_mV);
+_WriteCoeParametersManager.State05:             CoeAccessor.WriteUint(StepperTerminal_CurrentControllerKp);
+_WriteCoeParametersManager.State06:             CoeAccessor.WriteUint(StepperTerminal_CurrentControllerKi);
+_WriteCoeParametersManager.State07:             CoeAccessor.WriteUint(StepperTerminal_CurrentControllerKa);
+_WriteCoeParametersManager.State08:             CoeAccessor.WriteUint(StepperTerminal_CurrentControllerKd);
+_WriteCoeParametersManager.State09:             CoeAccessor.WriteUint(StepperTerminal_SpeedControllerKp);
+_WriteCoeParametersManager.State10:             CoeAccessor.WriteUint(StepperTerminal_SpeedControllerKi);
+_WriteCoeParametersManager.State11:            	CoeAccessor.WriteUint(StepperTerminal_SpeedControllerKa);
+_WriteCoeParametersManager.State12:            	CoeAccessor.WriteUint(StepperTerminal_SpeedControllerKd);
+_WriteCoeParametersManager.State13:             CoeAccessor.WriteUint(StepperTerminal_TargetWindow_Microsteps);
+_WriteCoeParametersManager.State14:             CoeAccessor.WriteUint(StepperTerminal_MotorFullsteps);
+_WriteCoeParametersManager.State15:            	CoeAccessor.WriteByte(StepperTerminal_SpeedRange);
 _WriteCoeParametersManager.State16:             _WriteCoeParametersDone := TRUE;
 	
-END_CASE]]></ST>
+END_CASE
+
+IF CoeAccessor.CanAcknowledge THEN
+	CoeAccessor.Acknowledge();
+	_WriteCoeParametersManager.Next();
+END_IF]]></ST>
       </Implementation>
     </Method>
     <Property Name="WriteCoeParametersDone" Id="{52afbf6b-c4bc-0ed8-01b9-1a12cd6d2414}">
@@ -227,21 +200,5 @@ END_CASE]]></ST>
         </Implementation>
       </Get>
     </Property>
-    <Method Name="WriteUint" Id="{bba698f6-c3ef-018e-21b4-9100dab9277c}">
-      <Declaration><![CDATA[METHOD PRIVATE WriteUint
-VAR_INPUT
-	CoeAccessor : REFERENCE TO TerminalCoeAccessor;
-	Parameter : CoeParameterUint;
-END_VAR
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[CoeAccessor.WriteUint(Parameter.Index, Parameter.SubIndex, Parameter.Value);
-IF CoeAccessor.CanAcknowledge THEN
-	CoeAccessor.Acknowledge();
-	_WriteCoeParametersManager.Next();
-END_IF
-]]></ST>
-      </Implementation>
-    </Method>
   </POU>
 </TcPlcObject>

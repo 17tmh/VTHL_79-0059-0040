@@ -716,8 +716,12 @@ VAR_INST
 	
 	Counter_Inst : UDINT := 2000;
 	
-	MaxCurrent_Inst : UINT := 2666;
-	ReducedCurrent_Inst : UINT := 1333;
+	MaxCurrent_Inst : CoeParameterUint := (Index := _ParameterHandler.StepperTerminal_MaximalCurrent_mA.Index,
+											SubIndex := _ParameterHandler.StepperTerminal_MaximalCurrent_mA.SubIndex,
+											Value := 2666);
+	ReducedCurrent_Inst : CoeParameterUint := (Index := _ParameterHandler.StepperTerminal_ReducedCurrent_mA.Index,
+											SubIndex := _ParameterHandler.StepperTerminal_ReducedCurrent_mA.SubIndex,
+											Value := 1333);
 	
 	Position_Inst : UDINT := 1000;
 	Vel_Inst : INT := 1000;
@@ -748,7 +752,7 @@ END_IF
 
 IF SetMaxCurrent_Inst THEN
 	IF _StCoeAccessor.CanWrite THEN
-		_StCoeAccessor.WriteUint(_ParameterHandler.StepperTerminal_MaximalCurrent_mA.Index, _ParameterHandler.StepperTerminal_MaximalCurrent_mA.SubIndex, MaxCurrent_Inst);
+		_StCoeAccessor.WriteUint(MaxCurrent_Inst);
 	ELSIF _StCoeAccessor.CanAcknowledge THEN
 		_StCoeAccessor.Acknowledge();
 		SetMaxCurrent_Inst := FALSE;
@@ -757,7 +761,7 @@ END_IF
 
 IF SetReducedCurrent_Inst THEN
 	IF _StCoeAccessor.CanWrite THEN
-		_StCoeAccessor.WriteUint(_ParameterHandler.StepperTerminal_ReducedCurrent_mA.Index, _ParameterHandler.StepperTerminal_ReducedCurrent_mA.SubIndex, ReducedCurrent_Inst);
+		_StCoeAccessor.WriteUint(ReducedCurrent_Inst);
 	ELSIF _StCoeAccessor.CanAcknowledge THEN
 		_StCoeAccessor.Acknowledge();
 		SetReducedCurrent_Inst := FALSE;

@@ -114,7 +114,7 @@ CASE State OF
 					_CalibratingManager.Next();
 				END_IF
 			_CalibratingManager.State03:
-				_StCounterHandler.SetCounter(_ParameterHandler.Calibration_SetCounter);
+				_StCounterHandler.SetCounter(_ParameterHandler.Calibration_SetCounter_Microsteps);
 				IF _StCounterHandler.CanAcknowledge THEN
 					_StCounterHandler.Acknowledge();
 					_CalibratingManager.Next();
@@ -165,7 +165,7 @@ CASE State OF
 			_CalibratingManager.State12:
 				_CalibratingManager.Wait2();
 			_CalibratingManager.State13:
-				_StCounterHandler.SetCounter(_ParameterHandler.Calibration_SetCounter);
+				_StCounterHandler.SetCounter(_ParameterHandler.Calibration_SetCounter_Microsteps);
 				IF _StCounterHandler.CanAcknowledge THEN
 					_StCounterHandler.Acknowledge();
 					_CalibratingManager.Next();
@@ -546,13 +546,13 @@ _StCoeAccessor.Init(TRUE,
       <Declaration><![CDATA[METHOD PRIVATE InitWithParameters
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_StTravelCommander.TargetWindow := _ParameterHandler.StepperTerminal_TargetWindow.Value;
+        <ST><![CDATA[_StTravelCommander.TargetWindow := _ParameterHandler.StepperTerminal_TargetWindow_Microsteps.Value;
 
-_ResettingManager.Timeout1 := _ParameterHandler.ResettingTimout1;
-_ResettingManager.Timeout2 := _ParameterHandler.ResettingTimout2;
+_ResettingManager.WaitTime1 := _ParameterHandler.ResettingWaitTime1;
+_ResettingManager.WaitTime2 := _ParameterHandler.ResettingWaitTime2;
 
-_CalibratingManager.Timeout1 := _ParameterHandler.CalibrationTimout1;
-_CalibratingManager.Timeout2 := _ParameterHandler.CalibrationTimout2;
+_CalibratingManager.WaitTime1 := _ParameterHandler.CalibrationWaitTime1;
+_CalibratingManager.WaitTime2 := _ParameterHandler.CalibrationWaitTime2;
 
 _ParameterHandler.InitTransformers();
 ]]></ST>
@@ -748,7 +748,7 @@ END_IF
 
 IF SetMaxCurrent_Inst THEN
 	IF _StCoeAccessor.CanWrite THEN
-		_StCoeAccessor.WriteUint(_ParameterHandler.StepperTerminal_MaximalCurrent.Index, _ParameterHandler.StepperTerminal_MaximalCurrent.SubIndex, MaxCurrent_Inst);
+		_StCoeAccessor.WriteUint(_ParameterHandler.StepperTerminal_MaximalCurrent_mA.Index, _ParameterHandler.StepperTerminal_MaximalCurrent_mA.SubIndex, MaxCurrent_Inst);
 	ELSIF _StCoeAccessor.CanAcknowledge THEN
 		_StCoeAccessor.Acknowledge();
 		SetMaxCurrent_Inst := FALSE;
@@ -757,7 +757,7 @@ END_IF
 
 IF SetReducedCurrent_Inst THEN
 	IF _StCoeAccessor.CanWrite THEN
-		_StCoeAccessor.WriteUint(_ParameterHandler.StepperTerminal_ReducedCurrent.Index, _ParameterHandler.StepperTerminal_ReducedCurrent.SubIndex, ReducedCurrent_Inst);
+		_StCoeAccessor.WriteUint(_ParameterHandler.StepperTerminal_ReducedCurrent_mA.Index, _ParameterHandler.StepperTerminal_ReducedCurrent_mA.SubIndex, ReducedCurrent_Inst);
 	ELSIF _StCoeAccessor.CanAcknowledge THEN
 		_StCoeAccessor.Acknowledge();
 		SetReducedCurrent_Inst := FALSE;

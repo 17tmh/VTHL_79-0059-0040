@@ -4,44 +4,39 @@
     <Declaration><![CDATA[FUNCTION_BLOCK ThrottleControllerParameterHandler
 
 VAR_OUTPUT // Open for change
-  StepperTerminal_InvertMotorPolarity : CoeParameterBool := (Index := 16#8012, SubIndex := 16#09, Value := FALSE);
-  
-  StepperTerminal_MaximalCurrent : CoeParameterUint := (Index := 16#8010, SubIndex := 16#01, Value := 2800);
-  StepperTerminal_ReducedCurrent : CoeParameterUint := (Index := 16#8010, SubIndex := 16#02, Value := 200);
-  StepperTerminal_NominalVoltage : CoeParameterUint := (Index := 16#8010, SubIndex := 16#03, Value := 24000);
+	StepperTerminal_InvertMotorPolarity : CoeParameterBool := (Index := 16#8012, SubIndex := 16#09, Value := FALSE);
 
-  StepperTerminal_CurrentController_Kp : CoeParameterUint := (Index := 16#8011, SubIndex := 16#01, Value := 5000);
-  StepperTerminal_CurrentController_Ki : CoeParameterUint := (Index := 16#8011, SubIndex := 16#02, Value := 4);
-  StepperTerminal_CurrentController_Ka : CoeParameterUint := (Index := 16#8011, SubIndex := 16#07, Value := 0);
-  StepperTerminal_CurrentController_Kd : CoeParameterUint := (Index := 16#8011, SubIndex := 16#08, Value := 0);
+	StepperTerminal_MaximalCurrent_mA : CoeParameterUint := (Index := 16#8010, SubIndex := 16#01, Value := 2800);
+	StepperTerminal_ReducedCurrent_mA : CoeParameterUint := (Index := 16#8010, SubIndex := 16#02, Value := 200);
+	StepperTerminal_NominalVoltage_mV : CoeParameterUint := (Index := 16#8010, SubIndex := 16#03, Value := 24000);
+
+	StepperTerminal_CurrentControllerKp : CoeParameterUint := (Index := 16#8011, SubIndex := 16#01, Value := 5000);
+	StepperTerminal_CurrentControllerKi : CoeParameterUint := (Index := 16#8011, SubIndex := 16#02, Value := 4);
+	StepperTerminal_CurrentControllerKa : CoeParameterUint := (Index := 16#8011, SubIndex := 16#07, Value := 0);
+	StepperTerminal_CurrentControllerKd : CoeParameterUint := (Index := 16#8011, SubIndex := 16#08, Value := 0);
+
+	StepperTerminal_SpeedControllerKp : CoeParameterUint := (Index := 16#8013, SubIndex := 16#01, Value := 20000);
+	StepperTerminal_SpeedControllerKi : CoeParameterUint := (Index := 16#8013, SubIndex := 16#02, Value := 0);
+	StepperTerminal_SpeedControllerKa : CoeParameterUint := (Index := 16#8013, SubIndex := 16#07, Value := 0);
+	StepperTerminal_SpeedControllerKd : CoeParameterUint := (Index := 16#8013, SubIndex := 16#08, Value := 0);
+
+	StepperTerminal_TargetWindow_Microsteps : CoeParameterUint := (Index := 16#8020, SubIndex := 16#0B, Value := 10);
   
-  StepperTerminal_SpeedController_Kp : CoeParameterUint := (Index := 16#8013, SubIndex := 16#01, Value := 20000);
-  StepperTerminal_SpeedController_Ki : CoeParameterUint := (Index := 16#8013, SubIndex := 16#02, Value := 0);
-  StepperTerminal_SpeedController_Ka : CoeParameterUint := (Index := 16#8013, SubIndex := 16#07, Value := 0);
-  StepperTerminal_SpeedController_Kd : CoeParameterUint := (Index := 16#8013, SubIndex := 16#08, Value := 0);
-  
-  StepperTerminal_TargetWindow : CoeParameterUint := (Index := 16#8020, SubIndex := 16#0B, Value := 10);
-  
-  AccelerationCalibrating : UINT := 200;
-  VelocityCalibrating : INT := 500;
-  
-  AccelerationPositioning : UINT := 40;
-  VelocityPositioning : INT := 2500;
- 
-  CalibrationPhase1_MoveMicrostepsNegative : UDINT := 12800;
-  CalibrationPhase2_MoveMicrostepsPositive : UDINT := 100;
-  
-  Calibration_SetCounter : UDINT := 30000;
-  MaxMicrostepsToMoveWhilePositioning : UDINT := 12800 / 2;
-  
-  ThrotlePositionMin : UDINT := 0;
-  ThrotlePositionMax : UDINT := 10000;
-  
-  CalibrationTimout1 : TIME := T#500MS;
-  CalibrationTimout2 : TIME := T#1S;
-  
-  ResettingTimout1 : TIME := T#1S;
-  ResettingTimout2 : TIME := T#500MS;
+	// [Acceleration*] = ms
+	// Meaning: time to reach StepperTerminal_SpeedRange
+	AccelerationCalibrating : UINT := 200; 
+	AccelerationPositioning : UINT := 40;
+
+	// [Velocity*] = 1. Meaning via linear mapping between:
+	// Velocity range  <->  stepper motor speed range 
+	// [0 .. 10000]    <->  [0 .. StepperTerminal_SpeedRange]
+	VelocityCalibrating : INT := 500; 
+	VelocityPositioning : INT := 2500;
+
+	CalibrationPhase1MoveNegative_Microsteps : UDINT := 12800;
+	CalibrationPhase2MovePositive_Microsteps : UDINT := 100;
+
+	PositioningRange_Microsteps : UDINT := 12800 / 2;
 END_VAR
 
 VAR_OUTPUT CONSTANT // Unlikely/impossible to be changed
@@ -51,6 +46,20 @@ VAR_OUTPUT CONSTANT // Unlikely/impossible to be changed
 	StepperTerminal_MicrostepsPerFullstep : UINT := 64;
 	
 	MicrostepsPerRotation : UINT := StepperTerminal_MotorFullsteps.Value * StepperTerminal_MicrostepsPerFullstep;
+	
+	Calibration_SetCounter_Microsteps : UDINT := 30000;
+	
+	// [ThrotlePosition] = 1. Meaning via linear mapping between:
+	// ThrottlePosition range                    <->  stepper counter range
+	// [ThrotlePositionMin..ThrotlePositionMax]  <->  [Calibration_SetCounter_Microsteps..(Calibration_SetCounter_Microsteps + PositioningRange_Microsteps)]
+	ThrotlePositionMin : UDINT := 0; 
+	ThrotlePositionMax : UDINT := 10000;
+  
+	CalibrationWaitTime1 : TIME := T#500MS;
+	CalibrationWaitTime2 : TIME := T#1S;
+  
+	ResettingWaitTime1 : TIME := T#1S;
+	ResettingWaitTime2 : TIME := T#500MS;
 END_VAR
 
 VAR CONSTANT
@@ -89,7 +98,7 @@ END_VAR]]></Declaration>
       <Get Name="Get" Id="{2f061a1e-1bdb-07d4-2c8e-b9b81849241e}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[CalibrationPhase1Position := Calibration_SetCounter - CalibrationPhase1_MoveMicrostepsNegative;]]></ST>
+          <ST><![CDATA[CalibrationPhase1Position := Calibration_SetCounter_Microsteps - CalibrationPhase1MoveNegative_Microsteps;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -98,7 +107,7 @@ END_VAR]]></Declaration>
       <Get Name="Get" Id="{f733ff28-81b4-038c-1d61-6ef0c675a7f5}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[CalibrationPhase2Position := CalibrationPhase1Position + CalibrationPhase2_MoveMicrostepsPositive;]]></ST>
+          <ST><![CDATA[CalibrationPhase2Position := CalibrationPhase1Position + CalibrationPhase2MovePositive_Microsteps;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -117,16 +126,16 @@ END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_ThrottlePositionFromCounterTransformer.Update(
-	SupportPoint1_x := UDINT_TO_LREAL(Calibration_SetCounter),
+	SupportPoint1_x := UDINT_TO_LREAL(Calibration_SetCounter_Microsteps),
 	SupportPoint1_y := UDINT_TO_LREAL(ThrotlePositionMin),
-	SupportPoint2_x := UDINT_TO_LREAL(Calibration_SetCounter + MaxMicrostepsToMoveWhilePositioning),
+	SupportPoint2_x := UDINT_TO_LREAL(Calibration_SetCounter_Microsteps + PositioningRange_Microsteps),
 	SupportPoint2_y := UDINT_TO_LREAL(ThrotlePositionMax));
 	
 _CounterFromThrottlePositionTransformer.Update(
 	SupportPoint1_x := UDINT_TO_LREAL(ThrotlePositionMin),
-	SupportPoint1_y := UDINT_TO_LREAL(Calibration_SetCounter),
+	SupportPoint1_y := UDINT_TO_LREAL(Calibration_SetCounter_Microsteps),
 	SupportPoint2_x := UDINT_TO_LREAL(ThrotlePositionMax),
-	SupportPoint2_y := UDINT_TO_LREAL(Calibration_SetCounter + MaxMicrostepsToMoveWhilePositioning));
+	SupportPoint2_y := UDINT_TO_LREAL(Calibration_SetCounter_Microsteps + PositioningRange_Microsteps));
 	]]></ST>
       </Implementation>
     </Method>
@@ -190,18 +199,18 @@ END_VAR
         <ST><![CDATA[CASE _WriteCoeParametersManager.State OF
 
 _WriteCoeParametersManager.State01_ResetValue:  WriteBool(CoeAccessor, StepperTerminal_InvertMotorPolarity);
-_WriteCoeParametersManager.State02:             WriteUint(CoeAccessor, StepperTerminal_MaximalCurrent);
-_WriteCoeParametersManager.State03:             WriteUint(CoeAccessor, StepperTerminal_ReducedCurrent);
-_WriteCoeParametersManager.State04:             WriteUint(CoeAccessor, StepperTerminal_NominalVoltage);
-_WriteCoeParametersManager.State05:             WriteUint(CoeAccessor, StepperTerminal_CurrentController_Kp);
-_WriteCoeParametersManager.State06:             WriteUint(CoeAccessor, StepperTerminal_CurrentController_Ki);
-_WriteCoeParametersManager.State07:             WriteUint(CoeAccessor, StepperTerminal_CurrentController_Ka);
-_WriteCoeParametersManager.State08:             WriteUint(CoeAccessor, StepperTerminal_CurrentController_Kd);
-_WriteCoeParametersManager.State09:             WriteUint(CoeAccessor, StepperTerminal_SpeedController_Kp);
-_WriteCoeParametersManager.State10:             WriteUint(CoeAccessor, StepperTerminal_SpeedController_Ki);
-_WriteCoeParametersManager.State11:            	WriteUint(CoeAccessor, StepperTerminal_SpeedController_Ka);
-_WriteCoeParametersManager.State12:            	WriteUint(CoeAccessor, StepperTerminal_SpeedController_Kd);
-_WriteCoeParametersManager.State13:             WriteUint(CoeAccessor, StepperTerminal_TargetWindow);
+_WriteCoeParametersManager.State02:             WriteUint(CoeAccessor, StepperTerminal_MaximalCurrent_mA);
+_WriteCoeParametersManager.State03:             WriteUint(CoeAccessor, StepperTerminal_ReducedCurrent_mA);
+_WriteCoeParametersManager.State04:             WriteUint(CoeAccessor, StepperTerminal_NominalVoltage_mV);
+_WriteCoeParametersManager.State05:             WriteUint(CoeAccessor, StepperTerminal_CurrentControllerKp);
+_WriteCoeParametersManager.State06:             WriteUint(CoeAccessor, StepperTerminal_CurrentControllerKi);
+_WriteCoeParametersManager.State07:             WriteUint(CoeAccessor, StepperTerminal_CurrentControllerKa);
+_WriteCoeParametersManager.State08:             WriteUint(CoeAccessor, StepperTerminal_CurrentControllerKd);
+_WriteCoeParametersManager.State09:             WriteUint(CoeAccessor, StepperTerminal_SpeedControllerKp);
+_WriteCoeParametersManager.State10:             WriteUint(CoeAccessor, StepperTerminal_SpeedControllerKi);
+_WriteCoeParametersManager.State11:            	WriteUint(CoeAccessor, StepperTerminal_SpeedControllerKa);
+_WriteCoeParametersManager.State12:            	WriteUint(CoeAccessor, StepperTerminal_SpeedControllerKd);
+_WriteCoeParametersManager.State13:             WriteUint(CoeAccessor, StepperTerminal_TargetWindow_Microsteps);
 _WriteCoeParametersManager.State14:             WriteUint(CoeAccessor, StepperTerminal_MotorFullsteps);
 _WriteCoeParametersManager.State15:            	WriteByte(CoeAccessor, StepperTerminal_SpeedRange);
 _WriteCoeParametersManager.State16:             _WriteCoeParametersDone := TRUE;

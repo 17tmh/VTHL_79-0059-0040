@@ -60,36 +60,6 @@ _WaitTimer2.Reset();]]></ST>
         </Implementation>
       </Get>
     </Property>
-    <Property Name="Timeout1" Id="{e301e84b-63c5-0bc8-1d01-7b838883ae23}">
-      <Declaration><![CDATA[PROPERTY Timeout1 : TIME]]></Declaration>
-      <Get Name="Get" Id="{e38baf2e-fbed-0aa0-36c6-f7f4134d9bb5}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[Timeout1 := _WaitTimer1.Timeout;]]></ST>
-        </Implementation>
-      </Get>
-      <Set Name="Set" Id="{85043789-c15e-088c-0440-3c88d82ce7a7}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[_WaitTimer1.Timeout := Timeout1;]]></ST>
-        </Implementation>
-      </Set>
-    </Property>
-    <Property Name="Timeout2" Id="{19579d5a-5dfe-07c4-3066-bb8c8f3d2822}">
-      <Declaration><![CDATA[PROPERTY Timeout2 : TIME]]></Declaration>
-      <Get Name="Get" Id="{901df5be-99b6-0904-2adb-bb339ed7d0d5}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[Timeout2 := _WaitTimer2.Timeout;]]></ST>
-        </Implementation>
-      </Get>
-      <Set Name="Set" Id="{4163323d-054d-0e36-2cee-8828b597f0e7}">
-        <Declaration><![CDATA[]]></Declaration>
-        <Implementation>
-          <ST><![CDATA[_WaitTimer2.Timeout := Timeout2;]]></ST>
-        </Implementation>
-      </Set>
-    </Property>
     <Method Name="Wait1" Id="{3e474bf5-4225-0746-3445-67dd94428348}">
       <Declaration><![CDATA[METHOD Wait1]]></Declaration>
       <Implementation>
@@ -124,5 +94,35 @@ END_IF
 ]]></ST>
       </Implementation>
     </Method>
+    <Property Name="WaitTime1" Id="{e301e84b-63c5-0bc8-1d01-7b838883ae23}">
+      <Declaration><![CDATA[PROPERTY WaitTime1 : TIME]]></Declaration>
+      <Get Name="Get" Id="{e38baf2e-fbed-0aa0-36c6-f7f4134d9bb5}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[WaitTime1 := _WaitTimer1.Timeout;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{85043789-c15e-088c-0440-3c88d82ce7a7}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_WaitTimer1.Timeout := WaitTime1;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
+    <Property Name="WaitTime2" Id="{19579d5a-5dfe-07c4-3066-bb8c8f3d2822}">
+      <Declaration><![CDATA[PROPERTY WaitTime2 : TIME]]></Declaration>
+      <Get Name="Get" Id="{901df5be-99b6-0904-2adb-bb339ed7d0d5}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[WaitTime2 := _WaitTimer2.Timeout;]]></ST>
+        </Implementation>
+      </Get>
+      <Set Name="Set" Id="{4163323d-054d-0e36-2cee-8828b597f0e7}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[_WaitTimer2.Timeout := WaitTime2;]]></ST>
+        </Implementation>
+      </Set>
+    </Property>
   </POU>
 </TcPlcObject>

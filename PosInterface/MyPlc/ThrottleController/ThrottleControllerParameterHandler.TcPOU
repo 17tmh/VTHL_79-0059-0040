@@ -7,7 +7,7 @@ VAR_OUTPUT // Open for change
 	StepperTerminal_InvertMotorPolarity : CoeParameterBool := (Index := 16#8012, SubIndex := 16#09, Value := FALSE);
 
 	StepperTerminal_MaximalCurrent_mA : CoeParameterUint := (Index := 16#8010, SubIndex := 16#01, Value := 2800);
-	StepperTerminal_ReducedCurrent_mA : CoeParameterUint := (Index := 16#8010, SubIndex := 16#02, Value := 200);
+	StepperTerminal_ReducedCurrent_mA : CoeParameterUint := (Index := 16#8010, SubIndex := 16#02, Value := 1500);
 	StepperTerminal_NominalVoltage_mV : CoeParameterUint := (Index := 16#8010, SubIndex := 16#03, Value := 24000);
 
 	StepperTerminal_CurrentControllerKp : CoeParameterUint := (Index := 16#8011, SubIndex := 16#01, Value := 5000);

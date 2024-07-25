@@ -48,15 +48,6 @@
     <Compile Include="GlobalTextList.TcGTLO">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ThrottleController\CoeParameterByte.TcDUT">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="ThrottleController\CoeParameterUint.TcDUT">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="ThrottleController\CoeParameterBool.TcDUT">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="ThrottleController\StepperTerminal\StepperTerminalFullData.TcDUT">
       <SubType>Code</SubType>
     </Compile>
@@ -121,6 +112,15 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\BinarySignalGenerator.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Utils\CoeParameterBool.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Utils\CoeParameterByte.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Utils\CoeParameterUint.TcDUT">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\ErrorHelper.TcPOU">

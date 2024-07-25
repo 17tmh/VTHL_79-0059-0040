@@ -26,11 +26,11 @@ VAR_OUTPUT // Open for change
   
   StepperTerminal_TargetWindow : CoeParameterUint := (Index := 16#8020, SubIndex := 16#0B, Value := 10);
   
-  AccelerationCalibrating : UINT := 100;
-  VelocityCalibrating : INT := 1000;
+  AccelerationCalibrating : UINT := 200;
+  VelocityCalibrating : INT := 500;
   
-  AccelerationPositioning : UINT := 20;
-  VelocityPositioning : INT := 5000;
+  AccelerationPositioning : UINT := 40;
+  VelocityPositioning : INT := 2500;
  
   CalibrationPhase1_MoveMicrostepsNegative : UDINT := 12800;
   CalibrationPhase2_MoveMicrostepsPositive : UDINT := 100;
@@ -50,7 +50,7 @@ END_VAR
 
 VAR_OUTPUT CONSTANT // Unlikely/impossible to be changed
 	StepperTerminal_MotorFullsteps : CoeParameterUint := (Index := 16#8010, SubIndex := 16#06, Value := 200);
-	StepperTerminal_SpeedRange : CoeParameterByte := (Index := 16#8012, SubIndex := 16#05, Value := SpeedRange_1000FullstepsPerSecond);
+	StepperTerminal_SpeedRange : CoeParameterByte := (Index := 16#8012, SubIndex := 16#05, Value := SpeedRange_2000FullstepsPerSecond);
 	
 	StepperTerminal_MicrostepsPerFullstep : UINT := 64;
 	

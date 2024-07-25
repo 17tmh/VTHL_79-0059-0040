@@ -165,7 +165,6 @@ END_VAR
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[CASE _WriteCoeParametersManager.State OF
-
 _WriteCoeParametersManager.State01_ResetValue:  CoeAccessor.WriteBool(StepperTerminal_InvertMotorPolarity);
 _WriteCoeParametersManager.State02:             CoeAccessor.WriteUint(StepperTerminal_MaximalCurrent_mA);
 _WriteCoeParametersManager.State03:             CoeAccessor.WriteUint(StepperTerminal_ReducedCurrent_mA);
@@ -182,7 +181,6 @@ _WriteCoeParametersManager.State13:             CoeAccessor.WriteUint(StepperTer
 _WriteCoeParametersManager.State14:             CoeAccessor.WriteUint(StepperTerminal_MotorFullsteps);
 _WriteCoeParametersManager.State15:            	CoeAccessor.WriteByte(StepperTerminal_SpeedRange);
 _WriteCoeParametersManager.State16:             _WriteCoeParametersDone := TRUE;
-	
 END_CASE
 
 IF CoeAccessor.CanAcknowledge THEN

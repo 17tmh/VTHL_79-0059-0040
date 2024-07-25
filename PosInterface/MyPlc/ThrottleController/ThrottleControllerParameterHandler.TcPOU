@@ -3,10 +3,6 @@
   <POU Name="ThrottleControllerParameterHandler" Id="{a8e64b1a-e5f3-0762-121b-8be8d7655d3e}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK ThrottleControllerParameterHandler
 
-VAR_OUTPUT
-	WriteCoeParametersDuringInitialization : BOOL := TRUE;
-END_VAR
-
 VAR_OUTPUT // Open for change
   StepperTerminal_InvertMotorPolarity : CoeParameterBool := (Index := 16#8012, SubIndex := 16#09, Value := FALSE);
   

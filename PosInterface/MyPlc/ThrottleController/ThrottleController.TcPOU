@@ -8,6 +8,8 @@ VAR_INPUT
 	StepperTerminalEthercatMasterNetId : T_AmsNetId;
 	StepperTerminalEthercatSlaveAddress : UINT;
 	
+	WriteCoeParametersDuringInitialization : BOOL;
+	
 	ThrottlePositionTarget : UDINT;	
 
 	Init : BOOL;
@@ -40,7 +42,9 @@ VAR
 
 	_StepperTerminal : IStepperTerminalAccessFull;
 	_StepperTerminalEthercatMasterNetId : T_AmsNetId;
-	_StepperTerminalEthercatSlaveAddress : UINT;	
+	_StepperTerminalEthercatSlaveAddress : UINT;
+	
+	_WriteCoeParametersDuringInitialization : BOOL;
 
 	_StEnableHandler : StepperTerminalEnableHandler;
 	_StTravelCommander : StepperTerminalTravelCommander;
@@ -192,7 +196,7 @@ CASE State OF
 				InitWithParameters();
 				_InitializingManager.Next();
 			_InitializingManager.State02:
-				IF _ParameterHandler.WriteCoeParametersDuringInitialization THEN
+				IF _WriteCoeParametersDuringInitialization THEN
 					_ParameterHandler.WriteCoeParameters(_StCoeAccessor);
 					IF _ParameterHandler.WriteCoeParametersDone THEN
 						_InitializingManager.Next();
@@ -227,6 +231,8 @@ IF CanInject THEN
 
 	_StepperTerminalEthercatMasterNetId := StepperTerminalEthercatMasterNetId;
 	_StepperTerminalEthercatSlaveAddress := StepperTerminalEthercatSlaveAddress;
+
+	_WriteCoeParametersDuringInitialization := WriteCoeParametersDuringInitialization;
 	
 	EnterStateIdle();
 END_IF
@@ -414,7 +420,7 @@ NOT(
         <Implementation>
           <ST><![CDATA[CoeErrorsAreExpected :=
 (State = ThrottleControllerState.Initializing) AND
-_ParameterHandler.WriteCoeParametersDuringInitialization;]]></ST>
+_WriteCoeParametersDuringInitialization;]]></ST>
         </Implementation>
       </Get>
     </Property>

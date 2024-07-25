@@ -24,6 +24,8 @@ VAR
 	_StepperTerminal_EL7031_0030_EthercatSlaveAddress : UINT := 1005;
 	_StepperTerminal_EL7041_EthercatSlaveAddress : UINT := 1006;
 	
+	_WriteCoeParametersDuringInitialization : BOOL := TRUE;
+	
 	_ThrottleController : ThrottleController;
 	
 	_ThrottlePositionTarget : UDINT;
@@ -58,6 +60,7 @@ END_VAR
 	_EncoderController.Inject(EncoderTerminal := _EncoderTerminal_EL5101);
 	
 	_ThrottleController.StepperTerminalEthercatMasterNetId := _StepperTerminalEthercatMasterNetId;
+	_ThrottleController.WriteCoeParametersDuringInitialization := _WriteCoeParametersDuringInitialization;
 	CASE _TerminalSelector OF
 		EL7031_0030:
 			_ThrottleController.StepperTerminal := _StepperTerminal_EL7031_0030;

@@ -17,13 +17,13 @@
 - Input:
   - `StepperTerminal`: Function block that implements the interface `IStepperTerminal` (Interface to terminal IO-data) [used only in first cycle].
   - `StepperTerminalEthercatMasterNetId`: EtherCAT Master NetId of used stepper terminal [used only in first cycle].
-  - `StepperTerminalEthercatSlaveAddress`: EtherCAT Slave Address of used stepper termianl [used only in first cycle].
+  - `StepperTerminalEthercatSlaveAddress`: EtherCAT Slave Address of used stepper terminal [used only in first cycle].
   - `WriteCoeParametersDuringInitialization`: Specifies whether the internal CoE parameters are written to the terminal during initialization [used only in first cycle].
   - `Init`: Signal to start initialization.
   - `Calibrate`: Signal to start calibration.
   - `Run`: Signal to activate positioning.
   - `Reset`: Signal (rising edge) to perform ThrottleController reset in case of error.
-  - `ResetHard`: Signal (rising edge) to perform ThrottleController reset in any case. Must be low any other action.
+  - `ResetHard`: Signal (rising edge) to perform ThrottleController reset in any case. Must be low for any other action.
   - `ThrottlePositionTarget`: Target position for the throttle.
   
 - Output:

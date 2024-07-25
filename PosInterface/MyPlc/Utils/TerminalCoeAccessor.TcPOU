@@ -36,9 +36,7 @@ END_VAR
 
 VAR CONSTANT
 	// For later implementation of terminal reset
-	TerminalRestoreDefaultParameters_Index : WORD := 16#1011;
-	TerminalRestoreDefaultParameters_SubIndex : BYTE := 16#01;
-	TerminalRestoreDefaultParameters_Value : UDINT := 16#64616F6C;
+	TerminalRestoreDefaultParameters : CoeParameterUdint := (Index := 16#1011, SubIndex := 16#01, Value := 16#64616F6C);
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>

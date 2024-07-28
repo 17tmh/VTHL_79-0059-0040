@@ -24,6 +24,9 @@
     <Compile Include="Application\App.TcPOU">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Application\BinarySignalGenerator.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Application\MAIN.TcPOU">
       <SubType>Code</SubType>
     </Compile>
@@ -109,9 +112,6 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\Assert.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Utils\BinarySignalGenerator.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\CoeParameterBool.TcDUT">

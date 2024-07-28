@@ -6,7 +6,6 @@
 VAR
 	_ErrorIdOffset : UDINT := 0;
 	_ErrorIdBitShiftLeft : BYTE := 0;	
-	_HasError : BOOL := FALSE;
 	_Error : ErrorFull;
 END_VAR
 
@@ -20,8 +19,7 @@ END_VAR]]></Declaration>
       <Declaration><![CDATA[METHOD ClearError
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_HasError := FALSE;
-_Error.ModuleErrorId := ErrorNone.Id;
+        <ST><![CDATA[_Error.ModuleErrorId := ErrorNone.Id;
 _Error.ModuleErrorMessage := ErrorNone.Message;
 _Error.SubmoduleError := 0;]]></ST>
       </Implementation>
@@ -94,9 +92,7 @@ VAR_INPUT
 	SubmoduleError : POINTER TO ErrorFull;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_HasError := TRUE;
-
-_Error.ModuleErrorId := SHL(_ErrorIdOffset + ModuleError.Id, _ErrorIdBitShiftLeft);
+        <ST><![CDATA[_Error.ModuleErrorId := SHL(_ErrorIdOffset + ModuleError.Id, _ErrorIdBitShiftLeft);
 _Error.ModuleErrorMessage := ModuleError.Message;
 
 IF SubmoduleError <> 0 THEN

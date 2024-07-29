@@ -45,7 +45,7 @@
     <Compile Include="EncoderController\EncoderTerminal\IEncoderTerminal.TcIO">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Globals.TcGVL">
+    <Compile Include="ThrottleControllerGlobals.TcGVL">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="GlobalTextList.TcGTLO">

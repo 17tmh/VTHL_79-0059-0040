@@ -73,12 +73,12 @@ VAR_INPUT
 	ErrorIdBitShiftLeft : BYTE;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(NOT IsUndefined());
+        <ST><![CDATA[ThrottleControllerGlobals._Assert.IsTrue(NOT IsUndefined());
 
 _ErrorHelper.Init(HasManagedErrorId, ErrorIdOffset, ErrorIdBitShiftLeft);
 
 _ResetTerminalManager.UseStartedState := TRUE;
-_ResetTerminalManager.TimeoutGate1 := Globals.Time1Second;
+_ResetTerminalManager.TimeoutGate1 := ThrottleControllerGlobals.Time1Second;
 		
 EnterStateIdle();]]></ST>
       </Implementation>
@@ -91,9 +91,9 @@ VAR_INPUT
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(IsUndefined());
+        <ST><![CDATA[ThrottleControllerGlobals._Assert.IsTrue(IsUndefined());
 
-Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
+ThrottleControllerGlobals._Assert.IsValidInterfaceVariable(StepperTerminal);
 _StepperTerminal := StepperTerminal;
 
 _State := StepperTerminalControllerState.Injected;

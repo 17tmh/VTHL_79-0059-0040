@@ -74,7 +74,7 @@ VAR_INPUT
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsValidInterfaceVariable(EncoderTerminal);
+        <ST><![CDATA[ThrottleControllerGlobals._Assert.IsValidInterfaceVariable(EncoderTerminal);
 
 _EncoderTerminal := EncoderTerminal;
 

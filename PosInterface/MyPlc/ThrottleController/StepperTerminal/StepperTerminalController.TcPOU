@@ -52,7 +52,7 @@ VAR_INPUT
 	InputError : ErrorInternal;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(InputError.Id <> 0);
+        <ST><![CDATA[ThrottleControllerGlobals._Assert.IsTrue(InputError.Id <> 0);
 
 _ErrorHelper.SetError(InputError, 0);
 Error := _ErrorHelper.Error;
@@ -86,9 +86,9 @@ VAR_INPUT
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(IsUndefined());
+        <ST><![CDATA[ThrottleControllerGlobals._Assert.IsTrue(IsUndefined());
 
-Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
+ThrottleControllerGlobals._Assert.IsValidInterfaceVariable(StepperTerminal);
 
 _State := StepperTerminalControllerState.Injected;
 ]]></ST>

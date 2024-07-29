@@ -3,7 +3,7 @@
   <DUT Name="GateHelper" Id="{582ba702-25aa-0d3d-142d-53d56cc709f9}">
     <Declaration><![CDATA[TYPE GateHelper :
 STRUCT
-	Timer : TimeoutTimer(Globals.Time5Seconds);
+	Timer : TimeoutTimer(ThrottleControllerGlobals.Time5Seconds);
 	TimeoutEnabled : BOOL := TRUE;
 	CyclesWaiting : INT := 0;
 END_STRUCT

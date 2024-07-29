@@ -88,7 +88,7 @@ HealthCheck();]]></ST>
       <Declaration><![CDATA[METHOD PRIVATE _Calibrate
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(CanCalibrate);
+        <ST><![CDATA[ThrottleControllerGlobals._Assert.IsTrue(CanCalibrate);
 
 CASE State OF
 	ThrottleControllerState.ReadyForCalibration:
@@ -184,7 +184,7 @@ CollectError(_ErrorWhileCalibrating);
     <Method Name="_Init" Id="{7a22a1ba-4d34-0b6f-12b2-26a15563ae11}">
       <Declaration><![CDATA[METHOD PRIVATE _Init]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(CanInit);
+        <ST><![CDATA[ThrottleControllerGlobals._Assert.IsTrue(CanInit);
 
 CASE State OF
 	ThrottleControllerState.Idle:
@@ -216,10 +216,10 @@ CollectError(_ErrorWhileInitializing);]]></ST>
       <Declaration><![CDATA[METHOD PRIVATE _Inject
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(CanInject);
+        <ST><![CDATA[ThrottleControllerGlobals._Assert.IsTrue(CanInject);
 
 IF CanInject THEN
-	Globals._Assert.IsValidInterfaceVariable(StepperTerminal);
+	ThrottleControllerGlobals._Assert.IsValidInterfaceVariable(StepperTerminal);
 
 	_StepperTerminal := StepperTerminal;
 
@@ -244,7 +244,7 @@ END_IF
     <Method Name="_Reset" Id="{df5c38ca-add2-0232-1c7d-7daf387759ae}">
       <Declaration><![CDATA[METHOD PRIVATE _Reset]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(CanReset);
+        <ST><![CDATA[ThrottleControllerGlobals._Assert.IsTrue(CanReset);
 
 State := ThrottleControllerState.Resetting;]]></ST>
       </Implementation>
@@ -252,7 +252,7 @@ State := ThrottleControllerState.Resetting;]]></ST>
     <Method Name="_ResetHard" Id="{9affbe2e-198e-0038-0299-3b139751bcbc}">
       <Declaration><![CDATA[METHOD PRIVATE _ResetHard]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(CanResetHard);
+        <ST><![CDATA[ThrottleControllerGlobals._Assert.IsTrue(CanResetHard);
 
 _StEnableHandler.DisableUnconditionally();
 
@@ -262,7 +262,7 @@ State := ThrottleControllerState.Resetting;]]></ST>
     <Method Name="_ResetInternal" Id="{2e6a29a1-0b13-0e4e-0704-a9a2f1180aae}">
       <Declaration><![CDATA[METHOD PRIVATE _ResetInternal]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(CanResetInternal);
+        <ST><![CDATA[ThrottleControllerGlobals._Assert.IsTrue(CanResetInternal);
 
 CASE _ResettingManager.State OF
 	_ResettingManager.State01_ResetValue:
@@ -289,7 +289,7 @@ CollectError(_ErrorWhileResetting);]]></ST>
       <Declaration><![CDATA[METHOD PRIVATE _Run
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(CanRun);
+        <ST><![CDATA[ThrottleControllerGlobals._Assert.IsTrue(CanRun);
 
 CASE State OF
 	ThrottleControllerState.Ready:
@@ -310,7 +310,7 @@ CollectError(_ErrorWhilePositioning);
       <Declaration><![CDATA[METHOD PRIVATE _Stop
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(CanStop);
+        <ST><![CDATA[ThrottleControllerGlobals._Assert.IsTrue(CanStop);
 
 CASE State OF
 	ThrottleControllerState.Positioning:
@@ -456,10 +456,10 @@ VAR_INPUT
 	SubmoduleError : POINTER TO ErrorFull;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(InputError.Id <> 0);
+        <ST><![CDATA[ThrottleControllerGlobals._Assert.IsTrue(InputError.Id <> 0);
 
 IF SubmoduleError <> 0 THEN
-	Globals._Assert.IsTrue(SubmoduleError^.ModuleErrorId <> 0);
+	ThrottleControllerGlobals._Assert.IsTrue(SubmoduleError^.ModuleErrorId <> 0);
 END_IF
 
 _StEnableHandler.DisableUnconditionally();
@@ -474,7 +474,7 @@ State := ThrottleControllerState.Error;]]></ST>
 
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(CanEnterStateIdle);
+        <ST><![CDATA[ThrottleControllerGlobals._Assert.IsTrue(CanEnterStateIdle);
 
 InitStepperTerminalModules();
 InitErrorHelper();
@@ -494,11 +494,11 @@ State := ThrottleControllerState.Idle;]]></ST>
       <Declaration><![CDATA[METHOD PRIVATE HealthCheck
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(_StEnableHandler.IsInValidState());
-Globals._Assert.IsTrue(_StTravelCommander.IsInValidState());
-Globals._Assert.IsTrue(_StCounterHandler.IsInValidState());
-Globals._Assert.IsTrue(_StErrorHandler.IsInValidState());
-Globals._Assert.IsTrue(_StTorqueHandler.IsInValidState());
+        <ST><![CDATA[ThrottleControllerGlobals._Assert.IsTrue(_StEnableHandler.IsInValidState());
+ThrottleControllerGlobals._Assert.IsTrue(_StTravelCommander.IsInValidState());
+ThrottleControllerGlobals._Assert.IsTrue(_StCounterHandler.IsInValidState());
+ThrottleControllerGlobals._Assert.IsTrue(_StErrorHandler.IsInValidState());
+ThrottleControllerGlobals._Assert.IsTrue(_StTorqueHandler.IsInValidState());
 ]]></ST>
       </Implementation>
     </Method>
@@ -652,7 +652,7 @@ ELSIF _ResetHardInput.IsFalse THEN
 		IF _ResetInput.HasRisingEdge THEN
 			_Reset();
 		ELSE
-			Globals._Assert.IsTrue(State = ThrottleControllerState.Error);
+			ThrottleControllerGlobals._Assert.IsTrue(State = ThrottleControllerState.Error);
 			NoOp();
 		END_IF
 	ELSE

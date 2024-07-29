@@ -46,7 +46,7 @@ VAR_INPUT
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(__ISVALIDREF(Gate));
+        <ST><![CDATA[ThrottleControllerGlobals._Assert.IsTrue(__ISVALIDREF(Gate));
 
 IF Condition THEN
 	IsTrueBeforeTimeout := _Yes;

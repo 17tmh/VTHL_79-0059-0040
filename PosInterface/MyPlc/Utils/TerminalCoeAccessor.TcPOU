@@ -145,9 +145,9 @@ END_VAR]]></Declaration>
         <ST><![CDATA[_CoESdoWriter(bExecute := FALSE);
 _CoESdoReader(bExecute := FALSE);
 
-Globals._Assert.IsTrue(InputError.Id <> 0);
+ThrottleControllerGlobals._Assert.IsTrue(InputError.Id <> 0);
 IF SubmoduleError <> 0 THEN
-	Globals._Assert.IsTrue(SubmoduleError^.ModuleErrorId <> 0);
+	ThrottleControllerGlobals._Assert.IsTrue(SubmoduleError^.ModuleErrorId <> 0);
 END_IF
 
 _ErrorHelper.SetError(InputError, SubmoduleError);

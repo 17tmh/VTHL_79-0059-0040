@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
-  <GVL Name="Globals" Id="{268d7725-b30f-002f-34dd-0811540e7378}">
+  <GVL Name="ThrottleControllerGlobals" Id="{268d7725-b30f-002f-34dd-0811540e7378}">
     <Declaration><![CDATA[{attribute 'qualified_only'}
 VAR_GLOBAL
 	_Assert : Assert(AllowException := TRUE);

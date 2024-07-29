@@ -8,7 +8,7 @@ VAR_INPUT
 END_VAR
 
 VAR
-	_Timer : TimeoutTimer(Globals.Time500Milliseconds);
+	_Timer : TimeoutTimer(ThrottleControllerGlobals.Time500Milliseconds);
 	_TargetList : ARRAY[_IndexMin.._IndexMax] OF UDINT := [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000];
 	_Index : INT := _IndexMin;
 END_VAR

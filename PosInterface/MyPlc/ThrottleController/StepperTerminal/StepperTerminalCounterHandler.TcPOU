@@ -78,12 +78,12 @@ VAR_INPUT
 	ErrorIdBitShiftLeft : BYTE;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(NOT IsUndefined());
+        <ST><![CDATA[ThrottleControllerGlobals._Assert.IsTrue(NOT IsUndefined());
 
 _ErrorHelper.Init(HasManagedErrorId, ErrorIdOffset, ErrorIdBitShiftLeft);
 
 _SetCounterManager.UseStartedState := TRUE;
-_SetCounterManager.TimeoutGate1 := Globals.Time500Milliseconds;
+_SetCounterManager.TimeoutGate1 := ThrottleControllerGlobals.Time500Milliseconds;
 
 EnterStateIdle();
 ]]></ST>
@@ -124,7 +124,7 @@ SUPER^.IsInValidState() OR
 
 ELSE
 	
-	Globals._Assert.IsTrue(IsInitialized());
+	ThrottleControllerGlobals._Assert.IsTrue(IsInitialized());
 
 END_CASE]]></ST>
       </Implementation>

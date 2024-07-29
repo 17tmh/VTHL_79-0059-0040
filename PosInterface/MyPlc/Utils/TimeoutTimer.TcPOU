@@ -43,7 +43,7 @@ _Timer(IN := FALSE);]]></ST>
       <Declaration><![CDATA[METHOD Run
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(_WasStarted);
+        <ST><![CDATA[ThrottleControllerGlobals._Assert.IsTrue(_WasStarted);
 
 _Timer(IN := TRUE);
 ]]></ST>
@@ -53,7 +53,7 @@ _Timer(IN := TRUE);
       <Declaration><![CDATA[METHOD Start
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsFalse(_WasStarted);
+        <ST><![CDATA[ThrottleControllerGlobals._Assert.IsFalse(_WasStarted);
 
 _WasStarted := TRUE;
 _Timer(IN := TRUE);

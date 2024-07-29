@@ -6,8 +6,8 @@
 VAR
 	_State : UINT := State01_ResetValue;
 	
-	_WaitTimer1 : TimeoutTimer(Globals.Time1Second);
-	_WaitTimer2 : TimeoutTimer(Globals.Time5Seconds);
+	_WaitTimer1 : TimeoutTimer(ThrottleControllerGlobals.Time1Second);
+	_WaitTimer2 : TimeoutTimer(ThrottleControllerGlobals.Time5Seconds);
 END_VAR
 
 VAR_OUTPUT CONSTANT

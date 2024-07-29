@@ -143,17 +143,17 @@ VAR_INPUT
 	ErrorIdBitShiftLeft : BYTE;
 END_VAR]]></Declaration>
       <Implementation>
-        <ST><![CDATA[Globals._Assert.IsTrue(NOT IsUndefined());
+        <ST><![CDATA[ThrottleControllerGlobals._Assert.IsTrue(NOT IsUndefined());
 
 _ErrorHelper.Init(HasManagedErrorId, ErrorIdOffset, ErrorIdBitShiftLeft);
 
 _StepperTerminal.Enable := FALSE;
 
-_EnableManager.TimeoutGate1 := Globals.TimeZero;
-_EnableManager.TimeoutGate2 := Globals.Time1Second;
+_EnableManager.TimeoutGate1 := ThrottleControllerGlobals.TimeZero;
+_EnableManager.TimeoutGate2 := ThrottleControllerGlobals.Time1Second;
 
 _DisableManager.UseStartedState := TRUE;
-_DisableManager.TimeoutGate1 := Globals.Time1Second;
+_DisableManager.TimeoutGate1 := ThrottleControllerGlobals.Time1Second;
 
 EnterStateIdle();
 ]]></ST>

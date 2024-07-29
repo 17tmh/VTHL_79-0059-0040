@@ -31,7 +31,7 @@ _SupportPoint1_y := SupportPoint1_y;
 _SupportPoint2_x := SupportPoint2_x;
 _SupportPoint2_y := SupportPoint2_y;
 
-Globals._Assert.AreNotEqualLreal(_SupportPoint1_x, _SupportPoint2_x);
+ThrottleControllerGlobals._Assert.AreNotEqualLreal(_SupportPoint1_x, _SupportPoint2_x);
 
 _Slope := (_SupportPoint2_y - _SupportPoint1_y) / (_SupportPoint2_x - _SupportPoint1_x);
 _YIntercept := _SupportPoint1_y - (_Slope * _SupportPoint1_x);

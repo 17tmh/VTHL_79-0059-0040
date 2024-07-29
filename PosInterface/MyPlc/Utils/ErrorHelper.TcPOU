@@ -33,23 +33,6 @@ _Error.SubmoduleError := 0;]]></ST>
         </Implementation>
       </Get>
     </Property>
-    <Method Name="GetManagedErrorIdRecursion" Id="{20fd7879-1171-0926-2144-b6faa9da9f0d}">
-      <Declaration><![CDATA[METHOD GetManagedErrorIdRecursion : UDINT
-
-VAR_INPUT
-	Error : POINTER TO ErrorFull;
-END_VAR]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[IF Error^.HasManagedId AND Error^.SubmoduleError <> 0 THEN
-	GetManagedErrorIdRecursion := Error^.ModuleErrorId + THIS^.GetManagedErrorIdRecursion(Error^.SubmoduleError);
-ELSIF Error^.HasManagedId THEN
-	GetManagedErrorIdRecursion := Error^.ModuleErrorId;
-ELSE
-	GetManagedErrorIdRecursion := 0;
-END_IF
-]]></ST>
-      </Implementation>
-    </Method>
     <Method Name="Init" Id="{24dd7373-6e71-0c98-260e-df2fc0d6c3ed}">
       <Declaration><![CDATA[METHOD Init : BOOL
 VAR_INPUT
@@ -70,17 +53,9 @@ ClearError();]]></ST>
     <Property Name="ManagedErrorId" Id="{0e392a79-ec89-0136-2118-5437c5382ea0}">
       <Declaration><![CDATA[PROPERTY ManagedErrorId : UDINT]]></Declaration>
       <Get Name="Get" Id="{b54f589e-c0b2-0146-18a3-fa2c43ea3e11}">
-        <Declaration><![CDATA[VAR
-	_ManagedErrorId1 : UDINT;
-	_ManagedErrorId2 : UDINT;
-END_VAR]]></Declaration>
+        <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[_ManagedErrorId1 := GetManagedErrorIdRecursion(ADR(_Error));
-_ManagedErrorId2 := GetManagedErrorIdIteration(_Error);
-
-Globals._Assert.IsTrue(_ManagedErrorId1 = _ManagedErrorId2);
-
-ManagedErrorId := _ManagedErrorId1;]]></ST>
+          <ST><![CDATA[ManagedErrorId := GetManagedErrorIdIteration(_Error);]]></ST>
         </Implementation>
       </Get>
     </Property>

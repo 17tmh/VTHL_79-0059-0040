@@ -76,11 +76,11 @@ END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[UpdateInput();
 
-Testing_Errors();
-
-Main();
+RunStateMachine();
 
 UpdateOutput();
+
+
 
 HealthCheck();]]></ST>
     </Implementation>
@@ -584,32 +584,8 @@ _ParameterHandler.InitTransformers();
         </Implementation>
       </Get>
     </Property>
-    <Method Name="Main" Id="{9c030a66-f002-0b69-3787-31b13e352917}">
-      <Declaration><![CDATA[METHOD PRIVATE Main]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[IF CanInject THEN
-	_Inject();
-ELSIF CanResetInternal THEN
-	_ResetInternal();
-ELSIF CanResetHard AND _ResetHardInput.HasRisingEdge THEN
-	_ResetHard();
-ELSIF _ResetHardInput.IsFalse THEN
-	IF CanReset THEN
-		IF _ResetInput.HasRisingEdge THEN
-			_Reset();
-		ELSE
-			Globals._Assert.IsTrue(State = ThrottleControllerState.Error);
-			NoOp();
-		END_IF
-	ELSE
-		NormalOperation();
-	END_IF
-END_IF
-]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="NormalOperation" Id="{c2ec4154-7bee-0609-1ab6-afbe52fc5610}">
-      <Declaration><![CDATA[METHOD PRIVATE NormalOperation
+    <Method Name="RegularOperation" Id="{c2ec4154-7bee-0609-1ab6-afbe52fc5610}">
+      <Declaration><![CDATA[METHOD PRIVATE RegularOperation
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_CollectErrorWasCalled := FALSE;
@@ -660,6 +636,30 @@ _StErrorHandler.Reset();
 _StTorqueHandler.Reset();
 
 _StCoeAccessor.Reset();]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="RunStateMachine" Id="{9c030a66-f002-0b69-3787-31b13e352917}">
+      <Declaration><![CDATA[METHOD PRIVATE RunStateMachine]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[IF CanInject THEN
+	_Inject();
+ELSIF CanResetInternal THEN
+	_ResetInternal();
+ELSIF CanResetHard AND _ResetHardInput.HasRisingEdge THEN
+	_ResetHard();
+ELSIF _ResetHardInput.IsFalse THEN
+	IF CanReset THEN
+		IF _ResetInput.HasRisingEdge THEN
+			_Reset();
+		ELSE
+			Globals._Assert.IsTrue(State = ThrottleControllerState.Error);
+			NoOp();
+		END_IF
+	ELSE
+		RegularOperation();
+	END_IF
+END_IF
+]]></ST>
       </Implementation>
     </Method>
     <Method Name="Testing_Errors" Id="{f6b571e7-17f5-0b8e-2054-828a4e3d6533}">

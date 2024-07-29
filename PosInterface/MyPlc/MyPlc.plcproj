@@ -27,6 +27,12 @@
     <Compile Include="Application\BinarySignalGenerator.TcPOU">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Application\EL7031_0030_PositioningInterfaceWithInfoData.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Application\EL7041_PositioningInterfaceWithInfoData.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Application\MAIN.TcPOU">
       <SubType>Code</SubType>
     </Compile>

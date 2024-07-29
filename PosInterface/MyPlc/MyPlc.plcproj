@@ -147,6 +147,24 @@
     <Compile Include="ThrottleController\Utils\LinearEquation.TcPOU">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="ThrottleController\Utils\MultiGateManager\FourGateManager.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\Utils\MultiGateManager\GateHelper.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\Utils\MultiGateManager\MultiGateManager.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\Utils\MultiGateManager\MultiGateManagerState.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\Utils\MultiGateManager\OneGateManager.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\Utils\MultiGateManager\TwoGateManager.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="ThrottleController\Utils\MultiStateManager.TcPOU">
       <SubType>Code</SubType>
     </Compile>
@@ -162,25 +180,7 @@
     <Compile Include="ThrottleController\Utils\TimeoutTimer.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\MultiGateManager\MultiGateManager.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="PlcTask.TcTTO">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Utils\MultiGateManager\GateHelper.TcDUT">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Utils\MultiGateManager\OneGateManager.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Utils\MultiGateManager\MultiGateManagerState.TcDUT">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Utils\MultiGateManager\TwoGateManager.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Utils\MultiGateManager\FourGateManager.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Visualisierungsmanager.TcVMO">
@@ -201,6 +201,7 @@
     <Folder Include="ThrottleController" />
     <Folder Include="ThrottleController\Utils" />
     <Folder Include="ThrottleController\StepperTerminal" />
+    <Folder Include="ThrottleController\Utils\MultiGateManager" />
     <Folder Include="Utils" />
     <Folder Include="Utils\MultiGateManager" />
     <Folder Include="VISUs" />

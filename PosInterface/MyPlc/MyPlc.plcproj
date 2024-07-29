@@ -111,43 +111,58 @@
     <Compile Include="ThrottleController\ThrottleController.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\Assert.TcPOU">
+    <Compile Include="ThrottleController\Utils\Assert.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\CoeParameterBool.TcDUT">
+    <Compile Include="ThrottleController\Utils\BoolInputManager.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\CoeParameterByte.TcDUT">
+    <Compile Include="ThrottleController\Utils\CoeParameterBool.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\CoeParameterUint.TcDUT">
+    <Compile Include="ThrottleController\Utils\CoeParameterByte.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\CoeParameterUdint.TcDUT">
+    <Compile Include="ThrottleController\Utils\CoeParameterUdint.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\ErrorHelper.TcPOU">
+    <Compile Include="ThrottleController\Utils\CoeParameterUint.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\ErrorInternal.TcDUT">
+    <Compile Include="ThrottleController\Utils\ErrorFull.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\ErrorFull.TcDUT">
+    <Compile Include="ThrottleController\Utils\ErrorHelper.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\GetManagedErrorIdIteration.TcPOU">
+    <Compile Include="ThrottleController\Utils\ErrorInternal.TcDUT">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\IEmpty.TcIO">
+    <Compile Include="ThrottleController\Utils\GetManagedErrorIdIteration.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\BoolInputManager.TcPOU">
+    <Compile Include="ThrottleController\Utils\IEmpty.TcIO">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\Utils\LinearEquation.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\Utils\MultiStateManager.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\Utils\NoOp.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\Utils\TerminalCoeAccessor.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\Utils\TerminalCoeAccessorState.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\Utils\TimeoutTimer.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\MultiGateManager\MultiGateManager.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Utils\LinearEquation.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="PlcTask.TcTTO">
@@ -159,12 +174,6 @@
     <Compile Include="Utils\MultiGateManager\OneGateManager.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Utils\MultiStateManager.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Utils\NoOp.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="Utils\MultiGateManager\MultiGateManagerState.TcDUT">
       <SubType>Code</SubType>
     </Compile>
@@ -172,15 +181,6 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Utils\MultiGateManager\FourGateManager.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Utils\TerminalCoeAccessor.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Utils\TerminalCoeAccessorState.TcDUT">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Utils\TimeoutTimer.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Visualisierungsmanager.TcVMO">
@@ -199,6 +199,7 @@
     <Folder Include="EncoderController\EncoderTerminal" />
     <Folder Include="EncoderController" />
     <Folder Include="ThrottleController" />
+    <Folder Include="ThrottleController\Utils" />
     <Folder Include="ThrottleController\StepperTerminal" />
     <Folder Include="Utils" />
     <Folder Include="Utils\MultiGateManager" />

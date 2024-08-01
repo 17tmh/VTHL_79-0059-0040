@@ -27,12 +27,6 @@
     <Compile Include="Application\BinarySignalGenerator.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Application\EL7031_0030_PositioningInterfaceWithInfoData.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Application\EL7041_PositioningInterfaceWithInfoData.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="Application\MAIN.TcPOU">
       <SubType>Code</SubType>
     </Compile>
@@ -55,6 +49,12 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Globals.TcGVL">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\Adapters\EL7031_0030_PositioningInterfaceWithInfoData_1.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ThrottleController\Adapters\EL7041_PositioningInterfaceWithInfoData_1.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ThrottleController\StepperTerminal\StepperTerminalFullData.TcDUT">
@@ -208,6 +208,7 @@
     <Folder Include="EncoderController\EncoderTerminal" />
     <Folder Include="EncoderController" />
     <Folder Include="ThrottleController" />
+    <Folder Include="ThrottleController\Adapters" />
     <Folder Include="ThrottleController\Utils" />
     <Folder Include="ThrottleController\StepperTerminal" />
     <Folder Include="ThrottleController\Utils\MultiGateManager" />

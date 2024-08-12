@@ -79,10 +79,7 @@ END_VAR]]></Declaration>
 RunStateMachine();
 
 UpdateOutput();
-
-
-
-HealthCheck();]]></ST>
+]]></ST>
     </Implementation>
     <Method Name="_Calibrate" Id="{b7f91b6d-523e-0fb1-0bb3-383a77c36a45}">
       <Declaration><![CDATA[METHOD PRIVATE _Calibrate
@@ -476,30 +473,17 @@ State := ThrottleControllerState.Error;]]></ST>
       <Implementation>
         <ST><![CDATA[ThrottleControllerGlobals._Assert.IsTrue(CanEnterStateIdle);
 
+_ParameterHandler.Reset();
+_InitializingManager.Reset();
+_CalibratingManager.Reset();
+_ResettingManager.Reset();
+
 InitStepperTerminalModules();
 InitErrorHelper();
 
 InitWithParameters();
-
-_ParameterHandler.Reset();
-				  
-_InitializingManager.Reset();
-_CalibratingManager.Reset();
-_ResettingManager.Reset();
 				  
 State := ThrottleControllerState.Idle;]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="HealthCheck" Id="{d891d5fe-65ac-0c9b-2368-8369b15a6d3d}">
-      <Declaration><![CDATA[METHOD PRIVATE HealthCheck
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[ThrottleControllerGlobals._Assert.IsTrue(_StEnableHandler.IsInValidState());
-ThrottleControllerGlobals._Assert.IsTrue(_StTravelCommander.IsInValidState());
-ThrottleControllerGlobals._Assert.IsTrue(_StCounterHandler.IsInValidState());
-ThrottleControllerGlobals._Assert.IsTrue(_StErrorHandler.IsInValidState());
-ThrottleControllerGlobals._Assert.IsTrue(_StTorqueHandler.IsInValidState());
-]]></ST>
       </Implementation>
     </Method>
     <Method Name="InitErrorHelper" Id="{5774be39-c2e4-00f0-30af-f2aab684fd28}">
@@ -697,6 +681,18 @@ IF TorqueHandler_ThrowError_Inst THEN
 	_StTorqueHandler.ThrowFakeError();
 	TorqueHandler_ThrowError_Inst := FALSE;
 END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Testing_HealthCheck" Id="{b18982a6-f4f6-0489-1699-86afdd86d70e}">
+      <Declaration><![CDATA[METHOD PRIVATE Testing_HealthCheck
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ThrottleControllerGlobals._Assert.IsTrue(_StEnableHandler.IsInValidState());
+ThrottleControllerGlobals._Assert.IsTrue(_StTravelCommander.IsInValidState());
+ThrottleControllerGlobals._Assert.IsTrue(_StCounterHandler.IsInValidState());
+ThrottleControllerGlobals._Assert.IsTrue(_StErrorHandler.IsInValidState());
+ThrottleControllerGlobals._Assert.IsTrue(_StTorqueHandler.IsInValidState());
+]]></ST>
       </Implementation>
     </Method>
     <Method Name="Testing_ManualOperation" Id="{2b825a58-f0ea-06ea-3a2e-209e926fe3d3}">

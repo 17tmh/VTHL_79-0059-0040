@@ -9,13 +9,31 @@ VAR
     _SupportPoint2_x : LREAL;
     _SupportPoint2_y : LREAL;	
 
-    _Slope : LREAL := 1.0;
-    _YIntercept : LREAL := 0.0;
+    _Slope : LREAL;
+    _YIntercept : LREAL;
 END_VAR
-]]></Declaration>
+
+VAR CONSTANT
+	_SupportPoint1_x_default : LREAL := 0.0;
+    _SupportPoint1_y_default : LREAL := 0.0;
+    _SupportPoint2_x_default : LREAL := 1.0;
+    _SupportPoint2_y_default : LREAL := 1.0;	
+END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
+    <Method Name="Reset" Id="{2e2f4ec2-4547-0f6e-1ecf-dbcbdc21c45b}">
+      <Declaration><![CDATA[METHOD Reset : BOOL
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[Update(
+	SupportPoint1_x := _SupportPoint1_x_default,
+	SupportPoint1_y := _SupportPoint1_y_default,
+	SupportPoint2_x := _SupportPoint2_x_default,
+	SupportPoint2_y := _SupportPoint2_y_default);
+	]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="Update" Id="{d83a4db2-aa95-0983-0de5-f57b026823e0}">
       <Declaration><![CDATA[METHOD PUBLIC Update
 

@@ -3,7 +3,7 @@
   <POU Name="ThrottleControllerParameterHandler" Id="{a8e64b1a-e5f3-0762-121b-8be8d7655d3e}" SpecialFunc="None">
     <Declaration><![CDATA[FUNCTION_BLOCK ThrottleControllerParameterHandler
 
-VAR_OUTPUT // Open for change
+VAR_OUTPUT // Open to changes during engineering
 	StepperTerminal_InvertMotorPolarity : CoeParameterBool := (Index := 16#8012, SubIndex := 16#09, Value := FALSE);
 
 	StepperTerminal_MaximalCurrent_mA : CoeParameterUint := (Index := 16#8010, SubIndex := 16#01, Value := 2800);
@@ -19,8 +19,6 @@ VAR_OUTPUT // Open for change
 	StepperTerminal_SpeedControllerKi : CoeParameterUint := (Index := 16#8013, SubIndex := 16#02, Value := 0);
 	StepperTerminal_SpeedControllerKa : CoeParameterUint := (Index := 16#8013, SubIndex := 16#07, Value := 0);
 	StepperTerminal_SpeedControllerKd : CoeParameterUint := (Index := 16#8013, SubIndex := 16#08, Value := 0);
-
-	StepperTerminal_TargetWindow_Microsteps : CoeParameterUint := (Index := 16#8020, SubIndex := 16#0B, Value := 10);
   
 	// [Acceleration*] = ms
 	// Meaning: time to reach StepperTerminal_SpeedRange
@@ -37,11 +35,18 @@ VAR_OUTPUT // Open for change
 	CalibrationPhase2MovePositive_Microsteps : UDINT := 100;
 
 	PositioningRange_Microsteps : UDINT := 12800 / 2;
+	
+	CalibrationWaitTime1 : TIME := T#500MS;
+	CalibrationWaitTime2 : TIME := T#1S;
+  
+	ResettingWaitTime1 : TIME := T#1S;
+	ResettingWaitTime2 : TIME := T#500MS;
 END_VAR
 
-VAR_OUTPUT CONSTANT // Unlikely/impossible to be changed
+VAR_OUTPUT CONSTANT // It is not intended (or reasonably possible) to change these parameters
 	StepperTerminal_MotorFullsteps : CoeParameterUint := (Index := 16#8010, SubIndex := 16#06, Value := 200);
-	StepperTerminal_SpeedRange : CoeParameterByte := (Index := 16#8012, SubIndex := 16#05, Value := SpeedRange_2000FullstepsPerSecond);
+	StepperTerminal_SpeedRange : CoeParameterByte := (Index := 16#8012, SubIndex := 16#05, Value := ThrottleControllerGlobals.SpeedRange_2000FullstepsPerSecond);
+	StepperTerminal_TargetWindow_Microsteps : CoeParameterUint := (Index := 16#8020, SubIndex := 16#0B, Value := 10);
 	
 	StepperTerminal_MicrostepsPerFullstep : UINT := 64;
 	
@@ -54,41 +59,25 @@ VAR_OUTPUT CONSTANT // Unlikely/impossible to be changed
 	// [ThrotlePositionMin..ThrotlePositionMax]  <->  [Calibration_SetCounter_Microsteps..(Calibration_SetCounter_Microsteps + PositioningRange_Microsteps)]
 	ThrotlePositionMin : UDINT := 0; 
 	ThrotlePositionMax : UDINT := 10000;
-  
-	CalibrationWaitTime1 : TIME := T#500MS;
-	CalibrationWaitTime2 : TIME := T#1S;
-  
-	ResettingWaitTime1 : TIME := T#1S;
-	ResettingWaitTime2 : TIME := T#500MS;
-END_VAR
-
-VAR CONSTANT
-	SpeedRange_1000FullstepsPerSecond : BYTE := 0;
-	SpeedRange_2000FullstepsPerSecond : BYTE := 1;
-	SpeedRange_4000FullstepsPerSecond : BYTE := 2;
-END_VAR
-
-VAR_OUTPUT CONSTANT
-	ErrorId_ThrottleController_Offset : UDINT := 16#00000000;
+	
 	ErrorId_ThrottleController_BitShiftLeft : BYTE := 8;
-
+	ErrorId_ThrottleController_Offset : UDINT := 16#00000000;
+	
+	ErrorId_StepperTerminal_BitShiftLeft : BYTE := 0;
 	ErrorId_StErrorHandler_Offset  : UDINT := 16#00000010;
 	ErrorId_StEnableHandler_Offset : UDINT := 16#00000020;
 	ErrorId_StTravelCommande_Offset: UDINT := 16#00000030;
 	ErrorId_StCounterHandler_Offset: UDINT := 16#00000040;
 	ErrorId_StTorqueHandler_Offset : UDINT := 16#00000050;
 	ErrorId_StCoeAccessor_Offset   : UDINT := 16#00000060;
-	ErrorId_StepperTerminal_BitShiftLeft : BYTE := 0;	
 END_VAR
 
 VAR
 	_WriteCoeParametersManager : MultiStateManager;
 	_WriteCoeParametersDone : BOOL;
-END_VAR
 
-VAR
-	_ThrottlePositionFromCounterTransformer : LinearEquation;
-	_CounterFromThrottlePositionTransformer : LinearEquation;
+	_TransformerFromCounterToThrottlePosition : LinearEquation;
+	_TransformerThrottlePositionToCounter : LinearEquation;
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
@@ -118,20 +107,20 @@ VAR_INPUT
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[CounterFromThrottlePosition := LREAL_TO_UDINT(_CounterFromThrottlePositionTransformer.y(UDINT_TO_LREAL(ThrottlePosition)));]]></ST>
+        <ST><![CDATA[CounterFromThrottlePosition := LREAL_TO_UDINT(_TransformerThrottlePositionToCounter.y(UDINT_TO_LREAL(ThrottlePosition)));]]></ST>
       </Implementation>
     </Method>
     <Method Name="InitTransformers" Id="{ecd7bbc6-2014-0896-35f9-b04a1c63e355}">
       <Declaration><![CDATA[METHOD InitTransformers : BOOL
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[_ThrottlePositionFromCounterTransformer.Update(
+        <ST><![CDATA[_TransformerFromCounterToThrottlePosition.Update(
 	SupportPoint1_x := UDINT_TO_LREAL(Calibration_SetCounter_Microsteps),
 	SupportPoint1_y := UDINT_TO_LREAL(ThrotlePositionMin),
 	SupportPoint2_x := UDINT_TO_LREAL(Calibration_SetCounter_Microsteps + PositioningRange_Microsteps),
 	SupportPoint2_y := UDINT_TO_LREAL(ThrotlePositionMax));
 	
-_CounterFromThrottlePositionTransformer.Update(
+_TransformerThrottlePositionToCounter.Update(
 	SupportPoint1_x := UDINT_TO_LREAL(ThrotlePositionMin),
 	SupportPoint1_y := UDINT_TO_LREAL(Calibration_SetCounter_Microsteps),
 	SupportPoint2_x := UDINT_TO_LREAL(ThrotlePositionMax),
@@ -154,7 +143,7 @@ VAR_INPUT
 END_VAR
 ]]></Declaration>
       <Implementation>
-        <ST><![CDATA[ThrottlePositionFromCounter := LREAL_TO_UDINT(_ThrottlePositionFromCounterTransformer.y(UDINT_TO_LREAL(Counter)));]]></ST>
+        <ST><![CDATA[ThrottlePositionFromCounter := LREAL_TO_UDINT(_TransformerFromCounterToThrottlePosition.y(UDINT_TO_LREAL(Counter)));]]></ST>
       </Implementation>
     </Method>
     <Method Name="WriteCoeParameters" Id="{f49c4866-8280-0918-1a21-8041de12a23d}">

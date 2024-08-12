@@ -60,7 +60,6 @@ END_VAR
 	_EncoderController.Inject(EncoderTerminal := _EncoderTerminal_EL5101);
 	
 	_ThrottleController.StepperTerminalEthercatMasterNetId := _StepperTerminalEthercatMasterNetId;
-	_ThrottleController.WriteCoeParametersDuringInitialization := _WriteCoeParametersDuringInitialization;
 	CASE _TerminalSelector OF
 		EL7031_0030:
 			_ThrottleController.StepperTerminal := _StepperTerminal_EL7031_0030;
@@ -80,12 +79,13 @@ IF _TargetGenerator1Run THEN
 	_ThrottlePositionTarget := _TargetGenerator1.Target;
 END_IF
 
-_ThrottleController(ThrottlePositionTarget := _ThrottlePositionTarget,
+_ThrottleController(WriteCoeParametersDuringInitialization := _WriteCoeParametersDuringInitialization,
 					Init := _Init,
 					Calibrate := _Calibrate,
 					Run := _Run,
 					Reset := _Reset,
-					ResetHard := _ResetHard);
+					ResetHard := _ResetHard,
+					ThrottlePositionTarget := _ThrottlePositionTarget);
 
 _EncoderController(ResetEncoder := _ResetEncoder,
 				   StepperTerminalCounterValue := _ThrottleController.StepperTerminalData.Input_CounterValue);

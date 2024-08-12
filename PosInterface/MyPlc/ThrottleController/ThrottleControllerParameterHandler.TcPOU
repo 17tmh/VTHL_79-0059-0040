@@ -24,12 +24,15 @@ VAR_OUTPUT // Open to changes during engineering
   
 	// [Acceleration*] = ms
 	// Meaning: time to reach StepperTerminal_SpeedRange
+	// (see documentation of Coe object 8020:03)
 	AccelerationCalibrating : UINT := 200; 
 	AccelerationPositioning : UINT := 40;
 
-	// [Velocity*] = 1. Meaning via linear mapping between:
+	// [Velocity*] = 1
+	// Meaning via linear mapping between:
 	// Velocity range  <->  stepper motor speed range 
 	// [0 .. 10000]    <->  [0 .. StepperTerminal_SpeedRange]
+	// (see documentation of Coe object 8020:01)
 	VelocityCalibrating : INT := 500; 
 	VelocityPositioning : INT := 2500;
 
@@ -55,11 +58,12 @@ VAR_OUTPUT CONSTANT // It is not intended (or reasonably possible) to change the
 	
 	Calibration_SetCounter_Microsteps : UDINT := 30000;
 	
-	// [ThrotlePosition] = 1. Meaning via linear mapping between:
+	// [ThrotlePosition] = 1
+	// Meaning via linear mapping between:
 	// ThrottlePosition range                    <->  stepper counter range
 	// [ThrotlePositionMin..ThrotlePositionMax]  <->  [Calibration_SetCounter_Microsteps..(Calibration_SetCounter_Microsteps + PositioningRange_Microsteps)]
-	ThrotlePositionMin : UDINT := 0; 
-	ThrotlePositionMax : UDINT := 10000;
+	ThrottlePositionMin : UDINT := 0; 
+	ThrottlePositionMax : UDINT := 10000;
 	
 	ErrorId_ThrottleController_BitShiftLeft : BYTE := 8;
 	ErrorId_ThrottleController_Offset : UDINT := 16#00000000;
@@ -117,14 +121,14 @@ END_VAR
       <Implementation>
         <ST><![CDATA[_TransformerFromCounterToThrottlePosition.Update(
 	SupportPoint1_x := UDINT_TO_LREAL(Calibration_SetCounter_Microsteps),
-	SupportPoint1_y := UDINT_TO_LREAL(ThrotlePositionMin),
+	SupportPoint1_y := UDINT_TO_LREAL(ThrottlePositionMin),
 	SupportPoint2_x := UDINT_TO_LREAL(Calibration_SetCounter_Microsteps + PositioningRange_Microsteps),
-	SupportPoint2_y := UDINT_TO_LREAL(ThrotlePositionMax));
+	SupportPoint2_y := UDINT_TO_LREAL(ThrottlePositionMax));
 	
 _TransformerFromThrottlePositionToCounter.Update(
-	SupportPoint1_x := UDINT_TO_LREAL(ThrotlePositionMin),
+	SupportPoint1_x := UDINT_TO_LREAL(ThrottlePositionMin),
 	SupportPoint1_y := UDINT_TO_LREAL(Calibration_SetCounter_Microsteps),
-	SupportPoint2_x := UDINT_TO_LREAL(ThrotlePositionMax),
+	SupportPoint2_x := UDINT_TO_LREAL(ThrottlePositionMax),
 	SupportPoint2_y := UDINT_TO_LREAL(Calibration_SetCounter_Microsteps + PositioningRange_Microsteps));
 	]]></ST>
       </Implementation>

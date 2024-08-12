@@ -563,8 +563,8 @@ _ParameterHandler.InitTransformers();
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
           <ST><![CDATA[IsValidThrottlePositionTarget :=
-(ThrottlePositionTarget >= _ParameterHandler.ThrotlePositionMin) AND
-(ThrottlePositionTarget <= _ParameterHandler.ThrotlePositionMax);]]></ST>
+(ThrottlePositionTarget >= _ParameterHandler.ThrottlePositionMin) AND
+(ThrottlePositionTarget <= _ParameterHandler.ThrottlePositionMax);]]></ST>
         </Implementation>
       </Get>
     </Property>

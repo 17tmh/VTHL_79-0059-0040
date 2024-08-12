@@ -51,10 +51,10 @@
     <Compile Include="Globals.TcGVL">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ThrottleController\Adapters\EL7031_0030_PositioningInterfaceWithInfoData_1.TcPOU">
+    <Compile Include="ThrottleController\Adapters\EL7031_0030_PositioningInterfaceWithInfoData.TcPOU">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="ThrottleController\Adapters\EL7041_PositioningInterfaceWithInfoData_1.TcPOU">
+    <Compile Include="ThrottleController\Adapters\EL7041_PositioningInterfaceWithInfoData.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ThrottleController\StepperTerminal\StepperTerminalFullData.TcDUT">
@@ -67,12 +67,6 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ThrottleController\ThrottleControllerState.TcDUT">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="ThrottleController\StepperTerminal\EL7031_0030_PositioningInterfaceWithInfoData.TcPOU">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="ThrottleController\StepperTerminal\EL7041_PositioningInterfaceWithInfoData.TcPOU">
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ThrottleController\StepperTerminal\EL70x1_PositioningInterfaceStartType.TcDUT">

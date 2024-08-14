@@ -13,8 +13,8 @@ Features:
 - Ability to calibrate the motor against a mechanical stop
 
 ThrottleController is provided as part of a sample project for Beckhoff Twincat 3 (Build 4024.55). In this project, it is possible to choose between the following two Beckhoff stepper motor terminals:
-- EL7031-0030
-- EL7041
+- [EL7031-0030](https://www.beckhoff.com/en-en/products/i-o/ethercat-terminals/el-elm7xxx-compact-drive-technology/el7031-0030.html)
+- [EL7041](https://www.beckhoff.com/de-de/produkte/i-o/ethercat-klemmen/el-elm7xxx-kompakte-antriebstechnik/el7041.html)
 
 ## Interface and operation
 

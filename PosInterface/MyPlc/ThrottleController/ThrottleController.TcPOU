@@ -61,6 +61,8 @@ VAR
 	_InitializingManager : MultiStateManager;
 	_CalibratingManager : MultiStateManager;
 	_ResettingManager : MultiStateManager;
+
+	_CalibrationSetCounterValue : UDINT;
 END_VAR
 
 VAR CONSTANT
@@ -114,27 +116,31 @@ CASE State OF
 				END_IF
 			
 			_CalibratingManager.State03:
-				_StCounterHandler.SetCounter(_ParameterHandler.Calibration_SetCounter_Microsteps);
+				_CalibrationSetCounterValue := 0; // todo
+				_CalibratingManager.Next();
+				
+			_CalibratingManager.State04:
+				_StCounterHandler.SetCounter(_CalibrationSetCounterValue);
 				IF _StCounterHandler.CanAcknowledge THEN
 					_StCounterHandler.Acknowledge();
 					_CalibratingManager.Next();
 				END_IF
 			
-			_CalibratingManager.State04:
+			_CalibratingManager.State05:
 				_StTorqueHandler.Reduce();
 				IF _StTorqueHandler.CanAcknowledge THEN
 					_StTorqueHandler.Acknowledge();
 					_CalibratingManager.Next();
 				END_IF
 			
-			_CalibratingManager.State05:
+			_CalibratingManager.State06:
 				_CalibratingManager.Wait1();
 			
-			_CalibratingManager.State06:
+			_CalibratingManager.State07:
 				_StTravelCommander.StartPositioning();
 				_CalibratingManager.Next();
 				
-			_CalibratingManager.State07:
+			_CalibratingManager.State08:
 				_StTravelCommander.StartPositioning();
 				_StTravelCommander.RunPositioning(
 					_ParameterHandler.CalibrationPhase1GoToCounterValue,
@@ -144,24 +150,24 @@ CASE State OF
 					_CalibratingManager.Next();
 				END_IF
 			
-			_CalibratingManager.State08:
+			_CalibratingManager.State09:
 				_CalibratingManager.Wait2();
 			
-			_CalibratingManager.State09:
+			_CalibratingManager.State10:
 				_StCounterHandler.VerifyCounterValue(_ParameterHandler.CalibrationPhase1GoToCounterValue);
 				_CalibratingManager.Next();
 			
-			_CalibratingManager.State10:
+			_CalibratingManager.State11:
 				_StTorqueHandler.UseDefault();
 				IF _StTorqueHandler.CanAcknowledge THEN
 					_StTorqueHandler.Acknowledge();
 					_CalibratingManager.Next();
 				END_IF
 			
-			_CalibratingManager.State11:
+			_CalibratingManager.State12:
 				_CalibratingManager.Wait1();
 			
-			_CalibratingManager.State12:
+			_CalibratingManager.State13:
 				_StTravelCommander.RunPositioning(
 					_ParameterHandler.CalibrationPhase2GoToCounterValue,
 					_ParameterHandler.VelocityCalibrating,
@@ -170,17 +176,21 @@ CASE State OF
 					_CalibratingManager.Next();
 				END_IF
 			
-			_CalibratingManager.State13:
+			_CalibratingManager.State14:
 				_CalibratingManager.Wait2();
 			
-			_CalibratingManager.State14:
-				_StCounterHandler.SetCounter(_ParameterHandler.Calibration_SetCounter_Microsteps);
+			_CalibratingManager.State15:
+				_CalibrationSetCounterValue := 0; // todo
+				_CalibratingManager.Next();
+				
+			_CalibratingManager.State16:
+				_StCounterHandler.SetCounter(_CalibrationSetCounterValue);
 				IF _StCounterHandler.CanAcknowledge THEN
 					_StCounterHandler.Acknowledge();
 					_CalibratingManager.Next();
 				END_IF
 			
-			_CalibratingManager.State15:
+			_CalibratingManager.State17:
 				_StTravelCommander.StopPositioning();
 				State := ThrottleControllerState.Ready;
 		END_CASE

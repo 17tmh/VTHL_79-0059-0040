@@ -62,7 +62,8 @@ VAR
 	_CalibratingManager : MultiStateManager;
 	_ResettingManager : MultiStateManager;
 
-	_CalibrationSetCounterValue : UDINT;
+	_CalibrationSetCounterValuePrePhase1 : UDINT;
+	_CalibrationSetCounterValuePostPhase2 : UDINT;
 END_VAR
 
 VAR CONSTANT
@@ -116,12 +117,11 @@ CASE State OF
 				END_IF
 			
 			_CalibratingManager.State03:
-				ThrottleControllerGlobals._Assert.AreEqualUdint(0,GetPhasePosition(_ParameterHandler.Calibration_CounterValueBaseWithPhaseZero));
-				_CalibrationSetCounterValue := _ParameterHandler.Calibration_CounterValueBaseWithPhaseZero + GetPhasePosition(StepperTerminal.CounterValue);
+				_CalibrationSetCounterValuePrePhase1 := _ParameterHandler.Calibration_CounterValueBaseWithPhaseZero + StepperCurrentPhase;
 				_CalibratingManager.Next();
 				
 			_CalibratingManager.State04:
-				_StCounterHandler.SetCounter(_CalibrationSetCounterValue);
+				_StCounterHandler.SetCounter(_CalibrationSetCounterValuePrePhase1);
 				IF _StCounterHandler.CanAcknowledge THEN
 					_StCounterHandler.Acknowledge();
 					_CalibratingManager.Next();
@@ -184,11 +184,11 @@ CASE State OF
 				_CalibratingManager.Next();
 				
 			_CalibratingManager.State16:
-				_CalibrationSetCounterValue := _ParameterHandler.Calibration_CounterValueBaseWithPhaseZero + GetPhasePosition(StepperTerminal.CounterValue);
+				_CalibrationSetCounterValuePostPhase2 := _ParameterHandler.Calibration_CounterValueBaseWithPhaseZero + StepperCurrentPhase;
 				_CalibratingManager.Next();
 				
 			_CalibratingManager.State17:
-				_StCounterHandler.SetCounter(_CalibrationSetCounterValue);
+				_StCounterHandler.SetCounter(_CalibrationSetCounterValuePostPhase2);
 				IF _StCounterHandler.CanAcknowledge THEN
 					_StCounterHandler.Acknowledge();
 					_CalibratingManager.Next();
@@ -512,16 +512,6 @@ InitWithParameters();
 State := ThrottleControllerState.Idle;]]></ST>
       </Implementation>
     </Method>
-    <Method Name="GetPhasePosition" Id="{bfb628ad-e767-082a-0171-31b4fd523f47}">
-      <Declaration><![CDATA[METHOD PRIVATE GetPhasePosition : UDINT
-VAR_INPUT
-	Counter : UDINT;
-END_VAR
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[GetPhasePosition := Counter MOD _ParameterHandler.StepperTerminal_MicrostepsPerPolepair;]]></ST>
-      </Implementation>
-    </Method>
     <Method Name="InitErrorHelper" Id="{5774be39-c2e4-00f0-30af-f2aab684fd28}">
       <Declaration><![CDATA[METHOD PRIVATE InitErrorHelper
 ]]></Declaration>
@@ -680,6 +670,25 @@ ELSIF _ResetHardInput.IsFalse THEN
 	END_IF
 END_IF
 ]]></ST>
+      </Implementation>
+    </Method>
+    <Property Name="StepperCurrentPhase" Id="{88ad176a-8866-0ed5-2ac6-266ac0ec6943}">
+      <Declaration><![CDATA[PROPERTY StepperCurrentPhase : UDINT]]></Declaration>
+      <Get Name="Get" Id="{c71166bd-0531-0556-2067-5ba7ee84e197}">
+        <Declaration><![CDATA[]]></Declaration>
+        <Implementation>
+          <ST><![CDATA[StepperCurrentPhase := StepperCurrentPhaseFromCounter(StepperTerminal.CounterValue);]]></ST>
+        </Implementation>
+      </Get>
+    </Property>
+    <Method Name="StepperCurrentPhaseFromCounter" Id="{bfb628ad-e767-082a-0171-31b4fd523f47}">
+      <Declaration><![CDATA[METHOD PRIVATE StepperCurrentPhaseFromCounter : UDINT
+VAR_INPUT
+	Counter : UDINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[StepperCurrentPhaseFromCounter := Counter MOD _ParameterHandler.StepperTerminal_MicrostepsPerPolepair;]]></ST>
       </Implementation>
     </Method>
     <Method Name="Testing_Errors" Id="{f6b571e7-17f5-0b8e-2054-828a4e3d6533}">
@@ -853,6 +862,13 @@ ELSIF Run_Inst THEN
 END_IF
 
 ]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="Testing_Parameters" Id="{73c15a66-9728-0b5e-0757-02254314db08}">
+      <Declaration><![CDATA[METHOD Testing_Parameters]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ThrottleControllerGlobals._Assert.IsTrue(0 = StepperCurrentPhaseFromCounter(_ParameterHandler.Calibration_CounterValueBaseWithPhaseZero));
+ThrottleControllerGlobals._Assert.IsTrue(0 = StepperCurrentPhaseFromCounter(_ParameterHandler.CalibrationPhase1MoveNegativeNoPhaseShift_Microsteps));]]></ST>
       </Implementation>
     </Method>
     <Method Name="UpdateInput" Id="{b4aeeae4-19de-0577-2b10-543008e97e9f}">

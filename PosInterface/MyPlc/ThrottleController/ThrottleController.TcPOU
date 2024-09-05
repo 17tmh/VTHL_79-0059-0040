@@ -142,7 +142,6 @@ CASE State OF
 				_CalibratingManager.Next();
 				
 			_CalibratingManager.State08:
-				_StTravelCommander.StartPositioning();
 				_StTravelCommander.RunPositioning(
 					_ParameterHandler.CalibrationPhase1TargetCounterValue,
 					_ParameterHandler.VelocityCalibrating,

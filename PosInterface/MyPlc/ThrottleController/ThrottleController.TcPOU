@@ -98,32 +98,38 @@ CASE State OF
 		END_IF
 	
 		CASE _CalibratingManager.State OF
+			
 			_CalibratingManager.State01_ResetValue:
 				_StEnableHandler.Enable();
 				IF _StEnableHandler.CanAcknowledge THEN
 					_StEnableHandler.Acknowledge();
 					_CalibratingManager.Next();
 				END_IF
+			
 			_CalibratingManager.State02: 
 				_StTravelCommander.SetCalibrated();
 				IF _StTravelCommander.CanAcknowledge THEN
 					_StTravelCommander.Acknowledge();
 					_CalibratingManager.Next();
 				END_IF
+			
 			_CalibratingManager.State03:
 				_StCounterHandler.SetCounter(_ParameterHandler.Calibration_SetCounter_Microsteps);
 				IF _StCounterHandler.CanAcknowledge THEN
 					_StCounterHandler.Acknowledge();
 					_CalibratingManager.Next();
 				END_IF
+			
 			_CalibratingManager.State04:
 				_StTorqueHandler.Reduce();
 				IF _StTorqueHandler.CanAcknowledge THEN
 					_StTorqueHandler.Acknowledge();
 					_CalibratingManager.Next();
 				END_IF
+			
 			_CalibratingManager.State05:
 				_CalibratingManager.Wait1();
+			
 			_CalibratingManager.State06:
 				_StTravelCommander.StartPositioning();
 				_StTravelCommander.RunPositioning(
@@ -133,19 +139,24 @@ CASE State OF
 				IF NOT _StTravelCommander.PositioningIsActive THEN
 					_CalibratingManager.Next();
 				END_IF
+			
 			_CalibratingManager.State07:
 				_CalibratingManager.Wait2();
+			
 			_CalibratingManager.State08:
 				_StCounterHandler.VerifyCounterValue(_ParameterHandler.CalibrationPhase1Position);
 				_CalibratingManager.Next();
+			
 			_CalibratingManager.State09:
 				_StTorqueHandler.UseDefault();
 				IF _StTorqueHandler.CanAcknowledge THEN
 					_StTorqueHandler.Acknowledge();
 					_CalibratingManager.Next();
 				END_IF
+			
 			_CalibratingManager.State10:
 				_CalibratingManager.Wait1();
+			
 			_CalibratingManager.State11:
 				_StTravelCommander.RunPositioning(
 					_ParameterHandler.CalibrationPhase2Position,
@@ -154,17 +165,19 @@ CASE State OF
 				IF NOT _StTravelCommander.PositioningIsActive THEN
 					_CalibratingManager.Next();
 				END_IF
+			
 			_CalibratingManager.State12:
 				_CalibratingManager.Wait2();
+			
 			_CalibratingManager.State13:
 				_StCounterHandler.SetCounter(_ParameterHandler.Calibration_SetCounter_Microsteps);
 				IF _StCounterHandler.CanAcknowledge THEN
 					_StCounterHandler.Acknowledge();
 					_CalibratingManager.Next();
 				END_IF
+			
 			_CalibratingManager.State14:
 				_StTravelCommander.StopPositioning();
-
 				State := ThrottleControllerState.Ready;
 		END_CASE
 END_CASE

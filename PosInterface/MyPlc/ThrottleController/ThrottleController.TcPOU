@@ -143,7 +143,7 @@ CASE State OF
 			_CalibratingManager.State08:
 				_StTravelCommander.StartPositioning();
 				_StTravelCommander.RunPositioning(
-					_ParameterHandler.CalibrationPhase1GoToCounterValue,
+					_ParameterHandler.CalibrationPhase1TargetCounterValue,
 					_ParameterHandler.VelocityCalibrating,
 					_ParameterHandler.AccelerationCalibrating);
 				IF NOT _StTravelCommander.PositioningIsActive THEN
@@ -154,7 +154,7 @@ CASE State OF
 				_CalibratingManager.Wait2();
 			
 			_CalibratingManager.State10:
-				_StCounterHandler.VerifyCounterValue(_ParameterHandler.CalibrationPhase1GoToCounterValue);
+				_StCounterHandler.VerifyCounterValue(_ParameterHandler.CalibrationPhase1TargetCounterValue);
 				_CalibratingManager.Next();
 			
 			_CalibratingManager.State11:
@@ -169,7 +169,7 @@ CASE State OF
 			
 			_CalibratingManager.State13:
 				_StTravelCommander.RunPositioning(
-					_ParameterHandler.CalibrationPhase2GoToCounterValue,
+					_ParameterHandler.CalibrationPhase2TargetCounterValue,
 					_ParameterHandler.VelocityCalibrating,
 					_ParameterHandler.AccelerationCalibrating);
 				IF NOT _StTravelCommander.PositioningIsActive THEN

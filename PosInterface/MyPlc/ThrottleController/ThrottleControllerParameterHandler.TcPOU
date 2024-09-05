@@ -91,21 +91,21 @@ END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
     </Implementation>
-    <Property Name="CalibrationPhase1GoToCounterValue" Id="{153cea2e-b2ab-0e3f-2986-6739d1ed4f31}">
-      <Declaration><![CDATA[PROPERTY CalibrationPhase1GoToCounterValue : UDINT]]></Declaration>
+    <Property Name="CalibrationPhase1TargetCounterValue" Id="{153cea2e-b2ab-0e3f-2986-6739d1ed4f31}">
+      <Declaration><![CDATA[PROPERTY CalibrationPhase1TargetCounterValue : UDINT]]></Declaration>
       <Get Name="Get" Id="{2f061a1e-1bdb-07d4-2c8e-b9b81849241e}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[CalibrationPhase1GoToCounterValue := Calibration_SetCounter_Microsteps - CalibrationPhase1MoveNegative_Microsteps;]]></ST>
+          <ST><![CDATA[CalibrationPhase1TargetCounterValue := Calibration_SetCounter_Microsteps - CalibrationPhase1MoveNegative_Microsteps;]]></ST>
         </Implementation>
       </Get>
     </Property>
-    <Property Name="CalibrationPhase2GoToCounterValue" Id="{822a9e53-7ae7-09bf-063c-eda683fa147a}">
-      <Declaration><![CDATA[PROPERTY CalibrationPhase2GoToCounterValue : UDINT]]></Declaration>
+    <Property Name="CalibrationPhase2TargetCounterValue" Id="{822a9e53-7ae7-09bf-063c-eda683fa147a}">
+      <Declaration><![CDATA[PROPERTY CalibrationPhase2TargetCounterValue : UDINT]]></Declaration>
       <Get Name="Get" Id="{f733ff28-81b4-038c-1d61-6ef0c675a7f5}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[CalibrationPhase2GoToCounterValue := CalibrationPhase1GoToCounterValue + CalibrationPhase2MovePositive_Microsteps;]]></ST>
+          <ST><![CDATA[CalibrationPhase2TargetCounterValue := CalibrationPhase1TargetCounterValue + CalibrationPhase2MovePositive_Microsteps;]]></ST>
         </Implementation>
       </Get>
     </Property>

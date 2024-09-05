@@ -137,11 +137,6 @@ CASE State OF
 				_CalibratingManager.Wait2();
 			_CalibratingManager.State08:
 				_StCounterHandler.VerifyCounterValue(_ParameterHandler.CalibrationPhase1Position);
-				
-				IF _StCounterHandler.HasError THEN
-					NoOp();
-				END_IF
-				
 				_CalibratingManager.Next();
 			_CalibratingManager.State09:
 				_StTorqueHandler.UseDefault();

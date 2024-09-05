@@ -116,7 +116,8 @@ CASE State OF
 				END_IF
 			
 			_CalibratingManager.State03:
-				_CalibrationSetCounterValue := 0; // todo
+				ThrottleControllerGlobals._Assert.AreEqualUdint(0,GetPhasePosition(_ParameterHandler.Calibration_CounterValueBaseWithPhaseZero));
+				_CalibrationSetCounterValue := _ParameterHandler.Calibration_CounterValueBaseWithPhaseZero + GetPhasePosition(StepperTerminal.CounterValue);
 				_CalibratingManager.Next();
 				
 			_CalibratingManager.State04:
@@ -184,7 +185,7 @@ CASE State OF
 				_CalibratingManager.Next();
 				
 			_CalibratingManager.State16:
-				_CalibrationSetCounterValue := 0; // todo
+				_CalibrationSetCounterValue := _ParameterHandler.Calibration_CounterValueBaseWithPhaseZero + GetPhasePosition(StepperTerminal.CounterValue);
 				_CalibratingManager.Next();
 				
 			_CalibratingManager.State17:

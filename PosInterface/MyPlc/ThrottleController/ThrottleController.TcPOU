@@ -498,6 +498,16 @@ InitWithParameters();
 State := ThrottleControllerState.Idle;]]></ST>
       </Implementation>
     </Method>
+    <Method Name="GetPhasePosition" Id="{bfb628ad-e767-082a-0171-31b4fd523f47}">
+      <Declaration><![CDATA[METHOD GetPhasePosition : UDINT
+VAR_INPUT
+	Counter : UDINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[GetPhasePosition := Counter MOD _ParameterHandler.StepperTerminal_MicrostepsPerPolepair;]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="InitErrorHelper" Id="{5774be39-c2e4-00f0-30af-f2aab684fd28}">
       <Declaration><![CDATA[METHOD PRIVATE InitErrorHelper
 ]]></Declaration>

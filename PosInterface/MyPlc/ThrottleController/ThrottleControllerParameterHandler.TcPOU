@@ -96,7 +96,7 @@ END_VAR]]></Declaration>
       <Get Name="Get" Id="{2f061a1e-1bdb-07d4-2c8e-b9b81849241e}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[CalibrationPhase1TargetCounterValue := Calibration_SetCounter_Microsteps - CalibrationPhase1MoveNegative_Microsteps;]]></ST>
+          <ST><![CDATA[CalibrationPhase1TargetCounterValue := Calibration_CounterValueBaseWithPhaseZero - CalibrationPhase1MoveNegativeNoPhaseShift_Microsteps;]]></ST>
         </Implementation>
       </Get>
     </Property>

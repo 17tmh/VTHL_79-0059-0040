@@ -509,7 +509,7 @@ State := ThrottleControllerState.Idle;]]></ST>
       </Implementation>
     </Method>
     <Method Name="GetPhasePosition" Id="{bfb628ad-e767-082a-0171-31b4fd523f47}">
-      <Declaration><![CDATA[METHOD GetPhasePosition : UDINT
+      <Declaration><![CDATA[METHOD PRIVATE GetPhasePosition : UDINT
 VAR_INPUT
 	Counter : UDINT;
 END_VAR

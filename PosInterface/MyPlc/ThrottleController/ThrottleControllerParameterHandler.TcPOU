@@ -53,6 +53,7 @@ VAR_OUTPUT CONSTANT // It is not intended (or reasonably possible) to change the
 	StepperTerminal_SpeedRange : CoeParameterByte := (Index := 16#8012, SubIndex := 16#05, Value := ThrottleControllerGlobals.SpeedRange_2000FullstepsPerSecond);
 	
 	StepperTerminal_MicrostepsPerFullstep : UINT := 64;
+	StepperTerminal_MicrostepsPerPolepair : UINT := 4 * StepperTerminal_MicrostepsPerFullstep;
 	
 	MicrostepsPerRotation : UINT := StepperTerminal_MotorFullsteps.Value * StepperTerminal_MicrostepsPerFullstep;
 	

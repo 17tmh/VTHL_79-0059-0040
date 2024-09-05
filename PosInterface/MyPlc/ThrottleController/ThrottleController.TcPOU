@@ -198,7 +198,8 @@ CASE State OF
 				END_IF
 			
 			_CalibratingManager.State18:
-				_StTravelCommander.StopPositioning();
+				InitTransformers();
+				_StTravelCommander.StopPositioning();			
 				State := ThrottleControllerState.Ready;
 		END_CASE
 END_CASE
@@ -475,7 +476,7 @@ _CollectErrorWasCalled := TRUE;]]></ST>
       </Implementation>
     </Method>
     <Method Name="CounterFromThrottlePosition" Id="{ffaccbb3-b99b-0764-2512-7d8bb4d6dd80}">
-      <Declaration><![CDATA[METHOD CounterFromThrottlePosition : UDINT
+      <Declaration><![CDATA[METHOD PRIVATE CounterFromThrottlePosition : UDINT
 VAR_INPUT
 	ThrottlePosition : UDINT;
 END_VAR
@@ -566,7 +567,7 @@ _StCoeAccessor.Init(TRUE,
       </Implementation>
     </Method>
     <Method Name="InitTransformers" Id="{ecd7bbc6-2014-0896-35f9-b04a1c63e355}">
-      <Declaration><![CDATA[METHOD InitTransformers : BOOL
+      <Declaration><![CDATA[METHOD PRIVATE InitTransformers : BOOL
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_TransformerFromCounterToThrottlePosition.Update(
@@ -594,8 +595,6 @@ _ResettingManager.WaitTime2 := _ParameterHandler.ResettingWaitTime2;
 
 _CalibratingManager.WaitTime1 := _ParameterHandler.CalibrationWaitTime1;
 _CalibratingManager.WaitTime2 := _ParameterHandler.CalibrationWaitTime2;
-
-InitTransformers();
 ]]></ST>
       </Implementation>
     </Method>
@@ -704,7 +703,7 @@ END_IF
       </Implementation>
     </Method>
     <Property Name="StepperCurrentPhase" Id="{88ad176a-8866-0ed5-2ac6-266ac0ec6943}">
-      <Declaration><![CDATA[PROPERTY StepperCurrentPhase : UDINT]]></Declaration>
+      <Declaration><![CDATA[PROPERTY PRIVATE StepperCurrentPhase : UDINT]]></Declaration>
       <Get Name="Get" Id="{c71166bd-0531-0556-2067-5ba7ee84e197}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
@@ -903,7 +902,7 @@ ThrottleControllerGlobals._Assert.IsTrue(0 = StepperCurrentPhaseFromCounter(_Par
       </Implementation>
     </Method>
     <Method Name="ThrottlePositionFromCounter" Id="{3142d615-01fb-042b-08ee-78405e0bb6d6}">
-      <Declaration><![CDATA[METHOD ThrottlePositionFromCounter : UDINT
+      <Declaration><![CDATA[METHOD PRIVATE ThrottlePositionFromCounter : UDINT
 VAR_INPUT
 	Counter : UDINT;
 END_VAR

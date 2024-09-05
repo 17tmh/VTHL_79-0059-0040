@@ -84,9 +84,6 @@ END_VAR
 VAR
 	_WriteCoeParametersManager : MultiStateManager;
 	_WriteCoeParametersDone : BOOL;
-
-	_TransformerFromCounterToThrottlePosition : LinearEquation;
-	_TransformerFromThrottlePositionToCounter : LinearEquation;
 END_VAR]]></Declaration>
     <Implementation>
       <ST><![CDATA[]]></ST>
@@ -109,53 +106,13 @@ END_VAR]]></Declaration>
         </Implementation>
       </Get>
     </Property>
-    <Method Name="CounterFromThrottlePosition" Id="{ffaccbb3-b99b-0764-2512-7d8bb4d6dd80}">
-      <Declaration><![CDATA[METHOD CounterFromThrottlePosition : UDINT
-VAR_INPUT
-	ThrottlePosition : UDINT;
-END_VAR
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[CounterFromThrottlePosition := LREAL_TO_UDINT(_TransformerFromThrottlePositionToCounter.y(UDINT_TO_LREAL(ThrottlePosition)));]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="InitTransformers" Id="{ecd7bbc6-2014-0896-35f9-b04a1c63e355}">
-      <Declaration><![CDATA[METHOD InitTransformers : BOOL
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[_TransformerFromCounterToThrottlePosition.Update(
-	SupportPoint1_x := UDINT_TO_LREAL(Calibration_SetCounter_Microsteps),
-	SupportPoint1_y := UDINT_TO_LREAL(ThrottlePositionMin),
-	SupportPoint2_x := UDINT_TO_LREAL(Calibration_SetCounter_Microsteps + PositioningRange_Microsteps),
-	SupportPoint2_y := UDINT_TO_LREAL(ThrottlePositionMax));
-	
-_TransformerFromThrottlePositionToCounter.Update(
-	SupportPoint1_x := UDINT_TO_LREAL(ThrottlePositionMin),
-	SupportPoint1_y := UDINT_TO_LREAL(Calibration_SetCounter_Microsteps),
-	SupportPoint2_x := UDINT_TO_LREAL(ThrottlePositionMax),
-	SupportPoint2_y := UDINT_TO_LREAL(Calibration_SetCounter_Microsteps + PositioningRange_Microsteps));
-	]]></ST>
-      </Implementation>
-    </Method>
     <Method Name="Reset" Id="{c807cdc0-581e-06e8-3c03-29d8a59756be}">
       <Declaration><![CDATA[METHOD Reset
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_WriteCoeParametersManager.Reset();
 _WriteCoeParametersDone := FALSE;
-
-_TransformerFromCounterToThrottlePosition.Reset();
-_TransformerFromThrottlePositionToCounter.Reset();]]></ST>
-      </Implementation>
-    </Method>
-    <Method Name="ThrottlePositionFromCounter" Id="{3142d615-01fb-042b-08ee-78405e0bb6d6}">
-      <Declaration><![CDATA[METHOD ThrottlePositionFromCounter : UDINT
-VAR_INPUT
-	Counter : UDINT;
-END_VAR
-]]></Declaration>
-      <Implementation>
-        <ST><![CDATA[ThrottlePositionFromCounter := LREAL_TO_UDINT(_TransformerFromCounterToThrottlePosition.y(UDINT_TO_LREAL(Counter)));]]></ST>
+]]></ST>
       </Implementation>
     </Method>
     <Method Name="WriteCoeParameters" Id="{f49c4866-8280-0918-1a21-8041de12a23d}">

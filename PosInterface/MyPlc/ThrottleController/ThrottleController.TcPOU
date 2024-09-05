@@ -64,6 +64,9 @@ VAR
 
 	_CalibrationSetCounterValuePrePhase1 : UDINT;
 	_CalibrationSetCounterValuePostPhase2 : UDINT;
+	
+	_TransformerFromCounterToThrottlePosition : LinearEquation;
+	_TransformerFromThrottlePositionToCounter : LinearEquation;
 END_VAR
 
 VAR CONSTANT
@@ -320,7 +323,7 @@ CASE State OF
 		State := ThrottleControllerState.Positioning;
 		
 	ThrottleControllerState.Positioning:
-		_StTravelCommander.RunPositioning(_ParameterHandler.CounterFromThrottlePosition(ThrottlePositionTarget),
+		_StTravelCommander.RunPositioning(CounterFromThrottlePosition(ThrottlePositionTarget),
 										  _ParameterHandler.VelocityPositioning,
 										  _ParameterHandler.AccelerationPositioning);
 END_CASE
@@ -471,6 +474,16 @@ END_IF
 _CollectErrorWasCalled := TRUE;]]></ST>
       </Implementation>
     </Method>
+    <Method Name="CounterFromThrottlePosition" Id="{ffaccbb3-b99b-0764-2512-7d8bb4d6dd80}">
+      <Declaration><![CDATA[METHOD CounterFromThrottlePosition : UDINT
+VAR_INPUT
+	ThrottlePosition : UDINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[CounterFromThrottlePosition := LREAL_TO_UDINT(_TransformerFromThrottlePositionToCounter.y(UDINT_TO_LREAL(ThrottlePosition)));]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="EnterStateError" Id="{474bafb0-ebed-0ef1-3305-ea2bb4da2f9e}">
       <Declaration><![CDATA[METHOD PRIVATE EnterStateError : BOOL
 
@@ -552,6 +565,24 @@ _StCoeAccessor.Init(TRUE,
 ]]></ST>
       </Implementation>
     </Method>
+    <Method Name="InitTransformers" Id="{ecd7bbc6-2014-0896-35f9-b04a1c63e355}">
+      <Declaration><![CDATA[METHOD InitTransformers : BOOL
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[_TransformerFromCounterToThrottlePosition.Update(
+	SupportPoint1_x := UDINT_TO_LREAL(_ParameterHandler.Calibration_SetCounter_Microsteps),
+	SupportPoint1_y := UDINT_TO_LREAL(_ParameterHandler.ThrottlePositionMin),
+	SupportPoint2_x := UDINT_TO_LREAL(_ParameterHandler.Calibration_SetCounter_Microsteps + _ParameterHandler.PositioningRange_Microsteps),
+	SupportPoint2_y := UDINT_TO_LREAL(_ParameterHandler.ThrottlePositionMax));
+	
+_TransformerFromThrottlePositionToCounter.Update(
+	SupportPoint1_x := UDINT_TO_LREAL(_ParameterHandler.ThrottlePositionMin),
+	SupportPoint1_y := UDINT_TO_LREAL(_ParameterHandler.Calibration_SetCounter_Microsteps),
+	SupportPoint2_x := UDINT_TO_LREAL(_ParameterHandler.ThrottlePositionMax),
+	SupportPoint2_y := UDINT_TO_LREAL(_ParameterHandler.Calibration_SetCounter_Microsteps + _ParameterHandler.PositioningRange_Microsteps));
+	]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="InitWithParameters" Id="{d1e11ba1-b0ad-08a3-3b95-7160ff0276cd}">
       <Declaration><![CDATA[METHOD PRIVATE InitWithParameters
 ]]></Declaration>
@@ -564,7 +595,7 @@ _ResettingManager.WaitTime2 := _ParameterHandler.ResettingWaitTime2;
 _CalibratingManager.WaitTime1 := _ParameterHandler.CalibrationWaitTime1;
 _CalibratingManager.WaitTime2 := _ParameterHandler.CalibrationWaitTime2;
 
-_ParameterHandler.InitTransformers();
+InitTransformers();
 ]]></ST>
       </Implementation>
     </Method>
@@ -871,6 +902,16 @@ END_IF
 ThrottleControllerGlobals._Assert.IsTrue(0 = StepperCurrentPhaseFromCounter(_ParameterHandler.CalibrationPhase1MoveNegativeNoPhaseShift_Microsteps));]]></ST>
       </Implementation>
     </Method>
+    <Method Name="ThrottlePositionFromCounter" Id="{3142d615-01fb-042b-08ee-78405e0bb6d6}">
+      <Declaration><![CDATA[METHOD ThrottlePositionFromCounter : UDINT
+VAR_INPUT
+	Counter : UDINT;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[ThrottlePositionFromCounter := LREAL_TO_UDINT(_TransformerFromCounterToThrottlePosition.y(UDINT_TO_LREAL(Counter)));]]></ST>
+      </Implementation>
+    </Method>
     <Method Name="UpdateInput" Id="{b4aeeae4-19de-0577-2b10-543008e97e9f}">
       <Declaration><![CDATA[METHOD PRIVATE UpdateInput]]></Declaration>
       <Implementation>
@@ -912,7 +953,7 @@ StepperTerminalData.Output_Deceleration := _StepperTerminal.Deceleration;
 
 StateName := TO_STRING(State);
 
-ThrottlePositionActual := _ParameterHandler.ThrottlePositionFromCounter(_StepperTerminal.CounterValue);
+ThrottlePositionActual := ThrottlePositionFromCounter(_StepperTerminal.CounterValue);
 
 Error := _ErrorHelper.Error;
 ErrorId := _ErrorHelper.ManagedErrorId;

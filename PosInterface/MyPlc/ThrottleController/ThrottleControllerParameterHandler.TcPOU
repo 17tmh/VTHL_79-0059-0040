@@ -36,9 +36,7 @@ VAR_OUTPUT // Open to changes during engineering
 	VelocityCalibrating : INT := 1000; 
 	VelocityPositioning : INT := 8000;
 
-	CalibrationPhase1MoveNegative_Microsteps : UDINT := 12800;
 	CalibrationPhase1MoveNegativeNoPhaseShift_Microsteps : UDINT := 50 * StepperTerminal_MicrostepsPerPolepair;
-
 	CalibrationPhase2MovePositive_Microsteps : UDINT := 100;
 	
 	PositioningRange_Microsteps : UDINT := 11377;  // 320 degrees, will probably be changed
@@ -59,8 +57,7 @@ VAR_OUTPUT CONSTANT // It is not intended (or reasonably possible) to change the
 	
 	MicrostepsPerRotation : UINT := StepperTerminal_MotorFullsteps.Value * StepperTerminal_MicrostepsPerFullstep;
 	
-	Calibration_CounterValueBaseWithPhaseZero : UDINT := 117 * StepperTerminal_MicrostepsPerPolepair; // 29952 ~ 30000 wie vorher
-	Calibration_SetCounter_Microsteps : UDINT := 30000;
+	Calibration_CounterValueBaseWithPhaseZero : UDINT := 117 * StepperTerminal_MicrostepsPerPolepair; // TODO: 117 ist blöd, Ändern nach Testen!
 	
 	// [ThrotlePosition] = 1
 	// Meaning via linear mapping between:

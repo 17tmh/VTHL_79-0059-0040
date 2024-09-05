@@ -85,11 +85,15 @@ END_VAR]]></Declaration>
 RunStateMachine();
 
 UpdateOutput();
+
+Testing_Parameters(); // TODO: remove for production
 ]]></ST>
     </Implementation>
     <Method Name="_Calibrate" Id="{b7f91b6d-523e-0fb1-0bb3-383a77c36a45}">
       <Declaration><![CDATA[METHOD PRIVATE _Calibrate
-]]></Declaration>
+VAR_INST
+	PhaseTmp_Inst : UDINT;
+END_VAR]]></Declaration>
       <Implementation>
         <ST><![CDATA[ThrottleControllerGlobals._Assert.IsTrue(CanCalibrate);
 
@@ -120,12 +124,14 @@ CASE State OF
 				END_IF
 			
 			_CalibratingManager.State03:
+				PhaseTmp_Inst := StepperCurrentPhase;
 				_CalibrationSetCounterValuePrePhase1 := _ParameterHandler.Calibration_CounterValueBaseWithPhaseZero + StepperCurrentPhase;
 				_CalibratingManager.Next();
 				
 			_CalibratingManager.State04:
 				_StCounterHandler.SetCounter(_CalibrationSetCounterValuePrePhase1);
 				IF _StCounterHandler.CanAcknowledge THEN
+					ThrottleControllerGlobals._Assert.IsTrue(PhaseTmp_Inst = StepperCurrentPhase);
 					_StCounterHandler.Acknowledge();
 					_CalibratingManager.Next();
 				END_IF
@@ -187,12 +193,14 @@ CASE State OF
 				_CalibratingManager.Next();
 				
 			_CalibratingManager.State16:
+				PhaseTmp_Inst := StepperCurrentPhase;
 				_CalibrationSetCounterValuePostPhase2 := _ParameterHandler.Calibration_CounterValueBaseWithPhaseZero + StepperCurrentPhase;
 				_CalibratingManager.Next();
 				
 			_CalibratingManager.State17:
 				_StCounterHandler.SetCounter(_CalibrationSetCounterValuePostPhase2);
 				IF _StCounterHandler.CanAcknowledge THEN
+					ThrottleControllerGlobals._Assert.IsTrue(PhaseTmp_Inst = StepperCurrentPhase);
 					_StCounterHandler.Acknowledge();
 					_CalibratingManager.Next();
 				END_IF
@@ -518,6 +526,9 @@ _InitializingManager.Reset();
 _CalibratingManager.Reset();
 _ResettingManager.Reset();
 
+_TransformerFromCounterToThrottlePosition.Reset();
+_TransformerFromThrottlePositionToCounter.Reset();
+
 InitStepperTerminalModules();
 InitErrorHelper();
 
@@ -571,16 +582,16 @@ _StCoeAccessor.Init(TRUE,
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_TransformerFromCounterToThrottlePosition.Update(
-	SupportPoint1_x := UDINT_TO_LREAL(_ParameterHandler.Calibration_SetCounter_Microsteps),
+	SupportPoint1_x := UDINT_TO_LREAL(_CalibrationSetCounterValuePostPhase2),
 	SupportPoint1_y := UDINT_TO_LREAL(_ParameterHandler.ThrottlePositionMin),
-	SupportPoint2_x := UDINT_TO_LREAL(_ParameterHandler.Calibration_SetCounter_Microsteps + _ParameterHandler.PositioningRange_Microsteps),
+	SupportPoint2_x := UDINT_TO_LREAL(_CalibrationSetCounterValuePostPhase2 + _ParameterHandler.PositioningRange_Microsteps),
 	SupportPoint2_y := UDINT_TO_LREAL(_ParameterHandler.ThrottlePositionMax));
 	
 _TransformerFromThrottlePositionToCounter.Update(
 	SupportPoint1_x := UDINT_TO_LREAL(_ParameterHandler.ThrottlePositionMin),
-	SupportPoint1_y := UDINT_TO_LREAL(_ParameterHandler.Calibration_SetCounter_Microsteps),
+	SupportPoint1_y := UDINT_TO_LREAL(_CalibrationSetCounterValuePostPhase2),
 	SupportPoint2_x := UDINT_TO_LREAL(_ParameterHandler.ThrottlePositionMax),
-	SupportPoint2_y := UDINT_TO_LREAL(_ParameterHandler.Calibration_SetCounter_Microsteps + _ParameterHandler.PositioningRange_Microsteps));
+	SupportPoint2_y := UDINT_TO_LREAL(_CalibrationSetCounterValuePostPhase2 + _ParameterHandler.PositioningRange_Microsteps));
 	]]></ST>
       </Implementation>
     </Method>
@@ -898,7 +909,9 @@ END_IF
       <Declaration><![CDATA[METHOD Testing_Parameters]]></Declaration>
       <Implementation>
         <ST><![CDATA[ThrottleControllerGlobals._Assert.IsTrue(0 = StepperCurrentPhaseFromCounter(_ParameterHandler.Calibration_CounterValueBaseWithPhaseZero));
-ThrottleControllerGlobals._Assert.IsTrue(0 = StepperCurrentPhaseFromCounter(_ParameterHandler.CalibrationPhase1MoveNegativeNoPhaseShift_Microsteps));]]></ST>
+ThrottleControllerGlobals._Assert.IsTrue(0 = StepperCurrentPhaseFromCounter(_ParameterHandler.CalibrationPhase1MoveNegativeNoPhaseShift_Microsteps));
+
+ThrottleControllerGlobals._Assert.IsTrue(0 = _ParameterHandler.CalibrationPhase1TargetCounterValue);]]></ST>
       </Implementation>
     </Method>
     <Method Name="ThrottlePositionFromCounter" Id="{3142d615-01fb-042b-08ee-78405e0bb6d6}">

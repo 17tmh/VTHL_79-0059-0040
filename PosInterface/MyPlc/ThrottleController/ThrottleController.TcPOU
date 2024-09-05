@@ -180,17 +180,21 @@ CASE State OF
 				_CalibratingManager.Wait2();
 			
 			_CalibratingManager.State15:
-				_CalibrationSetCounterValue := 0; // todo
+				_StCounterHandler.VerifyCounterValue(_ParameterHandler.CalibrationPhase2TargetCounterValue);
 				_CalibratingManager.Next();
 				
 			_CalibratingManager.State16:
+				_CalibrationSetCounterValue := 0; // todo
+				_CalibratingManager.Next();
+				
+			_CalibratingManager.State17:
 				_StCounterHandler.SetCounter(_CalibrationSetCounterValue);
 				IF _StCounterHandler.CanAcknowledge THEN
 					_StCounterHandler.Acknowledge();
 					_CalibratingManager.Next();
 				END_IF
 			
-			_CalibratingManager.State17:
+			_CalibratingManager.State18:
 				_StTravelCommander.StopPositioning();
 				State := ThrottleControllerState.Ready;
 		END_CASE

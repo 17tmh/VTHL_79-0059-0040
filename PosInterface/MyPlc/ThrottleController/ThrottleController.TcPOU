@@ -116,19 +116,19 @@ CASE State OF
 					_CalibratingManager.Next();
 				END_IF
 			
-			_CalibratingManager.State02: 
-				_StTravelCommander.SetCalibrated();
-				IF _StTravelCommander.CanAcknowledge THEN
-					_StTravelCommander.Acknowledge();
-					_CalibratingManager.Next();
-				END_IF
+//			_CalibratingManager.State02: 
+//				_StTravelCommander.SetCalibrated();
+//				IF _StTravelCommander.CanAcknowledge THEN
+//					_StTravelCommander.Acknowledge();
+//					_CalibratingManager.Next();
+//				END_IF
 			
-			_CalibratingManager.State03:
+			_CalibratingManager.State02:
 				PhaseTmp_Inst := StepperCurrentPhase;
 				_CalibrationSetCounterValuePrePhase1 := _ParameterHandler.Calibration_CounterValueBaseWithPhaseZero + StepperCurrentPhase;
 				_CalibratingManager.Next();
 				
-			_CalibratingManager.State04:
+			_CalibratingManager.State03:
 				_StCounterHandler.SetCounter(_CalibrationSetCounterValuePrePhase1);
 				IF _StCounterHandler.CanAcknowledge THEN
 					ThrottleControllerGlobals._Assert.IsTrue(PhaseTmp_Inst = StepperCurrentPhase);
@@ -136,21 +136,21 @@ CASE State OF
 					_CalibratingManager.Next();
 				END_IF
 			
-			_CalibratingManager.State05:
+			_CalibratingManager.State04:
 				_StTorqueHandler.Reduce();
 				IF _StTorqueHandler.CanAcknowledge THEN
 					_StTorqueHandler.Acknowledge();
 					_CalibratingManager.Next();
 				END_IF
 			
-			_CalibratingManager.State06:
+			_CalibratingManager.State05:
 				_CalibratingManager.Wait1();
 			
-			_CalibratingManager.State07:
+			_CalibratingManager.State06:
 				_StTravelCommander.StartPositioning();
 				_CalibratingManager.Next();
 				
-			_CalibratingManager.State08:
+			_CalibratingManager.State07:
 				_StTravelCommander.RunPositioning(
 					_ParameterHandler.CalibrationPhase1TargetCounterValue,
 					_ParameterHandler.VelocityCalibrating,
@@ -159,24 +159,24 @@ CASE State OF
 					_CalibratingManager.Next();
 				END_IF
 			
-			_CalibratingManager.State09:
+			_CalibratingManager.State08:
 				_CalibratingManager.Wait2();
 			
-			_CalibratingManager.State10:
+			_CalibratingManager.State09:
 				_StCounterHandler.VerifyCounterValue(_ParameterHandler.CalibrationPhase1TargetCounterValue);
 				_CalibratingManager.Next();
 			
-			_CalibratingManager.State11:
+			_CalibratingManager.State10:
 				_StTorqueHandler.UseDefault();
 				IF _StTorqueHandler.CanAcknowledge THEN
 					_StTorqueHandler.Acknowledge();
 					_CalibratingManager.Next();
 				END_IF
 			
-			_CalibratingManager.State12:
+			_CalibratingManager.State11:
 				_CalibratingManager.Wait1();
 			
-			_CalibratingManager.State13:
+			_CalibratingManager.State12:
 				_StTravelCommander.RunPositioning(
 					_ParameterHandler.CalibrationPhase2TargetCounterValue,
 					_ParameterHandler.VelocityCalibrating,
@@ -185,19 +185,19 @@ CASE State OF
 					_CalibratingManager.Next();
 				END_IF
 			
-			_CalibratingManager.State14:
+			_CalibratingManager.State13:
 				_CalibratingManager.Wait2();
 			
-			_CalibratingManager.State15:
+			_CalibratingManager.State14:
 				_StCounterHandler.VerifyCounterValue(_ParameterHandler.CalibrationPhase2TargetCounterValue);
 				_CalibratingManager.Next();
 				
-			_CalibratingManager.State16:
+			_CalibratingManager.State15:
 				PhaseTmp_Inst := StepperCurrentPhase;
 				_CalibrationSetCounterValuePostPhase2 := _ParameterHandler.Calibration_CounterValueBaseWithPhaseZero + StepperCurrentPhase;
 				_CalibratingManager.Next();
 				
-			_CalibratingManager.State17:
+			_CalibratingManager.State16:
 				_StCounterHandler.SetCounter(_CalibrationSetCounterValuePostPhase2);
 				IF _StCounterHandler.CanAcknowledge THEN
 					ThrottleControllerGlobals._Assert.IsTrue(PhaseTmp_Inst = StepperCurrentPhase);
@@ -205,7 +205,7 @@ CASE State OF
 					_CalibratingManager.Next();
 				END_IF
 			
-			_CalibratingManager.State18:
+			_CalibratingManager.State17:
 				InitTransformers();
 				_StTravelCommander.StopPositioning();			
 				State := ThrottleControllerState.Ready;

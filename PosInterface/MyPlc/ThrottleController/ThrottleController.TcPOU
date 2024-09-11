@@ -911,7 +911,7 @@ END_IF
         <ST><![CDATA[ThrottleControllerGlobals._Assert.IsTrue(0 = StepperCurrentPhaseFromCounter(_ParameterHandler.Calibration_CounterValueBaseWithPhaseZero));
 ThrottleControllerGlobals._Assert.IsTrue(0 = StepperCurrentPhaseFromCounter(_ParameterHandler.CalibrationPhase1MoveNegativeNoPhaseShift_Microsteps));
 
-ThrottleControllerGlobals._Assert.IsTrue(0 = _ParameterHandler.CalibrationPhase1TargetCounterValue);]]></ST>
+ThrottleControllerGlobals._Assert.IsTrue(0 = StepperCurrentPhaseFromCounter(_ParameterHandler.CalibrationPhase1TargetCounterValue));]]></ST>
       </Implementation>
     </Method>
     <Method Name="ThrottlePositionFromCounter" Id="{3142d615-01fb-042b-08ee-78405e0bb6d6}">

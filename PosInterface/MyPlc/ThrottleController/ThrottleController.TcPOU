@@ -116,13 +116,6 @@ CASE State OF
 					_CalibratingManager.Next();
 				END_IF
 			
-//			_CalibratingManager.State02: 
-//				_StTravelCommander.SetCalibrated();
-//				IF _StTravelCommander.CanAcknowledge THEN
-//					_StTravelCommander.Acknowledge();
-//					_CalibratingManager.Next();
-//				END_IF
-			
 			_CalibratingManager.State02:
 				PhaseTmp_Inst := StepperCurrentPhase;
 				_CalibrationSetCounterValuePrePhase1 := _ParameterHandler.Calibration_CounterValueBaseWithPhaseZero + StepperCurrentPhase;

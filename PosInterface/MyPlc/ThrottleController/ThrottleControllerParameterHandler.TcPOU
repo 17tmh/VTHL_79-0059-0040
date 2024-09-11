@@ -59,6 +59,8 @@ VAR_OUTPUT CONSTANT // It is not intended (or reasonably possible) to change the
 	
 	Calibration_CounterValueBaseWithPhaseZero : UDINT := 117 * StepperTerminal_MicrostepsPerPolepair; // TODO: 117 ist blöd, Ändern nach Testen!
 	
+	StepperTerminal_CalibrationPosition : CoeParameterUdint := (Index := 16#8020, SubIndex := 16#08, Value := Calibration_CounterValueBaseWithPhaseZero);
+	
 	// [ThrotlePosition] = 1
 	// Meaning via linear mapping between:
 	// ThrottlePosition range                    <->  stepper counter range
@@ -99,7 +101,7 @@ END_VAR]]></Declaration>
       <Get Name="Get" Id="{f733ff28-81b4-038c-1d61-6ef0c675a7f5}">
         <Declaration><![CDATA[]]></Declaration>
         <Implementation>
-          <ST><![CDATA[CalibrationPhase2TargetCounterValue := CalibrationPhase1TargetCounterValue + CalibrationPhase2MovePositive_Microsteps;]]></ST>
+          <ST><![CDATA[CalibrationPhase2TargetCounterValue := Calibration_CounterValueBaseWithPhaseZero + CalibrationPhase2MovePositive_Microsteps;]]></ST>
         </Implementation>
       </Get>
     </Property>
@@ -135,7 +137,8 @@ _WriteCoeParametersManager.State12:            	CoeAccessor.WriteUint(StepperTer
 _WriteCoeParametersManager.State13:             CoeAccessor.WriteUint(StepperTerminal_TargetWindow_Microsteps);
 _WriteCoeParametersManager.State14:             CoeAccessor.WriteUint(StepperTerminal_MotorFullsteps);
 _WriteCoeParametersManager.State15:            	CoeAccessor.WriteByte(StepperTerminal_SpeedRange);
-_WriteCoeParametersManager.State16:             _WriteCoeParametersDone := TRUE;
+_WriteCoeParametersManager.State16:            	CoeAccessor.WriteUdint(StepperTerminal_CalibrationPosition);
+_WriteCoeParametersManager.State17:             _WriteCoeParametersDone := TRUE;
 END_CASE
 
 IF CoeAccessor.CanAcknowledge THEN

@@ -166,6 +166,13 @@ CASE State OF
 					_CalibratingManager.Next();
 				END_IF
 			
+			_CalibratingManager.State11: 
+				_StTravelCommander.SetCalibrated();
+				IF _StTravelCommander.CanAcknowledge THEN
+					_StTravelCommander.Acknowledge();
+					_CalibratingManager.Next();
+				END_IF
+				
 			_CalibratingManager.State12:
 				_CalibratingManager.Wait1();
 			

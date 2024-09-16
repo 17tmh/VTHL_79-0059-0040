@@ -4,10 +4,10 @@
     <Declaration><![CDATA[FUNCTION_BLOCK ThrottleControllerParameterHandler
 
 VAR_OUTPUT // Open to changes during engineering
-	StepperTerminal_InvertMotorPolarity : CoeParameterBool := (Index := 16#8012, SubIndex := 16#09, Value := FALSE);
+	StepperTerminal_InvertMotorPolarity : CoeParameterBool := (Index := 16#8012, SubIndex := 16#09, Value := TRUE);
 
 	StepperTerminal_MaximalCurrent_mA : CoeParameterUint := (Index := 16#8010, SubIndex := 16#01, Value := 2800);
-	StepperTerminal_ReducedCurrent_mA : CoeParameterUint := (Index := 16#8010, SubIndex := 16#02, Value := 2800);
+	StepperTerminal_ReducedCurrent_mA : CoeParameterUint := (Index := 16#8010, SubIndex := 16#02, Value := 500);
 	StepperTerminal_NominalVoltage_mV : CoeParameterUint := (Index := 16#8010, SubIndex := 16#03, Value := 24000);
 
 	StepperTerminal_CurrentControllerKp : CoeParameterUint := (Index := 16#8011, SubIndex := 16#01, Value := 400);
@@ -25,16 +25,16 @@ VAR_OUTPUT // Open to changes during engineering
 	// [Acceleration*] = ms
 	// Meaning: time to reach StepperTerminal_SpeedRange
 	// (see documentation of Coe object 8020:03)
-	AccelerationCalibrating : UINT := 100; 
-	AccelerationPositioning : UINT := 20;
+	AccelerationCalibrating : UINT := 400; 
+	AccelerationPositioning : UINT := 100;
 
 	// [Velocity*] = 1
 	// Meaning via linear mapping between:
 	// Velocity range  <->  stepper motor speed range 
 	// [0 .. 10000]    <->  [0 .. StepperTerminal_SpeedRange]
 	// (see documentation of Coe object 8020:01)
-	VelocityCalibrating : INT := 1000; 
-	VelocityPositioning : INT := 8000;
+	VelocityCalibrating : INT := 500; 
+	VelocityPositioning : INT := 4000;
 
 	CalibrationPhase1MoveNegativeNoPhaseShift_Microsteps : UDINT := 50 * StepperTerminal_MicrostepsPerPolepair;
 	CalibrationPhase2MovePositive_Microsteps : UDINT := 100;

@@ -63,7 +63,6 @@ VAR
 	_ResettingManager : MultiStateManager;
 
 	_CalibrationSetCounterValuePrePhase1 : UDINT;
-	_CalibrationSetCounterValuePostPhase2 : UDINT;
 	
 	_TransformerFromCounterToThrottlePosition : LinearEquation;
 	_TransformerFromThrottlePositionToCounter : LinearEquation;
@@ -153,30 +152,38 @@ CASE State OF
 				END_IF
 			
 			_CalibratingManager.State08:
+				_StTravelCommander.StopPositioning();
+				_CalibratingManager.Next();				
+				
+			_CalibratingManager.State09:
 				_CalibratingManager.Wait2();
 			
-			_CalibratingManager.State09:
+			_CalibratingManager.State10:
 				_StCounterHandler.VerifyCounterValue(_ParameterHandler.CalibrationPhase1TargetCounterValue);
 				_CalibratingManager.Next();
 			
-			_CalibratingManager.State10:
+			_CalibratingManager.State11:
 				_StTorqueHandler.UseDefault();
 				IF _StTorqueHandler.CanAcknowledge THEN
 					_StTorqueHandler.Acknowledge();
 					_CalibratingManager.Next();
 				END_IF
 			
-			_CalibratingManager.State11: 
+			_CalibratingManager.State12: 
 				_StTravelCommander.SetCalibrated();
 				IF _StTravelCommander.CanAcknowledge THEN
 					_StTravelCommander.Acknowledge();
 					_CalibratingManager.Next();
 				END_IF
 				
-			_CalibratingManager.State12:
+			_CalibratingManager.State13:
 				_CalibratingManager.Wait1();
 			
-			_CalibratingManager.State13:
+			_CalibratingManager.State14:
+				_StTravelCommander.StartPositioning();
+				_CalibratingManager.Next();				
+				
+			_CalibratingManager.State15:
 				_StTravelCommander.RunPositioning(
 					_ParameterHandler.CalibrationPhase2TargetCounterValue,
 					_ParameterHandler.VelocityCalibrating,
@@ -184,30 +191,20 @@ CASE State OF
 				IF NOT _StTravelCommander.PositioningIsActive THEN
 					_CalibratingManager.Next();
 				END_IF
+
+			_CalibratingManager.State16:
+				_StTravelCommander.StopPositioning();
+				_CalibratingManager.Next();	
 			
-			_CalibratingManager.State14:
+			_CalibratingManager.State17:
 				_CalibratingManager.Wait2();
 			
-			_CalibratingManager.State15:
+			_CalibratingManager.State18:
 				_StCounterHandler.VerifyCounterValue(_ParameterHandler.CalibrationPhase2TargetCounterValue);
 				_CalibratingManager.Next();
-				
-			_CalibratingManager.State16:
-				PhaseTmp_Inst := StepperCurrentPhase;
-				_CalibrationSetCounterValuePostPhase2 := _ParameterHandler.Calibration_CounterValueBaseWithPhaseZero + StepperCurrentPhase;
-				_CalibratingManager.Next();
-				
-			_CalibratingManager.State17:
-				_StCounterHandler.SetCounter(_CalibrationSetCounterValuePostPhase2);
-				IF _StCounterHandler.CanAcknowledge THEN
-					ThrottleControllerGlobals._Assert.IsTrue(PhaseTmp_Inst = StepperCurrentPhase);
-					_StCounterHandler.Acknowledge();
-					_CalibratingManager.Next();
-				END_IF
 			
-			_CalibratingManager.State18:
-				InitTransformers();
-				_StTravelCommander.StopPositioning();			
+			_CalibratingManager.State19:
+				InitTransformers();			
 				State := ThrottleControllerState.Ready;
 		END_CASE
 END_CASE
@@ -582,16 +579,16 @@ _StCoeAccessor.Init(TRUE,
 ]]></Declaration>
       <Implementation>
         <ST><![CDATA[_TransformerFromCounterToThrottlePosition.Update(
-	SupportPoint1_x := UDINT_TO_LREAL(_CalibrationSetCounterValuePostPhase2),
+	SupportPoint1_x := UDINT_TO_LREAL(_ParameterHandler.CalibrationPhase2TargetCounterValue),
 	SupportPoint1_y := UDINT_TO_LREAL(_ParameterHandler.ThrottlePositionMin),
-	SupportPoint2_x := UDINT_TO_LREAL(_CalibrationSetCounterValuePostPhase2 + _ParameterHandler.PositioningRange_Microsteps),
+	SupportPoint2_x := UDINT_TO_LREAL(_ParameterHandler.CalibrationPhase2TargetCounterValue + _ParameterHandler.PositioningRange_Microsteps),
 	SupportPoint2_y := UDINT_TO_LREAL(_ParameterHandler.ThrottlePositionMax));
 	
 _TransformerFromThrottlePositionToCounter.Update(
 	SupportPoint1_x := UDINT_TO_LREAL(_ParameterHandler.ThrottlePositionMin),
-	SupportPoint1_y := UDINT_TO_LREAL(_CalibrationSetCounterValuePostPhase2),
+	SupportPoint1_y := UDINT_TO_LREAL(_ParameterHandler.CalibrationPhase2TargetCounterValue),
 	SupportPoint2_x := UDINT_TO_LREAL(_ParameterHandler.ThrottlePositionMax),
-	SupportPoint2_y := UDINT_TO_LREAL(_CalibrationSetCounterValuePostPhase2 + _ParameterHandler.PositioningRange_Microsteps));
+	SupportPoint2_y := UDINT_TO_LREAL(_ParameterHandler.CalibrationPhase2TargetCounterValue + _ParameterHandler.PositioningRange_Microsteps));
 	]]></ST>
       </Implementation>
     </Method>

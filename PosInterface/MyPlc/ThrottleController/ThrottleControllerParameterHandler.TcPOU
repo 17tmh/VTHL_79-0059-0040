@@ -57,7 +57,8 @@ VAR_OUTPUT CONSTANT // It is not intended (or reasonably possible) to change the
 	
 	MicrostepsPerRotation : UINT := StepperTerminal_MotorFullsteps.Value * StepperTerminal_MicrostepsPerFullstep;
 	
-	Calibration_CounterValueBaseWithPhaseZero : UDINT := 117 * StepperTerminal_MicrostepsPerPolepair; // TODO: 117 ist blöd, Ändern nach Testen!
+	// CounterValueBase must be large enough to allow movement against hard stop in *negative* direction
+	Calibration_CounterValueBaseWithPhaseZero : UDINT := 100 * StepperTerminal_MicrostepsPerPolepair; 
 	
 	StepperTerminal_CalibrationPosition : CoeParameterUdint := (Index := 16#8020, SubIndex := 16#08, Value := Calibration_CounterValueBaseWithPhaseZero);
 	

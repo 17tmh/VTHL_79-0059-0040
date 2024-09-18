@@ -14,7 +14,7 @@
 
 FUNCTION_BLOCK ThrottleControllerParameterHandler
 
-VAR_OUTPUT // Open to changes during engineering
+VAR_OUTPUT // Open to changes during engineering by Voith
 	StepperTerminal_InvertMotorPolarity : CoeParameterBool := (Index := 16#8012, SubIndex := 16#09, Value := FALSE);
 
 	StepperTerminal_MaximalCurrent_mA : CoeParameterUint := (Index := 16#8010, SubIndex := 16#01, Value := 2800);
@@ -48,9 +48,9 @@ VAR_OUTPUT // Open to changes during engineering
 	VelocityPositioning : INT := 8000;
 
 	CalibrationPhase1MoveNegativeNoPhaseShift_Microsteps : UDINT := 50 * StepperTerminal_MicrostepsPerPolepair;
-	CalibrationPhase2MovePositive_Microsteps : UDINT := 100;
+	CalibrationPhase2MovePositive_Microsteps : UDINT := 100; // Throtte flow is still zero at this position
 	
-	PositioningRange_Microsteps : UDINT := 11377;  // 320 degrees, will probably be changed
+	PositioningRange_Microsteps : UDINT := 11377;  // = (320 degrees / 360 degrees) * MicrostepsPerRotation
 	
 	CalibrationWaitTime1 : TIME := T#500MS;
 	CalibrationWaitTime2 : TIME := T#1S;

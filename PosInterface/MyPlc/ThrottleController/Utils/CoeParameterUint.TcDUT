@@ -1,7 +1,18 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <DUT Name="CoeParameterUint" Id="{bf43f73f-0d6e-0329-28b7-eec2c817cd1d}">
-    <Declaration><![CDATA[TYPE CoeParameterUint :
+    <Declaration><![CDATA[// Copyright (c) 2024 J.M. Voith SE & Co. KG | VTHL
+// All rights reserved.
+//
+// This source code is the property of:
+// J.M. Voith SE & Co. KG | VTHL
+// Schuckertstraße 15
+// 71277 Rutesheim, Germany
+//
+// Unauthorized copying, distribution, modification, or any form of reuse of this material
+// is strictly prohibited without prior permission from J.M. Voith SE & Co. KG | VTHL.
+
+TYPE CoeParameterUint :
 STRUCT
 	Index : WORD;
 	SubIndex : BYTE;

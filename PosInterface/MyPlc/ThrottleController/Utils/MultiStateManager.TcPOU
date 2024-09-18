@@ -1,7 +1,18 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <POU Name="MultiStateManager" Id="{cce8b69e-958a-0c89-06ca-28c77906350f}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK MultiStateManager
+    <Declaration><![CDATA[// Copyright (c) 2024 J.M. Voith SE & Co. KG | VTHL
+// All rights reserved.
+//
+// This source code is the property of:
+// J.M. Voith SE & Co. KG | VTHL
+// Schuckertstraße 15
+// 71277 Rutesheim, Germany
+//
+// Unauthorized copying, distribution, modification, or any form of reuse of this material
+// is strictly prohibited without prior permission from J.M. Voith SE & Co. KG | VTHL.
+
+FUNCTION_BLOCK MultiStateManager
 
 VAR
 	_State : UINT := State01_ResetValue;

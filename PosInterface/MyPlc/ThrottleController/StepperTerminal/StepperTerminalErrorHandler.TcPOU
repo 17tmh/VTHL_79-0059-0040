@@ -1,7 +1,18 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <POU Name="StepperTerminalErrorHandler" Id="{90b171a6-3002-0426-174b-08d1549a64c8}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK StepperTerminalErrorHandler EXTENDS StepperTerminalController
+    <Declaration><![CDATA[// Copyright (c) 2024 J.M. Voith SE & Co. KG | VTHL
+// All rights reserved.
+//
+// This source code is the property of:
+// J.M. Voith SE & Co. KG | VTHL
+// Schuckertstraße 15
+// 71277 Rutesheim, Germany
+//
+// Unauthorized copying, distribution, modification, or any form of reuse of this material
+// is strictly prohibited without prior permission from J.M. Voith SE & Co. KG | VTHL.
+
+FUNCTION_BLOCK StepperTerminalErrorHandler EXTENDS StepperTerminalController
 
 VAR
 	_StepperTerminal : IStepperTerminalAccessErrorHandler;

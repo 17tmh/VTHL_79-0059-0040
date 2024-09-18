@@ -1,7 +1,18 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <POU Name="BoolInputManager" Id="{8b1550bb-f5c5-0178-2779-730f7c13d0a5}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK BoolInputManager
+    <Declaration><![CDATA[// Copyright (c) 2024 J.M. Voith SE & Co. KG | VTHL
+// All rights reserved.
+//
+// This source code is the property of:
+// J.M. Voith SE & Co. KG | VTHL
+// Schuckertstraße 15
+// 71277 Rutesheim, Germany
+//
+// Unauthorized copying, distribution, modification, or any form of reuse of this material
+// is strictly prohibited without prior permission from J.M. Voith SE & Co. KG | VTHL.
+
+FUNCTION_BLOCK BoolInputManager
 
 VAR
 	_Value : BOOL;

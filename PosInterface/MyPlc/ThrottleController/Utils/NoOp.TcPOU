@@ -1,7 +1,18 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <POU Name="NoOp" Id="{d4fd8928-4401-0b53-2101-fb0e217cc65b}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION NoOp : INT
+    <Declaration><![CDATA[// Copyright (c) 2024 J.M. Voith SE & Co. KG | VTHL
+// All rights reserved.
+//
+// This source code is the property of:
+// J.M. Voith SE & Co. KG | VTHL
+// Schuckertstraße 15
+// 71277 Rutesheim, Germany
+//
+// Unauthorized copying, distribution, modification, or any form of reuse of this material
+// is strictly prohibited without prior permission from J.M. Voith SE & Co. KG | VTHL.
+
+FUNCTION NoOp : INT
 
 ]]></Declaration>
     <Implementation>

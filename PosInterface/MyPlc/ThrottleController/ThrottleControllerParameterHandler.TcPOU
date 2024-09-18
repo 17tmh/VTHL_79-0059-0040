@@ -1,7 +1,18 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <POU Name="ThrottleControllerParameterHandler" Id="{a8e64b1a-e5f3-0762-121b-8be8d7655d3e}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK ThrottleControllerParameterHandler
+    <Declaration><![CDATA[// Copyright (c) 2024 J.M. Voith SE & Co. KG | VTHL
+// All rights reserved.
+//
+// This source code is the property of:
+// J.M. Voith SE & Co. KG | VTHL
+// Schuckertstraße 15
+// 71277 Rutesheim, Germany
+//
+// Unauthorized copying, distribution, modification, or any form of reuse of this material
+// is strictly prohibited without prior permission from J.M. Voith SE & Co. KG | VTHL.
+
+FUNCTION_BLOCK ThrottleControllerParameterHandler
 
 VAR_OUTPUT // Open to changes during engineering
 	StepperTerminal_InvertMotorPolarity : CoeParameterBool := (Index := 16#8012, SubIndex := 16#09, Value := FALSE);

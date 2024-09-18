@@ -1,7 +1,18 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <POU Name="TwoGateManager" Id="{20ed1d65-70c0-0465-381b-cf1c8c3ac339}" SpecialFunc="None">
-    <Declaration><![CDATA[FUNCTION_BLOCK TwoGateManager EXTENDS MultiGateManager
+    <Declaration><![CDATA[// Copyright (c) 2024 J.M. Voith SE & Co. KG | VTHL
+// All rights reserved.
+//
+// This source code is the property of:
+// J.M. Voith SE & Co. KG | VTHL
+// Schuckertstraße 15
+// 71277 Rutesheim, Germany
+//
+// Unauthorized copying, distribution, modification, or any form of reuse of this material
+// is strictly prohibited without prior permission from J.M. Voith SE & Co. KG | VTHL.
+
+FUNCTION_BLOCK TwoGateManager EXTENDS MultiGateManager
 
 VAR
 	_Gate1 : GateHelper;

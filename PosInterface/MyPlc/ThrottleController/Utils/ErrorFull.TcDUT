@@ -1,7 +1,18 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <DUT Name="ErrorFull" Id="{fad6bb9e-10d1-0f3e-163c-989a0636fbd5}">
-    <Declaration><![CDATA[TYPE ErrorFull :
+    <Declaration><![CDATA[// Copyright (c) 2024 J.M. Voith SE & Co. KG | VTHL
+// All rights reserved.
+//
+// This source code is the property of:
+// J.M. Voith SE & Co. KG | VTHL
+// Schuckertstraße 15
+// 71277 Rutesheim, Germany
+//
+// Unauthorized copying, distribution, modification, or any form of reuse of this material
+// is strictly prohibited without prior permission from J.M. Voith SE & Co. KG | VTHL.
+
+TYPE ErrorFull :
 STRUCT
 	HasManagedId : BOOL := FALSE;
 	ModuleErrorId : UDINT := 0;

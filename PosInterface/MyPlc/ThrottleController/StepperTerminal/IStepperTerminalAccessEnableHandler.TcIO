@@ -1,7 +1,18 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <Itf Name="IStepperTerminalAccessEnableHandler" Id="{db7e032e-36b9-0c8e-11d0-6d961d617121}">
-    <Declaration><![CDATA[INTERFACE IStepperTerminalAccessEnableHandler EXTENDS IEmpty
+    <Declaration><![CDATA[// Copyright (c) 2024 J.M. Voith SE & Co. KG | VTHL
+// All rights reserved.
+//
+// This source code is the property of:
+// J.M. Voith SE & Co. KG | VTHL
+// Schuckertstraße 15
+// 71277 Rutesheim, Germany
+//
+// Unauthorized copying, distribution, modification, or any form of reuse of this material
+// is strictly prohibited without prior permission from J.M. Voith SE & Co. KG | VTHL.
+
+INTERFACE IStepperTerminalAccessEnableHandler EXTENDS IEmpty
 ]]></Declaration>
     <Property Name="Enable" Id="{c644960b-f526-08b4-157c-c855806cc867}">
       <Declaration><![CDATA[PROPERTY Enable : BOOL]]></Declaration>

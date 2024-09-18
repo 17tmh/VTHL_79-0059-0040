@@ -1,7 +1,18 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <TcPlcObject Version="1.1.0.1">
   <Itf Name="IStepperTerminalAccessCounterHandler" Id="{b6b9b486-89ed-08af-1504-593de0c0178b}">
-    <Declaration><![CDATA[INTERFACE IStepperTerminalAccessCounterHandler EXTENDS IEmpty
+    <Declaration><![CDATA[// Copyright (c) 2024 J.M. Voith SE & Co. KG | VTHL
+// All rights reserved.
+//
+// This source code is the property of:
+// J.M. Voith SE & Co. KG | VTHL
+// Schuckertstraße 15
+// 71277 Rutesheim, Germany
+//
+// Unauthorized copying, distribution, modification, or any form of reuse of this material
+// is strictly prohibited without prior permission from J.M. Voith SE & Co. KG | VTHL.
+
+INTERFACE IStepperTerminalAccessCounterHandler EXTENDS IEmpty
 ]]></Declaration>
     <Property Name="CounterValue" Id="{bfa3298f-c7e5-0baf-0664-5747114fd6ed}">
       <Declaration><![CDATA[PROPERTY CounterValue : UDINT]]></Declaration>

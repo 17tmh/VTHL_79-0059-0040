@@ -1,5 +1,20 @@
 # ThrottleController
 
+## Copyright
+
+```
+// Copyright (c) 2024 J.M. Voith SE & Co. KG | VTHL
+// All rights reserved.
+//
+// This source code is the property of:
+// J.M. Voith SE & Co. KG | VTHL
+// Schuckertstraße 15
+// 71277 Rutesheim, Germany
+//
+// Unauthorized copying, distribution, modification, or any form of reuse of this material
+// is strictly prohibited without prior permission from J.M. Voith SE & Co. KG | VTHL.
+```
+
 ## Introduction
 
 ThrottleController is a function block designed for Beckhoff PLCs and a suitable Beckhoff stepper motor terminal, enabling the operation of an adjustable, stepper motor-driven hydraulic throttle. The following figure shows the typical application.
@@ -41,3 +56,14 @@ ThrottleController is provided as part of a sample project for Beckhoff Twincat 
 - TerminalCoeAccessor:
   - Implement Terminal "Restore default parameters" by writing `0x64616F6C` to COE object `1011:01`
   - Verification of success may be a problem here...
+  
+- Introduce emergency stop:
+  - Currently, in case of an error, Enable is simply set to FALSE
+  - This causes a terminal error in case of an unfinished travel
+  - Which in turn causes a strange sound plus - and maybe worse - loss of correct counter tracking
+  - That is, after such an event Phase zero of the counter wil in general not correspond the the expected current values
+  - Mitigation Ideas:
+    - Was passiert, wenn ich während Positionierung Run = False mache?
+    - Nimmt Execute weg. Was passiert? Fehler?
+    - Das muss irgendwie von weiter oben gesteuert werden. Irgendwas, was selbst keinen Fehler haben kann?! Wirklich?
+    - Die aktuelle Vorgehensweise mit `DisableUnconditionally()` ist definitiv falsch...

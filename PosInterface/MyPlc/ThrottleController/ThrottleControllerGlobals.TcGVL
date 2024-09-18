@@ -14,7 +14,7 @@
 
 {attribute 'qualified_only'}
 VAR_GLOBAL
-	_Assert : Assert(AllowException := TRUE);
+	_Assert : Assert(AllowException := FALSE);
 END_VAR
 
 VAR_GLOBAL CONSTANT

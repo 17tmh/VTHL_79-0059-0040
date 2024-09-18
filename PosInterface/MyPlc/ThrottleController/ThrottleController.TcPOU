@@ -84,8 +84,6 @@ END_VAR]]></Declaration>
 RunStateMachine();
 
 UpdateOutput();
-
-Testing_Parameters(); // TODO: remove for production
 ]]></ST>
     </Implementation>
     <Method Name="_Calibrate" Id="{b7f91b6d-523e-0fb1-0bb3-383a77c36a45}">
